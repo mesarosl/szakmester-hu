@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Szakmester · Nyomtatott anyagok — látványterv</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap');
 :root{--ink:#172338;--blue:#173b83;--orange:#f47721;--paper:#f7f4ed;--white:#fffdfa;--line:#d9d4ca;--muted:#77766f;--pale:#f0e9dc;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
 button,input,select{font:inherit}button{cursor:pointer}
@@ -257,6 +258,50 @@ svg.door-object.angular,svg.door-object.arch,svg.door-object.circle{clip-path:no
  .pane.active#doors svg.door-object.arch{width:120mm!important;height:184.6mm!important}
  .pane.active#doors svg.door-object.circle{width:150mm!important;height:150mm!important;aspect-ratio:1;border-radius:0;padding:0}
 }
+/* Pair gallery: calm proofing surface, white material, shared type + color grammar. */
+.door-showcase{margin:10px 0 28px!important;padding:26px!important;background:#eef2f6!important;color:#17304b!important;border-top:4px solid #f47721!important}
+.door-showcase-head{align-items:center!important;gap:24px!important;margin-bottom:24px!important}
+.door-showcase-head h3{font-family:Manrope,system-ui,sans-serif!important;font-size:clamp(23px,2.7vw,32px)!important;font-weight:800!important;letter-spacing:-.045em!important;color:#17304b}
+.door-showcase-head p{max-width:680px!important;color:#536170!important;font:500 13px/1.55 Manrope,system-ui,sans-serif!important}
+.door-showcase-head .section-kicker{color:#a34e1e!important}
+.door-language-control{display:flex;flex-direction:column;gap:5px;min-width:190px;color:#42566a;font:800 9px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.11em}
+.door-language-control select{border:1px solid #b9c6d2;border-radius:3px;padding:10px 34px 10px 11px;background:#fff;color:#17304b;font:700 13px Manrope,system-ui,sans-serif}
+.new-door-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start;gap:26px!important;max-width:none!important;margin:0!important}
+.new-door-card{min-width:0;padding:0 0 24px;border-bottom:1px solid #d2dbe3}
+.new-door-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 11px!important;color:#183450!important;font:800 11px Manrope,system-ui,sans-serif!important}
+.new-door-meta strong{color:#173b83!important;font-size:12px;letter-spacing:.08em!important}
+.new-door-meta button{border:1px solid #173b83!important;background:#fff!important;color:#173b83!important;padding:8px 12px!important;font:800 10px Manrope,system-ui,sans-serif!important;letter-spacing:.04em}
+.new-door-card.is-print-selected .new-door-meta button,.new-door-meta button[aria-pressed=true]{background:#173b83!important;color:#fff!important;border-color:#173b83!important}
+.new-door-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.new-door-face{display:flex;min-width:0;flex-direction:column;gap:8px}
+.door-face-label{padding:0 2px 7px;border-bottom:2px solid #f47721;color:#173b83;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.08em}
+svg.door-object{display:block;width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:auto;margin:0;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 7px 12px #142a4020);clip-path:none!important;outline:none!important}
+svg.door-object.angular,svg.door-object.arch,svg.door-object.circle{border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
+.door-showcase .door-object{--shape-ink:#173b83;display:block;min-height:0;height:auto;gap:0}
+@media(max-width:767px){
+ .door-showcase{padding:19px 13px!important}
+ .door-showcase-head{align-items:flex-start!important;flex-direction:column!important}
+ .door-language-control{width:100%}
+ .new-door-pair{grid-template-columns:minmax(0,1fr);gap:17px}
+ .new-door-meta{align-items:flex-start;flex-direction:column}
+ .new-door-meta button{align-self:stretch}
+}
+@media print{
+ .pane.active#doors .door-showcase{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+ .pane.active#doors .door-showcase-head,.pane.active#doors .demo-sample-alert,.pane.active#doors .old-door-templates{display:none!important}
+ .pane.active#doors .new-door-grid{display:block!important}
+ .pane.active#doors .new-door-card:not(.is-print-selected){display:none!important}
+ .pane.active#doors .new-door-card.is-print-selected{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;break-after:auto!important;page-break-after:auto!important;break-inside:auto!important;page-break-inside:auto!important}
+ .pane.active#doors .new-door-meta,.pane.active#doors .door-face-label{display:none!important}
+ .pane.active#doors .new-door-pair{display:block!important}
+ .pane.active#doors .new-door-face{display:block!important;width:max-content!important;margin:0 auto!important;padding:0!important;break-after:page;page-break-after:always}
+ .pane.active#doors .new-door-face.print-end{break-after:auto!important;page-break-after:auto!important}
+ .pane.active#doors svg.door-object{display:block!important;max-width:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;filter:none!important;box-shadow:none!important;outline:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pane.active#doors svg.door-object.angular{width:190mm!important;height:180mm!important}
+ .pane.active#doors svg.door-object.arch{width:160mm!important;height:250mm!important}
+ .pane.active#doors svg.door-object.circle{width:180mm!important;height:180mm!important}
+ .pane.active#doors[data-print-family="legacy"] .door-showcase{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -323,8 +368,8 @@ document.querySelectorAll(".door-card").forEach(card=>card.addEventListener("cli
 document.querySelectorAll(".card-wrap").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".card-wrap").forEach(c=>c.classList.remove("print-selected"));card.classList.add("print-selected")}));
 document.querySelector("#printButton").addEventListener("click",()=>window.print());
 const printPageRule=document.createElement("style");document.head.append(printPageRule);
-window.addEventListener("beforeprint",()=>{const size=document.querySelector("#sizeSelect").value,poster=document.querySelector("#calendarPoster"),doorMode=document.querySelector(".pane.active")?.id==="doors";poster.style.setProperty("--cal-print-height",size==="A5"?"172mm":"260mm");document.querySelectorAll(".new-door-card.print-end").forEach(card=>card.classList.remove("print-end"));if(doorMode){const selected=[...document.querySelectorAll(".new-door-card.is-print-selected")];if(selected.length)selected[selected.length-1].classList.add("print-end");printPageRule.textContent="@page{size:A4 portrait;margin:10mm}"}else{printPageRule.textContent="@page{size:"+(size==="A5"?"A5":"A4")+" portrait;margin:10mm}"}});
-window.addEventListener("afterprint",()=>{document.querySelector("#calendarPoster").style.removeProperty("--cal-print-height");document.querySelectorAll(".new-door-card.print-end").forEach(card=>card.classList.remove("print-end"));printPageRule.textContent=""});
+window.addEventListener("beforeprint",()=>{const size=document.querySelector("#sizeSelect").value,poster=document.querySelector("#calendarPoster"),doorMode=document.querySelector(".pane.active")?.id==="doors";poster.style.setProperty("--cal-print-height",size==="A5"?"172mm":"260mm");document.querySelectorAll(".new-door-face.print-end").forEach(face=>face.classList.remove("print-end"));if(doorMode){const selected=[...document.querySelectorAll(".new-door-card.is-print-selected .new-door-face")];if(selected.length)selected[selected.length-1].classList.add("print-end");printPageRule.textContent="@page{size:A4 portrait;margin:"+(document.querySelector("#doors").dataset.printFamily==="legacy"?"10mm":"6mm")+"}"}else{printPageRule.textContent="@page{size:"+(size==="A5"?"A5":"A4")+" portrait;margin:10mm}"}});
+window.addEventListener("afterprint",()=>{document.querySelector("#calendarPoster").style.removeProperty("--cal-print-height");document.querySelectorAll(".new-door-face.print-end").forEach(face=>face.classList.remove("print-end"));printPageRule.textContent=""});
 document.querySelector("#yearSelect").addEventListener("change",renderCalendar);
 document.querySelector("#nameInput").addEventListener("input",e=>{data.name=e.target.value||"Minta vállalkozás";sync()});
 document.querySelector("#phoneInput").addEventListener("input",e=>{data.phone=e.target.value||"Telefonszám";sync()});
@@ -542,6 +587,200 @@ window.applyDoorListingPreview=function(payload){
  }catch(error){return false}
 };
 renderNewName();renderNewDoorHours();renderQR();
+/* Paired, print-first signage: one complete face for each direction on every shape. */
+const signInk="#173b83",signOrange="#f47721",signWhite="#fff";
+const languageControl=document.createElement("label");
+languageControl.className="door-language-control";
+languageControl.htmlFor="doorLanguagePair";
+const languageLabel=document.createElement("span");languageLabel.textContent="MÁSIK NYELV";
+const languageSelect=document.createElement("select");languageSelect.id="doorLanguagePair";languageSelect.setAttribute("aria-label","A magyar felirat párja");
+languageSelect.innerHTML='<option value="hu-en">Magyar + English</option><option value="hu-de">Magyar + Deutsch</option>';
+languageControl.append(languageLabel,languageSelect);
+const modernHead=document.createElement("div");modernHead.className="door-showcase-head";
+const modernCopy=document.createElement("div"),modernKicker=el("div","section-kicker","MINDEN FORMA · KÉT TELJES OLDAL");
+const modernTitle=el("h3","","Egy ajtó. Két egyértelmű irány.");
+const modernDescription=el("p","","A pár két külön matricája a külső és belső üvegfelülethez készül. Az A/B sorrend nem kötött: felhelyezéskor a tényleges nyitási irányhoz igazítsa a feliratot.");
+const productionNote=el("p","","GYÁRTÁSHOZ: fehér alapú fólia vagy átlátszó fólián tényleges fehér fedőnyomás szükséges. A grafika fehér színe önmagában nem fedi el az üveget. A két oldal külön, olvasható — nem tükrözött — nyomat.");
+modernCopy.append(modernKicker,modernTitle,modernDescription);modernHead.append(modernCopy,languageControl);
+modernCopy.append(productionNote);
+const modernGrid=document.createElement("div");modernGrid.className="new-door-grid";
+showcase.replaceChildren(modernHead,modernGrid);
+document.querySelector("#doors .section-head h2").textContent="Ajtómatricák · páros oldalak";
+document.querySelector("#doors .section-head p").textContent="Minden oldal saját logót, adatlapkódot és teljes heti nyitvatartást kap.";
+demoAlert.textContent="Fiktív mintaadatok: a Kovács Műhely név és embléma csak bemutató. A QR-kód a Szakmester mintaprofiljához vezet.";
+const signCopy={
+ "hu-en":{
+  push:"PUSH",pull:"PULL",hours:"NYITVATARTÁS / OPENING HOURS",closed:"ZÁRVA / CLOSED",missing:"NINCS MEGADVA / NOT SET",
+  days:["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"]
+ },
+ "hu-de":{
+  push:"DRÜCKEN",pull:"ZIEHEN",hours:"NYITVATARTÁS / ÖFFNUNGSZEITEN",closed:"ZÁRVA / GESCHLOSSEN",missing:"NINCS MEGADVA / NICHT ANGEGEBEN",
+  days:["MONTAG","DIENSTAG","MITTWOCH","DONNERSTAG","FREITAG","SAMSTAG","SONNTAG"]
+ }
+};
+function svgImage(parent,x,y,w,h,href,fit="xMidYMid meet",label=""){
+ const image=svgEl("image",{x,y,width:w,height:h,preserveAspectRatio:fit,href,role:"img","aria-label":label},parent);
+ image.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",href);
+ return image;
+}
+function svgModernText(parent,x,y,text,size,fill,weight=700,anchor="start",family="Manrope, sans-serif",extra={}){
+ return svgText(parent,x,y,text,size,fill,weight,anchor,{"font-family":family,...extra});
+}
+function writeModernName(parent,name,x,y,width,size,maxLines,lineH,anchor="start"){
+ const longestWord=Math.max(1,...String(name).trim().split(/\s+/).map(word=>Array.from(word).length));
+ let font=Math.max(18,Math.min(size,Math.floor(width/(longestWord*.56))));
+ let lines=wrapSvgText(name,Math.max(7,Math.floor(width/(font*.53))));
+  while(lines.length>maxLines&&font>18){font-=2;lines=wrapSvgText(name,Math.max(7,Math.floor(width/(font*.53))))}
+ lines.slice(0,maxLines).forEach((line,index)=>svgModernText(parent,x,y+index*lineH,line,font,signInk,800,anchor,"Manrope, sans-serif",{"letter-spacing":"-1"}));
+}
+function drawModernOwnLogo(svg,x,y,w,h){
+ if(currentLogo===null){
+  svgModernText(svg,x+w/2,y+h*.46,"SAJÁT LOGÓ",Math.min(54,h*.22),signInk,850,"middle");
+  svgModernText(svg,x+w/2,y+h*.68,"NINCS MEGADVA",Math.min(36,h*.15),signOrange,800,"middle");
+  return;
+ }
+ if(currentLogo!==demoLogo){
+  const image=svgImage(svg,x+7,y+7,w-14,h-14,currentLogo,"xMidYMid meet","A vállalkozás saját logója");
+  image.addEventListener("error",()=>{image.remove();svgModernText(svg,x+w/2,y+h*.55,"SAJÁT LOGÓ NEM ELÉRHETŐ",Math.min(34,w*.11),signInk,800,"middle")},{once:true});
+  return;
+ }
+ const mark=Math.min(h*.8,w*.54),markX=x+(w-mark)*.5;
+ drawSampleMark(svg,markX,y+(h-mark)*.03,mark,false);
+ svgModernText(svg,x+w*.5,y+h*.87,"KOVÁCS MŰHELY",Math.min(34,w*.13),signInk,900,"middle","Barlow Condensed, sans-serif",{"letter-spacing":".7"});
+}
+function drawModernQR(svg,x,y,side){
+ const source=window.doorQrData&&Number.isInteger(window.doorQrData.size)&&Array.isArray(window.doorQrData.cells)
+  ?window.doorQrData:{size:49,cells:qrCells};
+ const n=source.size,extent=n+8;
+ const q=svgEl("svg",{x,y,width:side,height:side,viewBox:`0 0 ${extent} ${extent}`,id:`${svg.id}-qr`,class:"door-qr-szakmester","data-door-qr":"true","shape-rendering":"crispEdges",role:"img","aria-label":"Adatlap QR-kód Szakmester emblémával",preserveAspectRatio:"none"},svg);
+ svgEl("rect",{x:0,y:0,width:extent,height:extent,fill:signWhite},q);
+ const modules=source.cells.map(([cx,cy])=>`M${cx} ${cy}h1v1h-1z`).join("");
+ svgEl("path",{d:modules,transform:"translate(4 4)",fill:signInk},q);
+ // On version 8 the central alignment pattern starts at row 22. Keep the
+ // wordmark just above it, inside the data area and clear of function patterns.
+ const logoX=4+Math.floor((n-17)/2),logoY=4+(n===49?16:18);
+ svgEl("rect",{x:logoX,y:logoY,width:17,height:5,rx:.35,fill:signWhite},q);
+ svgImage(q,logoX+1,logoY+1.25,15,2.5,sourceLogo,"xMidYMid meet","Szakmester");
+ return q;
+}
+function drawModernLockup(svg,layout){
+ drawModernOwnLogo(svg,layout.logo.x,layout.logo.y,layout.logo.w,layout.logo.h);
+ writeModernName(svg,data.name,layout.name.x,layout.name.y,layout.name.w,layout.name.size,layout.name.maxLines||5,layout.name.lineH);
+ drawModernQR(svg,layout.qr.x,layout.qr.y,450);
+ svgEl("path",{d:`M${layout.rule.x1} ${layout.rule.y} H${layout.rule.x2}`,fill:"none",stroke:signOrange,"stroke-width":8,"stroke-linecap":"square"},svg);
+}
+function drawModernAction(svg,kind,layout){
+ const push=kind==="push",copy=signCopy[languageSelect.value],fill=push?signInk:signOrange,contrast=push?signWhite:signInk;
+ svgEl("rect",{x:layout.x,y:layout.y,width:layout.w,height:layout.h,rx:layout.radius,fill},svg);
+ drawHand(svg,kind,layout.hand.x,layout.hand.y,layout.hand.w,layout.hand.h,{fill:signWhite,accent:contrast,line:contrast});
+ svgModernText(svg,layout.word.x,layout.word.y,push?"TOLNI":"HÚZNI",layout.word.size,contrast,950,"start","Barlow Condensed, Impact, sans-serif",{"letter-spacing":"-2"});
+ svgModernText(svg,layout.word.x,layout.secondaryY,push?copy.push:copy.pull,layout.secondarySize,contrast,850,"start","Barlow Condensed, Impact, sans-serif",{"letter-spacing":"1"});
+}
+function drawModernHours(svg,layout){
+ const copy=signCopy[languageSelect.value],days=data.days;
+ svgModernText(svg,layout.x,layout.titleY,copy.hours,layout.titleSize,signInk,900,"start","Barlow Condensed, sans-serif",{"letter-spacing":".5"});
+ const top=layout.rowsY,bottom=top+(days.length-1)*layout.rowH;
+  svgEl("rect",{x:layout.x-18,y:top-layout.fontSize*.88,width:8,height:bottom-top+layout.fontSize*1.1,rx:4,fill:signOrange},svg);
+ days.forEach((day,index)=>{
+  const baseline=top+index*layout.rowH;
+  const dayName=`${String(day.name||"").toLocaleUpperCase("hu-HU")} / ${copy.days[index]}`;
+  const value=day.closed?copy.closed:day.start&&day.end?`${day.start}–${day.end}`:copy.missing;
+  const valueFont=value===copy.missing?layout.fontSize*.78:layout.fontSize;
+  svgModernText(svg,layout.x,baseline,dayName,layout.fontSize,signInk,750,"start","Manrope, sans-serif",{"letter-spacing":"-.6"});
+  svgModernText(svg,layout.x+layout.width,baseline,value,valueFont,day.closed?signOrange:signInk,850,"end","Manrope, sans-serif",{"letter-spacing":"-.5"});
+ });
+}
+function drawSzakmesterFooter(svg,layout){
+ svgImage(svg,layout.x,layout.y,320,92,sourceLogo,"xMidYMid meet","Szakmester");
+ svgModernText(svg,layout.x+352,layout.y+65,"Dolgozzunk együtt",42,signInk,750,"start","Manrope, sans-serif",{"font-style":"italic","letter-spacing":"-.5"});
+}
+function drawStickerSilhouette(svg,shape){
+ if(shape==="angular"){
+  const path="M450 70 H1780 Q1830 70 1830 120 V1680 Q1830 1730 1780 1730 H450 C240 1730 70 1560 70 1350 V450 C70 240 240 70 450 70 Z";
+  svgEl("path",{d:path,fill:signWhite,stroke:signInk,"stroke-width":16,"stroke-linejoin":"round"},svg);
+ }else if(shape==="arch"){
+  const path="M800 30 C375 30 30 375 30 800 V1700 C30 2125 375 2470 800 2470 C1225 2470 1570 2125 1570 1700 V800 C1570 375 1225 30 800 30 Z";
+  svgEl("path",{d:path,fill:signWhite,stroke:signInk,"stroke-width":16,"stroke-linejoin":"round"},svg);
+ }else{
+  svgEl("circle",{cx:980,cy:980,r:970,fill:signWhite,stroke:signInk,"stroke-width":18},svg);
+ }
+}
+function makeModernFace(shape,kind){
+ const dimensions=shape==="angular"?[1900,1800]:shape==="arch"?[1600,2500]:[1960,1960];
+ const dir=kind==="push"?"TOLNI":"HÚZNI",secondary=kind==="push"?signCopy[languageSelect.value].push:signCopy[languageSelect.value].pull;
+ const svg=svgEl("svg",{viewBox:`0 0 ${dimensions[0]} ${dimensions[1]}`,class:`door-object ${shape} ${kind}-face`,id:`door-${shape}-${kind}`,role:"img","aria-label":`${data.name} · ${dir} / ${secondary} · teljes nyitvatartás`});
+ svgEl("title",{},svg).textContent=`${data.name} — ${dir} / ${secondary}`;
+ drawStickerSilhouette(svg,shape);
+ if(shape==="angular"){
+   drawModernLockup(svg,{logo:{x:230,y:180,w:310,h:300},name:{x:570,y:235,w:700,size:80,lineH:88},qr:{x:1325,y:120},rule:{x1:150,x2:1780,y:620}});
+  drawModernAction(svg,kind,{x:120,y:690,w:1660,h:360,radius:24,hand:{x:165,y:732,w:300,h:270},word:{x:545,y:864,size:188},secondaryY:970,secondarySize:90});
+   drawModernHours(svg,{x:470,width:1300,titleY:1155,titleSize:56,rowsY:1232,rowH:61,fontSize:42});
+   drawSzakmesterFooter(svg,{x:900,y:1620});
+ }else if(shape==="arch"){
+  drawModernLockup(svg,{logo:{x:160,y:485,w:280,h:280},name:{x:495,y:555,w:445,size:70,lineH:78},qr:{x:1000,y:430},rule:{x1:145,x2:1455,y:920}});
+  drawModernAction(svg,kind,{x:90,y:975,w:1420,h:355,radius:30,hand:{x:150,y:1018,w:300,h:275},word:{x:540,y:1120,size:194},secondaryY:1224,secondarySize:92});
+  drawModernHours(svg,{x:175,width:1260,titleY:1435,titleSize:56,rowsY:1525,rowH:79,fontSize:43});
+  drawSzakmesterFooter(svg,{x:420,y:2260});
+ }else{
+   drawModernLockup(svg,{logo:{x:285,y:365,w:250,h:245},name:{x:575,y:408,w:580,size:64,lineH:72},qr:{x:1200,y:300},rule:{x1:300,x2:1660,y:790}});
+  drawModernAction(svg,kind,{x:310,y:825,w:1340,h:260,radius:16,hand:{x:385,y:843,w:240,h:220},word:{x:700,y:930,size:165},secondaryY:1018,secondarySize:82});
+   drawModernHours(svg,{x:335,width:1290,titleY:1165,titleSize:48,rowsY:1230,rowH:64,fontSize:39});
+  drawSzakmesterFooter(svg,{x:625,y:1760});
+ }
+ return svg;
+}
+function renderModernDoorPairs(){
+ modernGrid.querySelectorAll(".new-door-face").forEach(face=>{
+  const svg=makeModernFace(face.dataset.shape,face.dataset.kind),old=face.querySelector("svg.door-object");
+  if(old)old.replaceWith(svg);else face.append(svg);
+ });
+ modernGrid.querySelectorAll(".door-face-label").forEach(label=>{
+  const kind=label.closest(".new-door-face").dataset.kind,push=kind==="push",copy=signCopy[languageSelect.value];
+  label.textContent=`${push?"A":"B"} · ${push?"TOLNI":"HÚZNI"} / ${push?copy.push:copy.pull}`;
+ });
+}
+const pairShapes=[
+ ["angular","01","ÖSSZEKAPCSOLT KIVÁGÁS","190 × 180 mm"],
+ ["arch","02","MAGAS KAPSZULA","160 × 250 mm"],
+ ["circle","03","KÖR JELVÉNY","Ø 180 mm"]
+];
+pairShapes.forEach(([shape,num,title,size],index)=>{
+ const card=el("article","new-door-card"+(index===0?" is-print-selected":""));card.id=`door-${shape}-pair`;card.dataset.shape=shape;
+ const meta=el("div","new-door-meta"),titleLine=el("strong","",`${num} / ${title} · ${size}`);
+ const select=el("button","",index===0?"PÁR KIJELÖLVE · 2 OLDAL":"PÁR NYOMTATÁSRA");select.type="button";select.setAttribute("aria-pressed",String(index===0));
+ select.addEventListener("click",()=>{
+  const active=card.classList.contains("is-print-selected"),selectedCount=modernGrid.querySelectorAll(".new-door-card.is-print-selected").length;
+  if(active&&selectedCount===1)return;
+  card.classList.toggle("is-print-selected",!active);select.setAttribute("aria-pressed",String(!active));select.textContent=active?"PÁR NYOMTATÁSRA":"PÁR KIJELÖLVE · 2 OLDAL";
+ });
+ meta.append(titleLine,select);
+ const pair=el("div","new-door-pair");
+ [["push","A"],["pull","B"]].forEach(([kind,side])=>{
+  const face=el("div","new-door-face");face.id=`door-${shape}-${kind}-face`;face.dataset.shape=shape;face.dataset.kind=kind;
+  const label=el("div","door-face-label");label.textContent=`${side} · ${kind==="push"?"TOLNI":"HÚZNI"}`;
+  face.append(label,makeModernFace(shape,kind));pair.append(face);
+ });
+ card.append(meta,pair);modernGrid.append(card);
+});
+renderDesigns=renderModernDoorPairs;renderNewName=renderModernDoorPairs;renderNewDoorHours=renderModernDoorPairs;
+window.renderNewDoorHours=renderNewDoorHours;
+syncNewLogo=function(url){currentLogo=url;renderModernDoorPairs()};
+languageSelect.addEventListener("change",renderModernDoorPairs);
+window.applyDoorListingPreview=function(payload){
+ try{
+  if(!payload||typeof payload!=="object"||typeof payload.displayName!=="string"||!payload.displayName.trim()||!Array.isArray(payload.days)||payload.days.length!==7||!(payload.logoUrl===null||typeof payload.logoUrl==="string"))return false;
+  const normalized=payload.days.map(day=>{if(!day||typeof day.name!=="string"||typeof day.start!=="string"||typeof day.end!=="string"||typeof day.closed!=="boolean")throw new Error("Invalid day");return{name:day.name,start:day.start,end:day.end,closed:day.closed}});
+  if(payload.logoUrl){const parsed=new URL(payload.logoUrl,location.href);if(!["http:","https:","blob:","data:"].includes(parsed.protocol))return false}
+  data.name=payload.displayName.trim();data.days=normalized;document.querySelector("#nameInput").value=data.name;
+  const fields=[...document.querySelector("#hoursEditor").children];
+  normalized.forEach((day,index)=>{const field=fields[index];if(!field)return;const times=field.querySelectorAll('input[type="time"]'),check=field.querySelector('input[type="checkbox"]');field.firstChild.textContent=day.name;times[0].value=day.start||"";times[1].value=day.end||"";check.checked=day.closed;times[0].setAttribute("aria-label",day.name+" nyitás");times[1].setAttribute("aria-label",day.name+" zárás");check.setAttribute("aria-label",day.name+" zárva")});
+  sync();currentLogo=payload.logoUrl||null;renderModernDoorPairs();
+  demoAlert.textContent="Az adatlap adatai alapján frissített, helyi nyomtatási előnézet. A módosítások nem kerülnek mentésre.";
+  document.querySelector(".notice span").textContent="A vállalkozás adatai az elkülönített fiók-előnézetből érkeztek. A QR-kód a Szakmester fiktív mintaprofiljához mutat; a matrica két oldala egy pár.";
+  return true;
+ }catch(error){return false}
+};
+renderModernDoorPairs();
 // Older templates stay printable too; the last chosen family determines the output.
 document.querySelector("#doors").addEventListener("click",event=>{
  const legacyCard=event.target.closest(".old-door-templates .door-card");

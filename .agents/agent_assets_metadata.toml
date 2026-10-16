@@ -2617,3 +2617,17 @@ mtime_ms = 1792114925699
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/68a75692-f678-429a-9340-443ce4fc5f94/267f25fc-5ae4-4c2e-a9b6-f1d9051ef750"
 storage_version_token = "1792114974286865"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "by4MitIdGcy4YxV7kCpd8"
+uri = "file://generated-artifacts/master-account-preview-v2/print/feher-ajtomatrica-par-elonezet.jpg"
+type = "image"
+title = "Fehér ajtómatricák — a két oldal együtt"
+description = "Nagy, vastag TOLNI/PUSH és HÚZNI/PULL feliratok, kétnyelvű nyitvatartás és Szakmester-logóval kiegészített QR-kód. A német–magyar változat az előnézet nyelvválasztójával érhető el."
+logical_id = "14a50191-a62e-4ffb-9970-bcb7d107e0f9"
+content_hash = "sha256:ebcb814646d4a9da0bd58a4bf2c9210cc1bb7faea07f25a4b1f13c7db4e1f37d"
+size = 155010
+mtime_ms = 1792116657427
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/14a50191-a62e-4ffb-9970-bcb7d107e0f9/267d9863-5dae-4e6f-b898-6ec75095bedf"
+storage_version_token = "1792116672689573"
+content_type = "image/jpeg"

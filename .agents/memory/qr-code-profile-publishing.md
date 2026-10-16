@@ -36,6 +36,12 @@ A tulajdonos elutasította az első új, bekeretezett/táblázatos ajtómatrica-
 
 **How to apply:** A feltöltött matricák valódi vizuális megoldásaiból indulj ki: hangsúlyos logó és QR, nagy, érthető kéz- vagy emberalakos ajtójelzés, egységes színfelületek és saját kivágott forma. Ne újabb apróbetűs táblázatot keretezz.
 
+Az ajtómatricák újabb pontosítása: fehér alap, nagy és vastag TOLNI/HÚZNI felirat, erős, jól olvasható nyitvatartás. Külön angol–magyar és német–magyar pár kell; mindkét ajtóoldal legyen elkészítve és bemutatva, ne csak egy irány átkapcsolva.
+
+**Why:** A tulajdonos a korábbi mintákat továbbra is rendezetlennek és nem elég modernnek tartotta; üvegre kerülnek, ahol a vékony, apró feliratok nem látszanának.
+
+**How to apply:** A Szakmester-logó a QR-kódon belül is jelenjen meg, az üzlet saját logója a kóddal összefüggő egységet alkosson. A fehér képi alap mellett a gyártási tájékoztató kérjen tényleges fehér fedőréteget; ne ígérd, hogy az átlátszó fóliát önmagában a fehér grafika fedővé teszi.
+
 A nyomtatványok platformjelzésének szövege „Dolgozzunk együtt”, a Szakmester saját arculati színeivel.
 
 **Why:** A tulajdonos pontosítása: „dolgozzunk egyutt a mi szoineinkel”.

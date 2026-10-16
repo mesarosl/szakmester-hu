@@ -3,6 +3,7 @@
 const fs = require("node:fs/promises");
 const { Readable } = require("node:stream");
 const sharp = require("../node_modules/sharp");
+const QRCode = require("../node_modules/qrcode");
 const { connect, read, sha } = require("../daily-tips/remote.cjs");
 
 const source = "scripts/master-onboarding/print-materials-review.html";
@@ -12,8 +13,21 @@ const remote = "/szakmester.hu/public_html/latvanytervek/mester-fiok-zene-202610
 (async () => {
   const sourceHtml = await fs.readFile(source, "utf8");
   const logo = await sharp("artifacts/szakmester/public/assets/logos/szakmester_light.png").trim().resize({ width: 450 }).png().toBuffer();
+  // Keep the existing fictional profile destination; never encode account data.
+  // Version 8/H leaves enough redundancy for the small, inset brand wordmark.
+  const qr = QRCode.create("https://www.szakmester.hu/latvanytervek/mester-megjelenes-20261015/adatlap.html", {
+    errorCorrectionLevel: "H", version: 8,
+  });
+  const cells = [];
+  for (let y = 0; y < qr.modules.size; y++) {
+    for (let x = 0; x < qr.modules.size; x++) {
+      if (qr.modules.get(y, x)) cells.push([x, y]);
+    }
+  }
+  const qrData = JSON.stringify({ size: qr.modules.size, cells, errorCorrection: "H", demo: true });
   const bytes = Buffer.from(sourceHtml
     .replace(/src="data:image\/png;base64,[^"]*"/g, `src="data:image/png;base64,${logo.toString("base64")}"`)
+    .replace("</head>", `<script>window.doorQrData=${qrData};</script></head>`)
     .replace("</body>", '<script src="../js/account-print-review-bridge.js"></script></body>'));
   if (!bytes.includes(Buffer.from("Dolgozzunk együtt"))) throw Error("Missing approved slogan");
   if (!bytes.includes(Buffer.from("noindex"))) throw Error("Review must not be indexed");
