@@ -48,11 +48,17 @@ A nyomtatványok platformjelzésének szövege „Dolgozzunk együtt”, a Szakm
 
 **How to apply:** Ezt a feliratot és a meglévő márkaszíneket alkalmazd a kért nyomtatható anyagokon; ez nem engedély a weboldal globális szlogenjének módosítására.
 
-Az ajtómatricák jelenlegi megjelenése csak ideiglenesen maradhat: a tulajdonos nem fogadta el a designt, a végleges mintát ő tervezi meg. Következőként egy névjegykártyát és két naptártervet kért.
+Az ügynök által tervezett ajtómatricákat a tulajdonos csak ideiglenesen hagyta fenn, nem fogadta el a designt. A saját terve alapján kell lecserélni őket.
 
 **Why:** „majd lecsereljuk normalisra … megtervezem a mintat en”.
 
-**How to apply:** Ne kezeld a fennhagyást vizuális jóváhagyásként, és ne tervezz újabb matricaváltozatokat kérés nélkül. A korábbi nyomtatványokat őrizd meg; a végleges matricához várd meg a tulajdonos mintáját.
+**How to apply:** Ne kezeld a fennhagyást vizuális jóváhagyásként, és ne tervezz újabb matricaváltozatokat kérés nélkül. A korábbi nyomtatványokat őrizd meg.
+
+A tulajdonos átadta saját szerkeszthető HTML/CSS-mintáját: fekete alap, arany szegély és cégnév, zöld külső HÚZNI és kék belső TOLNI oldal, álló/fekvő/kör formával. Ezt kell importálni, nem újratervezni; ez a korábbi fehér alapú ideiglenes tervet váltja.
+
+**Why:** „ezt ugy importald be javithato … a beirt adatokbol kinyerjuk a matricaba a feliratokat … pdf ben letoltheto … egy kis kep egy nagy kep … a mesterek profiljan”.
+
+**How to apply:** Adatból kitölthető, szerkeszthető sablon maradjon. Kis előnézetből nagy nézet nyíljon, a PDF ugyanazt az aktuális kitöltést használja. A nyomtatott „NYITVA” fejléc ne változzon letöltési időpont alapján „ZÁRVA” felirattá; a heti rend külön adat.
 
 **Why:** A QR-kódot ablakra vagy autóra ragasztják, ezért nem vezethet piszkozatba, nem publikálhat jóváhagyás előtti személyes adatot, és visszavont profil esetén sem mutathat aktív adatlapot.
 

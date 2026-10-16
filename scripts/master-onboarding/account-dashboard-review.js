@@ -92,6 +92,7 @@
         </a>
       </div>
       <p class="ad-print-note">A QR-kód bemutatóadatlapra vezet; nem jóváhagyott mesterkód. <a href="print/latvanyterv.html#cards" target="_blank" rel="noopener">Névjegykártyák megtekintése</a></p>
+      <div id="ajtomatrica" data-imported-door-account></div>
     </section>`;
   }
 
