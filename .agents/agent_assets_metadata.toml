@@ -2603,3 +2603,17 @@ mtime_ms = 1792114282795
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/87a1ed80-b6c2-4088-a34e-25664b51d0dd/0b0b35a4-8c3f-42b8-b412-4244c5175a6c"
 storage_version_token = "1792114297813719"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "EOlJrHNM2Y0YEKb97E7MR"
+uri = "file://generated-artifacts/master-account-preview-v2/print/modern-ajtomatricak.jpg"
+type = "image"
+title = "Ajtómatricák – új, képes változatok"
+description = "A feltöltött referenciák alapján újrarajzolt matricák: összekapcsolt logó–QR forma, emberalakos ajtójelzés és kör alakú kézjeles változat. Elkülönített látványtervek, bemutatóadatokkal."
+logical_id = "68a75692-f678-429a-9340-443ce4fc5f94"
+content_hash = "sha256:3558f870609d9dec5fb57a8e5580ea46b3c7c91d35915bacdb7693993f2c2d60"
+size = 161923
+mtime_ms = 1792114925699
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/68a75692-f678-429a-9340-443ce4fc5f94/267f25fc-5ae4-4c2e-a9b6-f1d9051ef750"
+storage_version_token = "1792114974286865"
+content_type = "image/jpeg"

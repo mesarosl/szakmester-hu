@@ -242,6 +242,21 @@ body{min-height:100vh;display:flex;flex-direction:column}main{width:100%;flex:1}
  .pane.active#doors[data-print-family="legacy"] .old-door-templates>summary{display:none!important}
  .pane.active#doors[data-print-family="legacy"] .old-door-templates .materials{padding:0}
 }
+/* The artwork itself is now one fixed-viewBox SVG per physical sticker. */
+.new-door-grid{grid-template-columns:minmax(0,1fr) minmax(230px,.82fr) minmax(270px,1fr);align-items:start;gap:16px}
+svg.door-object{display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto;margin:0;padding:0;overflow:visible;border:0;background:transparent;box-shadow:0 14px 24px #142a401a;clip-path:none;outline-offset:4px}
+svg.door-object.circle{width:100%;height:auto;min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:0;background:transparent;box-shadow:0 14px 24px #142a401a}
+svg.door-object.angular,svg.door-object.arch,svg.door-object.circle{clip-path:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;box-shadow:0 14px 24px #142a401a}
+.new-door-card.is-print-selected svg.door-object{outline:none}
+@media(max-width:900px){.new-door-grid{grid-template-columns:1fr;max-width:500px}.new-door-card{width:100%}}
+@media print{
+ .pane.active#doors .new-door-card.is-print-selected{width:max-content;max-width:none;margin:0 auto;break-after:page;page-break-after:always}
+ .pane.active#doors .new-door-card.is-print-selected.print-end{break-after:auto;page-break-after:auto}
+ .pane.active#doors svg.door-object{display:block;min-height:0;max-width:none!important;aspect-ratio:auto;margin:0!important;padding:0;border:0;background:transparent;outline:none!important;filter:none;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pane.active#doors svg.door-object.angular{width:175mm!important;height:115mm!important}
+ .pane.active#doors svg.door-object.arch{width:120mm!important;height:184.6mm!important}
+ .pane.active#doors svg.door-object.circle{width:150mm!important;height:150mm!important;aspect-ratio:1;border-radius:0;padding:0}
+}
 </style>
 </head>
 <body>
@@ -333,41 +348,184 @@ function makeDirectionButton(kind,label){const b=document.createElement("button"
 direction.append(makeDirectionButton("push","TOLNI"),makeDirectionButton("pull","HÚZNI"));showcaseHead.append(headCopy,direction);
 const grid=document.createElement("div");grid.className="new-door-grid";
 const sourceLogo=document.querySelector(".topbar .sm-logo").src;
-const demoLogo="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48"><rect width="48" height="48" fill="#f2763b"/><path d="M12 35V13h24v22M18 35V22h12v13" fill="none" stroke="#142a40" stroke-width="3"/><text x="58" y="22" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">KOVÁCS</text><text x="58" y="37" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.2" fill="#a84b25">MŰHELY</text></svg>');
+const demoLogo="__fictional-demo-mark__";
 let currentLogo=demoLogo,currentDirection="push";
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
-function createPictogram(kind){const wrap=el("div","door-picto");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 48 48");svg.setAttribute("aria-hidden","true");
-const paths=kind==="push"?['<path d="M8 6h23v36H8z"/><path d="M15 24h23"/><path d="m31 17 7 7-7 7"/><path d="M13 12h6v6h-6z"/>']:['<path d="M17 6h23v36H17z"/><path d="M40 24H10"/><path d="m17 17-7 7 7 7"/><path d="M22 19h7v10h-7z"/>'];
-svg.innerHTML=paths.join("");wrap.append(svg);return wrap}
-function makeOwnLogo(){const box=el("div","own-logo");if(currentLogo===null){box.append(el("span","own-logo-missing","SAJÁT LOGÓ NINCS MEGADVA"))}else if(currentLogo===demoLogo){box.append(el("span","own-logo-mark","KA"),el("span","own-logo-name","KOVÁCS MŰHELY"))}else{const img=document.createElement("img");img.alt="A vállalkozás saját emblémája";img.src=currentLogo;img.addEventListener("error",()=>{box.replaceChildren(el("span","own-logo-missing","SAJÁT LOGÓ NEM ELÉRHETŐ"))},{once:true});box.append(img)}return box}
-function renderNewDoorHours(){document.querySelectorAll(".new-door-card .door-hours").forEach(list=>list.replaceChildren(...data.days.map(d=>{const li=el("li",d.closed?"closed":"");li.append(el("span","",d.name),el("strong","",d.closed?"ZÁRVA":d.start&&d.end?d.start+"–"+d.end:"Nincs megadva"));return li})))}
+const SVG_NS="http://www.w3.org/2000/svg";
+function svgEl(tag,attrs={},parent){const node=document.createElementNS(SVG_NS,tag);Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));if(parent)parent.append(node);return node}
+function svgText(parent,x,y,text,size,fill,weight=700,anchor="start",extra={}){const node=svgEl("text",{x,y,fill,"font-size":size,"font-weight":weight,"font-family":"system-ui, sans-serif","text-anchor":anchor,...extra},parent);node.textContent=String(text);return node}
+function wrapSvgText(value,maxChars){const words=String(value||"").trim().split(/\s+/).filter(Boolean).flatMap(word=>{const chars=Array.from(word),parts=[];for(let i=0;i<chars.length;i+=maxChars)parts.push(chars.slice(i,i+maxChars).join(""));return parts}),lines=[];let line="";words.forEach(word=>{if(line&&line.length+word.length+1>maxChars){lines.push(line);line=word}else line+=(line?" ":"")+word});if(line)lines.push(line);return lines.length?lines:["Vállalkozás neve"]}
+function drawSampleMark(parent,x,y,size,light=false){
+ const base=light?"#fff9ef":"#142a40",accent="#f2763b";
+ svgEl("circle",{cx:x+size/2,cy:y+size/2,r:size*.47,fill:accent,stroke:base,"stroke-width":size*.06},parent);
+ svgEl("path",{d:`M${x+size*.24} ${y+size*.72} C${x+size*.28} ${y+size*.57} ${x+size*.42} ${y+size*.29} ${x+size*.52} ${y+size*.19} C${x+size*.68} ${y+size*.42} ${x+size*.75} ${y+size*.55} ${x+size*.75} ${y+size*.65} C${x+size*.75} ${y+size*.84} ${x+size*.59} ${y+size*.9} ${x+size*.48} ${y+size*.9} C${x+size*.35} ${y+size*.9} ${x+size*.25} ${y+size*.83} ${x+size*.24} ${y+size*.72}Z`,fill:base},parent);
+ svgEl("path",{d:`M${x+size*.45} ${y+size*.64} C${x+size*.49} ${y+size*.55} ${x+size*.54} ${y+size*.47} ${x+size*.58} ${y+size*.43} C${x+size*.66} ${y+size*.55} ${x+size*.69} ${y+size*.62} ${x+size*.69} ${y+size*.67} C${x+size*.69} ${y+size*.76} ${x+size*.61} ${y+size*.8} ${x+size*.55} ${y+size*.8} C${x+size*.49} ${y+size*.8} ${x+size*.44} ${y+size*.75} ${x+size*.45} ${y+size*.64}Z`,fill:accent},parent);
+}
+function drawOwnLogo(parent,x,y,w,h,tone="dark"){
+ const light=tone==="light",fg=light?"#fff9ef":"#142a40",small=light?"#ffd0b7":"#b64f25";
+ if(currentLogo===null){
+  svgEl("rect",{x,y,width:w,height:h,rx:Math.min(14,h*.18),fill:light?"#213b53":"#fff5e9",stroke:"#e36c36","stroke-width":2,"stroke-dasharray":"8 6"},parent);
+  svgText(parent,x+w/2,y+h*.62,"SAJÁT LOGÓ NINCS MEGADVA",Math.min(18,h*.26),light?"#fff9ef":"#8e492a",800,"middle",{"letter-spacing":"1"});
+  return;
+ }
+ if(currentLogo!==demoLogo){
+  svgEl("rect",{x,y,width:w,height:h,rx:Math.min(12,h*.16),fill:"#fffdf8"},parent);
+  const img=svgEl("image",{x:x+8,y:y+5,width:w-16,height:h-10,preserveAspectRatio:"xMidYMid meet",href:currentLogo},parent);
+  img.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",currentLogo);
+  img.addEventListener("error",()=>{img.remove();svgText(parent,x+w/2,y+h*.62,"SAJÁT LOGÓ NEM ELÉRHETŐ",Math.min(14,h*.24),"#8e492a",800,"middle")},{once:true});
+  return;
+ }
+ const mark=Math.min(h*.8,56),left=x+(w-(mark+12+Math.min(176,w-mark-12)))/2;
+ drawSampleMark(parent,left,y+(h-mark)/2,mark,light);
+ const tx=left+mark+12,available=w-(tx-x);
+ svgText(parent,tx,y+h*.52,"KOVÁCS MŰHELY",Math.min(21,available/9),fg,900,"start",{"letter-spacing":".4"});
+ svgText(parent,tx,y+h*.78,"VÍZ  ·  FŰTÉS",Math.min(11,available/14),small,800,"start",{"letter-spacing":"1.7"});
+}
+function drawSzakmester(parent,x,y,w,h){
+ svgEl("rect",{x,y,width:w,height:h,rx:Math.min(14,h*.22),fill:"#fffdf8"},parent);
+ const logoW=Math.min(w*.45,h*4),logoH=h*.65,logoX=x+10,logoY=y+(h-logoH)/2;
+ const img=svgEl("image",{x:logoX,y:logoY,width:logoW,height:logoH,preserveAspectRatio:"xMidYMid meet",href:sourceLogo},parent);
+ img.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",sourceLogo);
+ const phraseX=x+logoW+19,phraseSize=Math.min(16,h*.3,Math.max(8,(w-logoW-34)/10.5));
+ svgText(parent,phraseX,y+h*.61,"Dolgozzunk együtt",phraseSize, "#a54b25",700,"start",{ "font-style":"italic"});
+}
+function drawQR(parent,x,y,size){
+ svgEl("rect",{x:x-5,y:y-5,width:size+10,height:size+10,rx:9,fill:"#fff",stroke:"#142a40","stroke-width":3},parent);
+ const qr=svgEl("svg",{x,y,width:size,height:size,viewBox:"0 0 57 57","aria-label":"QR-kód a bemutató vállalkozás adatlapjához",role:"img",preserveAspectRatio:"none"},parent);
+ svgEl("rect",{x:0,y:0,width:57,height:57,fill:"#fff"},qr);
+ if(!window.qrPathData)window.qrPathData=qrCells.map(([cx,cy])=>`M${cx} ${cy}h1v1h-1z`).join("");
+ svgEl("path",{d:window.qrPathData,transform:"translate(4 4)",fill:"#142a40"},qr);
+}
+function drawHours(parent,days,x,y,width,rowH,fontSize,colors={}){
+ const ink=colors.ink||"#142a40",orange=colors.orange||"#f2763b",soft=colors.soft||"#f0ece3";
+ days.forEach((day,i)=>{
+  const yy=y+i*rowH;
+  if(i%2===0)svgEl("rect",{x,y:yy-rowH*.77,width,height:rowH*.85,rx:rowH*.22,fill:soft},parent);
+  svgEl("circle",{cx:x+10,cy:yy-rowH*.25,r:3.2,fill:day.closed?orange:ink},parent);
+  svgText(parent,x+21,yy,day.name,fontSize,ink,650);
+  const value=day.closed?"ZÁRVA":day.start&&day.end?`${day.start}–${day.end}`:"NINCS MEGADVA";
+  svgText(parent,x+width-9,yy,value,value==="NINCS MEGADVA"?fontSize*.78:fontSize,day.closed?orange:ink,850,"end");
+ });
+}
+function drawHand(parent,kind,x,y,w,h,colors={}){
+ const fill=colors.fill||"#fff9ef",accent=colors.accent||"#f2763b",line=colors.line||"#142a40";
+ const g=svgEl("g",{transform:`translate(${x} ${y}) scale(${w/160} ${h/180})`},parent);
+ if(kind==="push"){
+  svgEl("path",{d:"M132 12 V168 H151 V12 Z",fill:line},g);
+  svgEl("path",{d:"M8 78 L25 78 L25 42 Q25 31 34 31 Q43 31 43 42 L43 68 L48 20 Q49 9 58 10 Q68 11 67 23 L65 68 L72 16 Q73 5 83 7 Q93 8 91 20 L86 71 L96 29 Q99 18 108 21 Q118 24 115 36 L106 83 L116 70 Q123 62 131 69 Q138 76 132 85 L109 124 Q99 141 77 143 L50 143 Q30 141 21 123 Z",fill},g);
+  svgEl("path",{d:"M96 87 H126 M110 72 L126 87 L110 102",fill:"none",stroke:accent,"stroke-width":8,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M18 159 H130",fill:"none",stroke:accent,"stroke-width":5,"stroke-linecap":"round"},g);
+ }else{
+  svgEl("path",{d:"M25 12 V168 H43 V12 Z",fill:line},g);
+  svgEl("path",{d:"M44 82 H81 Q89 82 89 90 Q89 98 81 98 H63",fill:"none",stroke:accent,"stroke-width":9,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M145 49 H113 Q105 49 102 57 L92 68 L70 65 Q60 65 59 74 Q58 82 68 85 L87 91 L92 112 Q95 126 111 132 L145 137 Z",fill},g);
+  svgEl("path",{d:"M83 73 Q96 70 106 78 M78 87 Q94 83 105 91 M84 101 Q96 98 106 104",fill:"none",stroke:line,"stroke-width":4,"stroke-linecap":"round"},g);
+  svgEl("path",{d:"M121 150 H52 M66 137 L52 150 L66 163",fill:"none",stroke:accent,"stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+ }
+ return g;
+}
+function drawFigure(parent,kind,x,y,w,h,light=true){
+ const fg=light?"#fff9ef":"#142a40",orange="#f2763b",g=svgEl("g",{transform:`translate(${x} ${y}) scale(${w/180} ${h/190})`},parent);
+ svgEl("path",{d:"M152 15 V180 H166 V15 Z",fill:orange},g);
+ svgEl("circle",{cx:54,cy:32,r:19,fill:fg},g);
+ svgEl("path",{d:"M45 57 Q62 48 75 61 L88 101 L68 119 L42 101 Z",fill:fg},g);
+ if(kind==="push"){
+  svgEl("path",{d:"M67 68 L104 62 L139 56",fill:"none",stroke:fg,"stroke-width":15,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M68 74 L112 82 L139 83",fill:"none",stroke:fg,"stroke-width":13,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M56 109 L32 145 L13 171",fill:"none",stroke:fg,"stroke-width":16,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M64 112 L98 144 L116 174",fill:"none",stroke:fg,"stroke-width":16,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M113 44 L140 55 L114 67",fill:"none",stroke:orange,"stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+ }else{
+  svgEl("path",{d:"M68 69 L101 76 L129 56",fill:"none",stroke:fg,"stroke-width":15,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M66 75 L94 93 L124 103",fill:"none",stroke:fg,"stroke-width":13,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M56 109 L36 145 L18 171",fill:"none",stroke:fg,"stroke-width":16,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M64 111 L97 143 L111 174",fill:"none",stroke:fg,"stroke-width":16,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  svgEl("path",{d:"M120 40 V75",fill:"none",stroke:orange,"stroke-width":7,"stroke-linecap":"round"},g);
+  svgEl("path",{d:"M132 75 H110",fill:"none",stroke:orange,"stroke-width":7,"stroke-linecap":"round"},g);
+ }
+ return g;
+}
+function writeNameLines(parent,name,x,y,width,size,maxLines,fill,anchor="start",lineH=size*1.12){
+ let font=size,lines=wrapSvgText(name,Math.max(8,Math.floor(width/(font*.56))));
+ while(lines.length>maxLines&&font>9){font-=1;lines=wrapSvgText(name,Math.max(8,Math.floor(width/(font*.56))))}
+ lines.forEach((line,i)=>svgText(parent,x,y+i*lineH,line,font,fill,850,anchor,{"letter-spacing":"-.5"}));
+}
+function makeDesignSVG(shape){
+ const dims=shape==="angular"?[760,500]:shape==="arch"?[520,800]:[700,700],svg=svgEl("svg",{viewBox:`0 0 ${dims[0]} ${dims[1]}`,class:`door-object ${shape}`,role:"img","aria-label":`${data.name}, ${currentDirection==="push"?"TOLNI":"HÚZNI"}, nyitvatartás és adatlap QR-kód`});
+ svgEl("title",{},svg).textContent=`${data.name} · ${currentDirection==="push"?"TOLNI":"HÚZNI"}`;
+ const orange="#f2763b",navy="#142a40",cream="#fff9ef",ink="#172b3f",soft="#f3eee4";
+ const word=currentDirection==="push"?"TOLNI":"HÚZNI",push=currentDirection==="push",days=data.days;
+ if(shape==="angular"){
+  const silhouette="M244 25 H695 Q741 25 741 71 V429 Q741 475 695 475 H244 C122 475 23 376 23 250 S122 25 244 25 Z";
+  svgEl("path",{d:silhouette,fill:"#fff",stroke:"#d6d1c8","stroke-width":20,"stroke-linejoin":"round"},svg);
+  svgEl("path",{d:silhouette,fill:cream,stroke:orange,"stroke-width":10,"stroke-linejoin":"round"},svg);
+  svgEl("circle",{cx:220,cy:250,r:211,fill:navy},svg);
+  svgEl("circle",{cx:220,cy:250,r:196,fill:"none",stroke:"#35516a","stroke-width":2},svg);
+  // Keep the complete information area on an uninterrupted light field.
+  svgEl("rect",{x:360,y:70,width:365,height:380,rx:12,fill:cream},svg);
+  drawOwnLogo(svg,88,90,264,70,"light");
+  drawHand(svg,currentDirection,116,169,145,172,{fill:cream,accent:orange,line:"#071b2d"});
+  svgEl("rect",{x:95,y:350,width:250,height:75,rx:37,fill:orange},svg);
+  svgText(svg,220,402,word,56,navy,950,"middle",{"letter-spacing":"-3"});
+  writeNameLines(svg,data.name,377,87,342,22,3,navy,"start",23);
+  svgText(svg,377,163,"NYITVATARTÁS",13,orange,900,"start",{"letter-spacing":"2"});
+  drawHours(svg,days,374,198,193,24,14,{ink,orange,soft:"#f1ede4"});
+  svgText(svg,656,184,"ADATLAP",11,navy,900,"middle",{"letter-spacing":"1.3"});
+  drawQR(svg,590,195,132);
+  drawSzakmester(svg,370,391,345,61);
+ }else if(shape==="arch"){
+  const capsule="M260 16 C127 16 25 119 25 252 V548 C25 680 127 784 260 784 C393 784 495 680 495 548 V252 C495 119 393 16 260 16 Z";
+  svgEl("path",{d:capsule,fill:"#fff",stroke:"#d6d1c8","stroke-width":18},svg);
+  svgEl("path",{d:capsule,fill:cream,stroke:navy,"stroke-width":10},svg);
+  svgEl("path",{d:"M104 257 Q104 232 130 232 H390 Q416 232 416 258 V414 H104 Z",fill:push?navy:orange},svg);
+  svgEl("path",{d:"M118 249 H402",fill:"none",stroke:push?orange:navy,"stroke-width":3},svg);
+  drawOwnLogo(svg,126,70,268,58,"dark");
+  writeNameLines(svg,data.name,260,158,368,23,3,navy,"middle",24);
+  const actText=push?orange:navy;
+  svgText(svg,123,319,word,push?68:62,actText,950,"start",{"letter-spacing":"-3"});
+  svgText(svg,123,367,"AJTÓNYITÁS",12,push?cream:navy,850,"start",{"letter-spacing":"2"});
+  drawFigure(svg,currentDirection,320,244,90,164,push);
+  svgText(svg,91,467,"NYITVATARTÁS",13,orange,900,"start",{"letter-spacing":"2"});
+  drawHours(svg,days,79,507,253,25,14,{ink,orange,soft:"#efeae0"});
+  svgText(svg,412,490,"ADATLAP",11,navy,900,"middle",{"letter-spacing":"1.2"});
+  drawQR(svg,347,507,125);
+  drawSzakmester(svg,125,690,270,48);
+ }else{
+  svgEl("circle",{cx:350,cy:350,r:338,fill:navy,stroke:orange,"stroke-width":12},svg);
+  svgEl("circle",{cx:350,cy:350,r:319,fill:cream},svg);
+  svgEl("circle",{cx:350,cy:350,r:307,fill:"none",stroke:"#d6d0c5","stroke-width":2},svg);
+  svgEl("path",{d:"M115 287 Q350 268 585 287",fill:"none",stroke:orange,"stroke-width":4,"stroke-linecap":"round"},svg);
+  drawOwnLogo(svg,195,108,310,62,"dark");
+  writeNameLines(svg,data.name,350,202,468,23,2,navy,"middle",25);
+  drawSzakmester(svg,210,237,280,45);
+  svgText(svg,113,319,"NYITVATARTÁS",13,orange,900,"start",{"letter-spacing":"2"});
+  drawHours(svg,days,112,356,324,26,15,{ink,orange,soft:"#eee9de"});
+  svgText(svg,531,344,"ADATLAP",11,navy,900,"middle",{"letter-spacing":"1.3"});
+  drawQR(svg,465,362,130);
+  const bandFill=push?orange:navy,bandText=push?navy:cream,handFill=push?navy:cream;
+  svgEl("rect",{x:200,y:548,width:300,height:78,rx:39,fill:bandFill,stroke:push?navy:orange,"stroke-width":4},svg);
+  svgText(svg,298,603,word,58,bandText,950,"middle",{"letter-spacing":"-2"});
+  drawHand(svg,currentDirection,408,520,82,104,{fill:handFill,accent:push?cream:orange,line:navy});
+ }
+ return svg;
+}
+function renderDesigns(){document.querySelectorAll(".new-door-card").forEach(card=>{const design=makeDesignSVG(card.dataset.shape),old=card.querySelector("svg.door-object");if(old)old.replaceWith(design);else card.append(design)})}
+function renderNewDoorHours(){renderDesigns()}
 window.renderNewDoorHours=renderNewDoorHours;
-function makeDoorObject(shape,index){const object=el("div","door-object "+shape);
-const brand=el("div","object-brand");brand.append(makeOwnLogo(),el("span","brand-pledge","A szakma, saját arccal."));
-const business=el("div","door-business","");business.dataset.businessName="true";
-const sm=el("div","sm-brand-lockup");const smLogo=document.createElement("img");smLogo.className="sm-logo";smLogo.src=sourceLogo;smLogo.alt="Szakmester";sm.append(smLogo,el("span","", "Dolgozzunk együtt"));
-const caption=el("div","hours-caption","NYITVATARTÁS");
-const hours=el("ul","door-hours");hours.dataset.hoursList="new";
-const action=el("div","action-band");const actionCopy=el("div","action-copy"),word=el("strong","action-word",currentDirection==="push"?"TOLNI":"HÚZNI");word.dataset.actionWord="true";
-const note=el("span","action-note",currentDirection==="push"?"Az ajtót tolja befelé":"Az ajtót húzza maga felé");note.dataset.actionNote="true";actionCopy.append(word,note);
-const pictogram=createPictogram(currentDirection);pictogram.dataset.pictogram="true";action.append(actionCopy,pictogram);
-const qrRow=el("div","qr-lockup");qrRow.append(el("small","","ADATLAP QR"),document.createElementNS("http://www.w3.org/2000/svg","svg"));
-const qr=qrRow.querySelector("svg");qr.setAttribute("class","qr");qr.setAttribute("viewBox","0 0 61 61");qr.setAttribute("role","img");qr.setAttribute("aria-label","A bemutató vállalkozás adatlapjára mutató QR-kód");
-const signoff=el("div","signoff-row");signoff.append(action,qrRow);object.append(brand,business,sm,caption,hours,signoff);return object}
-const shapes=[["angular","01","SZÖGLETES KERET","Keskeny, határozott kirakatjel"],["arch","02","ÍVES KAPU","Boltíves, klasszikus ajtóforma"],["circle","03","KÖR ALAKÚ JELVÉNY","Kör alakú, önálló jelvény"]];
+const shapes=[["angular","01","ÖSSZEKAPCSOLT CÍMKE","Saját embléma + adatlap"],["arch","02","MAGAS KAPSZULA","Erős ajtójelzés"],["circle","03","KÖR ALAKÚ JELVÉNY","Kompakt, körbe rendezett"]];
 shapes.forEach(([shape,num,title,detail],i)=>{const card=el("article","new-door-card"+(i===0?" is-print-selected":""));card.dataset.shape=shape;card.id="door-"+shape;
 const meta=el("div","new-door-meta");meta.append(el("strong","",num+" / "+title),el("span","",detail));
 const select=el("button","",i===0?"KIVÁLASZTVA · NYOMTATÁS":"NYOMTATÁSRA KIJELÖL");select.type="button";select.setAttribute("aria-pressed",i===0?"true":"false");select.addEventListener("click",()=>{const active=!card.classList.contains("is-print-selected");card.classList.toggle("is-print-selected",active);select.setAttribute("aria-pressed",String(active));select.textContent=active?"KIVÁLASZTVA · NYOMTATÁS":"NYOMTATÁSRA KIJELÖL"});meta.append(select);
-card.append(meta,makeDoorObject(shape,i));grid.append(card)});
+card.append(meta,makeDesignSVG(shape));grid.append(card)});
 showcase.append(showcaseHead,grid);oldMaterials.replaceWith(showcase);
 const legacy=document.createElement("details");legacy.className="old-door-templates";
 const summary=el("summary","");summary.textContent="Korábbi ajtómatrica-minták · régi, különálló elrendezések megtekintése";
 const legacyGrid=el("div","materials");oldCards.forEach(card=>legacyGrid.append(card));legacy.append(summary,legacyGrid);showcase.after(legacy);
-function setDirection(kind){currentDirection=kind;direction.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.direction===kind)));document.querySelectorAll("[data-action-word]").forEach(w=>w.textContent=kind==="push"?"TOLNI":"HÚZNI");document.querySelectorAll("[data-action-note]").forEach(n=>n.textContent=kind==="push"?"Az ajtót tolja befelé":"Az ajtót húzza maga felé");document.querySelectorAll("[data-pictogram]").forEach(old=>old.replaceWith(createPictogram(kind)))}
+function setDirection(kind){currentDirection=kind;direction.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.direction===kind)));renderDesigns()}
 direction.addEventListener("click",e=>{const b=e.target.closest("button[data-direction]");if(b)setDirection(b.dataset.direction)});
-function renderNewName(){document.querySelectorAll("[data-business-name]").forEach(n=>n.textContent=data.name||"Vállalkozás neve")}
+function renderNewName(){renderDesigns()}
 document.querySelector("#nameInput").addEventListener("input",renderNewName);
-function syncNewLogo(url){currentLogo=url;document.querySelectorAll(".new-door-card .own-logo").forEach(box=>{const next=makeOwnLogo();box.replaceWith(next)})}
+function syncNewLogo(url){currentLogo=url;renderDesigns()}
 window.applyDoorListingPreview=function(payload){
  try{
   if(!payload||typeof payload!=="object"||typeof payload.displayName!=="string"||!payload.displayName.trim()||!Array.isArray(payload.days)||payload.days.length!==7||!(payload.logoUrl===null||typeof payload.logoUrl==="string"))return false;

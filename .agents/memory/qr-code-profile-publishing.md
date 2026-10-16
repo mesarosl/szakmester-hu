@@ -30,6 +30,12 @@ Az új ajtómatricán egyetlen keretezett kompozícióban legyen az üzlet hirde
 
 **How to apply:** Minden új formaváltozat a teljes tartalmat hordozza. A saját logót ne helyettesítsd a platform logójával vagy valódinak tűnő kitalált ügyféllogóval.
 
+A tulajdonos elutasította az első új, bekeretezett/táblázatos ajtómatrica-terveket: „nem szepek zavaroeka modern designt akarok a kepekbol ispiralodj amit kuldtem”.
+
+**Why:** Ismételten a feltöltött képekből kiinduló modern megjelenést kérte; a nyitvatartási adatlap puszta kör- vagy íves keretbe helyezése nem felelt meg.
+
+**How to apply:** A feltöltött matricák valódi vizuális megoldásaiból indulj ki: hangsúlyos logó és QR, nagy, érthető kéz- vagy emberalakos ajtójelzés, egységes színfelületek és saját kivágott forma. Ne újabb apróbetűs táblázatot keretezz.
+
 A nyomtatványok platformjelzésének szövege „Dolgozzunk együtt”, a Szakmester saját arculati színeivel.
 
 **Why:** A tulajdonos pontosítása: „dolgozzunk egyutt a mi szoineinkel”.
