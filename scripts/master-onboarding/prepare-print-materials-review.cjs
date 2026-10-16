@@ -1,0 +1,39 @@
+"use strict";
+// Isolated visual review: never touches production accounts or existing print templates.
+const fs = require("node:fs/promises");
+const { Readable } = require("node:stream");
+const { connect, read, sha } = require("../daily-tips/remote.cjs");
+
+const source = "scripts/master-onboarding/print-materials-review.html";
+const output = "generated-artifacts/master-account-preview-v2/print/latvanyterv.html";
+const remote = "/szakmester.hu/public_html/latvanytervek/mester-fiok-zene-20261015/print/latvanyterv.html";
+
+(async () => {
+  const bytes = await fs.readFile(source);
+  if (!bytes.includes(Buffer.from("Dolgozzunk együtt"))) throw Error("Missing approved slogan");
+  if (!bytes.includes(Buffer.from("noindex"))) throw Error("Review must not be indexed");
+  await fs.mkdir("generated-artifacts/master-account-preview-v2/print", { recursive: true });
+  await fs.writeFile(output, bytes);
+  console.log("Prepared " + output);
+  if (!process.argv.includes("--upload")) return;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let client;
+    try {
+      client = await connect();
+      const previous = await read(client, remote);
+      if (!previous || sha(previous) !== sha(bytes)) {
+        await client.ensureDir(remote.slice(0, remote.lastIndexOf("/")));
+        await client.uploadFrom(Readable.from(bytes), remote);
+      }
+      if (sha(await read(client, remote)) !== sha(bytes)) throw Error("Preview checksum mismatch");
+      console.log("Verified isolated print review upload");
+      break;
+    } catch (error) {
+      if (attempt === 2) throw error;
+      console.log("Retrying isolated print review transfer");
+    } finally {
+      client?.close();
+    }
+  }
+  console.log("https://www.szakmester.hu/latvanytervek/mester-fiok-zene-20261015/print/latvanyterv.html");
+})().catch(error => { console.error(error.message); process.exitCode = 1; });

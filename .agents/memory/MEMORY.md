@@ -99,3 +99,4 @@
 - [Országos dokumentumok és UI-futtató](fach-native-runtime-integrity.md) — a közös és helyi modul ne birtokolja egyszerre a felületet; a PDF aláírása fontosabb a MIME-típusnál.
 - [Országos biztosítási címzettek](country-insurance-routing.md) — a magyar partner nem automatikus fogadó; Fachmeisterben külön jóváhagyott országos kapcsolattartók kellenek.
 - [Zenegenerálás párhuzamossága](audio-generation-concurrency.md) — nagy katalógusnál korlátozott csoportokban generálj; a feladatkezelő nem szolgáltatói várólista.
+- [Mesterfiók elrendezésének egyeztetése](master-account-review-scope.md) — a teljes belépés utáni oldal és minden funkció legyen látható, ne csak a nyomtatható anyagok.

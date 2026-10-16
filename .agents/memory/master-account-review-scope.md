@@ -1,0 +1,10 @@
+---
+name: Mesterfiók teljes elrendezésének egyeztetése
+description: A tulajdonos a teljes belépés utáni oldalról kér előnézetet, nem csak a nyomtatható anyagokról.
+---
+
+A tulajdonos a teljes belépés utáni mesterfiókoldalt akarja látni és együtt elrendezni, ahol az összes funkció megtalálható. A nyomtatható anyagok külön bemutatása nem helyettesíti ezt.
+
+**Why:** Pontosította: „az oldalt hogy elrendezzunk a mestreknel az az oldal amit bejelntkezesnel lat es latja osszes funkciot”.
+
+**How to apply:** A meglévő forrásra épülő teljes fiókelrendezést mutasd meg, minden korábbi lehetőség megtartásával. A megjelenés egyeztetése továbbra sem jóváhagyás a valódi fiókok vagy éles regisztrációs folyamat lecserélésére.

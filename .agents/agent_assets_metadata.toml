@@ -2154,6 +2154,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/pop-3.mp3"
 type = "audio"
 title = "Szakmester Pop Jó napot!"
 description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 3: uplifting catchy melody, energetic tempo. Create a complete 40 s…"
+logical_id = "de6c82c7-55b8-4d62-a60b-dd0b52f0b41a"
 
 [[outputs]]
 id = "yaPij7p-gtSwJqiAkBsjV"
@@ -2161,6 +2162,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-1.mp3"
 type = "audio"
 title = "Szakmester Jazz Reggeli kávé"
 description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 1: confident upbeat major…"
+logical_id = "2d7cbe2c-fbd4-45c0-b1c0-b1c2e96042e6"
 
 [[outputs]]
 id = "Nvi6kLFadwjY-ijYfiAaZ"
@@ -2168,6 +2170,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/pop-2.mp3"
 type = "audio"
 title = "Szakmester Pop Lendületben"
 description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 2: gentle intimate warm mood, slower tempo. Create a complete 40 se…"
+logical_id = "82eedebf-c56e-4ba7-8ed4-0fbfff275032"
 
 [[outputs]]
 id = "gbkFgPtWA9fJfYASOLl3Y"
@@ -2175,6 +2178,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-4.mp3"
 type = "audio"
 title = "Szakmester Jazz Esti fények"
 description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 4: calm reassuring steady…"
+logical_id = "f8e9f8c4-2389-40cf-afa8-cffbe7f1ac6d"
 
 [[outputs]]
 id = "7LPycV5NU_jrvVpypIkmp"
@@ -2182,6 +2186,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-3.mp3"
 type = "audio"
 title = "Szakmester Jazz Kék délután"
 description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 3: uplifting catchy melod…"
+logical_id = "cbcddc2f-9e2e-40ff-b9b1-ac79c145dae8"
 
 [[outputs]]
 id = "lSNLDM8GK1YwEm4T5effc"
@@ -2189,6 +2194,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/pop-5.mp3"
 type = "audio"
 title = "Szakmester Pop Holnap is"
 description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 5: optimistic expressive melody with a satisfying resolving ending.…"
+logical_id = "17c80040-6d52-4ac2-bc6a-c12a9a99f153"
 
 [[outputs]]
 id = "hVxfe_VLRjyap2TJ09yKw"
@@ -2196,6 +2202,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/pop-1.mp3"
 type = "audio"
 title = "Szakmester Pop Új kezdet"
 description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 1: confident upbeat major key, medium tempo. Create a complete 40 s…"
+logical_id = "530c5645-e7f7-47ab-bcc1-20c6ce1ee4a9"
 
 [[outputs]]
 id = "zLZATgQV5rB3yd8CobDyR"
@@ -2203,6 +2210,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-3.mp3
 type = "audio"
 title = "Szakmester Akusztikus Kézzel alkotva"
 description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 3: uplifting catchy melody, energetic…"
+logical_id = "6d1da6e8-96fe-46a0-8fa5-c63707e94916"
 
 [[outputs]]
 id = "m4hTFomCGO7zidN47WNgk"
@@ -2210,6 +2218,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/rock-2.mp3"
 type = "audio"
 title = "Szakmester Rock Munkára készen"
 description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 2: gentle intimate warm mood, s…"
+logical_id = "4318576c-ea54-4b8b-a6cf-b0ceaabd18f0"
 
 [[outputs]]
 id = "L8-S3thGBBBJFyb3gxyN2"
@@ -2217,6 +2226,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-2.mp3"
 type = "audio"
 title = "Szakmester Jazz Műhelyszünet"
 description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 2: gentle intimate warm m…"
+logical_id = "13692583-8895-4138-ba00-bd219c1ed71b"
 
 [[outputs]]
 id = "eGdlD75PVCFbRUV0nxqcx"
@@ -2224,6 +2234,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-5.mp3
 type = "audio"
 title = "Szakmester Akusztikus Csendes reggel"
 description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 5: optimistic expressive melody with …"
+logical_id = "631329c1-e78b-40ef-9526-2fd22ba2a916"
 
 [[outputs]]
 id = "p7WIPo1YKBAPz4N501_5v"
@@ -2231,6 +2242,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-3.m
 type = "audio"
 title = "Szakmester Elektronikus Következő lépés"
 description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 3: uplifting catchy melody, ene…"
+logical_id = "ddedb5c3-4e47-4c16-a4b9-4599fd30a071"
 
 [[outputs]]
 id = "mt66tsxZpd5jO9jnc2OvA"
@@ -2238,6 +2250,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-2.m
 type = "audio"
 title = "Szakmester Elektronikus Precíz ritmus"
 description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 2: gentle intimate warm mood, s…"
+logical_id = "e1ab4bae-2d73-42eb-a1b5-b196476c1596"
 
 [[outputs]]
 id = "o2uyYbAXrS7XjjdNv0Y7R"
@@ -2245,6 +2258,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/rock-1.mp3"
 type = "audio"
 title = "Szakmester Rock Erős alapok"
 description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 1: confident upbeat major key, …"
+logical_id = "2062c299-020e-49a1-a060-5455fd1dd463"
 
 [[outputs]]
 id = "O9y5oUD-QwosL7KQWV8zr"
@@ -2252,6 +2266,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-4.m
 type = "audio"
 title = "Szakmester Elektronikus Tiszta vonalak"
 description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 4: calm reassuring steady pace,…"
+logical_id = "7a320063-01cd-4d70-8852-928e73c51239"
 
 [[outputs]]
 id = "ndkuSLqiFxWgBxOEzVYJo"
@@ -2259,6 +2274,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/rock-3.mp3"
 type = "audio"
 title = "Szakmester Rock Teljes erővel"
 description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 3: uplifting catchy melody, ene…"
+logical_id = "0a434027-bf06-4884-862b-240a77beb383"
 
 [[outputs]]
 id = "wdWhzRgTDmTW6xA-vlCTZ"
@@ -2266,6 +2282,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-4.mp3
 type = "audio"
 title = "Szakmester Akusztikus Nyitott ajtó"
 description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 4: calm reassuring steady pace, rich …"
+logical_id = "087052e7-51c9-41e3-9043-171210393d71"
 
 [[outputs]]
 id = "X8gy3tf-Rr4SiUC-leyhf"
@@ -2273,6 +2290,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/rock-4.mp3"
 type = "audio"
 title = "Szakmester Rock A csapat"
 description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 4: calm reassuring steady pace,…"
+logical_id = "4ccfa28e-dfef-4bf2-a183-c422c1e5ddb9"
 
 [[outputs]]
 id = "yo3qTyb4mlVuGoYHH6xdM"
@@ -2280,6 +2298,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/jazz-5.mp3"
 type = "audio"
 title = "Szakmester Jazz Séta a városban"
 description = "Generated music: Real instrumental jazz combo, acoustic upright bass, brushed jazz drums, warm piano and mellow saxophone, swung rhythm. Distinct original composition number 5: optimistic expressive …"
+logical_id = "2dffaa80-48f2-45e9-b4dd-7a9233558fba"
 
 [[outputs]]
 id = "PNVz4F-GTmlPY6itUt7qh"
@@ -2287,6 +2306,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/rock-5.mp3"
 type = "audio"
 title = "Szakmester Rock Megbízható ritmus"
 description = "Generated music: Positive instrumental light rock, real electric guitar riffs, bass guitar and live drum kit, no heavy distortion. Distinct original composition number 5: optimistic expressive melody…"
+logical_id = "a3caf358-dfe9-4431-8785-250117fa39b9"
 
 [[outputs]]
 id = "KJ_22evwLb-ZlTj-vdbwy"
@@ -2294,6 +2314,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/afro-2.mp3"
 type = "audio"
 title = "Szakmester Afro Úton vagyunk"
 description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 2: gentle intimate wa…"
+logical_id = "ceeaf2e7-7831-4d76-8d11-010e976fa768"
 
 [[outputs]]
 id = "DRfIg8r4omeqqu8eO8Np_"
@@ -2301,6 +2322,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/pop-4.mp3"
 type = "audio"
 title = "Szakmester Pop Biztos kézzel"
 description = "Generated music: Bright modern instrumental pop, clean piano, warm synths and crisp pop drums. Distinct original composition number 4: calm reassuring steady pace, rich harmonies. Create a complete 4…"
+logical_id = "14f00bed-9d0c-42c1-9952-28fce77b1910"
 
 [[outputs]]
 id = "tQ6BBJBJuQXJwqg0RbI7V"
@@ -2308,6 +2330,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/soul-1.mp3"
 type = "audio"
 title = "Szakmester Soul Jó kezekben"
 description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 1: confident upbeat major …"
+logical_id = "88df2b42-b0d9-4c17-9a69-8d027ce3bb29"
 
 [[outputs]]
 id = "gQ9UE04ZXld-1WHQAOmQy"
@@ -2315,6 +2338,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-1.m
 type = "audio"
 title = "Szakmester Elektronikus Új technika"
 description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 1: confident upbeat major key, …"
+logical_id = "9b1e4768-68e6-4539-b72b-5e5be905097b"
 
 [[outputs]]
 id = "0ZAS9MbiTaCa6F0aDOoYR"
@@ -2322,6 +2346,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-1.mp3
 type = "audio"
 title = "Szakmester Akusztikus Fa és fény"
 description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 1: confident upbeat major key, medium…"
+logical_id = "77a984d5-5255-44db-bec7-49e61daf8625"
 
 [[outputs]]
 id = "6yk7J0_WsR6kvjRs_uKa6"
@@ -2329,6 +2354,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/electronic-5.m
 type = "audio"
 title = "Szakmester Elektronikus Mozgásban"
 description = "Generated music: Polished instrumental electronic house, soft melodic synth arpeggios, clean four on the floor beat and deep bass. Distinct original composition number 5: optimistic expressive melody…"
+logical_id = "1640c491-c221-4cbe-8384-51300291f769"
 
 [[outputs]]
 id = "kYQCGN0IDsOB1X3CPyL_2"
@@ -2336,6 +2362,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/soul-2.mp3"
 type = "audio"
 title = "Szakmester Soul Szívvel készül"
 description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 2: gentle intimate warm mo…"
+logical_id = "ad498525-b7b6-4c72-9142-062ffa4fff8b"
 
 [[outputs]]
 id = "TAq-liL90aMd8wq6OwDvU"
@@ -2343,6 +2370,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/acoustic-2.mp3
 type = "audio"
 title = "Szakmester Akusztikus Otthon készül"
 description = "Generated music: Natural fingerpicked acoustic guitar, light acoustic percussion, warm organic instrumental folk background. Distinct original composition number 2: gentle intimate warm mood, slower …"
+logical_id = "1833c0f9-8b95-4371-9f17-f2277a98ce7d"
 
 [[outputs]]
 id = "MPdi5BTcsvYm06Ds_FNs6"
@@ -2350,6 +2378,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/soul-3.mp3"
 type = "audio"
 title = "Szakmester Soul Meleg otthon"
 description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 3: uplifting catchy melody…"
+logical_id = "72c6d757-d9e7-42c7-87c6-4bd1f482485f"
 
 [[outputs]]
 id = "TkoeDGCWyUJWebn6k_xOG"
@@ -2357,6 +2386,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/funk-1.mp3"
 type = "audio"
 title = "Szakmester Funk Pörgős műhely"
 description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 1: confident upbeat major key, med…"
+logical_id = "2d7d1f71-d16b-40dc-9be4-9de872a0383c"
 
 [[outputs]]
 id = "GxLyYYZ548V1_42sREYsM"
@@ -2364,6 +2394,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/soul-5.mp3"
 type = "audio"
 title = "Szakmester Soul Megérkezés"
 description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 5: optimistic expressive m…"
+logical_id = "8849d85c-3cd5-4fe2-b2ae-66df522b0738"
 
 [[outputs]]
 id = "n7CUEq7naPLd6wfDfaDFf"
@@ -2371,6 +2402,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/funk-2.mp3"
 type = "audio"
 title = "Szakmester Funk Jó összhang"
 description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 2: gentle intimate warm mood, slow…"
+logical_id = "ddf9cb46-3003-41a8-ace0-87bd20bf9a38"
 
 [[outputs]]
 id = "EKMcoCtmGbmLQinVZrGkd"
@@ -2378,6 +2410,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/funk-4.mp3"
 type = "audio"
 title = "Szakmester Funk Friss lendület"
 description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 4: calm reassuring steady pace, ri…"
+logical_id = "004a2d2f-69df-4c1c-9371-aa235d1366aa"
 
 [[outputs]]
 id = "cTvWOP0iS-A9mmM-JDmu5"
@@ -2385,6 +2418,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/soul-4.mp3"
 type = "audio"
 title = "Szakmester Soul Figyelem"
 description = "Generated music: Warm instrumental soul and neo soul, expressive Rhodes electric piano, soulful electric bass and laid back live drums. Distinct original composition number 4: calm reassuring steady …"
+logical_id = "99b29a75-3f10-4b4f-bf1d-521800da43a7"
 
 [[outputs]]
 id = "rsKIG4Rl1SmBuQNAlckSB"
@@ -2392,6 +2426,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/funk-3.mp3"
 type = "audio"
 title = "Szakmester Funk Pontos munka"
 description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 3: uplifting catchy melody, energe…"
+logical_id = "30ff7b2e-458f-4c3b-a240-9b329b66365c"
 
 [[outputs]]
 id = "TILSz6SQ_sNPAmX8htCrD"
@@ -2399,6 +2434,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/latin-1.mp3"
 type = "audio"
 title = "Szakmester Latin Napfényes nap"
 description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 1: confident upbeat major key, medium tem…"
+logical_id = "b8403044-98be-47cb-ae58-c1b3921e2ec9"
 
 [[outputs]]
 id = "t1t6888bqJ5IrxtRX7FjV"
@@ -2406,6 +2442,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/funk-5.mp3"
 type = "audio"
 title = "Szakmester Funk Összeáll a kép"
 description = "Generated music: Playful instrumental funk, tight syncopated bass guitar, clean wah guitar, clavinet and crisp live funk drums. Distinct original composition number 5: optimistic expressive melody wi…"
+logical_id = "19cfffa4-4064-484e-99b8-48dc276057b5"
 
 [[outputs]]
 id = "tqCh110kYH3HM9qor-_uo"
@@ -2413,6 +2450,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/latin-2.mp3"
 type = "audio"
 title = "Szakmester Latin Könnyed lépések"
 description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 2: gentle intimate warm mood, slower temp…"
+logical_id = "95cff524-fb47-479b-bec1-7f77b26f3511"
 
 [[outputs]]
 id = "4_0NijpeJNUfzEXMXqTdD"
@@ -2420,6 +2458,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/latin-4.mp3"
 type = "audio"
 title = "Szakmester Latin Nyári műhely"
 description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 4: calm reassuring steady pace, rich harm…"
+logical_id = "1d851f65-41ba-4bff-bb77-9a86dfa5c6e8"
 
 [[outputs]]
 id = "MSUefOoqq-WJjFiuQNTE8"
@@ -2427,6 +2466,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/afro-5.mp3"
 type = "audio"
 title = "Szakmester Afro Együtt építünk"
 description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 5: optimistic express…"
+logical_id = "efa410c8-2be7-46f8-9a41-5ebb77b8eb2e"
 
 [[outputs]]
 id = "wdv4-jCI1k6FL6kvvzOyN"
@@ -2434,6 +2474,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/afro-4.mp3"
 type = "audio"
 title = "Szakmester Afro Bizalom"
 description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 4: calm reassuring st…"
+logical_id = "3947389f-ea24-4d1d-9870-3d46ac0cd379"
 
 [[outputs]]
 id = "9K1dC9A3hGVVmdPjGzdFt"
@@ -2441,6 +2482,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/afro-1.mp3"
 type = "audio"
 title = "Szakmester Afro Közös ritmus"
 description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 1: confident upbeat m…"
+logical_id = "d2dfc16b-b37d-41f3-b9a6-78dfac3fd411"
 
 [[outputs]]
 id = "vWZ9o7UYoeLAgCfG2DPBp"
@@ -2448,6 +2490,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/afro-3.mp3"
 type = "audio"
 title = "Szakmester Afro Nyitott világ"
 description = "Generated music: Instrumental Afrobeats, layered African percussion, warm plucked guitar melodies, rounded bass and positive relaxed groove. Distinct original composition number 3: uplifting catchy m…"
+logical_id = "98e34d31-aba5-464f-a066-fa674f25a4ea"
 
 [[outputs]]
 id = "Z7UDd_zkzaJkUmgXZYvcO"
@@ -2455,6 +2498,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/latin-5.mp3"
 type = "audio"
 title = "Szakmester Latin Mosolyogva"
 description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 5: optimistic expressive melody with a sa…"
+logical_id = "62740a37-54cf-44ac-bde2-fde4fde879af"
 
 [[outputs]]
 id = "_V732mB-HYmzo_ey8C4zV"
@@ -2462,6 +2506,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/latin-3.mp3"
 type = "audio"
 title = "Szakmester Latin Derűs otthon"
 description = "Generated music: Sunny instrumental Latin bossa and samba, nylon string guitar, gentle congas, shaker and melodic piano. Distinct original composition number 3: uplifting catchy melody, energetic tem…"
+logical_id = "5415d268-dc85-4edb-89a0-69f0b9e1103e"
 
 [[outputs]]
 id = "Atud27rEm32vKSDVWSVtj"
@@ -2469,6 +2514,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-3.
 type = "audio"
 title = "Szakmester Hagyományos / népies Régi értékek"
 description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 3: uplifting catc…"
+logical_id = "1323d4d1-d917-437d-8ccc-7b5ccf11a985"
 
 [[outputs]]
 id = "oFoIZw3oGrtILX1KXfOs1"
@@ -2476,6 +2522,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-2.
 type = "audio"
 title = "Szakmester Hagyományos / népies Hagyomány és tudás"
 description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 2: gentle intimat…"
+logical_id = "79491127-d8d9-4ea6-810a-e7090cd33775"
 
 [[outputs]]
 id = "AL-tUqRHCdQUkg_SjSnMq"
@@ -2483,6 +2530,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-1.
 type = "audio"
 title = "Szakmester Hagyományos / népies Mesterfogás"
 description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 1: confident upbe…"
+logical_id = "9fc60a53-e61b-403f-92e8-a539682fed3f"
 
 [[outputs]]
 id = "HZzZpCWM6saZggyq8Sc7b"
@@ -2490,6 +2538,7 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-4.
 type = "audio"
 title = "Szakmester Hagyományos / népies Dolgos kezek"
 description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 4: calm reassurin…"
+logical_id = "83476349-b3df-4d2d-b909-fba7e21de8a0"
 
 [[outputs]]
 id = "QH--5EnVwzBEfpuKDudEE"
@@ -2497,3 +2546,32 @@ uri = "file://generated-artifacts/master-account-preview-v2/music/traditional-5.
 type = "audio"
 title = "Szakmester Hagyományos / népies Hazai műhely"
 description = "Generated music: Instrumental Central European folk inspired acoustic music, violin, cimbalom and acoustic guitar, tasteful gentle dance rhythm. Distinct original composition number 5: optimistic exp…"
+logical_id = "352508a0-b5be-45ea-bc1d-e492aff6b054"
+
+[[outputs]]
+id = "QtjZ0YDwZciDVyiDJVWMf"
+uri = "file://generated-artifacts/master-account-preview-v2/print/latvanyterv-ellenorzes.png"
+type = "image"
+title = "Nyomtatható anyagok – ajtótáblák előnézete"
+description = "Nyitvatartás hét külön nappal, valamint TOLNI és HÚZNI QR-kódos táblák. Kitalált mintaadatok, Szakmester-jelzéssel és a Dolgozzunk együtt felirattal."
+logical_id = "f36a55f8-ee6f-4026-9784-dc161137c01f"
+content_hash = "sha256:84f75659ed15fde2639212184656f1576254b88dcf66488fbfa927db343815c5"
+size = 129202
+mtime_ms = 1792112257264
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f36a55f8-ee6f-4026-9784-dc161137c01f/54d8191f-0c5b-408e-9d6c-f8d47b67cf84"
+storage_version_token = "1792112263793787"
+content_type = "image/png"
+
+[[outputs]]
+id = "gPs5GkGornLWNG-2ETwXa"
+uri = "file://generated-artifacts/master-account-preview-v2/fiok-attekintes-ellenorzes.png"
+type = "image"
+title = "Mesterfiók – belépés utáni kezdőoldal"
+description = "A teljes fiókoldal elrendezési előnézete, csoportosított funkciókkal és kitalált mintaadatokkal."
+logical_id = "eb5c00a9-e1b9-4e2c-8e12-eb94fface96e"
+content_hash = "sha256:3cb77de14326fa43e7dccd175b479ba292416a452bcbe00796f831b47f4ea75f"
+size = 129960
+mtime_ms = 1792112481051
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/eb5c00a9-e1b9-4e2c-8e12-eb94fface96e/cc0fa16e-34d4-426b-ba9a-2d82c2a8ffff"
+storage_version_token = "1792112568775138"
+content_type = "image/png"
