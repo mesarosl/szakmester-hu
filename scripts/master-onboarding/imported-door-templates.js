@@ -277,16 +277,6 @@
     });
   }
 
-  function drawArrow(svg, x, y, scale, color) {
-    const group = svgNode("g", { transform: `translate(${x} ${y}) scale(${scale})`, "aria-hidden": "true" }, svg);
-    const path = "M12 24 H78 M59 5 L78 24 L59 43";
-    svgNode("path", {
-      d: path, fill: "none", stroke: color, "stroke-width": 7,
-      "stroke-linecap": "round", "stroke-linejoin": "round",
-    }, group);
-    return group;
-  }
-
   function addActionBar(svg, kind, copy, bounds, options = {}) {
     const fill = kind === "pull" ? PULL_GREEN : PUSH_BLUE;
     const radius = options.radius ?? 24;
@@ -296,13 +286,11 @@
     }, svg);
     const text = kind === "pull" ? copy.pull : copy.push;
     const fontSize = options.fontSize ?? 48;
-    const arrowScale = fontSize / 43;
-    const textWidth = Array.from(text).length * fontSize * 0.57;
-    const groupWidth = textWidth + fontSize * 1.9;
-    const startX = bounds.x + (bounds.width - groupWidth) / 2;
     const centerY = bounds.y + bounds.height / 2;
-    drawArrow(svg, startX, centerY - 22 * arrowScale, arrowScale, WHITE);
-    svgText(svg, startX + fontSize * 1.35, centerY + fontSize * 0.34, text, fontSize, WHITE, 800, "start", { "letter-spacing": Math.min(4, fontSize * 0.05) });
+    svgText(svg, bounds.x + bounds.width / 2, centerY + fontSize * 0.34, text, fontSize, WHITE, 800, "middle", {
+      "letter-spacing": Math.min(4, fontSize * 0.05),
+      class: "imported-action-label",
+    });
   }
 
   function statusIsOpen(days) {

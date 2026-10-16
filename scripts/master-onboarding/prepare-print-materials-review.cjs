@@ -9,7 +9,7 @@ const { connect, read, sha } = require("../daily-tips/remote.cjs");
 const source = "scripts/master-onboarding/print-materials-review.html";
 const output = "generated-artifacts/master-account-preview-v2/print/latvanyterv.html";
 const remote = "/szakmester.hu/public_html/latvanytervek/mester-fiok-zene-20261015/print/latvanyterv.html";
-const importedFiles = ["imported-door-templates.js", "imported-door-templates.css", "imported-door-tools.js"];
+const importedFiles = ["imported-master-data.js", "imported-door-templates.js", "imported-door-templates.css", "imported-door-tools.js"];
 
 (async () => {
   const sourceHtml = await fs.readFile(source, "utf8");
@@ -29,7 +29,7 @@ const importedFiles = ["imported-door-templates.js", "imported-door-templates.cs
   const bytes = Buffer.from(sourceHtml
     .replace(/src="data:image\/png;base64,[^"]*"/g, `src="data:image/png;base64,${logo.toString("base64")}"`)
     .replace("</head>", `<link rel="stylesheet" href="./imported-door-templates.css"><script>window.doorQrData=${qrData};</script></head>`)
-    .replace("</body>", '<script src="./pdf-lib.min.js"></script><script src="./imported-door-templates.js"></script><script src="./imported-door-tools.js"></script><script src="../js/account-print-review-bridge.js"></script></body>'));
+    .replace("</body>", '<script src="./pdf-lib.min.js"></script><script src="./door-qr-core.js"></script><script src="./imported-master-data.js"></script><script src="./imported-door-templates.js?v=readable-no-arrow"></script><script src="./imported-door-tools.js"></script><script src="../js/account-print-review-bridge.js"></script></body>'));
   if (!bytes.includes(Buffer.from("Dolgozzunk együtt"))) throw Error("Missing approved slogan");
   if (!bytes.includes(Buffer.from("noindex"))) throw Error("Review must not be indexed");
   await fs.mkdir("generated-artifacts/master-account-preview-v2/print", { recursive: true });
@@ -43,6 +43,15 @@ const importedFiles = ["imported-door-templates.js", "imported-door-templates.cs
   const pdfLibrary = await fs.readFile(require.resolve("pdf-lib/dist/pdf-lib.min.js", { paths: ["artifacts/szakmester"] }));
   await fs.writeFile("generated-artifacts/master-account-preview-v2/print/pdf-lib.min.js", pdfLibrary);
   assets.push(["pdf-lib.min.js", pdfLibrary]);
+  const { createRequire } = require("node:module");
+  const viteRequire = createRequire(require.resolve("vite/package.json", { paths: ["artifacts/mockup-sandbox"] }));
+  const builtQr = await viteRequire("esbuild").build({
+    stdin: { contents: 'window.SzakmesterDoorQR={create:require("qrcode/lib/core/qrcode").create};', resolveDir: require("node:path").resolve("scripts") },
+    bundle: true, platform: "browser", minify: true, write: false,
+  });
+  const qrLibrary = Buffer.from(builtQr.outputFiles[0].contents);
+  await fs.writeFile("generated-artifacts/master-account-preview-v2/print/door-qr-core.js", qrLibrary);
+  assets.push(["door-qr-core.js", qrLibrary]);
   console.log("Prepared " + output);
   if (!process.argv.includes("--upload")) return;
   for (let attempt = 0; attempt < 3; attempt++) {

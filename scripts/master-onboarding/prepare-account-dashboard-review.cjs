@@ -18,7 +18,7 @@ async function prepare() {
   const doorBrandLogo = "data:image/png;base64," + (await fs.readFile(root + "/images/szakmester-logo.png")).toString("base64");
   html = html.replace(/<title>[^<]*<\/title>/, "<title>Belépés utáni mesterfiók – teljes oldalelrendezés</title>")
     .replace("</head>", `<link rel="stylesheet" href="./css/account-dashboard-review.css"><link rel="stylesheet" href="./print/imported-door-templates.css"><script>window.doorQrData=${qrData};window.SzakmesterDoorBrandLogo=${JSON.stringify(doorBrandLogo)};</script></head>`)
-    .replace("</body>", '<script src="./js/account-dashboard-review.js"></script><script src="./js/account-print-review-bridge.js"></script><script src="./print/pdf-lib.min.js"></script><script src="./print/imported-door-templates.js"></script><script src="./print/imported-door-tools.js"></script><script src="./js/imported-door-account.js"></script></body>');
+    .replace("</body>", '<script src="./js/account-dashboard-review.js"></script><script src="./js/account-print-review-bridge.js"></script><script src="./print/pdf-lib.min.js"></script><script src="./print/door-qr-core.js"></script><script src="./print/imported-master-data.js"></script><script src="./print/imported-door-templates.js?v=readable-no-arrow"></script><script src="./print/imported-door-tools.js"></script><script src="./js/imported-door-account.js"></script></body>');
   html = html.replace('    <header class="review-bar">', '    <details class="review-tools"><summary>Bemutató beállításai · mintaadatok, nincs valódi mentés</summary><header class="review-bar">')
     .replace('    </header>\n    <div id="account-preview">', '    </header></details>\n    <div id="account-preview">');
   await fs.writeFile(root + "/fiok-attekintes.html", html);
@@ -41,7 +41,7 @@ async function prepare() {
   await fs.copyFile(root + "/fiok-attekintes.html", sandbox + "/fiok-attekintes.html");
   await fs.mkdir(sandbox + "/print", { recursive: true });
   await fs.copyFile(root + "/print/latvanyterv.html", sandbox + "/print/latvanyterv.html");
-  for (const file of ["imported-door-templates.js", "imported-door-templates.css", "imported-door-tools.js", "pdf-lib.min.js"]) {
+  for (const file of ["imported-master-data.js", "door-qr-core.js", "imported-door-templates.js", "imported-door-templates.css", "imported-door-tools.js", "pdf-lib.min.js"]) {
     await fs.copyFile(root + "/print/" + file, sandbox + "/print/" + file);
   }
   const catalog = JSON.parse(await fs.readFile("scripts/master-onboarding/review-music-catalog.json", "utf8"));

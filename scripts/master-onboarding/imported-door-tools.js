@@ -25,6 +25,9 @@
     return url.href;
   }
   function normalize(data) {
+    if (window.SzakmesterMasterData && (data?.hours || data?.profession || data?.qrCodeText || Object.hasOwn(data || {}, "logo"))) {
+      data = window.SzakmesterMasterData.fromMasterData(data);
+    }
     if (!data || typeof data.name !== "string" || !data.name.trim()) throw Error("A vállalkozás neve hiányzik.");
     if (!Array.isArray(data.days) || data.days.length !== 7) throw Error("Mind a hét nap adata szükséges.");
     return {
@@ -39,22 +42,35 @@
       })),
     };
   }
-  function qrFromData(brandLogoUrl) {
-    const data = window.doorQrData;
-    if (!data || data.size !== 49 || !Array.isArray(data.cells)) throw Error("A bemutató QR-kód nem érhető el.");
+  let cachedQrText = "", cachedQr = null;
+  function qrFromData(brandLogoUrl, qrCodeText) {
+    let data = window.doorQrData;
+    if (qrCodeText) {
+      if (!window.SzakmesterDoorQR?.create) throw Error("A QR-kód készítője nem töltődött be.");
+      if (qrCodeText !== cachedQrText) {
+        const qr = window.SzakmesterDoorQR.create(qrCodeText, { errorCorrectionLevel: "H", ...(new TextEncoder().encode(qrCodeText).length < 80 ? { version: 8 } : {}) });
+        const cells = [];
+        for (let y = 0; y < qr.modules.size; y++) for (let x = 0; x < qr.modules.size; x++) if (qr.modules.get(y, x)) cells.push([x, y]);
+        cachedQrText = qrCodeText;
+        cachedQr = { size: qr.modules.size, cells };
+      }
+      data = cachedQr;
+    }
+    if (!data || !Number.isInteger(data.size) || !Array.isArray(data.cells)) throw Error("A QR-kód nem érhető el.");
+    const size = data.size + 8, logoWidth = size * 15 / 57, logoHeight = size * 2.5 / 57;
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("xmlns", NS);
-    svg.setAttribute("viewBox", "0 0 57 57");
+    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
     const background = document.createElementNS(NS, "rect");
-    for (const [key, value] of Object.entries({ width: 57, height: 57, fill: "#fff" })) background.setAttribute(key, value);
+    for (const [key, value] of Object.entries({ width: size, height: size, fill: "#fff" })) background.setAttribute(key, value);
     const path = document.createElementNS(NS, "path");
     path.setAttribute("fill", "#111");
     path.setAttribute("transform", "translate(4 4)");
     path.setAttribute("d", data.cells.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join(""));
     const backing = document.createElementNS(NS, "rect");
-    for (const [key, value] of Object.entries({ x: 20, y: 20, width: 17, height: 5, fill: "#fff" })) backing.setAttribute(key, value);
+    for (const [key, value] of Object.entries({ x: (size - logoWidth) / 2 - 1, y: size * 21.25 / 57 - 1.25, width: logoWidth + 2, height: logoHeight + 2.5, fill: "#fff" })) backing.setAttribute(key, value);
     const logo = document.createElementNS(NS, "image");
-    for (const [key, value] of Object.entries({ x: 21, y: 21.25, width: 15, height: 2.5, href: brandLogoUrl, preserveAspectRatio: "xMidYMid meet" })) logo.setAttribute(key, value);
+    for (const [key, value] of Object.entries({ x: (size - logoWidth) / 2, y: size * 21.25 / 57, width: logoWidth, height: logoHeight, href: brandLogoUrl, preserveAspectRatio: "xMidYMid meet" })) logo.setAttribute(key, value);
     svg.append(background, path, backing, logo);
     return svg.outerHTML;
   }
@@ -188,8 +204,8 @@
       const data = normalize(readData());
       if (mode === "account" && data.approved !== true) throw Error("A matrica csak aktív, jóváhagyott hirdetéshez tölthető le.");
       return renderer.createFace({
-        ...data, shape, kind, language, mode,
-        brandLogoUrl, qrSvg: typeof qrSvg === "function" ? qrSvg() : qrSvg,
+        ...data, name: [data.name, data.profession].filter(Boolean).join(" · "), shape, kind, language, mode,
+        brandLogoUrl, qrSvg: data.printable === false ? "" : data.qrCodeText ? qrFromData(brandLogoUrl, data.qrCodeText) : typeof qrSvg === "function" ? qrSvg() : qrSvg,
       });
     };
     const formatFor = shape => renderer.formats.find(format => format.id === shape);
@@ -198,6 +214,7 @@
       control.disabled = true;
       control.textContent = "PDF készül…";
       try {
+        if (normalize(readData()).printable === false) throw Error("A mentett adatok láthatók, de PDF és QR-kód csak aktív, jóváhagyott nyilvános adatlaphoz készülhet.");
         const faces = kinds.map(kind => makeFace(shape, kind));
         const bytes = await createPdf(faces, formatFor(shape));
         // Re-check the current account after asynchronous image/PDF rendering.
@@ -295,6 +312,7 @@
   const brandLogoUrl = document.querySelector(".topbar .sm-logo").src;
   let importedPayload = null;
   const readData = () => ({
+    ...(importedPayload || {}),
     name: document.getElementById("nameInput").value,
     days: [...document.getElementById("hoursEditor").children].map((row, index) => ({
       name: dayNames[index],
@@ -305,6 +323,26 @@
     logoUrl: window.importedDoorLocalLogo || importedPayload?.logoUrl || null,
   });
   const gallery = mount({ root, readData, brandLogoUrl, qrSvg: () => qrFromData(brandLogoUrl) });
+  if (window.SzakmesterMasterData) {
+    const accountLoad = button("Saját mentett adataim betöltése", async () => {
+      accountLoad.disabled = true;
+      const note = root.querySelector("[role=status]");
+      try {
+        const data = await window.SzakmesterMasterData.load({
+          endpoint: "../../../php/master-onboarding.php?action=status",
+          categoriesUrl: "../../../data/categories.json",
+        });
+        if (!window.applyMasterData(data)) throw Error("Az adatok nem alkalmazhatók.");
+        note.textContent = "A saját fiókban mentett adatok betöltve. Nincs még igazolt aktív adatlapcím, ezért QR és PDF nem készül ezekből az adatokból.";
+      } catch (error) { note.textContent = error.message; }
+      finally { accountLoad.disabled = false; }
+    });
+    root.querySelector(".imported-door-controls").append(accountLoad);
+    window.applyMasterData = data => {
+      const adapted = normalize(window.SzakmesterMasterData.fromMasterData(data));
+      return window.applyDoorListingPreview({ ...adapted, displayName: adapted.name });
+    };
+  }
   const previousApply = window.applyDoorListingPreview;
   window.applyDoorListingPreview = payload => {
     if (!previousApply?.(payload)) return false;

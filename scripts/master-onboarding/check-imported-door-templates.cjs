@@ -42,13 +42,14 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
   }
   window.print = () => {};
   const context = vm.createContext({
-    window, document, location, console, URL, Blob, Uint8Array, DOMParser, Image, setTimeout,
+    window, document, location, console, URL, Blob, Uint8Array, DOMParser, Image, setTimeout, TextEncoder,
     XMLSerializer: class { serializeToString(svg) { return svg.outerHTML; } },
   });
   vm.runInContext(await fs.readFile(`${directory}/pdf-lib.min.js`, "utf8"), context);
   window.PDFLib = context.PDFLib;
   for (const script of document.querySelectorAll("script:not([src])")) vm.runInContext(script.textContent, context);
-  for (const file of ["imported-door-templates.js", "imported-door-tools.js"]) {
+  vm.runInContext(await fs.readFile(`${directory}/door-qr-core.js`, "utf8"), context);
+  for (const file of ["imported-master-data.js", "imported-door-templates.js", "imported-door-tools.js"]) {
     vm.runInContext(await fs.readFile(`scripts/master-onboarding/${file}`, "utf8"), context);
   }
   const tools = window.SzakmesterDoorTools, templates = window.SzakmesterDoorTemplates;
@@ -77,6 +78,42 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
   select.value = "hu-de";
   select.dispatchEvent(new window.Event("change"));
   assert(document.querySelector("#importedDoorGallery .imported-door-push").textContent.includes("DRÜCKEN"));
+  const masterData = {
+    name: "Kovács János", profession: "Mester Épületvillamossági Szerelő", logo: "⚡",
+    qrCodeText: "https://szakmester.hu",
+    hours: { workingDays: "07:00 - 19:00", saturday: "08:00 - 14:00", sunday: "ZÁRVA" },
+  };
+  const mapped = tools.normalize(masterData);
+  assert.equal(mapped.days.length, 7);
+  assert.equal(mapped.days[0].start, "07:00");
+  assert.equal(mapped.days[4].end, "19:00");
+  assert.equal(mapped.days[5].start, "08:00");
+  assert.equal(mapped.days[6].closed, true);
+  assert.equal(mapped.logoUrl, null, "An emoji is not a fetched logo URL");
+  assert(window.applyMasterData(masterData));
+  assert(document.querySelector("#importedDoorGallery").textContent.includes("KOVÁCS JÁNOS"));
+  assert(document.querySelector("#importedDoorGallery").textContent.includes("MESTER ÉPÜLETVILLAMOSSÁGI SZERELŐ"));
+  assert.throws(() => tools.normalize({ ...masterData, qrCodeText: "javascript:alert(1)" }));
+  assert.throws(() => tools.normalize({ ...masterData, hours: { ...masterData.hours, saturday: "29:90 - 33:40" } }));
+  const adapter = window.SzakmesterMasterData;
+  const savedStatus = {
+    account: { id: "test-only" }, publicationPaused: true,
+    draft: { listings: [{ country: "HU", displayName: "Mentett Mester", categorySlugs: ["electric"],
+      openingHours: days.map((row, day) => ({ day, from: row.start, to: row.end, closed: row.closed })) }] },
+    media: [], csrfToken: "never-project-this", privateBilling: "never-project-this",
+  };
+  savedStatus.draft.listings[0].openingHours[2].from = "10:00";
+  const savedData = adapter.fromAccountStatus(savedStatus, "HU", [{ slug: "electric", name: "Villanyszerelő" }]);
+  assert.equal(savedData.profession, "Villanyszerelő");
+  assert.equal(savedData.days[2].start, "10:00");
+  assert.equal(savedData.hours.workingDays, null, "Unequal weekdays must not be collapsed");
+  assert.equal(savedData.printable, false);
+  assert.equal(savedData.qrCodeText, "");
+  assert(!JSON.stringify(savedData).includes("never-project-this"));
+  assert.throws(() => adapter.fromAccountStatus({ account: null }));
+  const dynamicQr = tools.qrFromData(logo, mapped.qrCodeText);
+  await sharp(Buffer.from(dynamicQr)).resize(684, 684).png().toFile(`${directory}/master-data-qr.png`);
+  assert.notEqual(dynamicQr, tools.qrFromData(logo, "https://szakmester.hu/masik-adatlap"));
   const qrSvg = tools.qrFromData(logo);
   for (const format of templates.formats) {
     const faces = [];
@@ -89,6 +126,8 @@ const directory = "generated-artifacts/master-account-preview-v2/print";
       assert(!face.querySelector("foreignObject"));
       assert(face.textContent.includes("Dolgozzunk együtt"));
       assert.equal(face.querySelector(".imported-action-bar").getAttribute("fill"), kind === "pull" ? "#27ae60" : "#2980b9");
+      assert.equal(face.querySelector(".imported-action-label").getAttribute("text-anchor"), "middle");
+      assert(!face.querySelector('path[d="M12 24 H78 M59 5 L78 24 L59 43"]'), "No unrequested arrow may overlap the label");
       faces.push(face);
     }
     const pdf = await tools.createPdf(faces, format);

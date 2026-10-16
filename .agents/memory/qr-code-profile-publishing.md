@@ -60,6 +60,12 @@ A tulajdonos átadta saját szerkeszthető HTML/CSS-mintáját: fekete alap, ara
 
 **How to apply:** Adatból kitölthető, szerkeszthető sablon maradjon. Kis előnézetből nagy nézet nyíljon, a PDF ugyanazt az aktuális kitöltést használja. A nyomtatott „NYITVA” fejléc ne változzon letöltési időpont alapján „ZÁRVA” felirattá; a heti rend külön adat.
 
+A tulajdonos az ajtómatricák HÚZNI/TOLNI feliratánál nem kér nyilat. A felirat legyen teljesen olvasható, rálógó díszítés nélkül.
+
+**Why:** „nem lehet elolvasni a huzni reszt mert bele log egy nyil … ki mondta hogy legyen egy nyil … azonnal javitsd ki”.
+
+**How to apply:** Mindhárom formán, mindkét oldalon és mindkét nyelvpáron csak a középre igazított felirat szerepeljen a színes sávban; ne kerüljön vissza nyíl.
+
 **Why:** A QR-kódot ablakra vagy autóra ragasztják, ezért nem vezethet piszkozatba, nem publikálhat jóváhagyás előtti személyes adatot, és visszavont profil esetén sem mutathat aktív adatlapot.
 
 **How to apply:** A látható végső URL helyi kategória-slugot és mester-slugot használjon (például `/asztalos/varga-bela`); a QR mögött stabil profilazonosító vagy átirányítás biztosítsa, hogy kategória-, nyelv- vagy domainváltozáskor ne kelljen új matricát készíteni. Több jóváhagyott országos megjelenéshez országonkénti QR-változat is készíthető.
