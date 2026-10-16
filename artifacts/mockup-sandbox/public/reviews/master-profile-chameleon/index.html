@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Szakmester.hu — szakember hirdetés előnézet</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <main class="demo-shell">
+    <header class="demo-head">
+      <div>
+        <div class="demo-eyebrow">Szakmester.hu · nyilvános látványterv</div>
+        <h1>Szakember adatlap felugró</h1>
+        <p>Azonos adatlap-szerkezet, három minta arculati színnel.</p>
+      </div>
+      <aside class="demo-notice">Kizárólag statikus bemutató. Az itt szereplő személyek, cégek, elérhetőségek és ajánlások mind <strong>MINTAADATOK</strong>.</aside>
+    </header>
+
+    <section class="sample-grid" aria-label="Minta szakember adatlapok">
+      <article class="sample-card" data-card="0" style="--sample-primary:#F1C40F;--sample-secondary:#1A1A1A">
+        <div class="sample-card-head">
+          <div class="sample-monogram" aria-hidden="true">KB</div>
+          <div><h2>Kovács Bence <span class="sample-label">MINTAADAT</span></h2><p class="sample-profession">Villanyszerelő · Budapest</p></div>
+        </div>
+        <p class="sample-card-note">A szakmai hirdetés minta-adatlapja, a forrásban megadott elrendezés szerint.</p>
+        <div class="sample-card-actions">
+          <div class="palette-fields" aria-label="Minta színei">
+            <label class="palette-field">Elsődleges<input type="color" value="#F1C40F" data-color="primary" aria-label="Elsődleges minta szín"></label>
+            <label class="palette-field">Másodlagos<input type="color" value="#1A1A1A" data-color="secondary" aria-label="Másodlagos minta szín"></label>
+          </div>
+          <button class="open-profile" type="button">Adatlap megnyitása</button>
+        </div>
+      </article>
+      <article class="sample-card" data-card="1" style="--sample-primary:#3C8DAD;--sample-secondary:#173149">
+        <div class="sample-card-head">
+          <div class="sample-monogram" aria-hidden="true">TN</div>
+          <div><h2>Tóth Nóra <span class="sample-label">MINTAADAT</span></h2><p class="sample-profession">Festő-mázoló · Szeged</p></div>
+        </div>
+        <p class="sample-card-note">Ugyanaz a felület kék és tengerészkék színekkel; valódi profil vagy ajánlat nélkül.</p>
+        <div class="sample-card-actions">
+          <div class="palette-fields" aria-label="Minta színei">
+            <label class="palette-field">Elsődleges<input type="color" value="#3C8DAD" data-color="primary" aria-label="Elsődleges minta szín"></label>
+            <label class="palette-field">Másodlagos<input type="color" value="#173149" data-color="secondary" aria-label="Másodlagos minta szín"></label>
+          </div>
+          <button class="open-profile" type="button">Adatlap megnyitása</button>
+        </div>
+      </article>
+      <article class="sample-card" data-card="2" style="--sample-primary:#55A66E;--sample-secondary:#173C2A">
+        <div class="sample-card-head">
+          <div class="sample-monogram" aria-hidden="true">SF</div>
+          <div><h2>Szabó Ferenc <span class="sample-label">MINTAADAT</span></h2><p class="sample-profession">Víz-gáz-fűtésszerelő · Pécs</p></div>
+        </div>
+        <p class="sample-card-note">Zöld és sötétzöld kaméleon-példa, változatlan komponensekkel és működésekkel.</p>
+        <div class="sample-card-actions">
+          <div class="palette-fields" aria-label="Minta színei">
+            <label class="palette-field">Elsődleges<input type="color" value="#55A66E" data-color="primary" aria-label="Elsődleges minta szín"></label>
+            <label class="palette-field">Másodlagos<input type="color" value="#173C2A" data-color="secondary" aria-label="Másodlagos minta szín"></label>
+          </div>
+          <button class="open-profile" type="button">Adatlap megnyitása</button>
+        </div>
+      </article>
+    </section>
+    <p class="demo-footnote">Minden kapcsolatfelvétel helyi bemutatóállapotot ad vissza. Nincs regisztráció, mentés, üzenetküldés vagy szerverkapcsolat.</p>
+  </main>
+
+  <div class="modal-layer" id="modalLayer" hidden>
+    <section class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="masterName" aria-describedby="demoDisclosure">
+      <header class="country-header">
+        <div class="country-info"><span class="country-badge" aria-label="Magyarország">HU</span><span>Magyarország</span></div>
+        <div class="site-logo" aria-label="Szakmester.hu">Szakmester<span>.hu</span></div>
+      </header>
+      <header class="brand-section">
+        <div class="brand-left">
+          <div class="master-logo-container"><img src="./images/szakmester-logo.png" alt="Szakmester.hu logó"></div>
+          <div class="master-name-title">
+            <h2 id="masterName">Kovács Bence <span class="sample-stamp">MINTAADAT</span></h2>
+            <p id="masterCategory">Villanyszerelő</p>
+            <span class="company-name" id="companyName">Fényvonal Szerelés — MINTAADAT</span>
+          </div>
+        </div>
+        <div class="brand-actions">
+          <button class="favorite-btn" id="favoriteButton" type="button" aria-label="Hozzáadás a kedvencekhez" aria-pressed="false" title="Kedvencek">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.4 8.8c0 5-8.4 10-8.4 10s-8.4-5-8.4-10A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.4 2.1Z"/></svg>
+          </button>
+          <button class="close-btn" id="closeButton" type="button" aria-label="Adatlap bezárása" title="Bezárás (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <div class="column-left">
+          <section class="card-box">
+            <h3 class="box-title">Elérhetőségek</h3>
+            <div class="info-grid" id="contactGrid"></div>
+            <p class="favorite-status" id="favoriteStatus" aria-live="polite"></p>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Szolgáltatások</h3>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="true" aria-controls="categoryElectrical"><span id="categoryName">Villanyszerelés</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="accordion-content" id="categoryElectrical">Hibakeresés és javítás<br>Új szerelés, felújítás<br>Világítás és kapcsolók cseréje</div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-header" type="button" aria-expanded="false" aria-controls="categoryMore"><span>További munkák</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="accordion-content" id="categoryMore" hidden>Állapotfelmérés<br>Kisebb javítások<br><span class="sample-stamp">MINTAADAT</span></div>
+            </div>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Működési terület és értékelések</h3>
+            <div class="maps-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              <strong>Térkép-előnézet nem elérhető</strong>
+              <span>A minta nem tartalmaz ellenőrzött címet vagy valós térképadatot.</span>
+            </div>
+            <div class="google-rating"><span class="rating-mark" aria-hidden="true">★</span><span>Külső értékelés: nem áll rendelkezésre</span></div>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Megosztás</h3>
+            <div class="share-actions">
+              <button class="share-action" id="copyShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Link másolása</button>
+              <a class="share-action" id="smsShare" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>SMS</a>
+              <a class="share-action" id="emailShare" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>E-mail</a>
+              <button class="share-action" id="printShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Nyomtatás</button>
+            </div>
+            <p class="share-status" id="shareStatus" aria-live="polite"></p>
+            <label class="sample-label" for="previewUrl">Csak ezt az előnézeti címet osztja meg</label>
+            <input class="share-url" id="previewUrl" readonly aria-label="Előnézet megosztható URL-je">
+          </section>
+        </div>
+
+        <div class="column-right">
+          <section class="card-box">
+            <h3 class="box-title">Bemutatkozás</h3>
+            <p class="description-text" id="descriptionText"></p>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Munkáim</h3>
+            <div class="slider-container">
+              <img class="main-slide" id="mainSlide" src="./images/work-1.webp" alt="Minta munkakép">
+              <div class="slide-fallback" id="slideFallback" hidden>Munkakép nem érhető el ezen a példányon</div>
+            </div>
+            <div class="gallery-controls"><button class="gallery-pause" id="galleryPause" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><span>Szüneteltetés</span>
+            </button></div>
+            <div class="thumb-container" id="thumbnails" aria-label="Munkaképek"></div>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Üzenet a szakembernek</h3>
+            <p class="message-demo-note">Bemutató űrlap — valós üzenet nem kerül elküldésre, és adat nem hagyja el ezt az oldalt.</p>
+            <form class="message-form" id="messageForm">
+              <label class="visually-hidden" for="senderName">Az Ön neve</label>
+              <input id="senderName" name="name" autocomplete="name" placeholder="Az Ön neve" required>
+              <label class="visually-hidden" for="senderEmail">E-mail-címe</label>
+              <input id="senderEmail" name="email" type="email" autocomplete="email" placeholder="E-mail-címe" required>
+              <label class="visually-hidden" for="senderMessage">Üzenet</label>
+              <textarea id="senderMessage" name="message" placeholder="Miben segíthetünk?" required></textarea>
+              <button class="submit-btn" type="submit">Üzenet előnézete</button>
+            </form>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Közösségi profilok</h3>
+            <div class="social-dock" aria-label="Minta közösségi profil ikonok">
+              <div class="social-link" aria-label="Minta WhatsApp profil"><span class="social-initials" id="socialInitialA">KB</span><span class="social-badge wa">WA</span></div>
+              <div class="social-link" aria-label="Minta Viber profil"><span class="social-initials" id="socialInitialB">KB</span><span class="social-badge viber">VIB</span></div>
+              <div class="social-link" aria-label="Minta Instagram profil"><span class="social-initials" id="socialInitialC">KB</span><span class="social-badge ig">IG</span></div>
+              <div class="social-link" aria-label="Minta Facebook profil"><span class="social-initials" id="socialInitialD">KB</span><span class="social-badge fb">f</span></div>
+            </div>
+            <p class="social-sample-note">Minta ikonok · nem valódi közösségi fiókok</p>
+          </section>
+
+          <section class="card-box">
+            <h3 class="box-title">Bemutatkozó videó</h3>
+            <div class="video-frame" aria-label="Videó nem érhető el a bemutatóban">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+              <strong>Videóelőnézet nem érhető el</strong>
+              <span>Ehhez a nyilvános mintához nincs megadva videóforrás.</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="recommendations" aria-labelledby="recommendationTitle">
+        <div class="recommendation-head">
+          <h3 class="box-title" id="recommendationTitle">Ajánlott hirdetések</h3>
+          <div class="carousel-buttons">
+            <button type="button" id="carouselPrev" aria-label="Előző hirdetések"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" id="carouselNext" aria-label="Következő hirdetések"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="recommendation-track" id="recommendationTrack" tabindex="0" aria-label="Minta ajánlott hirdetések">
+          <article class="recommendation-card"><strong>Fűtésrendszer átvizsgálás</strong><span>Fűtés · Budapest környéke</span><em>MINTAHIRDETÉS</em></article>
+          <article class="recommendation-card"><strong>Festés és felületjavítás</strong><span>Festés · Szeged</span><em>MINTAHIRDETÉS</em></article>
+          <article class="recommendation-card"><strong>Vízvezeték-javítás</strong><span>Vízszerelés · Pécs</span><em>MINTAHIRDETÉS</em></article>
+          <article class="recommendation-card"><strong>Burkolás, kisebb javítások</strong><span>Burkolás · Magyarország</span><em>MINTAHIRDETÉS</em></article>
+        </div>
+        <p class="recommendation-disclaimer">A kártyák szemléltető mintaadatok, nem aktív hirdetések.</p>
+      </section>
+      <p class="modal-bottomline" id="demoDisclosure">Nyilvános, statikus demo. Minden személy, vállalkozás, elérhetőség, értékelés és hirdetés mintaadat.</p>
+    </section>
+  </div>
+  <script src="./popup.js" defer></script>
+</body>
+</html>
