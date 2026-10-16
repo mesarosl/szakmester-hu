@@ -3,6 +3,19 @@ name: Webshop és gépbérlés eladói működése
 description: A tulajdonos által megadott csomagkeretek, termékváltozatok, több-eladós rendelési lapok és bérlési kérelmek.
 ---
 
+## A webshop országjogosultsága
+
+Azt, hogy a mester melyik ország webshopjában értékesíthet, „Mindig a fiók
+eredeti regisztrációs országa” határozza meg. Más országban jóváhagyott saját
+cég sem ad kivételt ez alól.
+
+**Why:** A tulajdonos kifejezetten ezt választotta a jóváhagyott helyi cég
+országán alapuló engedélyezés helyett, a két megoldás következményeinek ismertetése után.
+
+**How to apply:** A webshop országjogosultságát ne a megjelenítés célországa
+vagy a külföldi saját cég alapján add meg. Ez a webshop értékesítési szabálya,
+nem felhatalmazás a meglévő külföldi szakmai adatlapok megszüntetésére.
+
 A csomagot megvásárló mesterek webshopos értékesítési lehetőséget kapnak.
 A tulajdonos az ellenőrzéskor maga állítja be az 50, 100 vagy 200 termékes
 keretet. Több termékhez a mesternek jeleznie kell az igényét, és azt külön
