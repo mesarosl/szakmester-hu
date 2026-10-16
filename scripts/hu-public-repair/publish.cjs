@@ -7,7 +7,7 @@ const {connect,read,sha} = require("../daily-tips/remote.cjs");
 const root = "/szakmester.hu/public_html";
 const local = "artifacts/szakmester/public";
 const baseline = "generated-artifacts/hu-public-repair/baseline";
-const uiVersion = "hu-repair-15";
+const uiVersion = "luxury-account-20261017-c";
 const files = new Map();
 function tagAttribute(tag, key) { return tag.match(new RegExp("\\b"+key+"=[\"']([^\"']+)[\"']", "i"))?.[1]; }
 async function stageUi() {
@@ -31,6 +31,12 @@ async function stageUi() {
       bytes=source==="public.js"?Buffer.concat([extra,Buffer.from("\n"),bytes]):Buffer.concat([bytes,Buffer.from("\n"),extra]);
       const premium=await fs.readFile("scripts/hu-public-repair/"+(source==="public.js"?"premium-detail.js":"premium-detail.css"));
       bytes=Buffer.concat([bytes,Buffer.from("\n"),premium]);
+      if(source==="public.js"){
+        const favorites=await fs.readFile("scripts/hu-public-repair/master-favorites.js");
+        bytes=Buffer.concat([favorites,Buffer.from("\n"),bytes]);
+      }else{
+        bytes=Buffer.concat([bytes,Buffer.from("\n"),await fs.readFile("scripts/hu-public-repair/luxury-detail.css")]);
+      }
     }
     await fs.mkdir(path.dirname(local+"/"+destination),{recursive:true});
     await fs.writeFile(local+"/"+destination,bytes);
@@ -44,6 +50,8 @@ async function stageUi() {
   // This live core differs from the workspace only in unrelated review wording. Preserve the live file.
   // Never restore the pre-sheet registration controller from an old FTP baseline.
   files.set("php/master-registration-core.php",await fs.readFile(local+"/php/master-registration-core.php"));
+  for(const name of ["php/master-favorites-core.php","php/szakmester_favorit_motor.php","js/master-favorites.js","php/master-suite-dashboard-view.php"])
+    files.set(name,await fs.readFile(local+"/"+name));
 }
 function patchPublic(text) {
   if(!text.includes('data-hu-ad-registration-entry'))text=text.replace("</head>",'<script defer data-hu-ad-registration-entry src="/js/master-onboarding-form-v1.js?v='+uiVersion+'"></script></head>');

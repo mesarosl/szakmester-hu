@@ -23,6 +23,14 @@ Az összes vállalt kategória jelenjen meg: a tulajdonos példája szerint ha h
 
 A referenciamunkák képei egy nagy képből és több kicsiből álló galériában jelenjenek meg; a képek alatt legyen a mester leírása.
 
+## Kedvencek, nyomtatás és ajánlások
+
+A tulajdonos a szívet valódi, bejelentkezett fiókhoz kötött mentésként kéri, nem böngészőben szimulált kedvencként. A belső profilban „Elmentett mesterek” menüpont, bélyegképes lista és megnyitható adatlapok kellenek. A felugró ablak alján nyilakkal kezelhető ajánlósáv, valamint működő adatlapnyomtatás szükséges.
+
+**Why:** Kifejezetten felülírta a korábbi helyi kedvencszimulációt; a megadott mintakód nem jogosít fel éles adatok helyett mintaprofilok használatára.
+
+**How to apply:** Fiókazonosságot a szerver ellenőrizzen; csak jelenleg nyilvános hirdetések jelenhetnek meg. Az új funkciókat a valódi éles kattintási folyamatban ellenőrizd.
+
 A keret mutassa, melyik országban és melyik oldalon jelent meg a hirdetés, az adott oldal logójával. A tulajdonos példája: felül Hollandia, alatta a Werkbijons-logó. Ez a platformjelzés nem helyettesíti a hirdető saját céges logóját.
 
 Legyen Google-térképes elhelyezkedés és a cég Google-értékelése. Ehhez a regisztrációnál jóváhagyást kell kérni.

@@ -130,32 +130,38 @@
 
   function makeCard(record) {
     const article = document.createElement("article");
-    article.className = "hu-master-card";
+    article.className = "hu-master-card sm-master-card";
     const logo = record.kind === "platform" || record.imageType === "logo";
     if (logo) article.classList.add("hu-master-card--logo");
     article.dataset.masterId = String(record.id);
     const trigger = document.createElement("button");
     trigger.type = "button";
-    trigger.className = "hu-master-card__open";
+    trigger.className = "hu-master-card__open sm-card-btn";
     trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.textContent = "Adatlap megnyitása";
+    const header = text("div", "", "sm-card-header");
     const imageUrl = safeUrl(record.imageUrl);
     if (imageUrl) {
       const image = document.createElement("img");
-      image.className = "hu-master-card__image";
+      image.className = "hu-master-card__image sm-card-avatar";
       image.src = imageUrl;
       image.alt = record.name ? `${record.name} ${logo ? "logója" : "bemutatkozó képe"}` : "";
       image.loading = "lazy"; image.decoding = "async";
-      trigger.append(image);
+      header.append(image);
     } else {
-      const monogram = text("span", String(record.name || "S").trim().slice(0, 1).toLocaleUpperCase("hu-HU"), "hu-master-card__monogram");
-      monogram.setAttribute("aria-hidden", "true"); trigger.append(monogram);
+      const monogram = text("span", String(record.name || "S").trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toLocaleUpperCase("hu-HU"), "hu-master-card__monogram sm-card-avatar");
+      monogram.setAttribute("aria-hidden", "true"); header.append(monogram);
     }
-    const body = text("span", "", "hu-master-card__copy");
+    const identity = text("div", "", "sm-card-identity");
+    identity.append(text("h3", record.name || "Szakember", "hu-master-card__name sm-card-name"),
+      text("p", record.category || "", "sm-card-profession"));
+    header.append(identity);
+    if (window.SMMasterFavorites) header.append(window.SMMasterFavorites.createButton(record.id));
+    const body = text("div", "", "hu-master-card__copy sm-card-meta");
     const badge = text("span", record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
-    const name = text("strong", record.name || "Szakember", "hu-master-card__name");
-    const meta = text("span", [record.category, record.city, record.county].filter(Boolean).join(" · "), "hu-master-card__meta");
+    const meta = text("span", [...new Set([record.city, record.county].filter(Boolean))].join(" · "), "hu-master-card__meta");
     const summary = text("span", record.description || "", "hu-master-card__summary");
-    body.append(badge, name, meta);
+    body.append(badge, meta);
     if (summary.textContent) body.append(summary);
     if (record.kind === "platform") {
       const preview = text("span","","hu-master-card__public-preview");
@@ -164,10 +170,18 @@
       }
       if (preview.childElementCount) body.append(preview);
     }
-    body.append(text("span", record.kind === "platform" ? "Teljes hirdetés megnyitása" : "Profil megtekintése", "hu-master-card__link"));
-    trigger.append(body);
+    const footer = text("div", "", "sm-card-footer");
+    const status = text("span", "Nyitvatartás nincs megadva", "sm-status-badge");
+    status.dataset.state = "unknown";
+    window.SMMasterModalComponent?.registerCardStatus?.(status, record);
+    footer.append(status, trigger);
+    const feedback = text("p", "", "sm-favorite-feedback");
+    feedback.setAttribute("role", "status");
     trigger.addEventListener("click", () => window.HuPublicRepair.openMaster(record));
-    article.append(trigger);
+    article.append(header, body, footer, feedback);
+    article.addEventListener("click", event => {
+      if (!event.target.closest("a,button,input,select,textarea")) window.HuPublicRepair.openMaster(record);
+    });
     return article;
   }
   function renderCards(rows, container) {

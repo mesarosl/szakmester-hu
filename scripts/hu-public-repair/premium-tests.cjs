@@ -16,7 +16,11 @@ async function main() {
   // Linkedom has no native HTMLDialogElement; use its element base for this unit fixture only.
   const context = { window, document, HTMLDialogElement: window.HTMLElement, URL, Date, Intl, AbortController,
     setInterval: fn => { timers.add(fn); return fn; }, clearInterval: fn => timers.delete(fn),
-    fetch: (url, options) => new Promise(resolve => { calls.push({ url: String(url), options }); pending.push(resolve); }) };
+    requestAnimationFrame: fn => fn(),
+    fetch: (url, options) => {
+      if(new URL(url).searchParams.has("recommendFor"))return Promise.resolve({ok:true,json:async()=>({ok:true,records:[]})});
+      return new Promise(resolve => { calls.push({ url: String(url), options }); pending.push(resolve); });
+    } };
   document.currentScript = { src: "https://www.szakmester.hu/js/hu-public-repair.js" };
   vm.runInNewContext(fs.readFileSync("scripts/hu-public-repair/premium-detail.js", "utf8"), context);
   const component = window.SMMasterModalComponent;
@@ -44,7 +48,7 @@ async function main() {
   assert.equal(dialog.querySelectorAll(".hu-premium-hours tr").length, 7);
   assert(dialog.textContent.includes("Nincs megadva"));
   assert(dialog.querySelector(".hu-premium-left"));
-  cleanup(); assert.equal(timers.size, 0);
+  cleanup(); assert.equal(timers.size, 1, "Only the module-wide card status refresh remains");
   const second = document.createElement("dialog"); document.body.append(second);
   const cancel = component.init(second, { id: "master:real-B", kind: "master" });
   cancel();
@@ -55,6 +59,6 @@ async function main() {
   pending.shift()({ ok: true, json: async () => ({ ok: true, country: "hu", record: { id: "master:wrong", kind: "master" } }) });
   await tick(); assert.equal(mounts.length, 1); assert(third.textContent.includes("nem nyilvános"));
   finish();
-  console.log("PASS selected-ID AJAX, no account endpoints, genuine record mapping, colors, seven days, invalid hours, overnight boundary, close/late-response cleanup and wrong-ID rejection");
+  console.log("PASS selected-ID AJAX, no onboarding/draft lookups, genuine record mapping, colors, seven days, invalid hours, overnight boundary, close/late-response cleanup and wrong-ID rejection");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

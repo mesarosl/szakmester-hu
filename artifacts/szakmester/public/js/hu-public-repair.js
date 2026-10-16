@@ -608,6 +608,119 @@
 
   window.HuAdDetail = window.HuAdDetail || {};
   window.HuAdDetail.mount = mount;
+  window.HuAdDetail.nativeMount = mount;
+})();
+
+/* Account-bound favorites: same private account session, real CSRF-protected server writes. */
+(() => {
+  "use strict";
+  if (window.SMMasterFavorites) return;
+  const script = document.currentScript;
+  const endpoint = new URL("../php/szakmester_favorit_motor.php", script?.src || document.baseURI);
+  let state = { authenticated: false, savedIds: [] }, flight = null, generation = 0;
+  const buttons = new Set();
+  const el = (tag, cls, value) => { const n=document.createElement(tag); if(cls)n.className=cls; if(value!=null)n.textContent=value; return n; };
+  const feedback = (button, message, login = false) => {
+    const root=button.closest("dialog") || button.closest(".sm-master-card") || button.parentElement;
+    let status=root.querySelector(".sm-favorite-feedback");
+    if(!status){status=el("p","sm-favorite-feedback");status.setAttribute("role","status");root.append(status);}
+    status.replaceChildren(document.createTextNode(message));
+    if(login){const a=el("a","","Belépés a fiókba");a.href=new URL("../master/dashboard.php",endpoint).href;status.append(document.createTextNode(" "),a);}
+  };
+  function sync() {
+    buttons.forEach(button=>{
+      if(!button.isConnected && button.dataset.wasConnected==="1"){buttons.delete(button);return;}
+      if(button.isConnected)button.dataset.wasConnected="1";
+      const saved=state.savedIds.includes(button.dataset.favoriteAdId);
+      button.classList.toggle("active",saved);
+      button.setAttribute("aria-pressed",String(saved));
+      button.setAttribute("aria-label",saved?"Mester eltávolítása az elmentett mesterek közül":"Mester mentése a saját fiókba");
+      button.title=button.getAttribute("aria-label");
+    });
+    window.dispatchEvent(new window.CustomEvent("sm-master-favorites-changed",{detail:{authenticated:state.authenticated,savedIds:[...state.savedIds]}}));
+  }
+  async function load(force=false) {
+    if(flight&&!force)return flight;
+    const current=++generation;
+    if(force){state={authenticated:false,savedIds:[]};sync();}
+    flight=(async()=>{
+      const response=await fetch(endpoint,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+      const body=await response.json();
+      if(!response.ok||body.ok!==true||!Array.isArray(body.savedIds))throw Error(body.error||"A kedvencek betöltése nem sikerült.");
+      if(current===generation){state=body;sync();}
+      return body;
+    })().finally(()=>{if(current===generation)flight=null;});
+    return flight;
+  }
+  async function save(adId,saved) {
+    if(!state.authenticated||!state.csrfToken)await load();
+    if(!state.authenticated)throw Object.assign(Error("A kedvencek mentéséhez jelentkezzen be."),{login:true});
+    const accountId=state.accountId,current=generation;
+    const response=await fetch(endpoint,{method:"POST",credentials:"same-origin",cache:"no-store",
+      headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({adId,saved,csrfToken:state.csrfToken})});
+    const body=await response.json();
+    if(!response.ok||body.ok!==true||!Array.isArray(body.savedIds)){
+      if(response.status===401||response.status===403)await load(true);
+      throw Object.assign(Error(body.error||"A mentés nem sikerült."),{login:response.status===401});
+    }
+    if(current!==generation||body.accountId!==accountId){await load(true);throw Error("A fiók megváltozott. Ellenőrizze a kedvenceket.");}
+    state=body;sync();return body;
+  }
+  function createButton(adId) {
+    const button=el("button","sm-fav-btn");
+    button.type="button";button.dataset.favoriteAdId=String(adId);button.setAttribute("aria-pressed","false");
+    button.setAttribute("aria-label","Mester mentése a saját fiókba");
+    button.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    buttons.add(button);sync();
+    load().catch(()=>{}); // The explicit error is displayed when a save is requested, never a false success.
+    button.addEventListener("click",async event=>{
+      event.stopPropagation();if(button.disabled)return;button.disabled=true;
+      try {
+        await load();
+        const saved=!state.savedIds.includes(String(adId));await save(String(adId),saved);
+        feedback(button,saved?"Elmentve a saját fiók „Elmentett mesterek” listájába.":"Eltávolítva az elmentett mesterek közül.");
+      } catch(error){feedback(button,error.message,!!error.login);}
+      finally{button.disabled=false;}
+    });
+    return button;
+  }
+  async function mountSaved(container) {
+    container.replaceChildren(el("p","","Elmentett mesterek betöltése…"));
+    try {
+      const url=new URL(endpoint);url.searchParams.set("action","list");
+      const response=await fetch(url,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+      const body=await response.json();
+      if(!response.ok||body.ok!==true)throw Error(body.error||"A lista nem tölthető be.");
+      state=body;sync();container.replaceChildren();
+      if(!body.authenticated){container.append(el("p","","Az elmentett mesterek megtekintéséhez jelentkezzen be a saját fiókjába."));return;}
+      const grid=el("div","sm-saved-master-grid");
+      for(const record of body.records||[]){
+        const card=el("article","sm-saved-master-card");
+        const link=el("a","sm-saved-master-link");
+        const url=new URL(record.publicUrl,location.origin);
+        if(url.protocol!=="https:"||!["szakmester.hu","www.szakmester.hu"].includes(url.hostname))continue;
+        link.href=new URL(url.pathname+url.search+url.hash,location.origin).href;
+        if(record.imageUrl){const image=el("img");const imageUrl=new URL(record.imageUrl,location.origin);if(["https:","http:"].includes(imageUrl.protocol)){image.src=imageUrl.href;image.alt=record.name;image.loading="lazy";link.append(image);}}
+        link.append(el("strong","",record.name),el("span","",record.category||""));
+        const remove=el("button","","Eltávolítás");remove.type="button";
+        remove.addEventListener("click",async()=>{remove.disabled=true;try{await save(record.id,false);await mountSaved(container);}catch(error){remove.disabled=false;container.append(el("p","",error.message));}});
+        card.append(link,remove);grid.append(card);
+      }
+      for(const id of body.unavailableIds||[]){
+        const row=el("article","sm-saved-master-card");row.append(el("p","","Ez a korábban elmentett hirdetés már nem nyilvános."));
+        const remove=el("button","","Eltávolítás");remove.type="button";
+        remove.addEventListener("click",async()=>{remove.disabled=true;try{await save(id,false);await mountSaved(container);}catch(error){remove.disabled=false;container.append(el("p","",error.message));}});
+        row.append(remove);grid.append(row);
+      }
+      container.append(grid);
+      if(!grid.childElementCount)container.append(el("p","","Még nincs elmentett mestere. A hirdetéseknél a szívvel menthet."));
+    }catch(error){container.replaceChildren(el("p","",error.message));const retry=el("button","","Újrapróbálás");retry.type="button";retry.addEventListener("click",()=>mountSaved(container),{once:true});container.append(retry);}
+  }
+  window.SMMasterFavorites={createButton,load,save,mountSaved};
+  window.addEventListener("focus",()=>{load(true).catch(()=>{});});
+  const dashboard=document.querySelector("[data-saved-masters]");
+  if(dashboard){mountSaved(dashboard);window.addEventListener("focus",()=>mountSaved(dashboard));}
 })();
 
 /* HU-only public master search and profile dialog. Load after the Szakmester page bundle. */
@@ -742,32 +855,38 @@
 
   function makeCard(record) {
     const article = document.createElement("article");
-    article.className = "hu-master-card";
+    article.className = "hu-master-card sm-master-card";
     const logo = record.kind === "platform" || record.imageType === "logo";
     if (logo) article.classList.add("hu-master-card--logo");
     article.dataset.masterId = String(record.id);
     const trigger = document.createElement("button");
     trigger.type = "button";
-    trigger.className = "hu-master-card__open";
+    trigger.className = "hu-master-card__open sm-card-btn";
     trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.textContent = "Adatlap megnyitása";
+    const header = text("div", "", "sm-card-header");
     const imageUrl = safeUrl(record.imageUrl);
     if (imageUrl) {
       const image = document.createElement("img");
-      image.className = "hu-master-card__image";
+      image.className = "hu-master-card__image sm-card-avatar";
       image.src = imageUrl;
       image.alt = record.name ? `${record.name} ${logo ? "logója" : "bemutatkozó képe"}` : "";
       image.loading = "lazy"; image.decoding = "async";
-      trigger.append(image);
+      header.append(image);
     } else {
-      const monogram = text("span", String(record.name || "S").trim().slice(0, 1).toLocaleUpperCase("hu-HU"), "hu-master-card__monogram");
-      monogram.setAttribute("aria-hidden", "true"); trigger.append(monogram);
+      const monogram = text("span", String(record.name || "S").trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toLocaleUpperCase("hu-HU"), "hu-master-card__monogram sm-card-avatar");
+      monogram.setAttribute("aria-hidden", "true"); header.append(monogram);
     }
-    const body = text("span", "", "hu-master-card__copy");
+    const identity = text("div", "", "sm-card-identity");
+    identity.append(text("h3", record.name || "Szakember", "hu-master-card__name sm-card-name"),
+      text("p", record.category || "", "sm-card-profession"));
+    header.append(identity);
+    if (window.SMMasterFavorites) header.append(window.SMMasterFavorites.createButton(record.id));
+    const body = text("div", "", "hu-master-card__copy sm-card-meta");
     const badge = text("span", record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
-    const name = text("strong", record.name || "Szakember", "hu-master-card__name");
-    const meta = text("span", [record.category, record.city, record.county].filter(Boolean).join(" · "), "hu-master-card__meta");
+    const meta = text("span", [...new Set([record.city, record.county].filter(Boolean))].join(" · "), "hu-master-card__meta");
     const summary = text("span", record.description || "", "hu-master-card__summary");
-    body.append(badge, name, meta);
+    body.append(badge, meta);
     if (summary.textContent) body.append(summary);
     if (record.kind === "platform") {
       const preview = text("span","","hu-master-card__public-preview");
@@ -776,10 +895,18 @@
       }
       if (preview.childElementCount) body.append(preview);
     }
-    body.append(text("span", record.kind === "platform" ? "Teljes hirdetés megnyitása" : "Profil megtekintése", "hu-master-card__link"));
-    trigger.append(body);
+    const footer = text("div", "", "sm-card-footer");
+    const status = text("span", "Nyitvatartás nincs megadva", "sm-status-badge");
+    status.dataset.state = "unknown";
+    window.SMMasterModalComponent?.registerCardStatus?.(status, record);
+    footer.append(status, trigger);
+    const feedback = text("p", "", "sm-favorite-feedback");
+    feedback.setAttribute("role", "status");
     trigger.addEventListener("click", () => window.HuPublicRepair.openMaster(record));
-    article.append(trigger);
+    article.append(header, body, footer, feedback);
+    article.addEventListener("click", event => {
+      if (!event.target.closest("a,button,input,select,textarea")) window.HuPublicRepair.openMaster(record);
+    });
     return article;
   }
   function renderCards(rows, container) {
@@ -1190,15 +1317,17 @@
   load();
 })();
 
-/* Live premium master dialog. Public selected-ID projection only; no onboarding/account requests. */
+/* Live premium master dialog. Selected-ad public projection only; no onboarding or draft reads. */
 (() => {
   "use strict";
-  if (window.__smPremiumPublicInstalled || !window.HuAdDetail?.mount) return;
+  if (window.__smPremiumPublicVersion === "luxury-account-3" || !window.HuAdDetail?.mount) return;
   window.__smPremiumPublicInstalled = true;
-  let baseMount = window.HuAdDetail.mount;
+  window.__smPremiumPublicVersion = "luxury-account-3";
+  let baseMount = window.HuAdDetail.nativeMount || window.HuAdDetail.mount;
   const scriptUrl = document.currentScript?.src || new URL("js/hu-public-repair.js", document.baseURI).href;
   const endpoint = new URL("../php/hu-public-masters.php", scriptUrl);
   const days = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"];
+  const cardStatuses = new Map();
   const node = (tag, name, value) => {
     const element = document.createElement(tag);
     if (name) element.className = name;
@@ -1228,29 +1357,115 @@
     if (!current) return "A mai nyitvatartás nincs megadva";
     return "JELENLEG ZÁRVA";
   }
+  function printProfile(dialog, signal) {
+    document.getElementById("sm-print-master-sheet")?.remove();
+    const sheet = document.createElement("div");
+    sheet.id = "sm-print-master-sheet";
+    sheet.className = "hu-master-dialog hu-master-dialog--premium sm-modal-backdrop sm-print-target";
+    sheet.style.cssText = dialog.style.cssText;
+    sheet.append(dialog.querySelector(".hu-ad-detail").cloneNode(true));
+    sheet.querySelectorAll("[id]").forEach(element => element.removeAttribute("id"));
+    sheet.querySelectorAll("form").forEach(form => form.closest("section")?.remove());
+    sheet.querySelectorAll(".sm-recommendation-section,.sm-favorite-feedback,.sm-favorite-help").forEach(element => element.remove());
+    document.body.append(sheet);
+    document.documentElement.classList.add("sm-print-master");
+    const cleanup = () => { sheet.remove(); document.documentElement.classList.remove("sm-print-master"); };
+    window.addEventListener("afterprint", cleanup, { once: true, signal });
+    signal.addEventListener("abort", cleanup, { once: true });
+    try { window.print(); } catch(error) { cleanup(); throw error; }
+  }
+  function recommendations(dialog, record, signal) {
+    const section = node("section", "sm-recommendation-section");
+    const heading = node("h3", "sm-box-title", "További elérhető hirdetések");
+    const controls = node("div", "sm-carousel-controls");
+    const previous = node("button", "sm-carousel-arrow", "‹"), next = node("button", "sm-carousel-arrow", "›");
+    previous.type = next.type = "button";
+    previous.setAttribute("aria-label", "Előző ajánlások"); next.setAttribute("aria-label", "Következő ajánlások");
+    const track = node("div", "sm-recommendation-track");
+    track.setAttribute("role", "list"); track.setAttribute("aria-label", "Ajánlott nyilvános hirdetések");
+    track.tabIndex = 0;
+    const message = node("p", "sm-recommendation-message", "Ajánlások betöltése…");
+    message.setAttribute("role", "status");
+    const scrollCarousel = direction => track.scrollBy({ left: direction * Math.max(240, track.clientWidth * .8), behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    previous.addEventListener("click", () => scrollCarousel(-1), { signal });
+    next.addEventListener("click", () => scrollCarousel(1), { signal });
+    const update = () => { previous.disabled = track.scrollLeft <= 1; next.disabled = track.scrollWidth <= track.clientWidth + track.scrollLeft + 2; };
+    track.addEventListener("scroll", update, { passive: true, signal });
+    controls.append(previous, next); section.append(heading, controls, message, track);
+    dialog.querySelector(".hu-ad-detail").append(section);
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(update); observer.observe(track);
+      signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+    }
+    const load = async () => {
+      try {
+        const url = new URL(endpoint); url.searchParams.set("recommendFor", record.id);
+        const response = await fetch(url, { cache: "no-store", credentials: "same-origin", signal, headers: { Accept: "application/json" } });
+        const data = await response.json();
+        if (!response.ok || data.ok !== true || !Array.isArray(data.records)) throw Error("Az ajánlások most nem tölthetők be.");
+        if (signal.aborted) return;
+        track.replaceChildren();
+        data.records.filter(item => item && String(item.id) !== String(record.id)).forEach(item => {
+          const card = node("button", "sm-recommendation-card"); card.type = "button"; card.dataset.masterId = item.id;
+          card.setAttribute("role", "listitem"); card.setAttribute("aria-haspopup", "dialog");
+          if (item.imageUrl) {
+            try { const url = new URL(item.imageUrl, location.origin);
+              if (["https:", "http:"].includes(url.protocol)) { const image = node("img"); image.src = url.href; image.alt = item.name || ""; image.loading = "lazy"; card.append(image); }
+            } catch (_) {}
+          }
+          card.append(node("strong", "", item.name), node("span", "", item.category || ""), node("span", "", item.city || ""),
+            node("small", "", item.kind === "platform" ? "Saját platformhirdetés" : "Jóváhagyott szakember"));
+          card.addEventListener("click", () => window.HuPublicRepair?.openMaster(item), { signal });
+          track.append(card);
+        });
+        message.textContent = track.childElementCount ? `${track.childElementCount} elérhető hirdetés` : "Nincs más elérhető nyilvános hirdetés.";
+        requestAnimationFrame(update);
+      } catch(error) {
+        if (!signal.aborted) { message.textContent = "Az ajánlások betöltése nem sikerült."; previous.disabled = next.disabled = true; }
+      }
+    };
+    update(); load();
+  }
   function decorate(dialog, record, signal) {
-    dialog.classList.add("hu-master-dialog--premium");
+    dialog.classList.add("hu-master-dialog--premium", "sm-modal-backdrop");
     const color = (value, fallback) => /^#[a-f\d]{6}$/i.test(value || "") ? value : fallback;
-    dialog.style.setProperty("--master-primary", color(record.colors?.primaryColor, "#F1C40F"));
-    dialog.style.setProperty("--master-secondary", color(record.colors?.secondaryColor, "#1A1A1A"));
+    dialog.style.setProperty("--master-primary", color(record.colors?.primaryColor, "#D4AF37"));
+    dialog.style.setProperty("--master-secondary", color(record.colors?.secondaryColor, "#0B2545"));
     const shell = dialog.querySelector(".hu-ad-detail"), hero = dialog.querySelector(".hu-ad-detail__hero");
     const content = dialog.querySelector(".hu-ad-detail__content");
     if (!shell || !hero || !content) return;
     const country = content.querySelector(".hu-ad-detail__country-platform");
-    if (country) shell.insertBefore(country, hero);
+    if (country) {
+      country.classList.add("sm-country-header");
+      country.querySelector(".hu-ad-detail__country")?.classList.add("sm-country-info");
+      country.querySelector(".hu-ad-detail__platform-logo")?.classList.add("sm-site-logo");
+      shell.insertBefore(country, hero);
+    }
+    hero.classList.add("sm-brand-section");
+    const brandLeft = node("div", "sm-brand-left");
+    const identity = hero.querySelector(".hu-ad-detail__identity");
+    const logo = hero.querySelector(".hu-ad-detail__logo");
+    if (logo) { logo.classList.add("sm-modal-logo"); brandLeft.append(logo); }
+    if (identity) { identity.classList.add("sm-modal-title-box"); brandLeft.append(identity); }
+    const brandActions = node("div", "sm-brand-actions");
+    if (window.SMMasterFavorites) brandActions.append(window.SMMasterFavorites.createButton(record.id));
     const close = dialog.querySelector(".hu-master-dialog__close");
-    if (close) { close.textContent = "×"; hero.append(close); }
+    if (close) { close.textContent = "×"; close.classList.add("sm-close-btn"); brandActions.append(close); }
+    hero.append(brandLeft, brandActions);
     const sections = Array.from(content.children);
-    const left = node("div", "hu-premium-left"), right = node("div", "hu-premium-right");
+    content.classList.add("sm-modal-body");
+    const left = node("div", "hu-premium-left sm-col"), right = node("div", "hu-premium-right sm-col");
     sections.forEach(section => {
+      section.classList.add("sm-card-box");
+      section.querySelector("h3")?.classList.add("sm-box-title");
       const title = section.querySelector("h3")?.textContent || "";
       (/Kapcsolat|Munkaidő|Nyitvatartás|Elérhetős|kategória|nyilvános adatai|Elhelyezkedés/i.test(title) ? left : right).append(section);
     });
     content.append(left, right);
     let hours = sections.find(section => /^(?:Munkaidő|Nyitvatartás)$/.test(section.querySelector("h3")?.textContent || ""));
     if (!hours) {
-      hours = node("section", "hu-ad-detail__section");
-      hours.append(node("h3", "hu-ad-detail__section-title", "Nyitvatartás"));
+      hours = node("section", "hu-ad-detail__section sm-card-box");
+      hours.append(node("h3", "hu-ad-detail__section-title sm-box-title", "Nyitvatartás"));
       left.prepend(hours);
     }
     // Keep the existing free-text working-hours information, but replace legacy derived status/table.
@@ -1289,6 +1504,21 @@
       const timer = setInterval(() => { if (!paused && !document.hidden && dialog.open) { index = (index + 1) % thumbs.length; thumbs[index].click(); } }, 5000);
       signal.addEventListener("abort", () => clearInterval(timer), { once: true });
     }
+    dialog.querySelector(".hu-ad-detail__thumbnails")?.classList.add("sm-thumb-container");
+    dialog.querySelectorAll(".hu-ad-detail__thumbnail-image").forEach(image => image.classList.add("sm-thumb-img"));
+    const feedback = node("p", "sm-favorite-feedback"); feedback.setAttribute("role", "status");
+    const hint = node("p", "sm-favorite-help", "A szív a bejelentkezett fiók Elmentett mesterek listájába ment.");
+    shell.append(feedback, hint);
+    let actions = shell.querySelector(".hu-ad-detail__actions");
+    if (!actions) { actions = node("div", "hu-ad-detail__actions"); shell.append(actions); }
+    actions.classList.add("sm-print-action-bar");
+    const print = node("button", "sm-print-btn", "MESTER ADATLAP NYOMTATÁSA / PDF"); print.type = "button";
+    print.addEventListener("click", () => {
+      try { printProfile(dialog, signal); }
+      catch(error) { feedback.textContent = "A nyomtatás nem indult el. Próbálja újra."; }
+    }, { signal });
+    actions.append(print);
+    recommendations(dialog, record, signal);
   }
   function init(target, record, options = {}) {
     const dialog = typeof target === "string" ? document.querySelector(target) : target;
@@ -1318,7 +1548,7 @@
         if (signal.aborted || !dialog.isConnected) return;
         mountedCleanup = baseMount(dialog, result.record, options);
         decorate(dialog, result.record, signal);
-        dialog.querySelector(".hu-master-dialog__close")?.focus();
+    dialog.querySelector(".hu-master-dialog__close")?.focus();
       } catch (error) {
         if (signal.aborted) return;
         message.textContent = error?.message?.includes("nem nyilvános") ? error.message : "A hirdetés betöltése nem sikerült. Kérjük, próbálja újra.";
@@ -1333,7 +1563,20 @@
     dialog.addEventListener("close", cleanup, { once: true, signal });
     return cleanup;
   }
-  window.SMMasterModalComponent = { init, schedule, openingStatus };
+  const registerCardStatus = (badge, record) => {
+    cardStatuses.set(badge, record);
+    const status = openingStatus(schedule(record));
+    badge.textContent = status === "NYITVA" ? "JELENLEG NYITVA" : status === "JELENLEG ZÁRVA" ? status : "Nincs megadva";
+    badge.title = status;
+    badge.dataset.state = status === "NYITVA" ? "open" : status === "JELENLEG ZÁRVA" ? "closed" : "unknown";
+    badge.classList.toggle("closed", badge.dataset.state === "closed");
+  };
+  setInterval(() => {
+    cardStatuses.forEach((record, badge) => {
+      if (!badge.isConnected) cardStatuses.delete(badge); else registerCardStatus(badge, record);
+    });
+  }, 60000);
+  window.SMMasterModalComponent = { init, schedule, openingStatus, registerCardStatus };
   const premiumMount = (dialog, record, options) => init(dialog, record, options);
   // Older entry pages/bootstrap loaders can execute the native bundle a second time.
   // Keep one premium owner while accepting refreshed native renderers, including cached legacy ones.

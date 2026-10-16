@@ -608,4 +608,5 @@
 
   window.HuAdDetail = window.HuAdDetail || {};
   window.HuAdDetail.mount = mount;
+  window.HuAdDetail.nativeMount = mount;
 })();

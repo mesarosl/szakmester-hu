@@ -49,7 +49,7 @@ async function main() {
         assert.equal(result.rows, 7);
         assert.equal(result.columns, 2);
         assert(result.country && result.inquiry);
-        assert.equal(result.primary, "#F1C40F");
+        assert.equal(result.primary, "#D4AF37");
         assert(result.scrollWidth <= result.width + 2, "No horizontal overflow");
         const documentWidth = await evaluate("document.documentElement.clientWidth");
         assert(Math.abs(result.centerX - documentWidth / 2) <= 2);
@@ -66,13 +66,38 @@ async function main() {
         const shot = await call("Page.captureScreenshot", { format: "png" });
         await fs.mkdir("generated-artifacts/premium-live", { recursive: true });
         await fs.writeFile(`generated-artifacts/premium-live/click-${viewport.width}-${index}.png`, Buffer.from(shot.data, "base64"));
+        if (index === 0) {
+          await waitFor(`document.querySelectorAll("dialog[open] .sm-recommendation-card").length===12`, "current public recommendations");
+          const nextId = await evaluate(`(()=>{const d=document.querySelector("dialog[open]");const t=d.querySelector(".sm-recommendation-track");t.scrollIntoView({block:"center"});d.querySelector('[aria-label="Következő ajánlások"]').click();return t.querySelector("button").dataset.masterId})()`);
+          assert.notEqual(nextId, recordId);
+          await waitFor(`document.querySelector("dialog[open] .sm-recommendation-track").scrollLeft>30`, "right arrow actually scrolls");
+          const bottom = await call("Page.captureScreenshot", { format: "png" });
+          await fs.writeFile(`generated-artifacts/premium-live/recommendations-${viewport.width}.png`, Buffer.from(bottom.data,"base64"));
+          await evaluate(`document.querySelector("dialog[open] .sm-recommendation-card").click()`);
+          await waitFor(`document.querySelector("dialog[open]")?.dataset.masterId===${JSON.stringify(nextId)} && !!document.querySelector("dialog[open] .hu-premium-hours")`, "recommendation opens its exact public selected ID");
+          await evaluate(`window.__originalMasterPrint=window.print;window.__masterPrintCalls=0;window.print=()=>window.__masterPrintCalls++;document.querySelector("dialog[open] .sm-print-btn").click()`);
+          const screenPrint = await evaluate(`({calls:window.__masterPrintCalls,exists:!!document.getElementById("sm-print-master-sheet"),hidden:document.getElementById("sm-print-master-sheet")?.getBoundingClientRect().height===0})`);
+          assert.equal(screenPrint.calls,1); assert(screenPrint.exists && screenPrint.hidden,"Print clone is created but hidden on screen");
+          await call("Emulation.setEmulatedMedia",{media:"print"});
+          const print = await evaluate(`(()=>{const p=document.getElementById("sm-print-master-sheet");const s=getComputedStyle(p);return {display:s.display,position:s.position,height:p.clientHeight,scrollHeight:p.scrollHeight,rows:p.querySelectorAll(".hu-premium-hours tr").length,form:!!p.querySelector("form"),pageHidden:getComputedStyle(document.getElementById("root")).display==="none"}})()`);
+          assert.equal(print.display,"block"); assert.notEqual(print.position,"fixed"); assert.equal(print.rows,7); assert.equal(print.form,false); assert(print.pageHidden);
+          assert(print.scrollHeight<=print.height+2,"Complete print sheet is not vertically clipped");
+          if(viewport.width===1440){
+            const pdf=await call("Page.printToPDF",{printBackground:true,preferCSSPageSize:true});
+            await fs.writeFile("generated-artifacts/premium-live/printed-selected-ad.pdf",Buffer.from(pdf.data,"base64"));
+          }
+          await call("Emulation.setEmulatedMedia",{media:""});
+          await evaluate(`window.dispatchEvent(new Event("afterprint"));window.print=window.__originalMasterPrint;delete window.__originalMasterPrint`);
+          assert(await evaluate(`!document.getElementById("sm-print-master-sheet")&&!document.documentElement.classList.contains("sm-print-master")`));
+          console.log("PASS recommendation arrows, exact-ID recommendation navigation, print invocation, print-only unclipped complete profile and cleanup",viewport.width);
+        }
         await evaluate(`document.querySelector("dialog.hu-master-dialog--premium[open] .hu-master-dialog__close").click()`);
         await waitFor(`!document.querySelector("dialog.hu-master-dialog[open]")`, "close cleanup");
         console.log("PASS real homepage click", viewport.width, recordId, "selected-ID AJAX; premium layout; seven days; original complete data; close and reopen");
       }
     }
     assert.equal(errors.length, 0, "No unhandled browser exceptions: " + errors.join("; "));
-    console.log("PASS desktop/mobile live user journey without account login, seed profiles or private status requests");
+    console.log("PASS desktop/mobile existing public-ad journey without account login, seed profiles or onboarding/draft lookups");
   } finally { ws.close(); }
 }
 main().catch(error => { console.error(error.stack); process.exitCode = 1; });

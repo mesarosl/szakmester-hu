@@ -101,3 +101,5 @@
 - [Országos biztosítási címzettek](country-insurance-routing.md) — a magyar partner nem automatikus fogadó; Fachmeisterben külön jóváhagyott országos kapcsolattartók kellenek.
 - [Zenegenerálás párhuzamossága](audio-generation-concurrency.md) — nagy katalógusnál korlátozott csoportokban generálj; a feladatkezelő nem szolgáltatói várólista.
 - [Mesterfiók elrendezésének egyeztetése](master-account-review-scope.md) — a teljes belépés utáni oldal és minden funkció legyen látható, ne csak a nyomtatható anyagok.
+- [Nyomtatás és CSS-rétegek](print-css-layer-boundaries.md) — a Tailwind fontos hidden-szabálya erősebb lehet a nyomtatási CSS-nél; a klónt külön CSS-szabállyal rejtsd.
+- [Kódolt linkek DOM-tesztje](dom-test-url-attributes.md) — a Linkedom href-gettere újrakódolhatja a százalékjelet; a nyers attribútum és a valódi böngésző legyen a referencia.

@@ -1719,7 +1719,8 @@
       return `<section class="sm-owner-dashboard"><div class="sm-owner-heading"><span class="sm-kicker">Személyes mesterfelület</span><h2>Üdvözöljük, ${escapeHtml(this.state.account.username || this.state.account.email || "mester")}.</h2>
         <p>${approved ? `${escapeHtml(planName(tier))} csomag · jóváhagyott jogosultságok` : "A piszkozatban kiválasztott csomag még nem jogosultság. A szolgáltatásokat csak adminisztrátori jóváhagyás és aktiválás után nyithatja meg."}</p></div>
         <div class="sm-owner-actions"><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="5">Hirdetés áttekintése / módosítása</button>
-          <a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}master/dashboard.php`)}">Mesteri irányítópult</a></div>
+          <a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}master/dashboard.php`)}">Mesteri irányítópult</a>
+          <a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}master/dashboard.php#elmentett-mesterek`)}">Elmentett mesterek</a></div>
         ${approved ? `<div class="sm-entitlement-list">${links.map((link) => `<div class="sm-entitlement${link.enabled ? " is-enabled" : ""}"><div><strong>${escapeHtml(link.title)}</strong><p>${escapeHtml(link.note)}</p></div>${link.enabled ? `<a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}${link.href.replace(/^\/+/, "")}`)}">Megnyitás</a>` : `<span class="sm-entitlement-off">Nem aktív</span>`}</div>`).join("")}</div>` : ""}
       </section>`;
     }
