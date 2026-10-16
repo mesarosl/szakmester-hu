@@ -12,6 +12,24 @@ A tulajdonos belépés után letölthető, Szakmester-márkázott QR-mintákat k
 
 A mester QR-kódja csak az adminisztrátori jóváhagyás után jelenhet meg a profilján/fiókjában. A QR-kód kizárólag aktív, nyilvános országos profilra vezethet.
 
+A tulajdonos pontosítása: amint a hirdetés megjelenik az oldalon, a hozzá tartozó QR-kód is jelenjen meg a fiókban. A nyitvatartási és a nagybetűs TOLNI/HÚZNI ajtóminták egymás mellett legyenek választhatók. A nyitvatartás a hirdető megadott adataiból származzon, hétfőtől vasárnapig minden nap külön, a nem munkanapokon „ZÁRVA” felirattal; ne összevont hétköznapi/hétvégi tartományként. Saját adatokkal kitölthető, PDF-ként letölthető névjegykártyasablonokat is kért, a sarokban Szakmester-jelzéssel.
+
+**Why:** A tulajdonos a korábbi, összevont napokat tartalmazó mintát kifejezetten javíttatni kérte; a nyomtatványokon a ténylegesen megadott adatoknak kell szerepelniük.
+
+**How to apply:** A fiókadatokat használd, ne beégetett minta-nyitvatartást. A névjegykártyák darabszáma még tisztázandó. A tulajdonos a feliratot később „Dolgozzunk együtt” szöveggel pontosította, a platform saját színeivel.
+
+Az éves naptárból a tulajdonos tíz egyszerű, modern nyomtatható sablont kért, a mester saját logójával. Mindegyik legyen A5 és A4 méretben is elérhető, és mindegyiken szerepeljen a platform saját logója és szlogenje is.
+
+**Why:** A tulajdonos a saját márkájú éves naptárt is a nyomtatható anyagok közé kérte.
+
+**How to apply:** Tíz választható éves naptártervvel számolj, mindegyikből A5 és A4 nyomtatható változattal. A mester logója mellett a platform meglévő, jóváhagyott logóját és szlogenjét használd; ne találj ki új szlogent.
+
+A nyomtatványok platformjelzésének szövege „Dolgozzunk együtt”, a Szakmester saját arculati színeivel.
+
+**Why:** A tulajdonos pontosítása: „dolgozzunk egyutt a mi szoineinkel”.
+
+**How to apply:** Ezt a feliratot és a meglévő márkaszíneket alkalmazd a kért nyomtatható anyagokon; ez nem engedély a weboldal globális szlogenjének módosítására.
+
 **Why:** A QR-kódot ablakra vagy autóra ragasztják, ezért nem vezethet piszkozatba, nem publikálhat jóváhagyás előtti személyes adatot, és visszavont profil esetén sem mutathat aktív adatlapot.
 
 **How to apply:** A látható végső URL helyi kategória-slugot és mester-slugot használjon (például `/asztalos/varga-bela`); a QR mögött stabil profilazonosító vagy átirányítás biztosítsa, hogy kategória-, nyelv- vagy domainváltozáskor ne kelljen új matricát készíteni. Több jóváhagyott országos megjelenéshez országonkénti QR-változat is készíthető.
