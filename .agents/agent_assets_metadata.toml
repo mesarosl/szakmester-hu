@@ -2575,3 +2575,17 @@ mtime_ms = 1792112481051
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/eb5c00a9-e1b9-4e2c-8e12-eb94fface96e/cc0fa16e-34d4-426b-ba9a-2d82c2a8ffff"
 storage_version_token = "1792112568775138"
 content_type = "image/png"
+
+[[outputs]]
+id = "S7fOAIWYPGaPXxnQeSLU8"
+uri = "file://generated-artifacts/master-account-preview-v2/fiok-attekintes-teljes.jpg"
+type = "image"
+title = "Szakmester mesterfiók – új arculati előnézet"
+description = "A teljes belépés utáni oldal sötétkék–narancs megjelenéssel, képes funkciójelölésekkel és QR-es nyomtatványmintákkal. Elkülönített látványterv, kitalált adatokkal."
+logical_id = "a735b95b-0875-4398-9f11-d3976c8847b5"
+content_hash = "sha256:56a542c2e31b3415fde2d6112ef0e4a7c0d24c956d0de03fdfec5c1d52b1e9ed"
+size = 322637
+mtime_ms = 1792113439803
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a735b95b-0875-4398-9f11-d3976c8847b5/65249cfe-b26c-41bd-b82e-74e276694404"
+storage_version_token = "1792113455622504"
+content_type = "image/jpeg"

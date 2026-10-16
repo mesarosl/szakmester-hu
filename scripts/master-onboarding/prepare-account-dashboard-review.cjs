@@ -7,7 +7,7 @@ const sharp = require("../node_modules/sharp");
 const { connect, read, sha } = require("../daily-tips/remote.cjs");
 const root = "generated-artifacts/master-account-preview-v2";
 const sandbox = "artifacts/mockup-sandbox/public/reviews/master-account";
-const release = ["fiok-attekintes.html", "js/account-dashboard-review.js", "css/account-dashboard-review.css", "images/szakmester-logo.png"];
+const release = ["fiok-attekintes.html", "js/account-dashboard-review.js", "css/account-dashboard-review.css", "images/szakmester-logo.png", "images/qr-demo.svg"];
 const remote = "/szakmester.hu/public_html/latvanytervek/mester-fiok-zene-20261015";
 
 async function prepare() {
@@ -22,6 +22,10 @@ async function prepare() {
     await fs.copyFile(`scripts/master-onboarding/account-dashboard-review.${ext}`, `${root}/${ext}/account-dashboard-review.${ext}`);
   }
   await sharp("artifacts/szakmester/public/assets/logos/szakmester_light.png").trim().resize({ width: 450 }).png().toFile(root + "/images/szakmester-logo.png");
+  const qrPoster = await fs.readFile(root + "/print/nyitvatartas.svg", "utf8");
+  const qrGroup = qrPoster.match(/<g transform="translate\(638 182\)[\s\S]*?<\/g>/)?.[0];
+  if (!qrGroup) throw Error("Actual demo QR matrix is missing");
+  await fs.writeFile(root + "/images/qr-demo.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="638 182 274 274">${qrGroup}</svg>`);
   // Extraction baseline uses the original actual custom-element source and its styles.
   await fs.mkdir(sandbox, { recursive: true });
   for (const folder of ["js", "css", "data", "images"]) {
