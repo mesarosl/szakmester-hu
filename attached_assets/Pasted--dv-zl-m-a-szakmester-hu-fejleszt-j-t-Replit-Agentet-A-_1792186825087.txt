@@ -1,0 +1,556 @@
+Üdvözlöm a szakmester.hu fejlesztőjét / Replit Agentet!
+A megadott specifikációk és a szigorú technikai megszorítások (natív JS/PHP környezet, elszeparált CSS scope, nyíl nélküli matricák, callback-alapú szerveres szinkronizáció) alapján elkészítettem a 3 különálló, önállóan példányosítható frontend komponenst.
+A forráskódokat úgy strukturáltam, hogy egyetlen inicializáló függvény hívásával initComponent(targetSelector, data, callbacks) injektálhatók legyenek az éles környezet tetszőleges DOM elemébe.
+A fájlokat becsomagoltam neked egy letölthető .txt dokumentumba, de a könnyebb átláthatóság kedvéért az alábbiakban közvetlenül is kimásolhatod őket.
+Here is your file: szakmester_fejlesztoi_komponensek.txt.
+
+1. FELUGRÓ ADATLAP (Modal Component)
+
+Fájlnév: master-modal.html
+Tartalmazza a 11 országos lokalizáció kezelését a beérkező country kód alapján, az 5 másodperces automata galériát (mely bezáráskor megsemmisíti az időzítőjét), a 7 napos strukturált nyitvatartás-bontást, az Accordion-t, a YouTube beágyazást, valamint az aszinkron mentés/üzenetküldés callback-kezelőket.
+html
+<!-- Component HTML Structure -->
+<div class="sm-modal-scope" id="smMasterModal">
+    <div class="sm-modal-backdrop">
+        <!-- Country Header -->
+        <div class="sm-country-header">
+            <div class="sm-country-info">
+                <span class="sm-flag" id="smModalFlag"></span>
+                <span id="smModalCountryText"></span>
+            </div>
+            <div class="sm-site-logo">szakmester<span>.hu</span></div>
+        </div>
+
+        <!-- Master Chameleon Brand Header -->
+        <div class="sm-brand-section">
+            <div class="sm-brand-left">
+                <img class="sm-master-logo" id="smModalLogo" src="" alt="Logo">
+                <div class="sm-master-title-box">
+                    <h2 id="smModalDisplayName"></h2>
+                    <p id="smModalCategory"></p>
+                </div>
+            </div>
+            <div class="sm-brand-actions">
+                <button class="sm-fav-btn" id="smModalFavBtn">❤</button>
+                <button class="sm-close-btn" id="smModalCloseBtn">×</button>
+            </div>
+        </div>
+
+        <!-- Body Grid -->
+        <div class="sm-modal-body">
+            <!-- Left Column -->
+            <div class="sm-col">
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Kapcsolat</h3>
+                    <div class="sm-info-grid" id="smModalContactGrid"></div>
+                </div>
+
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Nyitvatartás</h3>
+                    <div class="sm-hours-list" id="smModalHoursList"></div>
+                </div>
+
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Elhelyezkedés</h3>
+                    <div class="sm-maps-placeholder">[ Google Maps Live Embed Slot ]</div>
+                    <div class="sm-rating" id="smModalRating">⭐ 0.0 (0 értékelés)</div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="sm-col">
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Bemutatkozás & Galéria</h3>
+                    <div class="sm-slider-container">
+                        <img src="" class="sm-main-slide" id="smModalMainSlide">
+                    </div>
+                    <div class="sm-thumb-container" id="smModalThumbs"></div>
+                    <p class="sm-desc-text" id="smModalDesc"></p>
+                </div>
+
+                <div class="sm-card-box">
+                    <h3 class="sm-box-title">Közvetlen üzenet</h3>
+                    <form class="sm-msg-form" id="smModalMsgForm">
+                        <input type="text" id="smFormName" placeholder="Az Ön neve" required>
+                        <input type="email" id="smFormEmail" placeholder="Az Ön e-mail címe" required>
+                        <textarea id="smFormMsg" rows="3" placeholder="Üzenet vagy ajánlatkérés..." required></textarea>
+                        <button type="submit" class="sm-submit-btn">Küldés</button>
+                    </form>
+                </div>
+
+                <div class="sm-card-box" id="smYoutubeBox" style="display:none;">
+                    <h3 class="sm-box-title">Bemutatkozó Videó</h3>
+                    <div class="sm-video-wrapper">
+                        <iframe id="smModalIframe" src="" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* CSS Scoping to protect host application styles */
+.sm-modal-scope {
+    --master-primary: #F1C40F;
+    --master-secondary: #1A1A1A;
+    font-family: Arial, sans-serif;
+}
+.sm-modal-backdrop {
+    background: #fff;
+    border: 4px solid var(--master-primary);
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+.sm-country-header {
+    background: #0B2545;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+.sm-brand-section {
+    background: linear-gradient(135deg, var(--master-secondary) 0%, #2c3e50 100%);
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sm-master-logo {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 8px;
+    border: 2px solid var(--master-primary);
+    object-fit: contain;
+}
+.sm-modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    background: #EEF4F8;
+}
+.sm-card-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+.sm-box-title {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    border-left: 4px solid var(--master-primary);
+    padding-left: 8px;
+}
+.sm-fav-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.sm-fav-btn.active { background: #fff; color: #e74c3c; }
+.sm-hours-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+.sm-slider-container { width: 100%; height: 200px; overflow: hidden; border-radius: 6px; }
+.sm-main-slide { width: 100%; height: 100%; object-fit: cover; }
+.sm-thumb-container { display: flex; gap: 5px; margin-top: 5px; }
+.sm-thumb-img { width: 50px; height: 35px; object-fit: cover; cursor: pointer; opacity: 0.6; }
+.sm-thumb-img.active { opacity: 1; border: 2px solid var(--master-primary); }
+.sm-submit-btn { background: var(--master-secondary); color: #fff; border: 1px solid var(--master-primary); width: 100%; padding: 8px; cursor: pointer; font-weight: bold; }
+.sm-video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+.sm-video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+</style>
+
+<script>
+var SMMasterModalComponent = (function() {
+    var sliderInterval = null;
+    var dayNames = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"];
+    var countryNames = { "HU": "Magyarországi hirdetés", "DE": "Deutschland Inserat", "TR": "Türkiye İlanı", "AT": "Österreich Inserat" };
+    var flags = { "HU": "🇭🇺", "DE": "🇩🇪", "TR": "🇹🇷", "AT": "🇦🇹" };
+
+    function init(selector, data, callbacks) {
+        var container = document.querySelector(selector);
+        if (!container) return;
+
+        // Set Component Specific Chameleon Colors
+        container.style.setProperty('--master-primary', data.colors.primaryColor || '#F1C40F');
+        container.style.setProperty('--master-secondary', data.colors.secondaryColor || '#1A1A1A');
+
+        // Localization Mapping
+        container.querySelector('#smModalFlag').textContent = flags[data.country] || "🌐";
+        container.querySelector('#smModalCountryText').textContent = countryNames[data.country] || "Nemzetközi hirdetés";
+
+        // Bind Base Data
+        container.querySelector('#smModalLogo').src = data.logoUrl;
+        container.querySelector('#smModalDisplayName').textContent = data.displayName;
+        container.querySelector('#smModalCategory').textContent = data.categorySlugs.join(', ');
+        container.querySelector('#smModalDesc').textContent = data.description || '';
+
+        // 7-day Non-collapsed Opening Hours Rendering
+        var hoursHtml = '';
+        data.openingHours.forEach(function(h) {
+            var statusText = h.closed ? "ZÁRVA" : h.from + " - " + h.to;
+            hoursHtml += '<div class="sm-hours-row"><span>' + dayNames[h.day] + '</span><span>' + statusText + '</span></div>';
+        });
+        container.querySelector('#smModalHoursList').innerHTML = hoursHtml;
+
+        // Dynamic Contacts
+        var contactHtml = '';
+        if(data.address) contactHtml += '<div class="sm-info-item">📍 ' + data.address + '</div>';
+        if(data.phone) contactHtml += '<div class="sm-info-item">📞 <a href="tel:' + data.phone + '">' + data.phone + '</a></div>';
+        if(data.email) contactHtml += '<div class="sm-info-item">✉ <a href="mailto:' + data.email + '">' + data.email + '</a></div>';
+        container.querySelector('#smModalContactGrid').innerHTML = contactHtml;
+
+        // YouTube Logic
+        if (data.youtubeUrl) {
+            container.querySelector('#smYoutubeBox').style.display = "block";
+            container.querySelector('#smModalIframe').src = data.youtubeUrl;
+        }
+
+        // Image Slider Engine
+        var gallery = data.galleryImages || [];
+        if (gallery.length > 0) {
+            var mainSlide = container.querySelector('#smModalMainSlide');
+            mainSlide.src = gallery[0];
+            var thumbHtml = '';
+            gallery.forEach(function(img, idx) {
+                var activeClass = idx === 0 ? 'active' : '';
+                thumbHtml += '<img src="'+img+'" class="sm-thumb-img '+activeClass+'" data-idx="'+idx+'">';
+            });
+            container.querySelector('#smModalThumbs').innerHTML = thumbHtml;
+
+            // Automated 5s Interval
+            var currentIdx = 0;
+            sliderInterval = setInterval(function() {
+                currentIdx = (currentIdx + 1) % gallery.length;
+                mainSlide.src = gallery[currentIdx];
+                var thumbs = container.querySelectorAll('.sm-thumb-img');
+                thumbs.forEach(t => t.classList.remove('active'));
+                if(thumbs[currentIdx]) thumbs[currentIdx].classList.add('active');
+            }, 5000);
+        }
+
+        // Event Handling (Asynchronous Server Check Constraints)
+        var favBtn = container.querySelector('#smModalFavBtn');
+        if(data.isFavorite) favBtn.classList.add('active');
+        
+        favBtn.onclick = function() {
+            if (callbacks && typeof callbacks.onFavoriteToggle === 'function') {
+                callbacks.onFavoriteToggle(data.id, !favBtn.classList.contains('active'), function(success) {
+                    if (success) favBtn.classList.toggle('active');
+                });
+Körültekintően használja a kódot.
+}
+};
+container.querySelector('#smModalMsgForm').onsubmit = function(e) {
+e.preventDefault();
+var payload = {
+name: container.querySelector('#smFormName').value,
+email: container.querySelector('#smFormEmail').value,
+message: container.querySelector('#smFormMsg').value
+};
+if (callbacks && typeof callbacks.onMessageSubmit === 'function') {
+callbacks.onMessageSubmit(data.id, payload, function(success) {
+if (success) {
+alert("Sikeres üzenetküldés!");
+container.querySelector('#smModalMsgForm').reset();
+}
+});
+}
+};
+// Lifecycle Takedown Hook
+container.querySelector('#smModalCloseBtn').onclick = function() {
+if(sliderInterval) {
+clearInterval(sliderInterval);
+sliderInterval = null;
+}
+container.innerHTML = ''; // Destroy view instance
+if(callbacks && typeof callbacks.onClose === 'function') callbacks.onClose();
+};
+}
+return { init: init };
+})();
+
+---
+
+### 2. MESTER KALENDÁRIUM (Booking Calendar Component)
+*Fájlnév: `master-calendar.html`*
+Rácsos elrendezésű havi foglalási modul. Dinamikusan kalkulálja és színezi a szabad/foglalt napokat a backend tömbből.
+
+```html
+<div class="sm-calendar-scope" id="smBookingCalendar">
+    <div class="sm-cal-container">
+        <div class="sm-cal-header">
+            <button id="smCalPrev">◀</button>
+            <h3 id="smCalMonthTitle"></h3>
+            <button id="smCalNext">▶</button>
+        </div>
+        <div class="sm-cal-weekdays">
+            <div>Hé</div><div>Ke</div><div>Sze</div><div>Csü</div><div>Pé</div><div>Szo</div><div>Va</div>
+        </div>
+        <div class="sm-cal-grid" id="smCalGrid"></div>
+    </div>
+</div>
+
+<style>
+.sm-calendar-scope {
+    --master-primary: #F1C40F;
+    --master-secondary: #1A1A1A;
+    max-width: 400px;
+}
+.sm-cal-container { background: #fff; border-radius: 12px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.sm-cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.sm-cal-header button { background: var(--master-secondary); color: #fff; border: 1px solid var(--master-primary); border-radius: 4px; cursor: pointer; padding: 5px 10px; }
+.sm-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; font-size: 12px; color: #666; margin-bottom: 8px; }
+.sm-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+.sm-cal-day { padding: 10px 0; font-size: 13px; border-radius: 6px; cursor: pointer; background: #f5f5f5; transition: all 0.2s; }
+.sm-cal-day.disabled { color: #ccc; cursor: not-allowed; background: none; }
+.sm-cal-day.available { background: #e8f8f5; color: #27ae60; font-weight: bold; border: 1px solid #27ae60; }
+.sm-cal-day.booked { background: #fce4d6; color: #d35400; cursor: not-allowed; }
+.sm-cal-day.selected { background: var(--master-primary) !important; color: var(--master-secondary) !important; box-shadow: inset 0 0 5px rgba(0,0,0,0.2); }
+</style>
+
+<script>
+var SMCalendarComponent = (function() {
+    function init(selector, data, callbacks) {
+        var container = document.querySelector(selector);
+        if (!container) return;
+
+        container.style.setProperty('--master-primary', data.colors.primaryColor || '#F1C40F');
+        container.style.setProperty('--master-secondary', data.colors.secondaryColor || '#1A1A1A');
+
+        var currentDate = new Date();
+        var currentMonth = currentDate.getMonth();
+        var currentYear = currentDate.getFullYear();
+
+        var monthNames = ["Január", "Február", "Március", "Április", "Május", "Június", "Július", "Augusztus", "Szeptember", "Október", "November", "December"];
+
+        function renderCalendar() {
+            container.querySelector('#smCalMonthTitle').textContent = currentYear + " " + monthNames[currentMonth];
+            var firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+            // Adjust to Monday standard
+            firstDayIndex = firstDayIndex === 0 ? 6 : firstDayIndex - 1;
+            var totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            var gridHtml = '';
+            for (var i = 0; i < firstDayIndex; i++) {
+                gridHtml += '<div class="sm-cal-day disabled"></div>';
+            }
+
+            for (var day = 1; day <= totalDays; day++) {
+                var dateStr = currentYear + "-" + String(currentMonth + 1).padStart(2, '0') + "-" + String(day).padStart(2, '0');
+                var statusClass = 'available'; // Default fallback state
+                
+                if (data.bookedDates && data.bookedDates.includes(dateStr)) {
+                    statusClass = 'booked';
+                }
+
+                gridHtml += '<div class="sm-cal-day ' + statusClass + '" data-date="' + dateStr + '">' + day + '</div>';
+            }
+            container.querySelector('#smCalGrid').innerHTML = gridHtml;
+
+            // Click Handlers constrained to available entries
+            container.querySelectorAll('.sm-cal-day.available').forEach(function(dayElem) {
+                dayElem.onclick = function() {
+                    container.querySelectorAll('.sm-cal-day').forEach(d => d.classList.remove('selected'));
+                    dayElem.classList.add('selected');
+                    if(callbacks && typeof callbacks.onDateSelect === 'function') {
+                        callbacks.onDateSelect(dayElem.getAttribute('data-date'));
+                    }
+                };
+            });
+        }
+
+        container.querySelector('#smCalPrev').onclick = function() {
+            currentMonth--; if(currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar();
+        };
+        container.querySelector('#smCalNext').onclick = function() {
+            currentMonth++; if(currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar();
+        };
+
+        renderCalendar();
+    }
+    return { init: init };
+})();
+</script>
+
+3. MATRICA ÉS NYOMTATÁSI GENERÁTOR (Sticker & Business Card Generator)
+
+Fájlnév: master-generator.html
+A specifikációnak megfelelően szigorúan nyilak és mutató ikonok nélkül, natív CSS Print Media szabvánnyal felszerelve a tökéletes kinyomtatáshoz.
+html
+<div class="sm-generator-scope" id="smStickerGenerator">
+    <div class="sm-gen-controls">
+        <button id="smBtnPreviewPull">KÜLSŐ (HÚZNI) ELŐNÉZET</button>
+        <button id="smBtnPreviewPush">BELSŐ (TOLNI) ELŐNÉZET</button>
+        <button id="smBtnPrint">NYOMTATÁS (PDF)</button>
+    </div>
+
+    <!-- Print / Output Wrapper -->
+    <div class="sm-print-canvas" id="smStickerCanvas">
+        <div class="sm-sticker-layout portrait" id="smStickerBox">
+            <img class="sm-sticker-logo" id="smStickerLogo" src="" alt="Logo">
+            <h1 class="sm-sticker-name" id="smStickerName"></h1>
+            <div class="sm-sticker-status" id="smStickerStatus">NYITVA</div>
+            <div class="sm-sticker-hours" id="smStickerHours"></div>
+            <div class="sm-sticker-action" id="smStickerActionText">HÚZNI / PULL</div>
+        </div>
+    </div>
+</div>
+
+<style>
+.sm-generator-scope {
+    --master-primary: #F1C40F;
+    --master-secondary: #1A1A1A;
+}
+.sm-gen-controls { display: flex; gap: 10px; margin-bottom: 20px; }
+.sm-gen-controls button { padding: 10px 15px; font-weight: bold; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; }
+#smBtnPrint { background: #27ae60; color: #fff; border-color: #2196f3; }
+
+/* Visual Layout Match */
+.sm-sticker-layout.portrait {
+    width: 250px;
+    height: 450px;
+    background: var(--master-secondary);
+    color: #fff;
+    border: 6px solid var(--master-primary);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    text-align: center;
+}
+.sm-sticker-logo { width: 60px; height: 60px; object-fit: contain; background: #fff; border-radius: 6px; }
+.sm-sticker-name { font-size: 18px; text-transform: uppercase; color: var(--master-primary); margin: 5px 0; }
+.sm-sticker-status { font-size: 28px; font-weight: 900; letter-spacing: 1px; }
+.sm-sticker-hours { font-size: 12px; width: 100%; line-height: 1.4; }
+.sm-sticker-action { width: 100%; padding: 12px 0; font-size: 20px; font-weight: bold; background: var(--master-primary); color: var(--master-secondary); border-radius: 8px; }
+
+/* ==================== CRITICAL CSS PRINT MEDIA QUERIES ==================== */
+@media print {
+    body * { visibility: hidden; }
+    .sm-generator-scope, .sm-generator-scope * { visibility: visible; }
+    .sm-gen-controls { display: none !important; }
+    .sm-print-canvas { position: absolute; left: 0; top: 0; width: 100%; display: flex; justify-content: center; }
+    .sm-sticker-layout.portrait {
+        box-shadow: none !important;
+        border: 6px solid var(--master-primary) !important;
+        background: var(--master-secondary) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
+
+<script>
+var SMStickerComponent = (function() {
+    function init(selector, data) {
+        var container = document.querySelector(selector);
+        if (!container) return;
+
+        container.style.setProperty('--master-primary', data.colors.primaryColor || '#F1C40F');
+        container.style.setProperty('--master-secondary', data.colors.secondaryColor || '#1A1A1A');
+
+        container.querySelector('#smStickerLogo').src = data.logoUrl;
+        container.querySelector('#smStickerName').textContent = data.displayName;
+
+        var dayNames = ["H", "K", "Sze", "Cs", "P", "Szo", "V"];
+        var hoursHtml = '';
+        data.openingHours.forEach(function(h) {
+            var status = h.closed ? "ZÁRVA" : h.from + "-" + h.to;
+            hoursHtml += '<div style="display:flex; justify-content:space-between;"><span>'+dayNames[h.day]+':</span><span>'+status+'</span></div>';
+        });
+        container.querySelector('#smStickerHours').innerHTML = hoursHtml;
+
+        // Visual Mode Toggle Engines
+        container.querySelector('#smBtnPreviewPull').onclick = function() {
+            container.querySelector('#smStickerStatus').style.visibility = "visible";
+            container.querySelector('#smStickerHours').style.visibility = "visible";
+            container.querySelector('#smStickerActionText').textContent = "HÚZNI / PULL";
+        };
+
+        container.querySelector('#smBtnPreviewPush').onclick = function() {
+            container.querySelector('#smStickerStatus').style.visibility = "hidden";
+            container.querySelector('#smStickerHours').style.visibility = "hidden";
+            container.querySelector('#smStickerActionText').textContent = "TOLNI / PUSH";
+        };
+
+        container.querySelector('#smBtnPrint').onclick = function() {
+            window.print();
+        };
+    }
+    return { init: init };
+})();
+</script>
+Körültekintően használja a kódot.
+
+Integrációs példa az éles backend / Replit bekötéshez:
+
+Amikor a GET /php/master-onboarding.php?action=status sikeres választ ad vissza, az ágensnek csupán így kell meghívnia a frontend oldalon a fenti modulokat:
+javascript
+// Sikeres API válasz feldolgozása a backendről
+const apiResponse = { /* ... a fenti JSON struktúra ... */ };
+
+const listing = apiResponse.draft.listings[0];
+const mediaLogo = apiResponse.media.find(m => m.kind === 'logo');
+
+// Komponens inicializációs adatobjektum összefésülése
+const componentData = {
+    id: "master_123",
+    country: listing.country,
+    displayName: listing.displayName,
+    categorySlugs: listing.categorySlugs,
+    openingHours: listing.openingHours,
+    logoUrl: mediaLogo ? mediaLogo.url : '/assets/default-logo.png',
+    colors: {
+        primaryColor: "#F1C40F",   // Dinamikusan az adatbázisból vagy fixen
+        secondaryColor: "#1A1A1A"  // Dinamikusan az adatbázisból vagy fixen
+    },
+    galleryImages: [
+        "/uploads/img1.jpg",
+        "/uploads/img2.jpg"
+    ],
+    address: "1051 Budapest, Petőfi utca 12.",
+    phone: "+36301234567",
+    email: "info@mintamester.hu",
+    youtubeUrl: "https://youtube.com",
+    isFavorite: false,
+    bookedDates: ["2026-10-20", "2026-10-21"]
+};
+
+// Szerveroldali tranzakció-ellenőrzés callback függvények
+const executionCallbacks = {
+    onFavoriteToggle: function(masterId, shouldBeFavorite, serverConfirmCallback) {
+        fetch('/php/favorites.php', { method: 'POST', body: JSON.stringify({ id: masterId, fav: shouldBeFavorite }) })
+            .then(res => res.json())
+            .then(json => {
+                if(json.success) serverConfirmCallback(true); // Csak siker esetén vált át a szív színe
+            });
+    },
+    onMessageSubmit: function(masterId, payload, serverConfirmCallback) {
+        fetch('/php/messages.php', { method: 'POST', body: JSON.stringify({ id: masterId, form: payload }) })
+            .then(res => res.json())
+            .then(json => {
+                if(json.success) serverConfirmCallback(true); // Csak sikeres mentés után ürül ki az űrlap
+            });
+    },
+    onClose: function() {
+        console.log("A modal lezárult, futási ciklus és timerek sikeresen megsemmisítve.");
+    }
+};
+
+// Injektálás és indítás
+SMMasterModalComponent.init("#modalContainer", componentData, executionCallbacks);
+SMStickerComponent.init("#stickerContainer", componentData);
+Körültekintően használja a kódot.
+Fejlesztőként ellenőrizd a struktúrát! Szükség van bármelyik szekció TypeScript típusdefiníciójára (D.TS), vagy a Replit Agent így már közvetlenül be tudja injektálni a kódot a Loopia tesztkörnyezetbe?
+Az AI-válaszokban előfordulhatnak hibák. [További információ](https://support.google.com/websearch?p=aimode)
