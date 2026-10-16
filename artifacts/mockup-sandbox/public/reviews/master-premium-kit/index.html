@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" type="image/png" href="./images/szakmester-logo.png">
+  <title>Szakmester — Prémium megjelenés előnézet</title>
+  <link rel="stylesheet" href="./shell.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./print-fixes.css">
+  <script src="./vendor/jspdf.umd.min.js" defer></script>
+  <script src="./vendor/html2canvas.min.js" defer></script>
+  <script src="./kit-core.js" defer></script>
+  <script src="./preview.js" defer></script>
+</head>
+<body>
+  <main class="review-shell">
+    <header class="shell-header">
+      <div class="shell-brand">
+        <img src="./images/szakmester-logo.png" alt="Szakmester.hu">
+        <div>
+          <p class="eyebrow">LÁTVÁNYTERV · MINTAADAT</p>
+          <h1>Prémium megjelenés</h1>
+        </div>
+      </div>
+      <div class="shell-header-note"><span class="status-dot"></span> Interaktív, helyi előnézet</div>
+    </header>
+
+    <section class="demo-controls" aria-label="Előnézeti beállítások">
+      <div class="control-intro">
+        <span class="eyebrow">01 / PROFIL ÉS ARCULAT</span>
+        <h2>Állítsd be a mintát</h2>
+        <p>A változtatások csak ebben az előnézetben jelennek meg. Küldés és mentés nem történik.</p>
+      </div>
+      <div class="control-fields">
+        <label class="field profile-field" for="profileSelect">
+          <span>Minta profil</span>
+          <select id="profileSelect">
+            <option value="0">Kovács Bence — villanyszerelő</option>
+            <option value="1">Tóth Nóra — festő-mázoló</option>
+            <option value="2">Szabó Ferenc — víz-gáz-fűtésszerelő</option>
+          </select>
+        </label>
+        <label class="field color-field" for="primaryColor"><span>Elsődleges szín</span><input id="primaryColor" type="color" value="#f1c40f"></label>
+        <label class="field color-field" for="secondaryColor"><span>Másodlagos szín</span><input id="secondaryColor" type="color" value="#1a1a1a"></label>
+        <label class="field year-field" for="yearSelect"><span>Naptár éve</span><input id="yearSelect" type="number" min="1900" max="2200" value="2025"></label>
+        <button class="shell-primary-button" id="openModal" type="button">Adatlap megnyitása</button>
+      </div>
+      <p class="shell-status" id="previewStatus" role="status" aria-live="polite">MINTAADAT — a gombok kipróbálhatók, valódi művelet nem indul.</p>
+    </section>
+
+    <div class="preview-link-row">
+      <span>Profil előnézeti hivatkozása</span>
+      <a id="profilePreviewLink" href="#" target="_blank" rel="noopener noreferrer">szakmester.hu/szakember/minta-profil</a>
+    </div>
+
+    <section class="component-section calendar-section" aria-labelledby="calendarSectionHeading">
+      <div class="section-heading">
+        <div><span class="eyebrow">02 / NYOMDAI ELŐNÉZET</span><h2 id="calendarSectionHeading">Éves naptár és névjegykártya</h2></div>
+        <span class="section-index">01—02</span>
+      </div>
+      <div class="sm-calendar-scope" id="smAnnualCalendar">
+        <div class="sm-controls">
+          <button id="smBuildCardPdfBtn" type="button">NÉVJEGYKÁRTYA LETÖLTÉS (85×55 mm PDF)</button>
+          <button id="smBuildCalPdfBtn" type="button">ÉVES NAPTÁR LETÖLTÉS (A4 PDF)</button>
+        </div>
+        <div class="sm-printable-area">
+          <div class="sm-bcard-wrapper">
+            <div class="sm-bcard" id="smBcardRenderNode">
+              <div class="sm-bcard-header">
+                <img id="smCardLogo" src="./images/szakmester-logo.png" alt="Szakmester logó">
+                <div><h3 id="smCardName">Mintaadatlap</h3><p id="smCardSub">Szemléltető szakmai adatok</p></div>
+              </div>
+              <div class="sm-bcard-body">
+                <p id="smCardContact">MINTAADAT · Nem valódi elérhetőség</p>
+                <div class="sm-card-qr" id="smCardQrSlot" aria-label="Profil QR-kód helye"><span class="qr-placeholder">QR</span></div>
+              </div>
+              <small class="print-demo-note">MINTAADAT · A QR-kód kizárólag az előnézetre mutat.</small>
+            </div>
+          </div>
+          <div class="sm-annual-grid-container" id="smCalPageNode">
+            <div class="calendar-title-row">
+              <img src="./images/szakmester-logo.png" alt="" class="calendar-logo">
+              <h2 id="smCalendarYearTitle">SZAKMESTER TERVEZŐ — 2025</h2>
+              <span class="calendar-edition">ÉVES TERVEZŐ</span>
+            </div>
+            <p class="calendar-master-name" id="calendarMasterName">MINTAADAT · Szemléltető éves naptár</p>
+            <div class="sm-annual-grid" id="smAnnualGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="component-section sticker-section" aria-labelledby="stickerSectionHeading">
+      <div class="section-heading">
+        <div><span class="eyebrow">03 / AJTÓMATRICA</span><h2 id="stickerSectionHeading">Kétoldalas geometriai matrica</h2></div>
+        <span class="section-index">03</span>
+      </div>
+      <div class="sm-sticker-scope" id="smStickerGenerator">
+        <div class="sm-shape-selectors" aria-label="Matrica beállításai">
+          <div class="button-cluster" aria-label="Forma">
+            <button class="sm-ctrl-btn active" type="button" data-shape="portrait">ÁLLÓ TÉGLALAP</button>
+            <button class="sm-ctrl-btn" type="button" data-shape="landscape">FEKVŐ TÉGLALAP</button>
+            <button class="sm-ctrl-btn" type="button" data-shape="circle">KÖR ALAKÚ</button>
+          </div>
+          <div class="button-cluster" aria-label="Oldal">
+            <button class="sm-ctrl-btn mode-pull active" type="button" data-side="pull">KÜLSŐ (HÚZNI)</button>
+            <button class="sm-ctrl-btn mode-push" type="button" data-side="push">BELSŐ (TOLNI)</button>
+          </div>
+          <button id="smStickerPrintBtn" class="sticker-export-button" type="button">MATRICA EXPORT (PDF)</button>
+        </div>
+        <div class="sm-canvas-wrapper">
+          <div class="sm-sticker-render-area" id="smStickerPrintArea">
+            <div class="sm-sticker portrait side-pull" id="smStickerNode">
+              <div class="sm-st-logo-wrap"><img id="smStLogo" src="./images/szakmester-logo.png" alt="Szakmester logó"></div>
+              <h2 class="sm-st-name" id="smStName">KOVÁCS ANDRÁS</h2>
+              <div class="sm-st-dynamic-group" id="smStDynamicGroup">
+                <div class="sm-st-status">NYITVA</div>
+                <div class="sm-st-hours" id="smStHours">
+                  <div><span>H–P:</span><span>08:00–17:00</span></div>
+                  <div><span>Szo:</span><span>09:00–13:00</span></div>
+                </div>
+              </div>
+              <div class="sm-st-qr" id="smStQr" aria-label="Profil QR-kód helye"><span class="qr-placeholder">QR</span></div>
+              <div class="sm-st-action" id="smStActionText">HÚZNI / PULL</div>
+              <small class="print-demo-note">MINTAADAT · QR: előnézet</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="shell-footer"><span>SZAKMESTER.HU</span><span>Helyi látványterv · MINTAADAT</span></footer>
+  </main>
+
+  <div class="sm-modal-scope" id="smMasterModal" role="dialog" aria-modal="true" aria-labelledby="smModalDisplayName" aria-hidden="true" hidden>
+    <div class="sm-modal-backdrop" id="smModalBackdropNode">
+      <section class="sm-modal-dialog" role="document">
+        <div class="sm-country-header">
+          <div class="sm-country-info"><span class="sm-flag" id="smModalFlag" aria-hidden="true"></span><span id="smModalCountryText">Magyarországi hirdetés (szakmester.hu)</span></div>
+          <div class="sm-site-logo">szakmester<span>.hu</span></div>
+        </div>
+        <div class="sm-brand-section">
+          <div class="sm-brand-left">
+            <img class="sm-master-logo" id="smModalLogo" src="./images/szakmester-logo.png" alt="Szakember logó">
+            <div class="sm-master-title-box"><h2 id="smModalDisplayName">Mintaadatlap</h2><p id="smModalCategory">Szemléltető szakmai adatok</p></div>
+          </div>
+          <div class="sm-brand-actions">
+            <button class="sm-fav-btn" id="smModalFavBtn" type="button" aria-pressed="false" aria-label="Kedvencnek jelölés">♡</button>
+            <button class="sm-close-btn" id="smModalCloseBtn" type="button" aria-label="Adatlap bezárása">×</button>
+          </div>
+        </div>
+        <div class="sm-modal-body">
+          <div class="sm-col">
+            <section class="sm-card-box"><h3 class="sm-box-title">Kapcsolat</h3><div class="sm-info-grid" id="smModalContactGrid">
+              <div class="sm-info-item"><span class="info-mark">CÍM</span><span>Budapest, Bartók Béla út 34.</span></div>
+              <div class="sm-info-item">Telefon: mintaadat, hívás nem indítható</div>
+              <div class="sm-info-item">E-mail: mintaadat, levél nem küldhető</div>
+            </div></section>
+            <section class="sm-card-box"><h3 class="sm-box-title">Nyitvatartás</h3><div class="sm-hours-list" id="smModalHoursList">
+              <div class="sm-hours-row"><span>Hétfő</span><span>08:00 – 17:00</span></div><div class="sm-hours-row"><span>Kedd</span><span>08:00 – 17:00</span></div><div class="sm-hours-row"><span>Szerda</span><span>08:00 – 17:00</span></div><div class="sm-hours-row"><span>Csütörtök</span><span>08:00 – 17:00</span></div><div class="sm-hours-row"><span>Péntek</span><span>08:00 – 16:00</span></div><div class="sm-hours-row"><span>Szombat</span><span>ZÁRVA</span></div><div class="sm-hours-row"><span>Vasárnap</span><span>ZÁRVA</span></div>
+            </div></section>
+          </div>
+          <div class="sm-col">
+            <section class="sm-card-box"><h3 class="sm-box-title">Bemutatkozás</h3>
+              <div class="sm-slider-container"><img src="./images/work-2.webp" class="sm-main-slide" id="smModalMainSlide" alt="Szemléltető munkakép"></div>
+              <div class="sm-thumb-container" id="smModalThumbs">
+                <img class="sm-thumb-img active" src="./images/work-2.webp" alt="Szemléltető kép">
+                <img class="sm-thumb-img" src="./images/work-3.webp" alt="Szemléltető kép">
+              </div>
+              <p class="sm-desc-text" id="smModalDesc">MINTAADAT — nem valódi vállalkozás vagy igazolt szakmai referencia.</p>
+            </section>
+            <section class="sm-card-box"><h3 class="sm-box-title">Üzenetküldés</h3>
+              <form class="sm-msg-form" id="smModalMsgForm">
+                <input type="text" id="smFormName" placeholder="Név" autocomplete="name" required>
+                <input type="email" id="smFormEmail" placeholder="E-mail" autocomplete="email" required>
+                <textarea id="smFormMsg" rows="3" placeholder="Üzenet..." required></textarea>
+                <button type="submit" class="sm-submit-btn">Küldés</button>
+              </form>
+              <p id="messageStatus" class="modal-feedback" role="status" aria-live="polite">MINTAADAT — az üzenet nem kerül elküldésre.</p>
+              <p id="favoriteStatus" class="modal-feedback" role="status" aria-live="polite">A kedvenc jelölés csak helyi előnézeti állapot.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

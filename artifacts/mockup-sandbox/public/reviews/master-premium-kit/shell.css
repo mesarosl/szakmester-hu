@@ -1,0 +1,22 @@
+:root { color-scheme:light; --ink:#192c3d; --navy:#0b2545; --muted:#687b8e; --line:#dce5ea; --paper:#f4f7f8; --teal:#d5e9e8; --gold:#f1c40f; --font-body:'Avenir Next','Segoe UI',sans-serif; --font-display:'Trebuchet MS','Avenir Next',sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); }
+button,input,select,textarea { font:inherit; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid #dfb512; outline-offset:2px; }
+.review-shell { width:min(1160px,100% - 48px); margin:0 auto; }
+.shell-header { min-height:100px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); }
+.shell-brand { display:flex; align-items:center; gap:13px; }.shell-brand img { width:54px; height:48px; object-fit:contain; }.shell-brand h1 { font:600 20px/1.1 var(--font-display); margin:3px 0 0; letter-spacing:-.04em; }.eyebrow { margin:0; font-size:9px; line-height:1.4; letter-spacing:.14em; font-weight:700; color:#55758a; }
+.shell-header-note { display:flex; gap:9px; align-items:center; color:#587083; font-size:12px; }.status-dot { width:8px; height:8px; background:#39a681; border-radius:50%; }
+.demo-controls { display:grid; grid-template-columns:minmax(210px,.75fr) 2fr; gap:24px; margin:28px 0 0; padding:23px 25px 18px; background:var(--teal); border-left:5px solid #6fa8a3; border-radius:4px; }
+.control-intro h2 { font:600 20px/1.2 var(--font-display); margin:7px 0 8px; letter-spacing:-.04em; }.control-intro p { font-size:12px; color:#526975; line-height:1.5; margin:0; max-width:290px; }
+.control-fields { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; }.field { display:grid; gap:6px; color:#465c6b; font-size:10px; font-weight:700; }.field select,.field input[type=number] { width:100%; border:1px solid #c0d4d3; background:#fbfdfd; border-radius:4px; color:var(--ink); padding:9px 10px; height:39px; font-size:12px; }.profile-field { min-width:220px; flex:1 1 220px; }.color-field { width:78px; }.color-field input { width:100%; height:39px; padding:4px; background:#fbfdfd; border:1px solid #c0d4d3; border-radius:4px; }.year-field { width:92px; }.shell-primary-button { height:39px; border:0; border-radius:4px; background:var(--navy); color:#fff; padding:0 15px; cursor:pointer; font-size:12px; font-weight:700; }.shell-primary-button span { color:var(--gold); margin-left:8px; }
+.shell-status { grid-column:2; color:#506d72; font-size:11px; margin:-12px 0 0; }
+.preview-link-row { display:flex; justify-content:flex-end; gap:10px; padding:11px 3px 0; color:#738594; font-size:11px; }.preview-link-row a { color:#15556e; text-decoration:underline; text-underline-offset:3px; }
+.component-section { margin-top:36px; }.section-heading { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:15px; padding-bottom:12px; border-bottom:1px solid var(--line); }.section-heading h2 { margin:5px 0 0; font:600 24px/1.15 var(--font-display); letter-spacing:-.045em; color:#17354c; }.section-index { font:500 11px var(--font-display); color:#8495a2; letter-spacing:.1em; }
+.sm-calendar-scope,.sm-sticker-scope { background:#fff; border:1px solid var(--line); border-radius:5px; padding:18px; }
+.shell-footer { margin-top:48px; padding:18px 0 24px; display:flex; justify-content:space-between; border-top:1px solid var(--line); color:#81919e; font-size:9px; letter-spacing:.12em; }.shell-footer span:first-child { color:#38576e; font-weight:700; }
+@media(max-width:760px) {
+  .review-shell { width:min(100% - 28px,600px); }.shell-header { min-height:80px; }.shell-header-note { font-size:0; }.shell-header-note .status-dot { width:9px; height:9px; }.shell-brand img { width:44px; height:42px; }.shell-brand h1 { font-size:17px; }
+  .demo-controls { grid-template-columns:1fr; gap:18px; margin-top:17px; padding:18px 16px 16px; }.control-intro h2 { font-size:19px; }.control-fields { gap:9px; }.profile-field { flex-basis:100%; }.color-field { flex:1; }.year-field { flex:1; }.shell-primary-button { flex:1 1 100%; }.shell-status { grid-column:1; margin:-9px 0 0; line-height:1.45; }
+  .preview-link-row { justify-content:flex-start; flex-wrap:wrap; gap:4px 9px; }.component-section { margin-top:27px; }.section-heading h2 { font-size:20px; }.sm-calendar-scope,.sm-sticker-scope { padding:12px; }.shell-footer { margin-top:35px; }
+}

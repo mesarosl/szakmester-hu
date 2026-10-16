@@ -3,6 +3,12 @@ name: Éles vizuális referencia
 description: Országos felületek egyezőségéhez egyetlen, böngészőben ellenőrzött referencia szükséges.
 ---
 
+Az elkülönített Loopia-látványtervek is örökölhetik az éles HTML-védelmi és SEO-feldolgozást; azonos feltöltött fájl mellett is módosulhat a kiszolgált fejléc.
+
+**Why:** Élő előnézetnél a szerver további fejlécadatokat és védelmi szkripteket illesztett be, miközben a bemutató törzse változatlan maradt. Ez önmagában nem hibás feltöltés.
+
+**How to apply:** Az eltérést vizsgáld meg, ne kapcsold ki miatta az oldal védelmét. A bemutató sértetlenségét és a tényleges élő megjelenést külön ellenőrizd.
+
 Az országos felületek teljes vizuális egyezőségénél a renderelt éles magyar oldalt kell felmérni, mielőtt a megjelenésen dolgozó segítőknek elrendezési utasítást adunk. A forráskomponens sorrendje vagy egy betöltött kompatibilitási szkript önmagában nem bizonyítja a tényleges megjelenést.
 
 **Why:** Az éles kiadás és a helyi forrás eltérhet. Egy betöltött overlay a saját feltételei miatt inaktív lehet; a jelenlétéből kikövetkeztetett menü, szakaszsorrend vagy biztosítási elhelyezés egymásnak ellentmondó javításokhoz vezetett.
