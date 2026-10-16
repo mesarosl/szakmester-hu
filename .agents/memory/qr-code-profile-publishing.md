@@ -24,6 +24,12 @@ Az éves naptárból a tulajdonos tíz egyszerű, modern nyomtatható sablont k�
 
 **How to apply:** Tíz választható éves naptártervvel számolj, mindegyikből A5 és A4 nyomtatható változattal. A mester logója mellett a platform meglévő, jóváhagyott logóját és szlogenjét használd; ne találj ki új szlogent.
 
+Az új ajtómatricán egyetlen keretezett kompozícióban legyen az üzlet hirdetésből átvett saját logója, a napi munkaidő, a QR-kód, a TOLNI vagy HÚZNI jelzés, a Szakmester-logó és a szlogen. Érdekes forma, akár kör is lehet.
+
+**Why:** A tulajdonos most kifejezetten együtt kérte ezeket, nem egymástól különálló nyitvatartási és ajtójelző lapként.
+
+**How to apply:** Minden új formaváltozat a teljes tartalmat hordozza. A saját logót ne helyettesítsd a platform logójával vagy valódinak tűnő kitalált ügyféllogóval.
+
 A nyomtatványok platformjelzésének szövege „Dolgozzunk együtt”, a Szakmester saját arculati színeivel.
 
 **Why:** A tulajdonos pontosítása: „dolgozzunk egyutt a mi szoineinkel”.

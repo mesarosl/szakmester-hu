@@ -2589,3 +2589,17 @@ mtime_ms = 1792113439803
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a735b95b-0875-4398-9f11-d3976c8847b5/65249cfe-b26c-41bd-b82e-74e276694404"
 storage_version_token = "1792113455622504"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "mzkYGn2yqpbVwXCneUpKk"
+uri = "file://generated-artifacts/master-account-preview-v2/print/uj-ajtomatricak.jpg"
+type = "image"
+title = "Új Szakmester ajtómatricák – három forma"
+description = "Szögletes, íves és kör alakú látványterv: üzletlogó, hétnapos nyitvatartás, QR-kód, váltható TOLNI/HÚZNI, Szakmester-logó és Dolgozzunk együtt szlogen. Kitalált bemutatóadatokkal."
+logical_id = "87a1ed80-b6c2-4088-a34e-25664b51d0dd"
+content_hash = "sha256:8593c17a6a91e91c8b4d1a958c2b122c161da8139807faf6f2f3b50fb6b299d7"
+size = 150756
+mtime_ms = 1792114282795
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/87a1ed80-b6c2-4088-a34e-25664b51d0dd/0b0b35a4-8c3f-42b8-b412-4244c5175a6c"
+storage_version_token = "1792114297813719"
+content_type = "image/jpeg"

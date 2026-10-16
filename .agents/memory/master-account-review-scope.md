@@ -14,3 +14,9 @@ A mesterfiók designjára a tulajdonos kérése: „olyan modern dolgokat kerek 
 **Why:** A funkciókat felsoroló kártyás elrendezés önmagában nem fejezte ki a kért saját, úttörő márkakaraktert.
 
 **How to apply:** A következő vizuális átdolgozás előtt nézd meg a tulajdonos feltöltött referenciáit; a saját márkához illő modern megjelenést keresd, ne egy általános adminpanelt.
+
+A tulajdonos a sötétkék–narancs, piktogramos teljes fiókdesignra azt mondta: „ez jo desigb”. Ezt az irányt elfogadta, és a következő lépésként az ajtómatricák megújítását kérte.
+
+**Why:** Ez a megjelenés már megfelelt neki; nem kérte a fiók újabb áttervezését.
+
+**How to apply:** A jóváhagyott fiókarculatot tartsd meg, a nyomtatványokat ehhez igazítsd. Ez nem jelent éles fiókintegrációs jóváhagyást.

@@ -7,20 +7,21 @@ const sharp = require("../node_modules/sharp");
 const { connect, read, sha } = require("../daily-tips/remote.cjs");
 const root = "generated-artifacts/master-account-preview-v2";
 const sandbox = "artifacts/mockup-sandbox/public/reviews/master-account";
-const release = ["fiok-attekintes.html", "js/account-dashboard-review.js", "css/account-dashboard-review.css", "images/szakmester-logo.png", "images/qr-demo.svg"];
+const release = ["fiok-attekintes.html", "js/account-dashboard-review.js", "js/account-print-review-bridge.js", "css/account-dashboard-review.css", "images/szakmester-logo.png", "images/qr-demo.svg"];
 const remote = "/szakmester.hu/public_html/latvanytervek/mester-fiok-zene-20261015";
 
 async function prepare() {
   let html = await fs.readFile(root + "/fiok.html", "utf8");
   html = html.replace(/<title>[^<]*<\/title>/, "<title>Belépés utáni mesterfiók – teljes oldalelrendezés</title>")
     .replace("</head>", '<link rel="stylesheet" href="./css/account-dashboard-review.css"></head>')
-    .replace("</body>", '<script src="./js/account-dashboard-review.js"></script></body>');
+    .replace("</body>", '<script src="./js/account-dashboard-review.js"></script><script src="./js/account-print-review-bridge.js"></script></body>');
   html = html.replace('    <header class="review-bar">', '    <details class="review-tools"><summary>Bemutató beállításai · mintaadatok, nincs valódi mentés</summary><header class="review-bar">')
     .replace('    </header>\n    <div id="account-preview">', '    </header></details>\n    <div id="account-preview">');
   await fs.writeFile(root + "/fiok-attekintes.html", html);
   for (const ext of ["js", "css"]) {
     await fs.copyFile(`scripts/master-onboarding/account-dashboard-review.${ext}`, `${root}/${ext}/account-dashboard-review.${ext}`);
   }
+  await fs.copyFile("scripts/master-onboarding/account-print-review-bridge.js", root + "/js/account-print-review-bridge.js");
   await sharp("artifacts/szakmester/public/assets/logos/szakmester_light.png").trim().resize({ width: 450 }).png().toFile(root + "/images/szakmester-logo.png");
   const qrPoster = await fs.readFile(root + "/print/nyitvatartas.svg", "utf8");
   const qrGroup = qrPoster.match(/<g transform="translate\(638 182\)[\s\S]*?<\/g>/)?.[0];
