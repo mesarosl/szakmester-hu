@@ -1,10 +1,10 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useId } from "react";
+import { useLocation } from "wouter";
 import { Search } from "lucide-react";
 import { SEOHead } from "@/components/shared/SEOHead";
 import { RecipeCard } from "@/components/shared/RecipeCard";
 import { RECEPTEK, RecipeCategory } from "@/lib/data";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 
 const categories: ("Összes" | RecipeCategory)[] = [
   "Összes",
@@ -18,7 +18,30 @@ const categories: ("Összes" | RecipeCategory)[] = [
 export default function Recipes() {
   const [activeCategory, setActiveCategory] = useState<"Összes" | RecipeCategory>("Összes");
   const [searchQuery, setSearchQuery] = useState("");
+  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const suggestionsId = useId();
+  const [, navigate] = useLocation();
   const searchTerm = searchQuery.trim();
+
+  const suggestions = useMemo(() => {
+    if (!searchTerm) return [];
+    return RECEPTEK.filter((recipe) =>
+      (activeCategory === "Összes" || recipe.category === activeCategory) &&
+      recipe.title.toLowerCase().includes(searchTerm.toLowerCase())
+    ).slice(0, 5);
+  }, [activeCategory, searchTerm]);
+  const showSuggestions = suggestionsOpen && suggestions.length > 0;
+
+  const closeSuggestions = () => {
+    setSuggestionsOpen(false);
+    setActiveSuggestion(-1);
+  };
+
+  const openRecipe = (slug: string) => {
+    closeSuggestions();
+    navigate(`/receptek/${slug}`);
+  };
 
   const filteredRecipes = useMemo(() => {
     const searchLower = searchTerm.toLowerCase();
@@ -58,8 +81,68 @@ export default function Recipes() {
               placeholder="Keresés recept, hozzávaló vagy kulcsszó alapján..."
               className="pl-10 h-12 rounded-full border-primary/20 focus-visible:ring-primary shadow-sm"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              role="combobox"
+              aria-label="Receptek keresése"
+              aria-autocomplete="list"
+              aria-expanded={showSuggestions}
+              aria-controls={showSuggestions ? suggestionsId : undefined}
+              aria-activedescendant={showSuggestions && activeSuggestion >= 0
+                ? `${suggestionsId}-${activeSuggestion}` : undefined}
+              autoComplete="off"
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setActiveSuggestion(-1);
+                setSuggestionsOpen(true);
+              }}
+              onFocus={() => setSuggestionsOpen(true)}
+              onBlur={closeSuggestions}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  closeSuggestions();
+                } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && suggestions.length > 0) {
+                  e.preventDefault();
+                  setSuggestionsOpen(true);
+                  setActiveSuggestion((current) => {
+                    if (!showSuggestions || current < 0) {
+                      return e.key === "ArrowDown" ? 0 : suggestions.length - 1;
+                    }
+                    return (current + (e.key === "ArrowDown" ? 1 : -1) + suggestions.length) % suggestions.length;
+                  });
+                } else if (e.key === "Enter" && showSuggestions && activeSuggestion >= 0) {
+                  e.preventDefault();
+                  openRecipe(suggestions[activeSuggestion].slug);
+                }
+              }}
             />
+            {showSuggestions && (
+              <ul
+                id={suggestionsId}
+                role="listbox"
+                aria-label="Receptjavaslatok"
+                className="absolute top-full left-0 right-0 z-20 mt-2 overflow-hidden rounded-xl border border-border bg-background text-left shadow-lg"
+              >
+                {suggestions.map((recipe, index) => (
+                  <li key={recipe.id} role="presentation">
+                    <button
+                      type="button"
+                      id={`${suggestionsId}-${index}`}
+                      role="option"
+                      aria-selected={activeSuggestion === index}
+                      tabIndex={-1}
+                      className={`w-full px-4 py-3 text-left text-sm text-foreground hover:bg-muted ${
+                        activeSuggestion === index ? "bg-muted" : ""
+                      }`}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => openRecipe(recipe.slug)}
+                    >
+                      {recipe.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <p role="status" aria-live="polite" aria-atomic="true" className="mt-2 text-sm text-muted-foreground">
             {searchTerm ? `${filteredRecipes.length} találat` : ""}
@@ -70,7 +153,10 @@ export default function Recipes() {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                closeSuggestions();
+              }}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 activeCategory === cat 
                   ? "bg-primary text-white shadow-md" 
