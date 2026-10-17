@@ -73,7 +73,7 @@
 - [SOS működési irány](sos-service-scope.md) — kézi megosztás és valódi 60 km-es riasztás együtt; privát fiókértesítés nem telefonhívás vagy garantált kiérkezés.
 - [SOS képes történet](sos-image-direction.md) — kompakt egysoros képek; örömteli csapjavítás az eredeti szereplőkkel, a javított csap elzárt és száraz.
 - [Célzott képretus](image-retouch-fidelity.md) — az AI átkeretezhet; apró javításnál az eredeti kompozíció és szereplők maradjanak érintetlenek.
-- [Loopia tárolási képességek](loopia-storage-capabilities.md) — a fejlesztői SQLite-driver élesen hiányozhat; ne válts automatikusan tárolóformátumot.
+- [Loopia tárolási képességek](loopia-storage-capabilities.md) — éles driver, SQL-host és teljes felhasználónév; az igazolt alkalmazáskonfiguráció előzze meg a régi bekért mezőket.
 - [Űrlapfrissítési határok](form-refresh-boundaries.md) — fókuszváltás ne törölje a bevitelt; fiók- vagy jogosultságváltás viszont ürítse a régi felületet.
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.
 - [Átlátszó böngészős kimentés](chromium-transparent-capture.md) — nagy felbontáshoz deviceScaleFactor; a CDP clip.scale ellapíthatja az alfát és eltérő méretet adhat.

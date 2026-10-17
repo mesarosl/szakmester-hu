@@ -18,9 +18,27 @@ $copy = [
 $marketCopy = $copy[$marketCountry === 'at' ? 'de' : ($marketCountry === 'rs' ? 'sr' : $marketCountry)] ?? $copy['hu'];
 $marketEsc = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $marketCatalog = json_decode((string)file_get_contents(__DIR__.'/approved-reference.json'), true, 512, JSON_THROW_ON_ERROR);
+$marketSqlStatus = null;
+if ($marketCountry === 'hu' && in_array($_SERVER['HTTP_HOST'] ?? '', ['szakmester.hu','www.szakmester.hu'], true)) {
+    try {
+        require_once dirname(__DIR__).'/PremiumShopCatalog.php';
+        require_once dirname(__DIR__).'/MasterB2BCatalog.php';
+        $marketPdo = PremiumShopCatalog::connection();
+        $marketSqlStatus = ['ok'=>true, 'sale'=>count(PremiumShopCatalog::categories($marketPdo, 'SALE')),
+            'rental'=>count(PremiumShopCatalog::categories($marketPdo, 'RENTAL')),
+            'b2b'=>count(MasterB2BCatalog::categories($marketPdo))];
+    } catch (Throwable $error) { $marketSqlStatus = ['ok'=>false]; }
+}
 ?>
 <section class="form-card" id="online-market-admin">
   <h2><?= $marketEsc($marketTitle) ?></h2>
+  <?php if ($marketSqlStatus !== null): ?>
+  <p role="status" data-market-sql-status="<?= $marketSqlStatus['ok'] ? 'connected' : 'unavailable' ?>">
+    <?php if ($marketSqlStatus['ok']): ?>
+    Éles központi SQL-kapcsolat: működik. <?= (int)$marketSqlStatus['sale'] ?> eladási, <?= (int)$marketSqlStatus['rental'] ?> bérlési és <?= (int)$marketSqlStatus['b2b'] ?> B2B-kategória olvasható.
+    <?php else: ?>Az éles SQL-kapcsolat ellenőrzése nem sikerült. Az alábbi referencialista önmagában nem igazolja a kapcsolatot.<?php endif; ?>
+  </p>
+  <?php endif; ?>
   <p><?= $marketEsc($marketCopy[0]) ?></p>
   <p><?= $marketEsc($marketCopy[1]) ?></p>
   <?php if (!$marketPublic && $marketCountry === 'hu'): ?>

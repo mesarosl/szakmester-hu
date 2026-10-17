@@ -86,3 +86,21 @@ a hozzáférhető éles konfigurációkat, a privát konfigurációs helyeket é
 az éles PHP környezeti kulcsainak meglétét, értékeik kiírása nélkül.
 Az ellenőrzés hatókörét pontosan mondd el; a fejlesztői kapcsolat nem
 helyettesít egy igazolt éles kapcsolatot.
+
+## Igazolt éles konfiguráció és Ügyfélzóna
+
+Ha a piactér éles kapcsolatát a tényleges tárhelybeállításokból már
+helyreállítottuk és visszaolvasással igazoltuk, az alkalmazás által
+használt védett konfiguráció legyen a további ellenőrzések forrása.
+A korábban bekért fejlesztői mezőket ne írd vissza automatikusan.
+
+**Why:** A bekért kapcsolat elutasítást adott, miközben a tárhelyen
+külön, adatbázisra korlátozott felhasználóval működő kapcsolat volt
+beállítható. A régi mezők újbóli próbája tévesen új hibának látszhat.
+
+**How to apply:** Elsőként a tényleges alkalmazáskapcsolatból olvass vissza.
+Az Ügyfélzónában látható teljes SQL-felhasználónevet használd, a szolgáltató
+által hozzáadott utótaggal együtt. Ne keverd a fiók belépési, FTP- és
+SQL-azonosítóit. A szerb Loopia Ügyfélzóna belépése ebben a környezetben
+a loopia.rs felületről működött; a .com-os belépés hibája nem bizonyít
+hibás ügyfélzóna-jelszót.

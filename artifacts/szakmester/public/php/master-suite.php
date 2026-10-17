@@ -57,7 +57,7 @@ try {
             $accounts=suiteAccountMap();
             $products=suiteWithStore(static fn(array &$s): array=>suitePublicProducts($s,$accounts,$profiles,$type,trim($query)));
             $category=$_GET['category'] ?? '';
-            if(!is_string($category)||($category!==''&&!preg_match('/^SHOP210_[0-9]{3}$/D',$category)))throw new InvalidArgumentException('Hibás kategóriaszűrő.');
+            if(!is_string($category)||($category!==''&&!preg_match('/^SHOP(?:210|425)_[0-9]{3}$/D',$category)))throw new InvalidArgumentException('Hibás kategóriaszűrő.');
             if($category!=='')$products=array_values(array_filter($products,static fn($p)=>($p['categoryKey'] ?? '')===$category));
             suiteReply(200,['ok'=>true,'products'=>$products,'total'=>count($products)]);
         }

@@ -39,13 +39,21 @@ final class PremiumShopCatalog
     public static function categories(PDO $pdo,string $type): array
     {
         if (!in_array($type,['SALE','RENTAL'],true)) throw new InvalidArgumentException('Hibás kategóriaág.');
-        $query=$pdo->prepare('SELECT seed_key,name,transaction_type,main_block,sort_order FROM shop_product_groups WHERE transaction_type=? AND seed_key LIKE ? ORDER BY sort_order');
-        $query->execute([$type,'SHOP210_%']);
+        $query=$pdo->prepare("SELECT seed_key,name,transaction_type,main_block,sort_order FROM shop_product_groups WHERE transaction_type=? AND (seed_key LIKE 'SHOP210_%' OR seed_key LIKE 'SHOP425_%') ORDER BY CASE WHEN seed_key LIKE 'SHOP425_%' THEN 0 ELSE 1 END,sort_order");
+        $query->execute([$type]);
         $rows=$query->fetchAll(PDO::FETCH_ASSOC);
-        $expected=$type==='RENTAL'?100:110;
+        $expected=$type==='RENTAL'?100:535;
         if(count($rows)!==$expected)throw new RuntimeException('A központi kategóriacsomag feltöltése még nem teljes.');
         foreach ($rows as &$row) {
             $order=(int)$row['sort_order'];
+            if(str_starts_with($row['seed_key'],'SHOP425_')) {
+                $number=(int)substr($row['seed_key'],8);
+                if($type!=='SALE'||$number<1||$number>425||$order!==210+$number
+                    ||$row['seed_key']!==sprintf('SHOP425_%03d',$number)
+                    ||!is_string($row['name'])||$row['name']===''||!is_string($row['main_block'])||$row['main_block']==='')throw new RuntimeException('Az eredeti termékcsoportok ellenőrzése sikertelen.');
+                $row['icon']='tools';
+                continue;
+            }
             $min=$type==='RENTAL'?1:101;$max=$type==='RENTAL'?100:210;
             if (preg_match('/\p{Ll}/u',$row['name'])!==0 || preg_match('/\p{Ll}/u',$row['main_block'])!==0
                 || !preg_match('/^SHOP210_[0-9]{3}$/D',$row['seed_key']) || $order<$min || $order>$max

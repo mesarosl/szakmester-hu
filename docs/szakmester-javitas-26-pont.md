@@ -5,8 +5,8 @@ Az eredeti audit megállapításai nem mind bizonyított programhibák: van köz
 nyitott üzleti adat, hiányzó valós kínálat és még nem igazolt teljes folyamat.
 Ezeket csak tényleges bizonyíték alapján lehet lezárni.
 
-1. **H01 B2B SQL-kategóriák – BLOKKOLT.** A meglévő éles adatkapcsolat nem használható. A mentett szervernév és adatbázisnév külső szóközeinek levágása után a Loopia PHP-próba már elérte a szervert, de az MySQL 1045-tel visszautasította az azonosítást. A mentett alternatív központi kapcsolat sem használható. A tényleges adatbázis-felhasználó és tárhely-jogosultság tisztázandó; nem helyettesítjük másik adatbázissal vagy ál-katalógussal.
-2. **H02 Eladás/bérlés SQL-kategóriák – BLOKKOLT.** Ugyanaz a központi kapcsolat; a helyreállítás után mindkét ág külön ellenőrzendő.
+1. **H01 B2B SQL-kategóriák – JAVÍTVA ÉS ÉLESEN ELLENŐRIZVE.** A tulajdonosi felhatalmazás alapján a Loopia Ügyfélzónában elkülönített piactéri adatbázis és kizárólag ahhoz hozzáférő felhasználó készült. A tényleges éles PHP/PDO kapcsolatból a 60 jóváhagyott B2B-kategória sikeresen visszaolvasható; a kategória-végpont 200-as, érvényes JSON-választ ad. Más alkalmazások adatbázisát, felhasználóit és jelszavait nem módosítottuk.
+2. **H02 Eladás/bérlés SQL-kategóriák – JAVÍTVA ÉS ÉLESEN ELLENŐRIZVE.** Mind a 635 jóváhagyott tétel az éles központi SQL-ből érkezik: 535 eladási (425 eredeti + 110 hozzáadó) és 100 bérlési kategória. Az eredeti neveket és csoportokat szó szerint visszaellenőriztük; az ismételt import 0 új sort adott. A régi és új azonosítóval történő szűrés, fülváltás, újratöltés utáni kijelölés és 390 px-es mobilos megjelenés ellenőrizve. Ez a kategóriakapcsolat javítása, nem a teljes rendelési folyamat igazolása.
 3. **H03 Hibás segédprogram-útvonalak – JAVÍTVA ÉS ÉLESEN ELLENŐRIZVE.** A friss éles shell két hibás fájlnév-felbontása célzottan javítva. A piac, SOS és mesteri felület nem kér hibás 404-es segédprogramot.
 4. **H04 Kapcsolati űrlap – JAVÍTVA ÉS ÉLESEN ELLENŐRIZVE.** Használható mezők és valódi Loopia SMTP-küldés, rögzített címzett, CSRF, azonos eredet és küldéskorlátozás. Egy technikai próba SMTP-átvétele 200. A címzetti postaládába érkezést nem állítjuk. Hibás adat 422, idegen Origin 403; szimulált 503-nál a beírt szöveg megmaradt.
 5. **H05 Csomagleírások – VÁRAKOZIK.** A konkrét árak nem jóváhagyottak; nem találunk ki díjakat.
@@ -49,3 +49,27 @@ működési bizonyíték.
 - Keresőszűrés- és főoldali hirdetésforrás-regresszió sikeres.
 - Csak a szakmester.hu Loopia-fájljai módosultak. Más ország nem kapott feltöltést.
 - Technikai bizonyítékok: `generated-artifacts/hu-audit-fixes/` alatt, titkok nélkül.
+
+## Piactéri SQL-kapcsolat helyreállítása – 2026-10-17
+
+- Az első javítási körhöz további két igazolt pont csatlakozott: H01 és H02.
+  Így 11 pont javított; a többi státuszát ez nem változtatja meg.
+- A PDO-konfiguráció a nyilvános könyvtáron kívül található. A kapcsolat
+  forrása az igazolt éles konfiguráció, nem a korábban hibás bekért mezők.
+- A magyar natív admin tényleges SQL-ellenőrzésből mutat kapcsolati állapotot
+  és 535 / 100 / 60 kategóriát. A védett adminválaszt bejelentkezés után
+  ellenőriztük, a 635 elemű referencia is megmaradt.
+- A műveleti és ellenőrző ideiglenes PHP-végpontok eltávolítva.
+  Nem változott a fiókok vagy a meglévő termékek tárolása.
+- Csak a szakmester.hu éles kódja és az új, elkülönített központi katalógus
+  módosult. Más ország nem kapott feltöltést.
+- Bizonyítékok: `generated-artifacts/market-sql/` alatt.
+
+### A teljes piactéri működés még nyitott részei
+
+Az SQL-kapcsolat helyreállítása nem teszi automatikusan teljessé az örökölt
+termékkezelőt. Abban még rögzített Maximalista/50-es jogosultság szerepel,
+nem a tulajdonosi 50/100/200-as eladási és külön bérlési keret. A teljes
+méret–szín/készlet/szállítási adatlap, több-eladós kosár, elkülönített
+e-mailes rendelési lap és bérlési kérelem sincs igazoltan végig bekötve.
+Ezek lezárásáig a teljes webshopot és bérlést nem jelentjük késznek.
