@@ -2631,3 +2631,17 @@ mtime_ms = 1792116657427
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/14a50191-a62e-4ffb-9970-bcb7d107e0f9/267d9863-5dae-4e6f-b898-6ec75095bedf"
 storage_version_token = "1792116672689573"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "QzczWu57kPNuLL72nfSxM"
+uri = "file://generated-artifacts/szakmester-audit-20261017/szakmester-hu-allapotjelentes-2026-10-17.html"
+type = "html"
+title = "Szakmester.hu – részletes állapotjelentés"
+description = "2026. október 17. · 24 oldalminta, 24 nyilvános adatforrás, 26 részletes megállapítás, 11 képernyőkép. Elkészültség, fejléc és zászlók, igazolt hibák, ellenőrzési korlátok és javítási sorrend."
+logical_id = "435d309e-5927-4248-89ea-9559a12e1bf3"
+content_hash = "sha256:711fda4e32748c65dcdae3751ca0835fd8e45d4a33d86c039132af60a6c2bcb6"
+size = 522925
+mtime_ms = 1792248352459
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/435d309e-5927-4248-89ea-9559a12e1bf3/c42448f7-1987-4474-aee1-4d10e3b19627"
+storage_version_token = "1792248397865674"
+content_type = "text/html"
