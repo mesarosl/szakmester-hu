@@ -25,6 +25,9 @@
     const pathname=preview?url.pathname.replace(new RegExp("^/"+artifact+"(?=/|$)"),""):url.pathname;
     if(pathname==="/registration.php")return new URL("/registration.php"+url.search,"https://www."+host).href;
     const route=(url.hash.startsWith("#/")?url.hash.slice(1):pathname).split("?")[0].replace(/\/+$/,"");
+    if(host==="szakmester.hu"&&/^\/(?:belépés|belep%C3%A9s|belepes)$/i.test(route)) {
+      return new URL("/registration.php?country=hu&role=master&mode=login","https://www."+host).href;
+    }
     if(!/(?:^|\/)(?:regisztracio|registrierung|inregistrare|rejestracja|registratie|registracija|регистрација|регистрация)(?:\/|$)/i.test(route))return null;
     let country=hosts[host];
     for(const [key,prefix] of Object.entries(marketPrefixes))if(route===prefix||route.startsWith(prefix+"/"))country=key;

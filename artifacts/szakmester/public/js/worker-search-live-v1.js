@@ -558,7 +558,8 @@
     scheduled = true;
     requestAnimationFrame(scan);
   }
-  new MutationObserver(schedule).observe(document.getElementById("root"), { childList: true, subtree: true });
+  const searchMount = document.getElementById("root");
+  if (searchMount) new MutationObserver(schedule).observe(searchMount, { childList: true, subtree: true });
   addEventListener("hashchange", schedule);
   addEventListener("popstate", schedule);
   schedule();

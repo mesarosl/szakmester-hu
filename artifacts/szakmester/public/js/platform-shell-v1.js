@@ -6,6 +6,14 @@
   script.src=base+"/services/platform-category-ads/ui/mobile-navigation.js?v=3";
   script.dataset.platformMobileNavigation="1";script.defer=true;document.head.append(script);
 })();
+/* HU-only audit corrections; sister-site behavior is unchanged. */
+(() => {
+  const current = document.currentScript;
+  if (!current || location.hostname.replace(/^www\./, "") !== "szakmester.hu" || document.querySelector("script[data-hu-audit-fixes]")) return;
+  const node = document.createElement("script");
+  node.src = new URL("hu-audit-fixes.js?v=20261017-1", current.src).href;
+  node.dataset.huAuditFixes = ""; node.defer = true; document.head.append(node);
+})();
 /* Idempotent shell repair. Never reparent a React-owned node or change an action. */
 (function () {
   'use strict';

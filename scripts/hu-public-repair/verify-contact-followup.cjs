@@ -1,0 +1,25 @@
+"use strict";
+const fs=require("node:fs/promises"),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ const target=(await(await fetch("http://127.0.0.1:9229/json")).json()).find(t=>t.type==="page");
+ const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener("open",r,{once:true}));
+ let id=0;const pending=new Map();
+ ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+ const evaluate=async expression=>{const r=await call("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ const shot=async name=>{const data=await call("Page.captureScreenshot",{format:"jpeg",quality:75});await fs.writeFile("generated-artifacts/hu-audit-fixes/"+name+".jpg",Buffer.from(data.data,"base64"));};
+ const results=[];
+ await call("Emulation.setDeviceMetricsOverride",{width:390,height:1000,deviceScaleFactor:1,mobile:true});
+ await call("Page.navigate",{url:"https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai"});await sleep(9000);
+ results.push({test:"mobile grid",data:await evaluate(`({width:document.documentElement.clientWidth,tiles:[...document.querySelectorAll('.category-scenes__selector')].map(n=>{const r=n.getBoundingClientRect(),s=n.querySelector('strong');return {left:r.left,right:r.right,labelOverflow:s?s.scrollWidth>s.clientWidth+1:false}}),accountLinks:[...document.querySelectorAll('[data-hu-mobile-account-access] a')].map(n=>({text:n.textContent,height:n.getBoundingClientRect().height})),login:[...document.querySelectorAll('header a')].filter(n=>n.textContent.trim()==='Belépés').map(n=>n.href)})`)});
+ await shot("mobile-category-fixed");
+ await call("Page.navigate",{url:"https://www.szakmester.hu/#/kontakt"});await sleep(8000);
+ results.push({test:"contact form enabled",data:await evaluate(`(()=>{const f=[...document.forms].find(f=>f.querySelector('[name=name]')&&f.querySelector('[name=email]')&&f.querySelector('[name=message]'));if(!f)return {found:false};return {found:true,disabled:f.querySelector('fieldset')?.disabled,buttonDisabled:f.querySelector('[type=submit]')?.disabled}})()`)});
+ const failure=await evaluate(`(async()=>{const f=[...document.forms].find(f=>f.querySelector('[name=name]')&&f.querySelector('[name=email]')&&f.querySelector('[name=message]'));if(!f)return {found:false};const original=window.fetch.bind(window);window.fetch=(url,options)=>new URL(url,location.href).pathname==='/php/contact.php'&&options?.method==='POST'?Promise.resolve(new Response(JSON.stringify({ok:false,error:'TECHNIKAI TESZT: a küldés nem sikerült.'}),{status:503,headers:{'Content-Type':'application/json'}})):original(url,options);for(const [name,value]of Object.entries({name:'Technikai teszt',email:'test@example.invalid',message:'A sikertelen küldés megőrzi ezt a beírt szöveget.'})){const n=f.elements.namedItem(name),p=n instanceof HTMLTextAreaElement?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(n,value);n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));}f.requestSubmit();await new Promise(r=>setTimeout(r,400));window.fetch=original;return {status:f.querySelector('[role=status]')?.textContent,preserved:f.elements.namedItem('message').value==='A sikertelen küldés megőrzi ezt a beírt szöveget.',buttonDisabled:f.querySelector('[type=submit]')?.disabled};})()`);
+ results.push({test:"failed contact keeps input (client-side simulated 503; no email sent)",data:failure});
+ await shot("contact-form-failure-preserved");
+ const loginClicked=await evaluate("(()=>{const a=[...document.querySelectorAll('header a')].find(a=>a.textContent.trim()==='Belépés'&&a.getBoundingClientRect().height>0);if(!a)return false;a.click();return true})()");
+ await sleep(7000);
+ results.push({test:"actual mobile login click",clicked:loginClicked,data:await evaluate("({url:location.href,form:!!document.querySelector('#registration-form'),passwordEnabled:document.querySelector('input[name=password]')?.disabled===false,submit:document.querySelector('#registration-submit')?.textContent})")});
+ await fs.writeFile("generated-artifacts/hu-audit-fixes/followup-verification.json",JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));ws.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});

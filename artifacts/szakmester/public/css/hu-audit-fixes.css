@@ -1,0 +1,32 @@
+/* Repairs only; retain the existing brand, navigation and four-column image grid. */
+[data-hu-mobile-account-access] { display: none; }
+.hu-public-results__pagination { text-align: center; padding: 18px 8px; }
+.hu-public-results__more {
+  min-height: 44px; border: 1px solid #f97316; background: #f97316;
+  color: #101f3e; font: inherit; font-weight: 700; padding: 10px 20px;
+  border-radius: 4px; cursor: pointer;
+}
+.hu-public-results__more:disabled { opacity: .65; cursor: default; }
+[data-hu-video-external] {
+  position: relative; display: block; color: #fbbf24; background: #0f1f4a;
+  padding: 10px 14px; font-size: 14px; text-align: center; min-height: 44px;
+}
+@media (max-width: 767px) {
+  header > [data-hu-mobile-account-access] {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 4px 12px 10px; background: #0f1f4a; width: 100%;
+  }
+  [data-hu-mobile-account-access] a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 6px 12px; color: white; font-size: 13px;
+    border: 1px solid #ffffff40; border-radius: 4px; text-decoration: none;
+  }
+  .category-scenes { width: var(--hu-viewport-content-width, 100vw) !important; }
+  .category-scenes__selectors,
+  .category-scenes__selector { min-width: 0 !important; box-sizing: border-box; }
+  .category-scenes__selector strong {
+    white-space: normal !important; overflow-wrap: anywhere;
+    font-size: clamp(10px, 3vw, 12px) !important; line-height: 1.15 !important;
+    min-width: 0; max-width: 100%;
+  }
+}

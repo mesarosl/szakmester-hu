@@ -37,7 +37,7 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
       <div data-saved-masters><p>A saját fiókba mentett mesterek betöltése…</p></div>
     </section>
     <section class="sm-heading">
-      <div><p class="sm-eyebrow">Mesteri munkatér / Phase 2</p><h1>Saját felületed.</h1><p>Az SOS valódi beállításai külön, biztonságos felületen maradnak. A brigádok és hirdetések itt kezelhetők.</p></div>
+      <div><p class="sm-eyebrow">Mesteri munkatér</p><h1>Saját felületed.</h1><p>Az SOS valódi beállításai külön, biztonságos felületen maradnak. A brigádok és hirdetések itt kezelhetők.</p></div>
       <div class="sm-status" id="suite-account-status" aria-live="polite">Fiókadatok betöltése…</div>
     </section>
     <div class="sm-dashboard-grid">

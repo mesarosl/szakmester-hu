@@ -507,7 +507,29 @@
       target.append(empty); return;
     }
     const grid = document.createElement("div"); grid.className = "hu-master-grid";
-    renderCards(filtered, grid); target.append(grid);
+    const pageSize = 24;
+    let visibleCount = Math.min(pageSize, filtered.length);
+    renderCards(filtered.slice(0, visibleCount), grid); target.append(grid);
+    if (visibleCount < filtered.length) {
+      const pagination = document.createElement("div");
+      pagination.className = "hu-public-results__pagination";
+      const progress = text("p", `${visibleCount} / ${filtered.length} találat betöltve`);
+      progress.setAttribute("aria-live", "polite");
+      const more = document.createElement("button");
+      more.type = "button"; more.className = "hu-public-results__more";
+      more.textContent = "További találatok betöltése";
+      more.addEventListener("click", () => {
+        const next = Math.min(visibleCount + pageSize, filtered.length);
+        const fragment = document.createDocumentFragment();
+        renderCards(filtered.slice(visibleCount, next), fragment);
+        grid.append(fragment); visibleCount = next;
+        progress.textContent = `${visibleCount} / ${filtered.length} találat betöltve`;
+        if (visibleCount === filtered.length) {
+          more.textContent = "Minden találat betöltve"; more.disabled = true;
+        }
+      });
+      pagination.append(progress, more); target.append(pagination);
+    }
   }
   function sync() {
     pendingFrame = false;

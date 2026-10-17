@@ -9,7 +9,7 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { SiFacebook, SiInstagram, SiYoutube, SiTiktok } from "react-icons/si";
 import useEmblaCarousel from "embla-carousel-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BannerSlot } from "@/components/ads/BannerSlot";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 
@@ -21,6 +21,7 @@ const contactSchema = z.object({
 
 export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
   const siteConfig = useSiteConfig();
+  const [sending, setSending] = useState(false);
   useSeo({
     title: "Kapcsolat – Írjon nekünk",
     description: "Vegye fel velünk a kapcsolatot! Szakmester.hu – Magyarország szakember keresője. Telefon: +36 30 654 7123. Válaszidő: 24 órán belül.",
@@ -44,13 +45,26 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
     defaultValues: { name: "", email: "", message: "" }
   });
 
-  const onSubmit = (values: z.infer<typeof contactSchema>) => {
-    if (paused) {
-      toast.info("Az üzenetküldés átmenetileg szünetel.");
-      return;
-    }
-    toast.success("Üzenet sikeresen elküldve! Munkatársunk hamarosan felveszi Önnel a kapcsolatot.");
-    form.reset();
+  const onSubmit = async (values: z.infer<typeof contactSchema>) => {
+    if (sending) return;
+    setSending(true);
+    try {
+      const endpoint = `${import.meta.env.BASE_URL}php/contact.php`;
+      const tokenResponse = await fetch(endpoint, { credentials: "same-origin", cache: "no-store" });
+      const token = await tokenResponse.json();
+      if (!tokenResponse.ok || !token.csrf) throw new Error(token.error || "Az üzenetküldés átmenetileg nem érhető el.");
+      const response = await fetch(endpoint, {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": token.csrf },
+        body: JSON.stringify(values),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(result.error || "Az üzenet küldése nem sikerült.");
+      toast.success(result.message);
+      form.reset();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "A küldés nem sikerült; a beírt szöveg megmaradt.");
+    } finally { setSending(false); }
   };
 
   return (
@@ -128,13 +142,13 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
              <h2 className="text-2xl font-bold text-primary mb-6">Írjon nekünk üzenetet</h2>
               {paused && (
                 <div className="space-y-5">
-                  <p className="text-slate-600">A nyilvános űrlapok átmenetileg szünetelnek. Kérdését közvetlenül e-mailben is elküldheti.</p>
+                  <p className="text-slate-600">Kérdését az alábbi űrlapon vagy közvetlenül e-mailben is elküldheti.</p>
                   <a href={`mailto:${siteConfig.email}`} className="inline-flex rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white hover:bg-[#0f1f4a]">E-mail küldése</a>
                 </div>
               )}
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <fieldset disabled={paused} className="space-y-6">
+                  <fieldset disabled={sending} className="space-y-6">
                   <FormField control={form.control} name="name" render={({field}) => (
                     <FormItem><FormLabel>Teljes Név</FormLabel><FormControl><Input {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>
                   )} />

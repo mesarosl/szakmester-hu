@@ -2645,3 +2645,17 @@ mtime_ms = 1792248352459
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/435d309e-5927-4248-89ea-9559a12e1bf3/c42448f7-1987-4474-aee1-4d10e3b19627"
 storage_version_token = "1792248397865674"
 content_type = "text/html"
+
+[[outputs]]
+id = "r0-jJ-SbEutNvrSu2k12X"
+uri = "file://generated-artifacts/hu-audit-fixes/javitasi-allapot-26-pont.html"
+type = "html"
+title = "Szakmester.hu – a 26 javítási pont állapota"
+description = "Első éles javítási kör: 9 javított és ellenőrzött pont, 3 részleges, 14 még nyitott. Tételes állapotok, teszteredmények és mobilos képernyőkép."
+logical_id = "c61b88c1-5a8a-4477-9933-79141a5bbb61"
+content_hash = "sha256:60b38b631df79d2ceb0f48029aef387f94a6fddadaf7c11c7f356bd4d23a730a"
+size = 95890
+mtime_ms = 1792269872522
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/c61b88c1-5a8a-4477-9933-79141a5bbb61/c9636967-88f7-46b3-970b-ed7776a6cc51"
+storage_version_token = "1792269892135081"
+content_type = "text/html"
