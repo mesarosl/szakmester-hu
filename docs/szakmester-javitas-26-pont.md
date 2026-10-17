@@ -5,7 +5,7 @@ Az eredeti audit megállapításai nem mind bizonyított programhibák: van köz
 nyitott üzleti adat, hiányzó valós kínálat és még nem igazolt teljes folyamat.
 Ezeket csak tényleges bizonyíték alapján lehet lezárni.
 
-1. **H01 B2B SQL-kategóriák – BLOKKOLT.** A meglévő éles adatkapcsolat nem használható; a korábbi olvasási próba MySQL 2002-t adott. Nem helyettesítjük másik adatbázissal vagy ál-katalógussal.
+1. **H01 B2B SQL-kategóriák – BLOKKOLT.** A meglévő éles adatkapcsolat nem használható. A mentett szervernév és adatbázisnév külső szóközeinek levágása után a Loopia PHP-próba már elérte a szervert, de az MySQL 1045-tel visszautasította az azonosítást. A mentett alternatív központi kapcsolat sem használható. A tényleges adatbázis-felhasználó és tárhely-jogosultság tisztázandó; nem helyettesítjük másik adatbázissal vagy ál-katalógussal.
 2. **H02 Eladás/bérlés SQL-kategóriák – BLOKKOLT.** Ugyanaz a központi kapcsolat; a helyreállítás után mindkét ág külön ellenőrzendő.
 3. **H03 Hibás segédprogram-útvonalak – JAVÍTVA ÉS ÉLESEN ELLENŐRIZVE.** A friss éles shell két hibás fájlnév-felbontása célzottan javítva. A piac, SOS és mesteri felület nem kér hibás 404-es segédprogramot.
 4. **H04 Kapcsolati űrlap – JAVÍTVA ÉS ÉLESEN ELLENŐRIZVE.** Használható mezők és valódi Loopia SMTP-küldés, rögzített címzett, CSRF, azonos eredet és küldéskorlátozás. Egy technikai próba SMTP-átvétele 200. A címzetti postaládába érkezést nem állítjuk. Hibás adat 422, idegen Origin 403; szimulált 503-nál a beírt szöveg megmaradt.

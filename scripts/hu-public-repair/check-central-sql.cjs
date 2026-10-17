@@ -5,7 +5,8 @@ const {randomBytes,createHash}=require("node:crypto");
 const {Readable}=require("node:stream");
 const {connect}=require("../daily-tips/remote.cjs");
 (async()=>{
-  const keys=["MARKETPLACE_DB_HOST","MARKETPLACE_DB_NAME","MARKETPLACE_DB_USER","MARKETPLACE_DB_PASSWORD"];
+  const prefix=process.argv.includes("--adriagroup")?"ADRIAGROUP":"MARKETPLACE";
+  const keys=["HOST","NAME","USER","PASSWORD"].map(suffix=>prefix+"_DB_"+suffix);
   if(keys.some(k=>!process.env[k]))throw Error("Secure marketplace configuration missing");
   const token=randomBytes(32).toString("hex"),digest=createHash("sha256").update(token).digest("hex");
   const name="loading-sql-check-"+randomBytes(12).toString("hex")+".php";
@@ -33,7 +34,7 @@ try{
     const denied=await fetch(url,{signal:AbortSignal.timeout(20000)});
     if(denied.status!==404)throw Error("Inspection guard failed");
     const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","X-Check":token},
-      body:JSON.stringify({host:process.env[keys[0]],name:process.env[keys[1]],user:process.env[keys[2]],password:process.env[keys[3]]}),
+      body:JSON.stringify({host:process.env[keys[0]].trim(),name:process.env[keys[1]].trim(),user:process.env[keys[2]],password:process.env[keys[3]]}),
       signal:AbortSignal.timeout(25000)});
     if(!response.ok)throw Error("Inspection HTTP failure");
     console.log(JSON.stringify(await response.json()));

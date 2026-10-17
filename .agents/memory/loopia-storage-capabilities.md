@@ -57,6 +57,17 @@ ellenőrizd, ne hozz létre vakon második adattárat. Más alkalmazások által
 használt SQL-felhasználó jelszavát ne cseréld automatikusan; szükség esetén
 külön, a piactér céladatbázisára korlátozott felhasználót kérj.
 
+Az adatkapcsolat konfigurációs azonosítóinál a véletlen külső szóközöket
+ellenőrizd és kezeld. A jelszót ne vágd vagy alakítsd át automatikusan.
+
+**Why:** A piactéri szervernév és adatbázisnév mentett értékében külső
+szóköz volt. Normalizálás nélkül DNS/2002 hibának látszott a probléma;
+normalizálás után a Loopia PHP-ból a szerver már 1045-ös választ adott.
+
+**How to apply:** Host- és adatbázisnévnél különítsd el a formázási hibát,
+a DNS-elérést és az azonosítást, az értékek kiírása nélkül. A jelszó
+szóköze érvényes karakter is lehet; ne próbáld „megjavítani”.
+
 Források:
 - https://support.loopia.com/wiki/cannot-connect-to-mysql-externally/
 - https://support.loopia.com/wiki/connect-php-to-mysql/
