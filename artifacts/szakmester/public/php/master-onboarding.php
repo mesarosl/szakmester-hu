@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/hu-live-launch.php';
 require_once __DIR__ . '/registration-access-gate.php';
 
 require_once __DIR__ . '/master-onboarding-core.php';
@@ -45,7 +46,7 @@ try {
             'draft' => $saved['draft'], 'media' => masterOnboardingMediaList($saved['media']),
             'application' => $account ? registrationApplication($account['id'], registrationCountry()) : null,
             'campaign' => registrationCampaign(registrationCountry()),
-            'publicationPaused' => true,
+            'publicationPaused' => !huLiveLaunchEnabled(),
             'imageUploadAvailable' => function_exists('imagewebp'),
         ]);
     }

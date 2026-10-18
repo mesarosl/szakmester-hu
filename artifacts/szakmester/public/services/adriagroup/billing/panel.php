@@ -24,4 +24,4 @@ if (is_file($invoiceConfigPath)) {
   <p id="adr-invoice-notice" role="status"></p>
   <div id="adr-invoice-rows"></div>
 </section>
-<script src="../services/adriagroup/billing/panel.js?v=invoice-20261011" defer></script>
+<script src="../services/adriagroup/billing/panel.js?v=invoice-registry-20261018" defer></script>

@@ -45,14 +45,30 @@ Az új jelentkezési folyamat egyeztetésében a tulajdonos kézi „Nincs kifiz
 
 **How to apply:** Ne töltsd ki találgatással a kiállító adatait, és ne keverd össze a belső adatküldést, díjbekérőt, jogi számlát és fizetési visszaigazolást. Az új dokumentumküldés pontos jelentése még egyeztetés alatt van; hiányos mintát ne küldj ki jogi számlaként.
 
-A szakmester.hu tulajdonosa megerősítette, hogy a meglévő alapértelmezett számlamásolat-cím legyen a számlázási értesítések és számlamásolatok címzettje.
+A szakmester.hu tulajdonosa megerősítette, hogy az összes országos oldal számlázási értesítései és számlamásolatai a közös, jóváhagyott számlázási postafiókba érkezzenek, a korábban megbeszélt megnevezésekkel.
 
-**Why:** A címzettet külön kérdésben jóváhagyta; nem feltételezett személyes postafiók.
+**Why:** A címzettet külön kérdésben jóváhagyta, majd kifejezetten az összes oldalra kérte; nem feltételezett személyes postafiók.
 
-**How to apply:** A magyar oldal meglévő alapértelmezését tartsd meg. Ez a jóváhagyás nem igazolja egy levél tényleges kézbesítését, és nem engedély éles tesztlevél küldésére.
+**How to apply:** A közös címzettet külön másolati beállítás se hagyhassa ki. Az eredeti ügyfélcímzetteket és az egyeztetett fejléceket őrizd meg. Ez a jóváhagyás nem igazolja egy levél tényleges kézbesítését, és nem engedély éles tesztlevél küldésére.
 
 A számlázási részek maradjanak az országos oldalakon is. Az ADRIA felületén a számlázás külön új kategóriában jelenjen meg, hogy a tulajdonos átvehesse az irányítást, ha a főadmin kiesik. Ez minden jelenlegi és elkövetkező oldalra vonatkozik.
 
 **Why:** A tulajdonos kifejezetten kérte az országos számlázás megtartását és a központi helyettesítési lehetőséget.
 
 **How to apply:** A tulajdonos saját, hitelesített hozzáférésével intézkedjen; ne igényeljen beteg főadminjelszót vagy automatikus fiók-/szerepkörcserét. A későbbi oldalak regisztrálása nem bizonyít bekötött számlázási adatforrást; hiányzó kapcsolatnál ne állíts sikeres számlázást.
+
+## Külön nyilvántartás, nem fiókmigráció
+
+A tulajdonos a hiányzó számlázási nyilvántartás létrehozását választotta a már működő központi adatbázisban, a meglévő fiókok, csomagok és kategóriák megtartásával.
+
+**Why:** A számlalisták hibájának feltárása után kifejezetten a „Hozd létre a hiányzó számlázási nyilvántartást” választ adta. Ez nem engedély a meglévő fióktárolók lecserélésére vagy a korábbi fiókok automatikus fizetőssé minősítésére.
+
+**How to apply:** A számlázási nyilvántartás létezése és a ténylegesen díjköteles szerződések bekötése két külön állítás. Utóbbit külön igazold; az új üres nyilvántartásból ne következtess a fiókok hiányára, és az ajándék Profi csomagból ne következtess számlázási jogosultságra.
+
+## Központi és országos olvasás külön igazolandó
+
+A sikeres tulajdonosi számlalista mellett távoli ország PHP-környezetéből indított, ténylegesen aláírt listaolvasást is ellenőrizz.
+
+**Why:** A központi lista már sikeres volt, miközben a román admin még hibát adott. A szolgáltatásközi útvonal eltérő konfigurációbetöltési környezetet használ; egy védett PHP-konfiguráció `exit` utasítása kivétel nélkül, üres 404-válasszal is leállíthatja a hívást.
+
+**How to apply:** Az országos adatút ellenőrzéséhez olvasási kérés elegendő; valós számlaküldés nem szükséges. Különítsd el a központi listát, az aláírt szerveroldali kapcsolatot és a tényleges natív adminfelület ellenőrzését.

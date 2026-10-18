@@ -1,0 +1,427 @@
+ChatGPT said:
+SZAKMESTER.HU – teljes körű weboldal-, működési és SEO-audit
+
+Átnéztem a [szakmester.hu](https://www.szakmester.hu/?utm_source=chatgpt.com)  nyilvánosan elérhető oldalának tartalmát, valamint a megtalálható szakmakategória- és mesterségoldalakat. Az első vizsgálat alapján több konkrét működési, navigációs, tartalmi és SEO-probléma is látható. A legfontosabb, hogy nem pusztán a keresőoptimalizálást kell javítani: először a kategóriák és az egyes tartalmi blokkok megbízható működését kell helyreállítani. 
+Szakmester.hu
++3
+
+Ez az első, kívülről elvégezhető audit. A szerver naplóit, adatbázisát, adminfelületét és a forráskódban beállított összes metaadatot nem látom automatikusan, ezért külön jelölöm a közvetlenül megfigyelhető hibákat, a SEO-kockázatokat és azokat a pontokat, amelyeket technikai teszttel kell igazolni.
+1. A legsúlyosabb feltárt hibák
+
+1. A szakmakategóriák nem tölthetők be
+Kritikus
+
+A főoldalon és a mesterségek leírását bemutató oldalon is megjelenik a betöltési hiba. Ez akadályozhatja a kategóriák böngészését, a belső navigációt és a szakmák felfedezését. 
+Szakmester.hu
++1
+
+Ellenőrizendő: API-végpont, HTTP-státusz, JavaScript-hibák, adatbázis-lekérdezés és tartalék megjelenítés.
+
+2. A hirdetési blokkok HTTP 404-es hibát jeleznek
+Kritikus
+
+Az oldal szövege szerint a hirdetések betöltése nem sikerül, HTTP 404-es hibával. Ez hiányzó vagy rosszul konfigurált erőforrásra utalhat; a konkrét URL nélkül nem állapítható meg, melyik végpont hibás.
+
+Ellenőrizendő: hálózati kérések, API-útvonalak, backend-útvonalak és a frontend–backend szerződés.
+
+3. Sok tartalmi blokk hibás vagy üres állapotban van
+Magas
+
+A hírek, bannerajánlatok, árlista, nyilvános profilok és munkakeresői hirdetések között több betöltési hiba vagy hiányos állapot jelenik meg. 
+Szakmester.hu
++1
+
+Kockázat: a felhasználó befejezetlennek érzékeli az oldalt, a főoldal pedig kevésbé hatékonyan teljesíti a látogatási célokat.
+
+4. Eltérő tartalom és szolgáltatásállapot
+Magas
+
+A www-s és a www nélküli változat, illetve a különböző indexelt oldalak eltérő megfogalmazással mutatják be a regisztráció, a hirdetésfeladás és a szolgáltatások aktuális állapotát. 
+Szakmester.hu
++1
+
+Ellenőrizendő: kanonikus URL, átirányítások, egységes publikált tartalom és az oldalak indexelhetősége.
+2. Oldalankénti és funkciónkénti hibajegyzék
+
+Vizsgált oldal/funkció
+	
+
+Megfigyelt probléma
+	
+
+Prioritás
+
+[Főoldal](https://www.szakmester.hu/?utm_source=chatgpt.com) 
+	
+
+Több sikertelen adatbetöltés, hibás tartalmi állapotok
+	
+
+P0
+
+[Mesterségek listája](https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai?utm_source=chatgpt.com) 
+	
+
+A lista elérhető, de a kategóriák betöltése külön hibát jelez
+	
+
+P0
+
+[Nyílászáró és árnyékolástechnika](https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/nyilaszaro-es-arnyekolastechnika?utm_source=chatgpt.com) 
+	
+
+A leírás elérhető, de a valós szolgáltatói kínálat és a marketingígéretek összhangját ellenőrizni kell
+	
+
+P1
+
+[Zárszerelő-lakatos](https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/ajtoszereles-z-rszerel-lakatos?utm_source=chatgpt.com) 
+	
+
+A címsorban „Zárszerelö” szerepel, hibás ékezetes írásmóddal
+	
+
+P1
+
+Hirdetési blokkok
+	
+
+HTTP 404-es hibaüzenetek
+	
+
+P0
+
+Hírek és bannerek
+	
+
+Sikertelen betöltés
+	
+
+P1
+
+Profilok és munkakeresői listák
+	
+
+A nyilvános adatok nem tölthetők be, illetve nincsenek elérhető profilok
+	
+
+P1
+
+Árjegyzék és csomagok
+	
+
+Betöltési probléma, illetve hiányos csomagrészletek
+	
+
+P1
+
+Kapcsolati és ajánlási űrlapok
+	
+
+A mezők és a beküldés tényleges működését tesztelni kell
+	
+
+P1
+
+P0 = a fő funkciót vagy több oldalt érintő, elsőként javítandó probléma. P1 = fontos működési, bizalmi vagy SEO-javítás.
+3. Kategóriamenü és szakmakategóriák – részletes vizsgálat
+
+A kategóriarendszer különösen fontos, mert ez adhatja a webhely egyik fő organikus forgalmi útvonalát: keresőből érkező látogató → szakmakategória → szakmaleírás → szakember vagy kapcsolatfelvétel.
+A. Kategóriabetöltés és navigáció
+
+    A kategórialistát kiszolgáló adatforrás nem működik megbízhatóan a nyilvános felületen.
+
+    Ellenőrizni kell, hogy a menü elemei hagyományos, feltérképezhető HTML-linkek-e, vagy csak JavaScript-es kattintással nyílnak meg.
+
+    Meg kell vizsgálni a fő- és alkategóriák kapcsolatát, a visszalépést, a morzsamenüt (breadcrumb) és a „minden szakma” hivatkozást.
+
+    Az üres vagy hibás kategóriák helyett használható tartalék lista szükséges, amennyiben a kategóriák adatai rendelkezésre állnak.
+
+B. A kategóriaoldalak tartalmi következetessége
+
+A mesterséglistában vegyes minőségű és eltérő stílusú szövegek láthatók. Egyes leírások semleges, informatív meghatározások, mások erős kereskedelmi ígéreteket tartalmaznak. Például a nyílászárós oldalon „garantáltan fix áras ajánlat”, illetve a főlistában ellenőrzött, referenciákkal rendelkező szolgáltatók szerepelnek. Ezeket csak akkor szabad tényként állítani, ha a szolgáltatás ténylegesen biztosítja őket. 
+Szakmester.hu
++1
+
+További ellenőrizendő példák:
+
+    Helyesírás és karakterkezelés: „Zárszerelö-lakatos”, „szárazépitő”, „kúttisztitó”, „elszállitás” és hasonló eltérések egységesítése.
+
+    Kategóriaelnevezések: azonos szolgáltatás ne jelenjen meg több, eltérő nevű kategóriában szükségtelenül.
+
+    Tartalmi ismétlődés: a hasonló leírások ne legyenek pusztán néhány szóval átírt változatai egymásnak.
+
+    Keresési szándék: a kategóriaoldal a szakma bemutatása mellett egyértelműen mondja meg, hogy a látogató milyen következő lépést tehet.
+
+    Valós kínálat: ha jelenleg nincsenek nyilvános mesterek, ne sugallja az oldal, hogy már elérhető és ellenőrzött szolgáltatói adatbázist kínál.
+
+C. Javasolt kategóriaoldal-felépítés
+
+AJÁNLOTT OLDALSTRUKTÚRA
+Nyílászáró-szerelők és árnyékolástechnikai szakemberek
+
+Rövid, egyedi bevezető: milyen munkák tartoznak a kategóriába, és hogyan lehet megfelelő szakembert keresni.
+Milyen munkákban segíthetnek?
+
+    Ablak- és ajtócsere
+
+    Redőny- és árnyékolószerelés
+
+    Javítás és karbantartás
+    Hogyan válasszon szakembert?
+
+    Ellenőrizhető referenciák, árajánlat, garanciális feltételek és munkaterület.
+    Kapcsolódó szakmák
+
+    Csak releváns, működő belső linkekkel.
+
+    Jelenlegi szolgáltatásállapot: a nyilvános profilok elérhetőségét külön, valós adatok alapján kell megjeleníteni.
+
+4. SEO-metaadatok – mit kell ellenőrizni és javítani?
+
+Fontos különbség: a keresőben látható oldalcím nem feltétlenül azonos a HTML title mezővel, és a kereső által megjelenített leírás sem feltétlenül azonos a beállított meta descriptionnel. A mostani nyilvános vizsgálatból a teljes HTML-head összes mezője nem volt kiolvasható, ezért nem állítom bizonyíték nélkül, hogy valamelyik konkrét meta tag hiányzik.
+
+Az alábbiak a teljes meta-audit kötelező ellenőrzési pontjai.
+
+Elem
+	
+
+Mit kell ellenőrizni?
+	
+
+Elvárt megoldás
+
+title
+	
+
+Hiányzó, duplikált vagy túl általános címek
+	
+
+Minden indexelhető oldalhoz egyedi, témaspecifikus cím
+
+meta description
+	
+
+Hiányzó, ismétlődő vagy irreleváns leírások
+	
+
+Egyedi, a tényleges tartalmat összefoglaló leírás
+
+canonical
+	
+
+www-s és www nélküli változatok, eltérő URL-ek
+	
+
+Következetes, önmagára mutató canonical a kanonikus oldalon
+
+robots
+	
+
+Nem kívánt noindex vagy nofollow
+	
+
+A keresőben megjelenítendő oldalak legyenek indexelhetők
+
+HTTP-státusz
+	
+
+200, 301, 404, 5xx
+	
+
+Valódi tartalomnál 200; átirányításnál megfelelő 301; hiányzó oldalnál valódi 404
+
+H1
+	
+
+Hiányzó, duplikált vagy nem releváns főcím
+	
+
+Egyértelmű, az oldal témáját leíró főcím
+
+Open Graph
+	
+
+Hiányzó vagy ismétlődő közösségi megosztási adatok
+	
+
+Egyedi cím, leírás, kép és kanonikus URL
+
+Strukturált adatok
+	
+
+Hibás vagy nem valós adatok
+	
+
+Csak tényleges tartalommal alátámasztott, valid jelölések
+
+Képek alt attribútumai
+	
+
+Hiányzó vagy félrevezető alternatív szöveg
+	
+
+A tartalmat leíró, funkcionális alternatív szöveg
+
+XML sitemap
+	
+
+Hibás URL-ek, nem kanonikus oldalak
+	
+
+Csak kanonikus, indexelhető és létező URL-ek
+
+robots.txt
+	
+
+Sitemap-hivatkozás és véletlen tiltások
+	
+
+Az indexelési szándékkal összhangban álló szabályok
+Javasolt metaadatminták
+
+Ezek minták, nem a jelenlegi forráskódból kiolvasott értékek.
+
+FŐOLDAL
+
+Title
+
+ Szakemberkereső és szakmakategóriák Magyarországon | Szakmester.hu
+
+Meta description
+
+ Ismerje meg a szakmákat, böngésszen a szakmakategóriák között, és tájékozódjon a Szakmester.hu szolgáltatásairól és aktuális elérhetőségéről.
+
+MESTERSÉGEK LISTÁJA
+
+Title
+
+Mesterségek és szakmák listája Magyarországon | Szakmester.hu
+
+Meta description
+
+Ismerje meg a különböző szakmákat és feladataikat. Böngésszen a Szakmester.hu szakmaleírásai és kategóriái között.
+
+EGYEDI KATEGÓRIA
+
+Title
+
+Nyílászáró-szerelés és árnyékolástechnika | Szakmester.hu
+
+Meta description
+
+Tájékozódjon az ablak- és ajtócseréről, a redőnyök szereléséről és az árnyékolástechnikai munkákról. Ismerje meg a kategória szolgáltatásait.
+
+A metaadatok önmagukban nem oldják meg a problémát. Ha a kategóriaoldalak üresek, hibásan töltődnek be, vagy a keresőrobot nem fér hozzá a tartalomhoz, a jól megírt title és description sem helyettesíti a működő oldalt.
+5. Technikai SEO és URL-struktúra
+
+A mesterségek listája alatt több száz szakmaleírás található, és az egyes szakmák külön URL-en is elérhetők. Ez jó alap lehet, de csak akkor, ha minden URL önálló, értékes tartalmat nyújt, megfelelően indexelhető, és a kategóriarendszerhez is kapcsolódik. 
+Szakmester.hu
++2
+
+A következő ellenőrzéseket kell elvégezni:
+
+    A www.szakmester.hu és a szakmester.hu változat között van-e egységes 301-es átirányítás.
+    Minden szakmaoldal a saját, végleges URL-jét használja-e canonical címként.
+    A régi, átnevezett vagy hibás URL-ek átirányítása megfelelő-e.
+    Nincsenek-e olyan oldalak a sitemapben, amelyek 404-es hibát adnak vagy noindex beállításúak.
+    A belső hivatkozások nem mutatnak-e hibás, átirányítási láncba kerülő URL-ekre.
+    A kategóriák és az egyedi szakmaleírások HTML-tartalma JavaScript nélkül is feltérképezhető-e.
+    Van-e megfelelően beállított nyelvi attribútum, például lang="hu".
+    Minden fontos oldalon egyértelmű a címsorhierarchia: H1, H2 és H3.
+    Az oldalak 404-es és 500-as hibáihoz tartozik-e használható, megfelelő HTTP-státuszt visszaadó hibaoldal.
+
+A robots.txt és a sitemap.xml tartalmát a jelen vizsgálatban nem sikerült megbízhatóan kiolvasnom, ezért ezek helyes vagy hibás állapotát egyelőre nem lehet kijelenteni.
+6. Dizájn, felhasználói élmény és konverzió
+
+A főoldalon egyszerre jelennek meg a szakmák, a térkép, a tudástár, a hirdetések, az árjegyzék, a biztosítási ajánlat, az ajánlási űrlapok és a különböző szolgáltatási útvonalak. Ez sok funkciót kínál, de a hibásan betöltődő blokkokkal együtt könnyen széttördeli a felhasználói élményt. 
+Szakmester.hu
++1
+SkillConnect: On-Demand Service · Built with Blink
+
+1. Túl sok, eltérő célú tartalmi blokk
+
+A látogatónak gyorsan el kell tudnia dönteni, hogy szakembert keres, munkát keres vagy megbízást adna. Ezeket a célokat érdemes a főoldal elején három jól elkülönülő útvonalra bontani.
+📭 Empty state | The Component Gallery
+
+2. Hibák és üres állapotok
+
+A nyers hibaüzenetek helyett egységes, kulturált állapotjelzés szükséges. Ha a hirdetésfeladás szünetel, ezt röviden közölje az oldal, és ajánljon releváns alternatívát.
+BizBook - Directory & Listing by rn53themes | ThemeForest
+
+3. Kategóriák és keresés
+
+A keresőmező, a fő kategóriák és a teljes szakmalista kapjon egységes elrendezést. Mobilon is könnyen használható menü, jól látható visszalépés és következetes kategóriacímkék szükségesek.
+Accessibility in UI Design: A Practical Guide | UX Design Blog | Saurabh Pansari | Saurabh Pansari
+
+4. Tipográfia és vizuális hierarchia
+
+Egységesíteni kell a címsorok méretét, a térközöket, a gombokat, a kártyákat és a szövegek hosszát. A technikai SEO mellett mobilos használhatósági és akadálymentességi teszt is szükséges.
+
+Ezek tervezési irányok a megfigyelt tartalom és hibás állapotok alapján; a tényleges színkontrasztot, töréspontokat, betűméreteket és mobilos elrendezést képernyőméret szerinti vizuális teszttel kell igazolni.
+7. Működési tesztterv – az összes fő funkcióhoz
+
+Az alábbi lista használható fejlesztői hibajegyzékként.
+Audit-ellenőrzőlista
+12/24
+
+Jelöld késznek azokat, amelyeket már ellenőriztél. Ez saját munkalista, nem automatikus teszteredmény.
+Kategóriák és navigáció
+Főkategóriák betöltése
+Alkategóriák megnyitása
+Kategóriakereső és szűrés
+Szakmaoldalra navigálás
+Visszalépés és morzsamenü
+Hibás vagy üres kategória kezelése
+Hirdetések és profilok
+Hirdetéslista API-válasza
+Hirdetés részletező oldal
+Nyilvános mesterprofilok
+Munkakeresői profilok
+Újrapróbálás gombok
+404-es és szerverhibák kezelése
+Űrlapok
+Kötelező mezők ellenőrzése
+E-mail- és telefonszám-validálás
+Hozzájárulás ellenőrzése
+Sikeres beküldés visszajelzése
+Sikertelen beküldés és ismétlés
+Spamvédelem és szerveroldali validálás
+SEO és teljesítmény
+Title és meta description minden URL-en
+Canonical és robots meta
+Sitemap és robots.txt
+Belső linkek és HTTP-státuszok
+Mobilos megjelenés és Core Web Vitals
+Strukturált adatok és kép-alt attribútumok
+8. Javítási sorrend
+
+    Első lépés – működési hibák: a kategóriák és a hirdetési végpontok javítása, a sikertelen API-kérések okának feltárása.
+
+    Második lépés – URL-ek és indexelhetőség: www/non-www, canonical, HTTP-státuszok, sitemap, robots.txt és hibás belső linkek ellenőrzése.
+
+    Harmadik lépés – teljes meta-audit: minden indexelhető URL title-, description-, H1-, canonical- és robots-adatainak kigyűjtése, duplikációk megjelölése.
+
+    Negyedik lépés – kategóriatartalmak: elnevezések, helyesírás, duplikált szövegek, belső linkek és nem igazolható szolgáltatási állítások javítása.
+
+    Ötödik lépés – dizájn és sebesség: mobilos tesztelés, egységes üres állapotok, kontraszt, betöltési teljesítmény és konverziós útvonalak javítása.
+
+    Hatodik lépés – visszaellenőrzés: a javítások után ismételt feltérképezés, hibakód-ellenőrzés és keresőindexelési ellenőrzés.
+
+9. Hogyan lehet valóban teljes, minden URL-re kiterjedő auditot készíteni?
+
+A nyilvános böngészés megmutatja a látható problémák egy részét, de az összes oldal valamennyi metaadatának, működési hibájának és dizájnproblémájának hiteles kimutatásához szükség van a teljes URL-listára és lehetőleg a feltérképezés technikai eredményeire is.
+
+Ha rendelkezel hozzáféréssel, a következőkből lehet elkészíteni a tételes, URL-enkénti hibajegyzéket:
+
+    XML sitemap vagy az összes publikált oldal URL-listája;
+
+    Screaming Frog vagy más webhelyfeltérképező CSV-exportja, benne a státuszkódokkal, title-ökkel, meta descriptionökkel, H1-ekkel és canonical értékekkel;
+
+    Google Search Console indexelési és oldalteljesítmény-jelentései;
+
+    a hibás kategória- és hirdetési kérések böngészőből exportált HAR-fájlja vagy a Console hibáinak másolata.
+
+Ezek alapján minden érintett URL-hez megadható a pontos hiba, a bizonyíték, a súlyosság, a javítási javaslat és az ellenőrzés módja. A belső szerverhibák és a tényleges adatbázisproblémák azonban csak megfelelő hozzáféréssel igazolhatók.
+
+A legfontosabb következtetés: a Szakmester.hu esetében először a kategóriaadatok betöltését és a hirdetési végpontok hibáit kell megoldani. Ezután érdemes a teljes metaadat- és URL-auditot elvégezni, majd a kategóriaoldalakat és a dizájnt egységesíteni. Így nemcsak a keresőoptimalizálás lesz rendezettebb, hanem az oldal ténylegesen használhatóbb is.

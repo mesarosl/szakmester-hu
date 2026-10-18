@@ -3,11 +3,11 @@ name: Nyilvános robotbejárás és novemberi indulás
 description: Tulajdonosi utasítás a szakmester.hu és országos testvéroldalai indexelhetőségéről és a jelentkezések fogadásáról.
 ---
 
-**Újabb regisztrációs utasítás:** A tulajdonos időközben kifejezetten az e-mailes regisztráció elindítását és ellenőrzését kérte a működő országos oldalakon, négy szerepre. A lent leírt teljes kódos zárolás korábbi állapot, nem állandó tiltás. A részletes új határt a [regisztrációs szabályok](registration-role-methods.md) tartalmazzák.
+**Legutóbbi indítási utasítás (2026-10-18):** A tulajdonos kifejezetten kéri a regisztrálás elindítását, az új hirdetések fogadását és alkalmazását a weboldalon, az összes funkció éles tesztelésének elindítását, valamint a hibás részek felírását és kijavítását. A szakmester.hu-ra vonatkozó aktuális indítási kérés felülírja a korábbi szünetet; a lent leírt teljes kódos zárolás nem állandó tiltás.
 
-**Why:** A tulajdonos az elindítást választotta a reklamációs összefoglaló helyett.
+**Why:** A tulajdonos újabb, kifejezett indítási utasítást adott.
 
-**How to apply:** Az e-mailes nyitást ne akadályozd a korábbi szünettel, de a levélkézbesítést és az azonosítást igazold, a nyilvános jóváhagyási védelmet pedig tartsd meg.
+**How to apply:** A nyitást ne akadályozd a korábbi szünettel. Az e-mailes azonosítás, a fiókhoz kötött adatkezelés és a külön nyilvános jóváhagyás megmarad; ne tekintsd a privát mentést közzétételnek vagy minden funkció bizonyított működésének. Az ellenőrzött és a még nem igazolt részeket külön naplózd.
 
 A tulajdonos kérése: „a kereső felületén egyelőre ne tiltsd le a robotokat”, a robotok minden nyilvános részt, oldalt, sitelinket és metaadatot beolvashassanak. Ez a szakmester.hu-ra és az országos testvéroldalakra vonatkozik.
 

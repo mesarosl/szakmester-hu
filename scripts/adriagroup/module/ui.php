@@ -226,6 +226,6 @@ $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE
   </form>
 </dialog>
 <script src="<?= $escapedAssetPrefix ?>module/ui.js?v=nexus-friends-20261011" defer></script>
-<script src="<?= $escapedAssetPrefix ?>billing/panel.js?v=invoice-owner-tab-20261011" defer></script>
+<script src="<?= $escapedAssetPrefix ?>billing/panel.js?v=invoice-registry-20261018" defer></script>
 <script src="<?= $escapedAssetPrefix ?>module/friend-matrix.js?v=werkbijons-20261011" defer></script>
 <script src="<?= $escapedAssetPrefix ?>module/friend-panel.js?v=20261011" defer></script>

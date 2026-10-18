@@ -53,7 +53,7 @@
 - [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.
 - [Közösségi ajánlások](community-recommendations.md) — név, telefon vagy cégnév is elég; két egyforma, embereket ábrázoló kártya, külön hiányzó kategória/alkategória javaslat.
 - [Tartalomvédelem biztonsági határai](content-protection-safety.md) — elérhetőségek másolhatók; a sebesség nem botbizonyíték, a korlátozó válasz 429/no-store/noindex.
-- [Nyilvános robotbejárás](public-crawling-before-launch.md) — böngészhető nyilvános tartalom; novemberi tájékoztató csak INFO-ban; kód nélküli regisztráció szerveroldalon is megáll.
+- [Bejárás és éles indítás](public-crawling-before-launch.md) — az új indítási utasítás felülírja a korábbi kódos szünetet; az azonosítás és a nyilvános jóváhagyás megmarad.
 - [Palacsinta live target](palacsinta-live-target.md) — a palacsintaklub.hu WordPress nem igazolt célpontja a palacsinta.com React-admin frissítéseinek.
 - [Szerb cikkek két írásmóddal](dual-script-article-generation.md) — hosszú latin és cirill szöveg külön lépésben készüljön; ugyanaz a teljes cikk, egy napi cikkhely.
 - [Central category authority](central-category-architecture.md) — central Szakmester SQL only; satellites read translations, marketing nodes stay static.
@@ -104,4 +104,7 @@
 - [Nyomtatás és CSS-rétegek](print-css-layer-boundaries.md) — a Tailwind fontos hidden-szabálya erősebb lehet a nyomtatási CSS-nél; a klónt külön CSS-szabállyal rejtsd.
 - [Kódolt linkek DOM-tesztje](dom-test-url-attributes.md) — a Linkedom href-gettere újrakódolhatja a százalékjelet; a nyers attribútum és a valódi böngésző legyen a referencia.
 - [Mobilos képkivágás](responsive-clipping-audits.md) — a vízszintes görgetés hiánya nem bizonyítja, hogy a szélső csempék és feliratok nem vágódnak le.
-- [Magyar hibajavítás határa](szakmester-audit-repair-scope.md) — az állapotfelmérésből következő javítások csak szakmester.hu; a tulajdonos nem kér újratervezést.
+- [Magyar javítás és tisztítás](szakmester-audit-repair-scope.md) — csak szakmester.hu, újratervezés nélkül; a nem használt részek törlését használati ellenőrzés előzze meg.
+- [Éles SEO és SPA-átirányítás](live-head-spa-state.md) — a nyers HTTP-fejléc és a hash-es átirányítás utáni DOM külön ellenőrzendő; a régi helyőrzőcsere önmagában nem bizonyít javítást.
+- [Űrlapok mezőcsoport-zára](fieldset-readiness.md) — aktív gomb mellett is maradhat disabled fieldset; tényleges szerkeszthetőséget és hibás küldést kell ellenőrizni.
+- [Tulajdonosi Próba-teszthirdetések](owner-test-listings.md) — hat nyilvános, jelölt próba minden országos oldalon; nem valódi fiókok vagy tranzakciók.

@@ -16,7 +16,7 @@
     }
   }
   var labels = {
-    hu: ["Csomag részletei", "Részletek bezárása", "A részletes csomagleírás előkészítés alatt áll. Az alábbiak a jelenleg feltüntetett információk."],
+    hu: ["Csomag részletei", "Részletek bezárása", "A csomag jelenleg közzétett tartalma és a megjelenés menete. A regisztráció, a nyilvános jóváhagyás és a számlázás külön lépés."],
     de: ["Paketdetails", "Details schließen", "Die ausführliche Paketbeschreibung wird vorbereitet. Unten stehen die derzeit veröffentlichten Informationen."],
     nl: ["Pakketdetails", "Details sluiten", "De uitgebreide pakketbeschrijving is in voorbereiding. Hieronder staat de momenteel vermelde informatie."],
     sl: ["Podrobnosti paketa", "Zapri podrobnosti", "Podroben opis paketa je v pripravi. Spodaj so trenutno objavljene informacije."],
@@ -89,6 +89,16 @@
     group.marker.textContent = number ? number.textContent : String(group.items.indexOf(item) + 1).padStart(2, "0");
     group.body.replaceChildren();
     copyInformation(item.card, group.body);
+    if (/^hu(?:-|$)/i.test(document.documentElement.lang || "hu") && !group.root.hasAttribute("data-package-info")) {
+      var explanation = node("section", "package-process-information");
+      explanation.appendChild(node("h4", "", "Hogyan lesz ebből nyilvános adatlap?"));
+      explanation.appendChild(node("p", "", "Először e-mailben igazolja a regisztrációját, majd saját fiókjában töltse ki a szakmai adatokat. A privát mentés önmagában még nem közzététel: a nyilvános megjelenéshez külön adminisztrátori jóváhagyás szükséges."));
+      explanation.appendChild(node("p", "", "A csomaghoz tartozó lehetőségeket a fenti felsorolás mutatja. Csomagválasztás előtt ellenőrizze a megjelenés feltételeit és az adott ajánlat időtartamát. A regisztráció önmagában nem bankkártyás fizetés vagy számlakiállítás."));
+      if (/szerencsés|ajándék/i.test(group.heading.textContent)) {
+        explanation.appendChild(node("p", "", "Az ajándékidőszak nem jelent automatikus fizetős hosszabbítást vagy visszamenőleges számlázást. A saját fiókban rögzített jóváhagyás és lejárat az irányadó; a regisztráció önmagában nem igazolja az ajándékkeret lefoglalását."));
+      }
+      group.body.appendChild(explanation);
+    }
     group.description.replaceChildren();
     if (group.body.firstElementChild && group.body.firstElementChild.tagName === "P") group.description.appendChild(group.body.firstElementChild);
     // A true on-page popup: native top layer, dark backdrop and no layout shift.

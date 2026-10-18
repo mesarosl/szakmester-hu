@@ -20,6 +20,16 @@ try{
  $configured=${prefix==="MARKETPLACE"?"true":"false"}&&is_file($file)&&!is_link($file);
  $db=$configured?require $file:new PDO('mysql:host='.$input['host'].';dbname='.$input['name'].';charset=utf8mb4',$input['user'],$input['password'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_TIMEOUT=>8]);
  $tables=[];
+ if(${process.argv.includes("--profile-schema")?"true":"false"}){
+  $names=$db->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME')->fetchAll(PDO::FETCH_COLUMN);
+  $columns=[];
+  foreach($names as $table){
+   if(!preg_match('/master|mester|profile|account|advert|invoice/i',$table))continue;
+   $q=$db->prepare('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? ORDER BY ORDINAL_POSITION');
+   $q->execute([$table]);$columns[$table]=$q->fetchAll(PDO::FETCH_COLUMN);
+  }
+  echo json_encode(['ok'=>true,'bootstrapPresent'=>$configured,'tables'=>$names,'profileColumns'=>$columns]);exit;
+ }
  foreach(['master_b2b_categories','shop_product_groups'] as $table){
   $q=$db->prepare('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=?');$q->execute([$table]);
   $tables[$table]=['exists'=>(bool)$q->fetchColumn()];

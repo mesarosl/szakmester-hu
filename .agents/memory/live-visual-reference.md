@@ -23,6 +23,12 @@ Az országos munkakeresői oldalak egyezőségét a tulajdonos ismételten telje
 
 ## Betöltés és auditbizonyíték
 
+Régi megjelenítési rétegre illesztett tartalomnál ne feltételezz minden útvonalon azonos szemantikus oldalkonténert.
+
+**Why:** Egy betöltött kiegészítő részben működött, de a teljesen div-alapú oldalon nem jelent meg az érdemi tartalma. A csak szemantikus főtartalommal felépített próbák ezt nem mutatták ki.
+
+**How to apply:** A tényleges régi oldaljelöléssel is ellenőrizd a beillesztést. Tartsd meg a React-elemek szülőjét, és az új tartalom sose kerüljön a lábléc után.
+
 Slider vagy utólagos megjelenítési réteg átadásánál a beállt oldalkép mellett a friss, gyorsítótár nélküli első kirajzolást is ellenőrizd.
 
 **Why:** A végső képernyőképen és a működési próbákon megfelelő Munkabörze-slider későn betöltött stíluslappal mégis utólag ugrott be; ezt a tulajdonos észlelte.

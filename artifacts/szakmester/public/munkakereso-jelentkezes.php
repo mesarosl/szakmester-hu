@@ -16,6 +16,7 @@ header('X-Content-Type-Options: nosniff');
   <link rel="stylesheet" href="/css/worker-register-live-v2.css">
   <link rel="stylesheet" href="/css/advertiser-details-v1.css">
   <script defer src="/js/advertiser-details-v1.js"></script>
+  <script defer src="/js/hu-worker-intake-bridge.js?v=1"></script>
   <script defer src="/js/worker-register-live-v2.js"></script>
 <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
 <script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
@@ -30,7 +31,7 @@ header('X-Content-Type-Options: nosniff');
       <p class="register-kicker">MUNKÁT KERESŐK / JELENTKEZÉS</p>
       <h1>Keress munkát a saját feltételeid szerint.</h1>
       <p>A fiók és a munkakeresés díjmentes. A hirdetésfeladás és a nyilvános profil adminisztrátori ellenőrzést igényel. A szakmester.hu nem közvetít és nem vállal díjat vagy szerződéses kötelezettséget a felek helyett.</p>
-      <p class="register-notice"><strong>Fontos:</strong> a nyilvános munkabörze feladása jelenleg szünetel. Regisztrálni és munkakeresői profilt beküldeni ettől függetlenül lehet; a profil csak jóváhagyás után jelenhet meg.</p>
+      <p class="register-notice"><strong>Fontos:</strong> az e-mailes regisztráció és a hirdetések beküldése elindult. A munkakeresői profil csak adminisztrátori jóváhagyás után jelenhet meg.</p>
     </section>
     <div class="register-card">
       <section id="worker-auth" class="register-section" aria-labelledby="worker-auth-title">

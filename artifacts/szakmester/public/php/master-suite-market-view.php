@@ -12,8 +12,23 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Online piac és bérlés — Szakmester.hu</title>
-<meta name="description" content="Jóváhagyott mesterek eladó termékei és bérelhető gépei, közvetlen kapcsolatfelvétellel.">
+<?php
+require_once __DIR__.'/hu-route-integrity.php';
+$marketSeo = huAuditSpecialMetadata('/premium-shop/index.php', ['type'=>$suiteType]);
+$marketCanon = 'https://www.szakmester.hu/premium-shop/index.php'.($suiteType === 'all' ? '' : '?type='.$suiteType);
+if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/', $_GET['category'])) $marketCanon .= (str_contains($marketCanon, '?') ? '&' : '?').'category='.rawurlencode($_GET['category']);
+?>
+<title><?= $suiteEsc($marketSeo['title']) ?></title>
+<meta name="description" content="<?= $suiteEsc($marketSeo['description']) ?>">
+<link rel="canonical" href="<?= $suiteEsc($marketCanon) ?>">
+<meta property="og:title" content="<?= $suiteEsc($marketSeo['title']) ?>">
+<meta property="og:description" content="<?= $suiteEsc($marketSeo['description']) ?>">
+<meta property="og:url" content="<?= $suiteEsc($marketCanon) ?>">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.szakmester.hu/opengraph.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= $suiteEsc($marketSeo['title']) ?>">
+<meta name="twitter:description" content="<?= $suiteEsc($marketSeo['description']) ?>">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=shop-media-20261011">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
 <?php require __DIR__.'/master-suite-preserved-head.php'; ?>
@@ -26,6 +41,7 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
       <a href="<?= $suiteEsc($suiteHome) ?>">Főoldal</a>
       <a class="sm-sos-link" href="<?= $suiteEsc($suiteSos) ?>">SOS 0–24</a>
       <a href="<?= $suiteEsc($suiteDashboard) ?>">Mesteri felület</a>
+      <a href="<?= $suiteEsc($suiteHome) ?>#/webshop" data-hu-shop-preview>Tájékoztató és korábbi bemutató</a>
       <a href="<?= $suiteEsc($suiteBasePath . '/premium-shop/index.php') ?>" aria-current="page">Online piac és bérlés</a>
     </nav>
   </div></header>

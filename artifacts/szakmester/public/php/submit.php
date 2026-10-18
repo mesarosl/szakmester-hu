@@ -24,7 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // protected review queue, not public profiles or user accounts.
 $type = isset($_GET['type']) ? trim((string)$_GET['type']) : '';
 $publicSubmissionsPaused = true;
-if ($publicSubmissionsPaused && !in_array($type, ['insurance', 'register-worker'], true)) {
+require_once __DIR__.'/hu-live-launch.php';
+$huJobAccount = $type === 'job' && huLiveLaunchEnabled() ? huLiveLaunchJobAuthorize() : null;
+if ($publicSubmissionsPaused && !in_array($type, ['insurance', 'register-worker'], true) && $huJobAccount === null) {
     header('Cache-Control: no-store');
     http_response_code(503);
     echo json_encode(
@@ -43,6 +45,20 @@ if (strlen($raw) > 16384) {
 }
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
+if ($type === 'register-worker' && huLiveLaunchEnabled()) {
+    try { $data=huLiveLaunchWorkerInput($data,huLiveLaunchWorkerAuthorize()); }
+    catch(InvalidArgumentException $error){http_response_code(422);echo json_encode(['error'=>$error->getMessage()],JSON_UNESCAPED_UNICODE);exit;}
+}
+if ($huJobAccount !== null) {
+    try {
+        $categories=json_decode((string)file_get_contents(dirname(__DIR__).'/data/categories.json'),true,512,JSON_THROW_ON_ERROR);
+        $data=huLiveLaunchJobInput($data,$huJobAccount,$categories);
+    } catch (InvalidArgumentException $error) {
+        http_response_code(422); echo json_encode(['error'=>$error->getMessage()],JSON_UNESCAPED_UNICODE); exit;
+    } catch (Throwable $error) {
+        http_response_code(503); echo '{"error":"A szakmakatalógus átmenetileg nem érhető el. Nem mentettünk adatot."}'; exit;
+    }
+}
 $rawData = json_decode($raw);
 if ($type === 'register-master') {
     require_once __DIR__ . '/master-video-preferences.php';
@@ -170,7 +186,7 @@ if ($type === 'register-worker') {
         }
     }
     unset($data['website'], $data['csrfToken']);
-    if (!allowWorkerSubmission()) {
+    if (!(huLiveLaunchEnabled() ? huLiveLaunchWorkerWithinLimit() : allowWorkerSubmission())) {
         http_response_code(429);
         header('Retry-After: 3600');
         header('Cache-Control: no-store');
@@ -441,7 +457,7 @@ function savePending(string $type, array $data): bool {
     rewind($handle);
     $contents = stream_get_contents($handle);
     $items = json_decode($contents ?: '[]', true);
-    if (!is_array($items)) $items = [];
+    if (!is_array($items)) { flock($handle, LOCK_UN); fclose($handle); return false; }
 
     $accountPendingIndex = null;
     if ($type === 'munkas' && is_string($data['workerAccountId'] ?? null)) {
@@ -793,6 +809,16 @@ switch ($type) {
             http_response_code(422);
             echo json_encode(['error' => 'A munkavégzési feltételek legfeljebb 1000 karakteresek lehetnek.'], JSON_UNESCAPED_UNICODE);
             exit;
+        }
+        if ($huJobAccount !== null) {
+            $limited = workerAccountWithStore(static function(array &$state) use ($huJobAccount): array {
+                $allowed=workerAccountConsumeLimit($state,'hu-job-intake',(string)$huJobAccount['id'],5,3600);
+                return [$allowed,true];
+            });
+            if (!$limited || ($limited[0] ?? false) !== true) {
+                http_response_code(429); header('Retry-After: 3600');
+                echo json_encode(['error'=>'Túl sok munkahirdetés. Egy órán belül legfeljebb öt hirdetést küldhet be.'],JSON_UNESCAPED_UNICODE); exit;
+            }
         }
         if (!savePending('job', $data)) {
             http_response_code(500);

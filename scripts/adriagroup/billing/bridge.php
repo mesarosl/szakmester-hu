@@ -7,6 +7,9 @@ header('X-Robots-Tag: noindex, nofollow');
 header('X-Content-Type-Options: nosniff');
 try {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(404); echo '{"ok":false}'; exit; }
+    // The protected owner configuration requires this include guard. It is not
+    // authentication: HMAC, country, freshness and replay checks still follow.
+    define('ADRIAGROUP_INTERNAL', true);
     $root = dirname(__DIR__, 3);
     $owner = require $root.'/admin-data/adriagroup-nexus/owner.php';
     $key = base64_decode($owner['encryption_key'] ?? '', true);
@@ -27,7 +30,6 @@ try {
         || !in_array($input['action'] ?? '', ['invoice-list', 'invoice-send', 'platform-invoice-send'], true)) {
         throw new InvalidArgumentException('Lejárt vagy érvénytelen kérés.');
     }
-    define('ADRIAGROUP_INTERNAL', true);
     require_once __DIR__.'/actions.php';
     $replays = new AdriaFileStore($root.'/admin-data/adriagroup-nexus', $key, 'billing-nonces');
     $replays->transaction(static function(array &$state) use ($input): void {

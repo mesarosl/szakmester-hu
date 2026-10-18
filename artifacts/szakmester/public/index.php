@@ -397,4 +397,7 @@ header('Expires: 0');
 header('Vary: Accept-Encoding');
 
 $html = str_replace('</body>', '<script defer src="/php/category-extension/glyphs.js"></script></body>', $html);
+require_once __DIR__ . '/php/hu-route-integrity.php';
+$html = huAuditDocument($html, ['path'=>$uri, 'category'=>$categoryIndex || $categoryParent !== null,
+  'title'=>$title, 'description'=>$desc, 'canonical'=>$canon, 'robots'=>$robots, 'noscript'=>$ns]);
 echo \Szakmester\Security\protectHtml($html);

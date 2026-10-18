@@ -24,5 +24,13 @@ if ($registrationScript === 'registration-access.php'
     || ($registrationScript === 'submit.php' && str_starts_with($registrationType, 'register-'))
     || ($registrationScript === 'worker-account.php' && in_array($registrationAction, ['register', 'verify'], true))
     || ($registrationScript === 'master-onboarding.php' && in_array($registrationAction, ['start', 'complete'], true))) {
+    require_once __DIR__.'/hu-live-launch.php';
+    // A verified worker submits only to the existing authenticated review queue.
+    // Never restore unauthenticated password/account creation endpoints.
+    if ($registrationScript === 'submit.php' && $registrationType === 'register-worker'
+        && huLiveLaunchEnabled()) {
+        huLiveLaunchWorkerAuthorize();
+        return;
+    }
     registrationAccessDeny();
 }

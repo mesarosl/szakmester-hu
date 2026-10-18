@@ -2,6 +2,17 @@
 declare(strict_types=1);
 // Do not remove existing private login. New registration has no issued codes.
 if (($_GET['mode'] ?? '') === 'login') return;
+require_once __DIR__.'/hu-live-launch.php';
+if (huLiveLaunchEnabled()) {
+    $script = basename((string)($_SERVER['SCRIPT_FILENAME'] ?? ''));
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+        if ($script === 'munkakereso-jelentkezes.php' && huLiveLaunchAccount(['worker'])) return;
+        $role = $script === 'munkakereso-jelentkezes.php' ? 'worker' : 'master';
+        header('Cache-Control: no-store, private');
+        header('Location: /registration.php?country=hu&role='.$role, true, 302);
+        exit;
+    }
+}
 require_once __DIR__ . '/registration-access-gate.php';
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') registrationAccessDeny();
 $host = preg_replace('/^www\./', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? '')));

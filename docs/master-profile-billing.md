@@ -43,7 +43,8 @@ A futtató nem kerül nyilvános végpontként a tárhelyre.
   rövid érvényesség és nonce-alapú visszajátszás-védelem.
 - A HTTP-kliens csak az adatlapazonosítót adja át; nem választhat csomagot, cégadatot, címzettet vagy időpontot.
 - PHPMailer, kizárólag TLS-es Loopia SMTP, külön az adott ország védett beállításaival.
-- To: a tulajdonos megadott számlázási postafiókja; CC: a mester SQL-ben tárolt mellék e-mail-címe.
+- To: `szamla@szakmester.hu`, minden bekötött ország számlázási adatátadásánál; CC: a mester SQL-ben tárolt mellék e-mail-címe.
+- Az ügyfélnek küldött eredeti számladokumentum továbbra is az ügyfélhez megy, de a központi számlázási postafiók kötelező másolatot kap. Egy külön megadott másolati cím ezt nem írhatja felül. A címeket a küldő összevonja, ezért a központi cím nem kap két példányt ugyanabban a levélben.
 - Pontos tárgy: `ADRIA GROUP BILLING - HIVATALOS REKLÁM SZÁMLA ADATOK - [ORSZÁGKÓD] - [NAGYBETŰS CÉGNÉV]`.
 - A levélben az eredeti cégadatok, a hiteles jóváhagyási időpont és a tárolt szerződésből számolt lejárat.
 - Küldési foglalás mentése SMTP előtt; zöld állapot csak sikeres SMTP-átvétel és SQL-mentés után.

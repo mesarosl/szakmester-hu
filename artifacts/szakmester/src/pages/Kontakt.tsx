@@ -147,7 +147,7 @@ export function Kontakt({ paused = false }: { paused?: boolean } = {}) {
                 </div>
               )}
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 text-slate-900 hu-contact-readable">
                   <fieldset disabled={sending} className="space-y-6">
                   <FormField control={form.control} name="name" render={({field}) => (
                     <FormItem><FormLabel>Teljes Név</FormLabel><FormControl><Input {...field} className="h-12 bg-muted/50"/></FormControl><FormMessage/></FormItem>

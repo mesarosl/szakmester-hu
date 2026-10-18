@@ -1,0 +1,22 @@
+---
+name: Tulajdonosi Próba-teszthirdetések
+description: Kifejezetten engedélyezett nyilvános tesztkampány az összes szakmesteri országos oldalon, a valódi fiókoktól elkülönítve.
+---
+
+A tulajdonos kifejezetten kérte a „Próba” című, „Próba Kft.” nevű kitalált hirdető hat tesztmegjelenését: főhirdető, szakmester, munkakereső, mesterhirdetés, eladó virágcsokor és bérelhető betonkeverő. A pontosító kérdésre az összes országos testvéroldalt választotta, nem csak a szakmester.hu-t.
+
+**Why:** A tulajdonos ezek látható megjelenését teszteléshez rendelte el. Ez a konkrét tesztkampány a korábbi, általános „ne publikálj technikai álprofilt” korlát kifejezett kivétele, nem engedély más tesztfiókok jóváhagyására.
+
+**How to apply:** Mindegyik egyértelmű, helyi nyelvű tesztjelölést kapjon. A márkanév és a kitalált cégnév ne forduljon át más névre. Ne állíts valódi tagot, igazolt szakmai képesítést vagy kitalált jogi adatot. Ne fogyasszon ajándékkeretet, ne növelje a valódi regisztrációs statisztikákat, és ne indítson fizetést, rendelést vagy értesítést. A tesztkampány megjelenése az olasz bemutatón sem aktiválhatja a korábban korlátozott szolgáltatásokat.
+
+A már működő országok tesztkampánya és egy még parkoló domain első nyilvános bemutatójának elindítása külön döntés.
+
+**Why:** A meglévő FTP-könyvtár és a sikeres feltöltés nem bizonyítja, hogy az adott domain már ezt a weboldalt szolgálja ki; a tesztelés ne jelentsen hallgatólagos országindítást.
+
+**How to apply:** Ha a domain még parkolóoldalt mutat, ezt külön akadályként jelezd, és a bemutató elindítására kérj kifejezett jóváhagyást. A már igazolt, működő országok eredményeit ettől külön add át.
+
+A mastrolavoro.it maradjon parkolóoldal; az olasz bemutató és a teszthirdetések nyilvános indítása nem engedélyezett.
+
+**Why:** A tulajdonos az olasz bemutató és a hat teszthirdetés elindítására feltett kérdésre ezt választotta: „Nem, maradjon parkolóoldal”.
+
+**How to apply:** Az olasz domaint hagyd parkolva. Az összes országra szóló tesztkampányt ne tekintsd az olasz indulás jóváhagyásának; ehhez új, kifejezett tulajdonosi utasítás kell.

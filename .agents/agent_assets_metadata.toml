@@ -2659,3 +2659,59 @@ mtime_ms = 1792269872522
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/c61b88c1-5a8a-4477-9933-79141a5bbb61/c9636967-88f7-46b3-970b-ed7776a6cc51"
 storage_version_token = "1792269892135081"
 content_type = "text/html"
+
+[[outputs]]
+id = "S4jbItkoBMZzDmx0yhn-u"
+uri = "file://generated-artifacts/hu-fresh-audit/szakmester-hu-uj-ellenorzes-2026-10-18.html"
+type = "html"
+title = "Szakmester.hu – új ellenőrzési jelentés"
+description = "37 GET-próba, 26 böngészős oldalállapot, 8 nyitott megállapítás; képi bizonyítékokkal és a nem tesztelt folyamatok külön listájával. Az éles oldalon nem történt módosítás vagy adatbeküldés."
+logical_id = "9ded276f-b119-4086-a071-50ae23c6e945"
+content_hash = "sha256:506582af6fd769c0a5b22435a607e73dff6dc708d21ef8d9eba4841a52a0baf5"
+size = 661825
+mtime_ms = 1792275122273
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/9ded276f-b119-4086-a071-50ae23c6e945/62f36068-5ff3-4a6b-82ee-6b7d2014365d"
+storage_version_token = "1792275143999272"
+content_type = "text/html"
+
+[[outputs]]
+id = "Jkri0qvSNzITS7pphs8ZR"
+uri = "file://generated-artifacts/hu-second-repair/szakmester-javitasok-es-seo-2026-10-18.html"
+type = "html"
+title = "Szakmester.hu – éles javítások és SEO-utóellenőrzés"
+description = "A 258 címes mérés, a Loopia-éles javítások, képes bizonyítékok és a még nyitott pontok. A jelentés külön jelzi a nem tesztelt levélkézbesítést és rendelési folyamatokat."
+logical_id = "d39a7e2c-8dd0-4342-9d49-040f98bf9ca8"
+content_hash = "sha256:b5faa606fc7b6f8bd9048aa677b7f4fb599f553930527bfebde292cf831974da"
+size = 196629
+mtime_ms = 1792277705360
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d39a7e2c-8dd0-4342-9d49-040f98bf9ca8/3e5de0ce-4679-464a-94bd-b6b6cc17f9f7"
+storage_version_token = "1792277718041671"
+content_type = "text/html"
+
+[[outputs]]
+id = "CJWt7hi5SgHBRvFH5s9LO"
+uri = "file://generated-artifacts/hu-live-launch/szakmester-eles-inditas-es-hibanaplo-2026-10-18.html"
+type = "html"
+title = "Szakmester.hu – éles indítás és hibanapló"
+description = "Az igazolt eredmények, az élesben javított hibák és a még nyitott funkciók részletes, letölthető magyar jelentése."
+logical_id = "ab43107f-f132-4a79-a9b9-83fc9227b8de"
+content_hash = "sha256:1547e9ebe7d3431bc8a5b7913f6054585e7815a9076b7d5c266ea91c7726df08"
+size = 9291
+mtime_ms = 1792281377803
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/ab43107f-f132-4a79-a9b9-83fc9227b8de/2746c390-2c5c-4928-a6bc-023e1a7082a0"
+storage_version_token = "1792281458150151"
+content_type = "text/html"
+
+[[outputs]]
+id = "D2A63qQLaate0tciV3duB"
+uri = "file://generated-artifacts/admin-audit/admin-es-foadmin-hibajelentes.html"
+type = "html"
+title = "Admin- és főadmin-hibajelentés"
+description = "9 pontos jelentés: 12 országkód, 25 magyar adminnézet, számlázás, csomagadatok és hiányzó adminbekötések. Ellenőrzés: 2026. október 18."
+logical_id = "45ec7514-3804-469e-ae56-881907f6a5f7"
+content_hash = "sha256:266bab0c2a6a20eff0b39806768b553efb2f2821ac5bd41ceaaf07bb74b87478"
+size = 13167
+mtime_ms = 1792318038327
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/45ec7514-3804-469e-ae56-881907f6a5f7/c40c2e45-197f-4d9e-87a4-237e2cb247f7"
+storage_version_token = "1792318039159215"
+content_type = "text/html"

@@ -37,15 +37,14 @@ session_write_close();
 try {
     $input = json_decode((string)file_get_contents('php://input'), true, 16, JSON_THROW_ON_ERROR);
     if (!is_array($input)) throw new InvalidArgumentException();
-    foreach (['name', 'email', 'message'] as $key) if (!is_string($input[$key] ?? null)) throw new InvalidArgumentException();
-    $name = trim($input['name']); $email = trim($input['email']); $message = trim($input['message']);
-    if (strlen($name) < 2 || strlen($name) > 160 || preg_match('/[\r\n\x00]/', $name)
-        || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)
-        || strlen($message) < 10 || strlen($message) > 12000 || str_contains($message, "\x00")) {
-        throw new InvalidArgumentException();
-    }
+    require_once __DIR__.'/contact-input.php';
+    $categories = ($input['channel'] ?? '') === 'advertising'
+        ? json_decode((string)file_get_contents(dirname(__DIR__).'/data/categories.json'), true, 512, JSON_THROW_ON_ERROR) : [];
+    $mail = contactNormalizeInput($input, $categories);
 } catch (Throwable $error) {
-    contactReply(422, ['ok'=>false, 'error'=>'Adjon meg érvényes nevet, e-mail-címet és 10–6000 karakteres üzenetet.']);
+    contactReply(422, ['ok'=>false, 'error'=>($input['channel'] ?? '') === 'advertising'
+        ? 'Adjon meg nevet, érvényes e-mail-címet és telefonszámot, válasszon szakmát, és adja meg a kapcsolatfelvételi hozzájárulást.'
+        : 'Adjon meg érvényes nevet, e-mail-címet és 10–6000 karakteres üzenetet.']);
 }
 // Fixed recipient; never accept arbitrary recipients, headers or attachments from visitors.
 try {
@@ -64,8 +63,7 @@ try {
     if (fwrite($handle, json_encode($times, JSON_THROW_ON_ERROR)) === false) throw new RuntimeException();
     fflush($handle); flock($handle, LOCK_UN); fclose($handle); chmod($file, 0600);
     require_once __DIR__.'/email-registration-mailer.php';
-    $accepted = emailRegistrationSend(['brand'=>'Szakmester.hu'], 'info@szakmester.hu', 'Szakmester.hu – új kapcsolatfelvételi üzenet',
-        "Új üzenet a szakmester.hu Kapcsolat oldaláról.\n\nNév: ".$name."\nVálasz e-mail-címe: ".$email."\n\nÜzenet:\n".$message."\n");
+    $accepted = emailRegistrationSend(['brand'=>'Szakmester.hu'], 'info@szakmester.hu', $mail['subject'], $mail['body']);
     if (!$accepted) throw new RuntimeException();
     contactReply(200, ['ok'=>true, 'message'=>'A levelezőszerver átvette az üzenetét. Köszönjük a megkeresést!']);
 } catch (Throwable $error) {

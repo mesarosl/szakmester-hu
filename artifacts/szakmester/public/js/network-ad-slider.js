@@ -20,7 +20,7 @@
   if (!document.querySelector("script[data-package-panels]") && ownScript) {
     var packageScript = document.createElement("script");
     packageScript.dataset.packagePanels = "";
-    packageScript.src = new URL("package-panels.js?v=modern-5", ownScript.src).href;
+    packageScript.src = new URL("package-panels.js?v=hu-content-1", ownScript.src).href;
     document.head.appendChild(packageScript);
   }
   var api = ownScript && ownScript.dataset.api || "/php/ad-slider.php";

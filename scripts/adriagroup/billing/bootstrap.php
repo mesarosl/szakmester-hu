@@ -2,6 +2,31 @@
 declare(strict_types=1);
 require_once __DIR__.'/InvoiceEngine.php';
 
+/** Every billing message must also reach the owner's central accounting inbox. */
+function adr_invoice_recipients(array $spec): array
+{
+    $primary = 'szamla@szakmester.hu';
+    $to = $spec['to'] ?? null;
+    $copies = $spec['cc'] ?? [];
+    if (is_string($copies)) $copies = [$copies];
+    if (!is_array($copies)) throw new InvalidArgumentException('Érvénytelen számlázási másolati cím.');
+    foreach (array_merge([$to], $copies) as $address) {
+        if (!is_string($address) || strlen($address) > 254 || preg_match('/[\r\n\x00]/', $address)
+            || !filter_var($address, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Érvénytelen számlázási címzett.');
+        }
+    }
+    $seen = [strtolower($to) => true];
+    $cc = [];
+    foreach (array_merge([$primary], $copies) as $address) {
+        $key = strtolower($address);
+        if (isset($seen[$key])) continue;
+        $seen[$key] = true;
+        $cc[] = $address;
+    }
+    return ['to' => $to, 'cc' => $cc];
+}
+
 function adr_invoice_engine(string $root): AdriaInvoiceEngine
 {
     // No environment/development PDO, JSON catalogue, guessed tables, or storage conversion.
@@ -26,6 +51,7 @@ function adr_invoice_sender(array $settings): Closure
     // Deploy the three runtime classes and their licence, not unused language/Composer tooling.
     foreach (['Exception', 'SMTP', 'PHPMailer'] as $class) require_once __DIR__.'/vendor/phpmailer/phpmailer/src/'.$class.'.php';
     return static function(array $spec) use ($settings): void {
+        $recipients = adr_invoice_recipients($spec);
         $mail = new PHPMailer\PHPMailer\PHPMailer(true);
         $mail->isSMTP();
         $mail->Host = $settings['smtp_host'];
@@ -39,8 +65,8 @@ function adr_invoice_sender(array $settings): Closure
         $mail->SMTPDebug = 0;
         $mail->CharSet = 'UTF-8';
         $mail->setFrom($settings['from_email'], 'ADRIA GROUP');
-        $mail->addAddress($spec['to']);
-        $mail->addCC($spec['cc']);
+        $mail->addAddress($recipients['to']);
+        foreach ($recipients['cc'] as $copy) $mail->addCC($copy);
         $mail->Subject = $spec['subject'];
         $mail->Body = $spec['body'];
         foreach($spec['attachments']??[] as $attachment){

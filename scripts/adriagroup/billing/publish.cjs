@@ -70,7 +70,7 @@ async function main(){
    }
    const add=async(p,next,before=undefined)=>{if(before===undefined)before=await get(c,root+p);if(!before?.equals(next))targets.push({p,before,next});};
    const common=['native.php','panel.php','panel.js'];
-   const core=['InvoiceEngine.php','bootstrap.php','actions.php','bridge.php'];
+    const core=['InvoiceEngine.php','bootstrap.php','actions.php','bridge.php','registry.php'];
    if(ownerNavigationOnly) await add('services/adriagroup/billing/panel.js',await fs.readFile('scripts/adriagroup/billing/panel.js'));
    else if(!nativeUiOnly)for(const f of [...common,...(site==='szakmester'?core:[])])await add('services/adriagroup/billing/'+f,await fs.readFile('scripts/adriagroup/billing/'+f));
    if(site==='szakmester'&&!nativeUiOnly){

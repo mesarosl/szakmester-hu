@@ -1,4 +1,4 @@
-import { useState, useEffect, Fragment } from "react";
+import { useState, useEffect, Fragment, type MouseEvent } from "react";
 import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
 import { useSeo } from "@/hooks/useSeo";
 import { MunkaborzeExplainer } from "@/components/munkaborze/MunkaborzeExplainer";
@@ -21,6 +21,13 @@ import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 
 type PublishedSubcategory = { parentSlug: string; slug: string; name: string; keywords?: string };
 const PUBLIC_SUBMISSIONS_PAUSED = true;
+// The old anonymous writer stays closed. Production intake uses verified
+// e-mail accounts, CSRF and the existing admin review queue.
+const VERIFIED_JOB_INTAKE = "https://www.szakmester.hu/munka-feladas.php";
+function openVerifiedJobIntake(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  window.location.assign(VERIFIED_JOB_INTAKE);
+}
 
 /* Strip Hungarian accents for fuzzy matching */
 const normalize = (s: string) =>
@@ -278,10 +285,10 @@ export function Munkaborze() {
                 Hirdessen munkát — ingyen, anonim!
               </h1>
               <p className="text-blue-200 text-base max-w-xl">
-                A munkahirdetés-feladás jelenleg átmenetileg szünetel.
+                 Az új munkahirdetéseket igazolt fiókból fogadjuk.
               </p>
               <div role="status" className="mt-4 rounded-xl border border-amber-300/70 bg-amber-100 px-4 py-3 text-left text-sm font-semibold text-amber-950">
-                A munkahirdetés beküldése jelenleg szünetel. Az űrlap kitölthető, de a beküldés le van tiltva, és az adatokat nem továbbítjuk.
+                A beküldés elindult. A hirdetés csak adminisztrátori ellenőrzés és jóváhagyás után jelenhet meg.
               </div>
               <div className="flex flex-wrap gap-4 mt-4 text-xs text-blue-300">
                 <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> Teljesen anonim</span>
@@ -290,7 +297,7 @@ export function Munkaborze() {
               </div>
               <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogTrigger asChild>
-                  <button className="mt-6 flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-4 rounded-2xl shadow-2xl shadow-orange-900/40 transition-all hover:scale-105 text-base">
+                  <button onClick={openVerifiedJobIntake} className="mt-6 flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-[#0f1f4a] font-black px-8 py-4 rounded-2xl shadow-2xl shadow-orange-900/40 transition-all hover:scale-105 text-base">
                     <PlusCircle className="w-5 h-5" /> Munkát hirdetek most
                   </button>
                 </DialogTrigger>
@@ -476,7 +483,7 @@ export function Munkaborze() {
               </div>
               <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogTrigger asChild>
-                  <button className="w-full py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-all flex items-center justify-center gap-2">
+                  <button onClick={openVerifiedJobIntake} className="w-full py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea6c0a] text-white font-black text-sm transition-all flex items-center justify-center gap-2">
                     <PlusCircle className="w-4 h-4" /> Munkát adok fel
                   </button>
                 </DialogTrigger>

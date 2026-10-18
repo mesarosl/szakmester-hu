@@ -14,7 +14,8 @@ function adr_invoice_action(string $root, string $country, string $action, array
     $engine = adr_invoice_engine($root);
     if ($action === 'invoice-list') {
         $ready = !empty($settings['smtp_user']) && !empty($settings['smtp_password']) && !empty($settings['from_email']);
-        return ['ok' => true, 'country' => $country, 'profiles' => $engine->profiles($country), 'smtp_ready' => $ready];
+        return ['ok' => true, 'country' => $country, 'profiles' => $engine->profiles($country), 'smtp_ready' => $ready,
+            'registry_ready'=>true];
     }
     if ($action !== 'invoice-send' || !is_string($input['id'] ?? null)) throw new InvalidArgumentException('Érvénytelen számlázási művelet.');
     return ['ok' => true, 'country' => $country] + $engine->issue($country, $input['id'], adr_invoice_sender($settings));

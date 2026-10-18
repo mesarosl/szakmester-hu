@@ -34,7 +34,7 @@ function context(array $config, string $uri): array {
     $keep = [];
     // Keep public record identity and explicit geographical/category selection,
     // not analytics identifiers, credentials or arbitrary search parameters.
-    foreach (['id','profile','slug','country','master','masterId','worker','workerId','job','jobId','ad','adId','listing','listingId','article','articleId','daily-tip','lang','category','categoryId','subcategory','subcategoryId','city','cityId','location','region','varos','stadt','grad','miasto','oras'] as $key) {
+    foreach (['type','transaction_type','id','profile','slug','country','master','masterId','worker','workerId','job','jobId','ad','adId','listing','listingId','article','articleId','daily-tip','lang','category','categoryId','subcategory','subcategoryId','city','cityId','location','region','varos','stadt','grad','miasto','oras'] as $key) {
         $v = $query[$key] ?? null;
         if (!$private && is_string($v) && preg_match('~^[\pL\pN _.,-]{1,100}$~u', $v)) $keep[$key] = $v;
     }
@@ -89,6 +89,18 @@ function render(string $html, ?array $config = null, ?string $uri = null): strin
         if ($city !== '' && !str_contains($title, $city)) $title .= ' — '.$city;
         if ($city !== '' && !str_contains($description, $city)) $description .= ' — '.$city.'.';
     }
+    $huCategory = null;
+    if (($config['site'] ?? '') === 'szakmester') {
+        require_once dirname(__DIR__).'/hu-route-integrity.php';
+        $huCategory = \huAuditCategoryMetadata($c['path']);
+        $queryForHu = [];
+        parse_str((string)(parse_url($uri ?? ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_QUERY) ?: ''), $queryForHu);
+        $huPage = $huCategory ?? \huAuditSpecialMetadata($c['path'], $queryForHu);
+        if ($huPage) {
+            $title = $huPage['title']; $description = $huPage['description'];
+            if ($huCategory) { $c['canonical'] = $huCategory['canonical']; $c['alternates'] = []; }
+        }
+    }
     if ($title !== '') {
         $head = preg_replace('~<title\b[^>]*>.*?</title>~is', '', $head);
         $head .= '<title>'.escape($title).'</title>';
@@ -108,5 +120,11 @@ function render(string $html, ?array $config = null, ?string $uri = null): strin
     $runtime = ['site'=>$config['site'],'domain'=>$config['domain'],'markets'=>$config['markets'],'rows'=>$runtimeRows,'clusters'=>$clusters];
     $head .= '<script type="application/json" id="international-seo-config">'.json_encode($runtime, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>';
     $head .= '<script defer data-international-seo="true" src="'.escape($config['script']).'"></script>';
-    return $head.$tail;
+    $result = $head.$tail;
+    if (($config['site'] ?? '') === 'szakmester') {
+        if ($huCategory && !str_contains($result, 'data-hu-crawl-fallback')) $result = str_replace('</body>', '<div data-hu-crawl-fallback>'.$huCategory['noscript'].'</div></body>', $result);
+        if (!str_contains($result, 'hu-function-repairs-v2.js')) $result = str_replace('</body>', '<script defer src="/js/hu-function-repairs-v2.js?v=hu-live-launch-1"></script></body>', $result);
+        if (!str_contains($result, 'hu-content-completion.js')) $result = str_replace('</body>', '<script defer src="/js/hu-content-completion.js?v=hu-content-3"></script></body>', $result);
+    }
+    return $result;
 }

@@ -9,6 +9,12 @@ A sebességalapú kamu HTML-válasz maradjon 429-es, időben korlátozott, nem g
 
 **How to apply:** Nyilvános HTML-kiszolgálásnál alkalmazd, az admin, belépés, szerkesztés és API működését megőrizve. Aktiválás előtt igazold a valódi kliens-IP forrását a proxy mögött; ne bízz ellenőrizetlen X-Forwarded-For vagy User-Agent fejlécben. A privát vagy jogosultsághoz kötött adat továbbra is külön szerveroldali ellenőrzést igényel.
 
+Igazolt fiókból történő beküldésnél a szűk gyakorisági korlát a szerver által azonosított fiókhoz tartozzon, ne kizárólag a közös hálózati IP-hez.
+
+**Why:** A régi közös hálózati keret érvényes, hitelesített jelentkezéseket is leállított; egy céges hálózat vagy közös tesztkörnyezet nem egyetlen felhasználó.
+
+**How to apply:** Az azonosítót a munkamenetből vedd, ne a kérés törzséből. A korlát maradjon valódi szerveroldali védelem; a tároló hibáját ne tüntesd fel bizonyított limitátlépésként.
+
 Ugyanazon Loopia-tárhelyen sem feltétlenül azonos a domainek HTML-kiszolgálása. A sikeres PHP-próba és a visszaolvasott `.htaccess` önmagában nem bizonyítja, hogy a statikus főoldal átmegy a védelmen.
 
 **Why:** A 2026-10-05-i aktiváláskor a román és a lengyel statikus főoldalon sem a könyvtárfeltételes, sem az explicit gyökér-rewrite után nem jelent meg a PHP által hozzáadott védelem, miközben a PHP és a valódi kliens-IP ellenőrzése sikerült. A pontos szolgáltatói ok nem igazolt.

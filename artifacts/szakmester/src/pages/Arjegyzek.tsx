@@ -56,7 +56,7 @@ export function Arjegyzek() {
           </div>
         </section>
         <p className="mt-6 text-center text-sm text-slate-500" role="status">
-          A nyilvános regisztrációk és hirdetésfeladás jelenleg átmenetileg szünetelnek.
+          Az e-mailes regisztráció és a hirdetések beküldése elérhető. A nyilvános megjelenéshez külön jóváhagyás szükséges.
         </p>
       </main>
     </div>

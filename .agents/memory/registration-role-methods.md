@@ -120,7 +120,7 @@ Először a szakmester.hu szakemberekhez tartozó regisztrációs és hirdetési
 
 A szakember e-mailes fióklétrehozása és saját, privát adatlap-piszkozatának összeállítása/mentése nem azonos a nyilvános regisztráció aktiválásával. A hirdetés, a fizetős csomag, a reklámvideó és a QR-kód ettől még nem válik aktívvá.
 
-**Why:** A tulajdonos a megbeszélt regisztrációs űrlap elkészítését kérte, a publikálási szünet feloldását nem; az árak és a csomagváltás elszámolása továbbra is egyeztetésre várnak.
+**Why:** A korábbi, kizárólag privát űrlapkészítésre szóló határt a tulajdonos 2026-10-18-i indítási utasítása felülírta. Az új hirdetések fogadását és éles tesztelését kéri; ez nem ad új árakat vagy automatikus nyilvános jóváhagyást.
 
 **How to apply:** Űrlapmentést ne kezelj jóváhagyásként vagy csomagjogosultságként. A belső számlázási adatok és képek csak az adott fiók számára elérhetők, a nyilvános profil külön jóváhagyása és aktiválása megmarad.
 

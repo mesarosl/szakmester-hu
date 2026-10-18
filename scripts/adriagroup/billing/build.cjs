@@ -8,7 +8,7 @@ const fs = require('node:fs/promises');
     for (const name of common) await fs.copyFile(`scripts/adriagroup/billing/${name}`, `${target}/${name}`);
   }
   const primary = 'artifacts/szakmester/public/services/adriagroup';
-  for (const name of ['InvoiceEngine.php','bootstrap.php','actions.php','bridge.php']) await fs.copyFile(`scripts/adriagroup/billing/${name}`, `${primary}/billing/${name}`);
+  for (const name of ['InvoiceEngine.php','bootstrap.php','actions.php','bridge.php','registry.php']) await fs.copyFile(`scripts/adriagroup/billing/${name}`, `${primary}/billing/${name}`);
   for (const name of ['LICENSE','src/Exception.php','src/SMTP.php','src/PHPMailer.php']) {
     const dir = `${primary}/billing/vendor/phpmailer/phpmailer/${name.split('/').slice(0,-1).join('/')}`;
     await fs.mkdir(dir,{recursive:true});
