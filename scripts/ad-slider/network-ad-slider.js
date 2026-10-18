@@ -130,7 +130,7 @@
     if (!label) return;
     var oldSlogan = document.createElement("p");
     oldSlogan.dataset.finderSlogan = "true";
-    oldSlogan.textContent = "Ide egy szakmester kell!";
+    oldSlogan.textContent = logoSlogan;
     Object.assign(oldSlogan.style,{fontFamily:"'Dancing Script', cursive",fontSize:"1.3rem",lineHeight:"1.3",margin:"0.4rem 0",fontWeight:"500",textTransform:"none",letterSpacing:"normal",color:"inherit"});
     var parent = label.tagName === "DIV" ? label : label.parentElement;
     if (/^H[1-6]$/.test(label.tagName)) label.insertAdjacentElement("afterend",oldSlogan);

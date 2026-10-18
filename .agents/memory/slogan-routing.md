@@ -17,6 +17,12 @@ exports diverged, then explicitly rejected handwritten uppercase logo slogans.
 
 Logo captions must have one shared presentation value across React and every DOM updater. Advertising refreshes must not apply the uppercase marketing slogan to a handwritten logo companion. Keep its size consistent across header variants.
 
+A szakmester.hu-n kizárólag a „Dolgozzunk együtt!” szlogen jelenhet meg, az első betöltéskor is. A korábbi változat nem maradhat induló alapérték, beállítási visszaesés vagy újonnan létrehozott felirat.
+
+**Why:** A tulajdonos ismételten kérte az összes korábbi szlogen eltávolítását, és külön jelezte, hogy a régi szöveg felvillanása, majd újra váltása sem elfogadható.
+
+**How to apply:** A ténylegesen kiszolgált kezdőkód és minden feliratot létrehozó rész eleve az új szöveget használja; a később futó szövegcsere nem helyettesíti ezt. Friss betöltéskor, a szövegcserélő szkriptek nélkül is ellenőrizd a kezdeti szlogent.
+
 **Why:** Two observers can each restore their own preferred case, repeatedly triggering the other and making an otherwise correct caption visibly alternate. A correct final screenshot alone does not rule this out.
 
 **How to apply:** Keep canonical uppercase marketing text separate from the sentence-case logo caption. Make repeated caption updates idempotent; check stability over time and after navigation, not only a single frame.

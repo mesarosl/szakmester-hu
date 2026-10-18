@@ -27,11 +27,11 @@ Csak annak a főmenüpontnak és láblécbeli navigációs linknek a felirata le
 
 ## Ellenőrzéshez kötött tisztítás
 
-A főoldali slider alatti „E-mailes regisztráció.” feliratot ne állítsd vissza.
+A főoldalon a slider és a térkép közötti tájékoztató szövegeket ne állítsd vissza. A slider feletti narancssárga tájékoztató sáv maradjon.
 
-**Why:** A tulajdonos kifejezetten kérte, hogy ez a slider alatti szöveg ne szerepeljen.
+**Why:** A tulajdonos az e-mailes felirat után a megmaradt térképes tájékoztató eltávolítását is kérte, majd pontosította: „Csak a slider és a térkép közötti szöveget”.
 
-**How to apply:** Csak ezt a feliratot távolítsd el; a regisztráció működését és a többi tájékoztatót ne szüntesd meg emiatt.
+**How to apply:** Csak a köztes tájékoztató szövegsávot távolítsd el; a felső narancssárga sávot, a slidert, a térképet és a regisztráció működését ne módosítsd emiatt.
 
 A szakmester.hu javításakor és tisztításakor az ellenőrzötten nem használt részeket és adatbázisokat el kell távolítani; ne maradjon téves útvonal vagy szükségtelen rész.
 

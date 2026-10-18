@@ -18,14 +18,15 @@ for(const path of ["/","/#/","/kontakt"]){
  }
  }
 }
-const selector='section[role="status"].border-amber-200.bg-amber-50:has(> p + p) > p:first-child';
+const selector='section[role="status"].border-amber-200.bg-amber-50';
 for(const[html,count]of [
- ['<section class="border-amber-200 bg-amber-50" role="status"><p id="caption">E-mailes regisztráció.</p><p>Térkép és kategóriák</p></section>',1],
- ['<section class="border-amber-200 bg-amber-50" role="status"><p>Térkép és kategóriák</p></section>',0],
+ ['<section id="notice" class="border-amber-200 bg-amber-50" role="status"><p id="caption">E-mailes regisztráció.</p><p>Térkép és kategóriák</p></section>',1],
+ ['<section id="notice" class="border-amber-200 bg-amber-50" role="status"><p>Térkép és kategóriák</p></section>',1],
  ['<section role="status"><p>Másik értesítés</p><p>További részletek</p></section>',0]
 ]){
  const{window}=parseHTML(html);assert.equal(window.document.querySelectorAll(selector).length,count);
- if(count)assert.equal(window.document.querySelector(selector).id,"caption");
+ if(count)assert.equal(window.document.querySelector(selector).id,"notice");
 }
 assert.ok(fs.readFileSync("artifacts/szakmester/index.html","utf8").includes('id="hu-home-registration-caption"'));
-console.log("PASS: caption hidden before deferred scripts load; new one-line map notice and unrelated status panels preserved; route and registration checks pass.");
+assert.ok(!fs.readFileSync("artifacts/szakmester/src/pages/InformationalHome.tsx","utf8").includes("A térkép, a szakmakategóriák és a tájékoztató oldalak továbbra is elérhetők."));
+console.log("PASS: only the slider-to-map notice removed in old/new layouts; upper strip, registration links and unrelated status panels preserved.");

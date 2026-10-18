@@ -9,6 +9,9 @@ const root="/szakmester.hu/public_html",out="generated-artifacts/hu-home-registr
  const a=local.indexOf(marker),b=local.indexOf(anchor,a);if(a<0||b<a)throw Error("Local caption correction missing");
  const injection=local.slice(a,b),c=await connect(),plans=[];
  try{
+  const htmlSource=await fs.readFile("artifacts/szakmester/index.html","utf8");
+  const criticalStyle=htmlSource.match(/<style id="hu-home-registration-caption">[^<]*<\/style>/)?.[0];
+  if(!criticalStyle)throw Error("Critical caption style missing");
   await fs.mkdir(out,{recursive:true});
   for(const name of ["js/hu-function-repairs-v2.js","php/international-seo/render.php","index.html"]){
    const before=await read(c,root+"/"+name);if(!before)throw Error("Required live file missing");
@@ -22,9 +25,14 @@ const root="/szakmester.hu/public_html",out="generated-artifacts/hu-home-registr
     execFileSync("node",["--check"],{input:text,stdio:["pipe","ignore","pipe"]});
    }else{
     text=text.replace(/(hu-function-repairs-v2\.js\?v=)[a-zA-Z0-9._-]+/g,"$1hu-no-home-registration-caption-v2-20261018");
-    if(name==="index.html"&&!text.includes('id="hu-home-registration-caption"')){
-     if(text.split("</head>").length!==2)throw Error("Ambiguous HTML head");
-     text=text.replace("</head>",'<style id="hu-home-registration-caption">section[role="status"].border-amber-200.bg-amber-50:has(> p + p) > p:first-child{display:none!important}</style>\n</head>');
+    if(name==="index.html"){
+     const styles=text.match(/<style id="hu-home-registration-caption">[^<]*<\/style>/g)||[];
+     if(styles.length>1)throw Error("Ambiguous critical style");
+     if(styles.length)text=text.replace(styles[0],criticalStyle);
+     else{
+      if(text.split("</head>").length!==2)throw Error("Ambiguous HTML head");
+      text=text.replace("</head>",criticalStyle+"\n</head>");
+     }
     }
     if(name.endsWith(".php"))execFileSync("php",["-l"],{input:text,stdio:["pipe","ignore","pipe"]});
    }
