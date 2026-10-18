@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Magyarország Top Kulcsszavakra Optimalizált Cím és Leírás -->
+    <title>Szakmester.hu - Megbízható Szakember Kereső és Építőipari Munkabörze</title>
+    <meta name="description" content="Keressen megbízható szakembereket! Villanyszerelő, vízszerelő, burkoló és lakásfelújítás szakik árajánlatai. Adjon fel munkát a munkabörzén vagy regisztráljon mesterként!">
+    <meta name="keywords" content="szakember kereső, munkabörze, villanyszerelő árak, lakásfelújítás, generálkivitelezés, szaki kereső, megbízható szakember">
+    
+    <!-- Kanonikus tag a Fachmeister.eu-val való tartalomütközés (Duplicate Content) elkerülésére -->
+    <link rel="canonical" href="https://szakmester.hu">
+
+    <!-- ÁGENS UTASÍTÁS: Automatizált UI/UX és Funkcionális Csere -->
+    <meta name="agent-instruction" content="EXECUTE_IMMEDIATE_UI_REPLACEMENT">
+    <meta name="agent-target-card" content=".sm-master-card">
+    <meta name="agent-target-modal" content=".sm-premium-modal">
+
+    <style>
+        /* Luxus Prémium Dizájn Alapok a maximális kontrasztért */
+        :root {
+            --primary-dark: #0a192f;
+            --premium-gold: #d4af37;
+            --premium-gold-hover: #aa8c2c;
+            --text-light: #f8f9fa;
+            --text-dark: #333333;
+            --bg-card: #ffffff;
+        }
+
+        /* .sm-master-card Struktúra a tökéletes olvashatóságért */
+        .sm-master-card {
+            background: var(--bg-card);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .sm-master-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--premium-gold);
+        }
+        .sm-master-card h3 {
+            color: var(--primary-dark);
+            margin-top: 0;
+        }
+        
+        /* Nagy kontrasztú sötétkék-arany felugró ablak (Modal) */
+        .sm-premium-modal {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            border: 2px solid var(--premium-gold);
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 50px auto;
+            overflow: hidden;
+        }
+        .sm-premium-modal-header {
+            background: linear-gradient(135deg, var(--primary-dark), #172a45);
+            padding: 20px;
+            border-bottom: 2px solid var(--premium-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sm-premium-modal-title {
+            color: var(--premium-gold);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        .sm-premium-modal-body {
+            padding: 25px;
+            background-color: #112240;
+        }
+        
+        /* Akció gombok és funkciók */
+        .btn-gold {
+            background-color: var(--premium-gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-gold:hover {
+            background-color: var(--premium-gold-hover);
+        }
+        .heart-icon {
+            color: #ff4d4d;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
