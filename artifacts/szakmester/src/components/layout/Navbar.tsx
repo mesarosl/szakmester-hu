@@ -63,8 +63,9 @@ export function Navbar() {
           {/* CENTER: Cursive slogan */}
           <div className="hidden lg:flex flex-1 justify-center">
             <span
-              className="text-2xl xl:text-3xl text-[#fbbf24] select-none"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              data-logo-slogan="" data-platform-slogan-font=""
+              className="text-xl text-[#fbbf24] select-none"
+              style={{ fontFamily: '"Szakmester Slogan Reference", cursive', fontSize: "20px", lineHeight: "28px", fontWeight: 700, textTransform: "none" }}
             >
               {siteConfig.slogan}
             </span>
@@ -222,8 +223,9 @@ export function Navbar() {
         <div id="main-mobile-navigation" className="site-mobile-navigation bg-[#0f1f4a] border-t border-white/10">
           <div className="container mx-auto px-4 py-4">
             <div
+              data-logo-slogan="" data-platform-slogan-font=""
               className="text-xl text-[#fbbf24] text-center mb-4 pb-4 border-b border-white/10"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
+              style={{ fontFamily: '"Szakmester Slogan Reference", cursive', fontSize: "20px", lineHeight: "28px", fontWeight: 700, textTransform: "none" }}
             >
               {siteConfig.slogan}
             </div>

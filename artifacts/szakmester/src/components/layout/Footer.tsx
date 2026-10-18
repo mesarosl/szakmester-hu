@@ -90,11 +90,11 @@ export function Footer({ paused = false }: { paused?: boolean }) {
 
           <section className="master-suite-footer-explainer mb-7 grid grid-cols-1 gap-6 rounded-lg border border-white/10 border-l-4 border-l-[#f97316] bg-[#123565] px-5 py-6 text-white md:grid-cols-2 md:px-9" data-master-suite="footer-explainer" aria-label="Szakmester SOS és Maximalista szolgáltatások">
             <div>
-              <h2 className="mb-2.5 text-[15px] font-extrabold tracking-wide text-[#ff9a51]">Mit jelent az SOS 0–24?</h2>
+              <h2 className="mb-2.5 text-[15px] font-extrabold tracking-wide text-white">Mit jelent az SOS 0–24?</h2>
               <p className="m-0 text-[13px] leading-7 text-[#e4ecf4]">A segítségkérések bármikor beküldhetők. A 60 km-es körzeti értesítés jelenleg a megfelelő mesterek belső inboxába érkezik; a készenlét önkéntes vállalás, legfeljebb 12 órára, és nem garantál választ vagy kiszállást. Viber- vagy WhatsApp-megosztásnál a felhasználó választja ki a címzettet. Automatikus telefonhívás, SMS vagy közösségi üzenetküldés nincs.</p>
             </div>
             <div>
-              <h2 className="mb-2.5 text-[15px] font-extrabold tracking-wide text-[#ff9a51]">Maximalista · brigádok · gépbérlet</h2>
+              <h2 className="mb-2.5 text-[15px] font-extrabold tracking-wide text-white">Maximalista · brigádok · gépbérlet</h2>
               <p className="m-0 text-[13px] leading-7 text-[#e4ecf4]">A Maximalista csomaghoz tartozik a hozzájárulással működő mesterbrigádok kezelése, valamint az eladó és bérbeadó gép- és eszközhirdetések feladása. A bérleti árak napi díjak, a platform nem számít fel közvetítői jutalékot. Az egyeztetés és a fizetés külön, közvetlenül a hirdetővel megállapodva történik; online fizetés nincs.</p>
               <a className="master-suite-footer-links inline-flex min-h-11 items-center" href={`${import.meta.env.BASE_URL}premium-shop/index.php?type=rental`}>Bérelhető gépek megnyitása</a>
             </div>

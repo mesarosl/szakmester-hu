@@ -1,3 +1,89 @@
+/* HU active navigation: the current page alone owns the orange menu colour. */
+(() => {
+  "use strict";
+  const script = document.currentScript;
+  if (!script?.src || window.__huActiveNavigation) return;
+  const base = new URL("../", script.src);
+  const host = location.hostname.replace(/^www\./, "");
+  if (host !== "szakmester.hu" && !(base.pathname === "/szakmester/" && /(?:replit\.dev$|localhost$|^127\.)/.test(host))) return;
+  window.__huActiveNavigation = true;
+  const groups = [
+    ["/", "home"], ["/index.html", "home"], ["/index.php", "home"],
+    ["/szakember-kategoria-mester-kategoriak-mestersegek-leirasai", "categories"], ["/mesterségek", "categories"],
+    ["/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", "masters"], ["/szakmesterek", "masters"],
+    ["/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "jobs"], ["/munkaborze", "jobs"], ["/munka-feladas.php", "jobs"],
+    ["/munkat-keresok", "workers"], ["/tippek-trukkok", "tips"],
+    ["/rolunk", "about"], ["/kontakt", "contact"], ["/kapcsolat", "contact"],
+    ["/mesterek-hirdetesei", "ads"], ["/webshop", "shop"], ["/premium-shop", "shop"],
+    ["/sos-mentoszolgalat.php", "sos"]
+  ].sort((a, b) => b[0].length - a[0].length);
+  function group(value) {
+    try {
+      const url = new URL(value, location.href);
+      if (url.origin !== location.origin) return null;
+      let path = decodeURIComponent(url.hash.startsWith("#/") ? url.hash.slice(1).split("?")[0] : url.pathname);
+      if (base.pathname !== "/" && path.startsWith(base.pathname)) path = "/" + path.slice(base.pathname.length);
+      path = path.replace(/\/$/, "") || "/";
+      return groups.find(([prefix]) => path === prefix || (prefix !== "/" && path.startsWith(prefix + "/")))?.[1]
+        || "page:" + path + (path.endsWith(".php") ? url.search : "");
+    } catch { return null; }
+  }
+  const observed = new WeakSet();
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+  function update() {
+    queued = false;
+    const active = group(location.href);
+    const roots = [document, document.getElementById("platform-mobile-navigation")?.shadowRoot].filter(Boolean);
+    for (const root of roots) {
+      if (!observed.has(root)) {
+        new MutationObserver(schedule).observe(root === document ? document.body : root, {
+          subtree: true, childList: true, attributes: true,
+          attributeFilter: ["href", "aria-current", "data-tip-title-orange"]
+        });
+        observed.add(root);
+      }
+      const selector = root === document
+        ? ".site-desktop-navigation a[href], .site-mobile-navigation a[href], header nav a[href], footer ul a[href], footer nav a[href], footer .master-suite-footer-links"
+        : "nav a[href]";
+      for (const link of root.querySelectorAll(selector)) {
+        const destination = group(link.getAttribute("href"));
+        if (!destination) continue;
+        const selected = !!active && destination === active;
+        if (selected && link.getAttribute("aria-current") !== "page") link.setAttribute("aria-current", "page");
+        if (!selected && link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
+        const colour = selected ? "#f97316" : "#ffffff";
+        for (const node of [link, ...link.querySelectorAll("span,strong,b")]) {
+          if (node.hasAttribute("data-tip-title-orange")) node.removeAttribute("data-tip-title-orange");
+          if (node.style.getPropertyValue("--tips-title-orange")) node.style.removeProperty("--tips-title-orange");
+          for (const property of ["color", "-webkit-text-fill-color"]) {
+            if (node.style.getPropertyValue(property) !== colour || node.style.getPropertyPriority?.(property) !== "important")
+              node.style.setProperty(property, colour, "important");
+          }
+        }
+      }
+    }
+    // These are informational headings, not current-page navigation.
+    for (const heading of document.querySelectorAll("footer .master-suite-footer-explainer h2")) {
+      for (const property of ["color", "-webkit-text-fill-color"]) {
+        if (heading.style.getPropertyValue(property) !== "#ffffff" || heading.style.getPropertyPriority?.(property) !== "important")
+          heading.style.setProperty(property, "#ffffff", "important");
+      }
+    }
+  }
+  function start() {
+    addEventListener("hashchange", schedule);
+    addEventListener("popstate", schedule);
+    document.addEventListener("click", schedule, true);
+    schedule();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();
 /* Approved shared mobile navigation repair */
 (()=>{
   if(document.querySelector("script[data-platform-mobile-navigation]"))return;

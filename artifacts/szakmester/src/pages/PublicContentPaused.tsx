@@ -84,7 +84,7 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
           <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0 text-xl font-black tracking-tight sm:text-2xl">
             <span className="text-[#f97316]">SZAK</span>MESTER<span className="text-xs">.HU</span>
           </Link>
-          <span className="hidden flex-1 text-center text-xl text-[#fbbf24] lg:block" style={{ fontFamily: "'Dancing Script', cursive" }}>
+          <span data-logo-slogan="" data-platform-slogan-font="" className="hidden flex-1 text-center text-xl text-[#fbbf24] lg:block" style={{ fontFamily: '"Szakmester Slogan Reference", cursive', fontSize: "20px", lineHeight: "28px", fontWeight: 700, textTransform: "none" }}>
             {slogan}
           </span>
           <div className="hidden items-center gap-2 md:flex">
@@ -130,8 +130,8 @@ export function PausedSiteLayout({ children }: { children: ReactNode }) {
             Menü
           </button>
         </div>
-        <div className="border-t border-white/10 px-4 py-2 text-center text-xl text-[#fbbf24] lg:hidden"
-          style={{ fontFamily: "'Dancing Script', cursive" }}>
+        <div data-logo-slogan="" data-platform-slogan-font="" className="border-t border-white/10 px-4 py-2 text-center text-xl text-[#fbbf24] lg:hidden"
+          style={{ fontFamily: '"Szakmester Slogan Reference", cursive', fontSize: "20px", lineHeight: "28px", fontWeight: 700, textTransform: "none" }}>
           {slogan}
         </div>
         <div className="flex justify-center border-t border-white/10 pb-1 md:hidden">

@@ -119,14 +119,8 @@
       // Retain the original /#/webshop page itself and its content.
       if (isShop(a.href) && !a.closest("[data-hu-shop-preview]")) a.setAttribute("href", shop);
     }
-    if (route() === "/webshop" && !document.querySelector("[data-hu-market-entry]")) {
-      const main = document.querySelector("main") || document.getElementById("root");
-      if (main) {
-        const p = document.createElement("p"); p.dataset.huMarketEntry = ""; p.className = "px-6 py-4";
-        const a = document.createElement("a"); a.href = shop; a.textContent = "Az eladási és bérlési kategóriák megnyitása →"; a.className = "font-bold underline";
-        p.append(a); main.prepend(p);
-      }
-    }
+    // Remove the unrequested shortcut strip, including one left after SPA navigation.
+    for (const entry of document.querySelectorAll("[data-hu-market-entry]")) entry.remove();
     const marker = document.querySelector('meta[name="hu-route-missing"]');
     const headingMissing = [...document.querySelectorAll("main h1")].some(h => !h.closest("[data-hu-missing-page]") && /nem található|nem létezik|nincs ilyen/iu.test(h.textContent));
     const activeMissing = (marker && route() === marker.content) || !knownClientRoute(route()) || headingMissing;

@@ -90,8 +90,9 @@
     surfaceMounted = shell;
   }
   function updateSlogan() {
-    var code = market(), slogan = window.PlatformSlogan && window.PlatformSlogan.slogan;
-    if (!slogan || location.pathname.indexOf("/admin") !== -1) return;
+    var code = market(), token = window.PlatformSlogan;
+    var slogan = token && token.slogan, logoSlogan = token && token.logoSlogan;
+    if (!slogan || !logoSlogan || location.pathname.indexOf("/admin") !== -1) return;
     var workflowRoute = location.hash.indexOf("#/") === 0 ? location.hash.slice(1).split("?")[0] : location.pathname;
     var workflowBase = ownScript && ownScript.dataset.base || "/";
     if (workflowBase !== "/" && workflowRoute.indexOf(workflowBase) === 0) workflowRoute = "/" + workflowRoute.slice(workflowBase.length);
@@ -103,14 +104,20 @@
       });
     }
     document.querySelectorAll('header [style*="Dancing Script"],header .country-slogan,header .header-slogan,header .mobile-slogan,[data-site-slogan]').forEach(function(node) {
-      if (node.textContent !== slogan) node.textContent = slogan;
+      var logo = !!node.closest("header") || node.hasAttribute("data-logo-slogan");
+      if (logo && !node.hasAttribute("data-logo-slogan")) node.setAttribute("data-logo-slogan", "");
+      if (logo && !node.hasAttribute("data-platform-slogan-font")) node.setAttribute("data-platform-slogan-font", "");
+      var display = logo ? logoSlogan : slogan;
+      if (node.textContent !== display) node.textContent = display;
     });
     var topbar = document.querySelector("header.topbar");
     if (topbar && !topbar.querySelector("[data-site-slogan]")) {
       var brandSlogan = document.createElement("span");
       brandSlogan.dataset.siteSlogan = "true";
-      brandSlogan.textContent = slogan;
-      Object.assign(brandSlogan.style, {fontSize:"clamp(.85rem,1.5vw,1.1rem)",fontWeight:"600",textAlign:"center",minWidth:"0",color:"#f97316"});
+      brandSlogan.dataset.logoSlogan = "";
+      brandSlogan.dataset.platformSloganFont = "";
+      brandSlogan.textContent = logoSlogan;
+      Object.assign(brandSlogan.style, {fontFamily:'"Szakmester Slogan Reference", cursive',fontSize:"20px",lineHeight:"28px",fontWeight:"700",textTransform:"none",textAlign:"center",minWidth:"0",color:"#f97316"});
       topbar.insertBefore(brandSlogan,topbar.lastElementChild);
     }
     if (code !== "hu" || document.querySelector("[data-finder-slogan]")) return;

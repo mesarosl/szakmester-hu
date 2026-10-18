@@ -130,6 +130,7 @@
  }
  function colourTitles(){
    for(const n of document.querySelectorAll("h1,h2,h3,a,button")){
+     if(n.closest("nav,.site-desktop-navigation,.site-mobile-navigation,footer"))continue;
      const text=n.textContent.trim();
      if(text.length<95&&/tippek|tipps|\btips\b|savjeti|saveti|савети|совети|nasveti|sfaturi|porady/i.test(text)){
        if(n.dataset.tipTitleOrange!=="true")n.dataset.tipTitleOrange="true";

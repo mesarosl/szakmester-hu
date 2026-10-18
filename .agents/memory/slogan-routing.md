@@ -15,6 +15,12 @@ exports diverged, then explicitly rejected handwritten uppercase logo slogans.
 
 **How to apply:** Change the common configuration and its consumers together, preserving the existing real domains as explicit aliases where supplied names differ. A new alias never authorizes renaming the brand, moving DNS or launching a country.
 
+Logo captions must have one shared presentation value across React and every DOM updater. Advertising refreshes must not apply the uppercase marketing slogan to a handwritten logo companion. Keep its size consistent across header variants.
+
+**Why:** Two observers can each restore their own preferred case, repeatedly triggering the other and making an otherwise correct caption visibly alternate. A correct final screenshot alone does not rule this out.
+
+**How to apply:** Keep canonical uppercase marketing text separate from the sentence-case logo caption. Make repeated caption updates idempotent; check stability over time and after navigation, not only a single frame.
+
 The central multi-country admin's exports use each logo's destination host, not the active Hungarian admin host.
 
 **Why:** Applying the otherwise correct active-host rule to all assets in one Hungarian gallery would restore Hungarian slogans on every foreign logo.
