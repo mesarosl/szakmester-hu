@@ -1,7 +1,15 @@
 ---
 name: Testvérplatformok — fachmeister.eu, mojmajstor.eu, werkbijons.eu
-description: Terv a szakmester.hu testvérplatformjaihoz; domainstruktúra, nyelvek, tartalomkezelés, valamint a holland oldal későbbi indításának sorrendje.
+description: Várakozó testvéroldalak korábbi tervei; végrehajtás csak külön, az adott oldalt megnevező tulajdonosi utasításra.
 ---
+
+## Aktuális munkavégzési korlát
+
+Csak a szakmester.hu javítása aktív. Minden testvéroldal várakozó üzemmódban van; kizárólag a tulajdonos külön, az adott oldalt és módosítást megnevező parancsára szabad hozzányúlni. Az alábbiak korábbi tervek, nem önálló végrehajtási utasítások.
+
+**Why:** A tulajdonos kifejezetten visszavonta az automatikus országos átvezetési munkarendet, és megtiltotta az önállóan kitalált munkákat.
+
+**How to apply:** A magyar javításokat ne másold át magadtól másik oldalra. Előbb várd meg az adott oldalra szóló kifejezett utasítást.
 
 ## Osztrák és német funkcionális egyezőség
 

@@ -8,8 +8,8 @@
 - [Szakmester category reconciliation](szakmester-categories.md) — keep the owner's three ABC-ordered top-level groups; reconcile divergent frontend, live export, SEO and admin lists before publishing.
 - [Szakmester admin-managed data](szakmester-approved-data.md) — a védett élő adat a forrás; statikus export vagy FTP-feltöltés ne írja felül.
 - [Szakmester hirdetések vizuális auditja](szakmester-visible-listing-audit.md) — üres adatlisták mellett is lehetnek látható, beégetett álprofilok és „regisztrált” stockfotók.
-- [PRIMARY PROJECT: szakmester.hu](primary-project.md) — ez a projekt elsődleges célja a szakmester.hu; minden session elején fókuszálj a canvas szakmester.hu frame-jére (artifact:v3:artifacts/szakmester); a többi projekt (fagyi, palacsinta) másodlagos.
-- [Testvérplatformok terv](sister-platforms-plan.md) — sorrendben, minden ország nyilvános oldala és adminja együtt módosul; az indulás előtti és lokalizációs korlátok maradnak.
+- [Aktív javítás: csak szakmester.hu](primary-project.md) — kizárólag a magyar oldal javítása aktív; másik oldalon csak külön, megnevezett tulajdonosi utasításra dolgozz.
+- [Várakozó testvéroldalak](sister-platforms-plan.md) — nincs automatikus országos átvezetés; a korábbi tervek csak külön parancsra hajthatók végre.
 - [Központi országadmin és üzenetküldés](central-country-admin.md) — az ADRIAGROUP jóváhagyott fájlos módban működjön; országjogosultság és visszavont hozzáférés maradjon elkülönített.
 - [Országos adminválaszok méretkorlátja](country-admin-response-limits.md) — azonos külföldi hibánál ellenőrizd a csonkolt JSON-t; a teljes szöveges napló nagyobb átviteli keretet igényelhet.
 - [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
