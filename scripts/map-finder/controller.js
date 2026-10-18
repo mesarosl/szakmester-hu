@@ -480,6 +480,11 @@
     if(!configs)return;
     var key=locale(),config=configs.variants[key];
     if(config)window.NetworkMasterSearchEnhancer?.scan(config,requestFetch);
+    if(config && config.code==="hu" && window.HuMapActivity) {
+      cleanup();
+      window.HuMapActivity.scan(config,requestFetch,findNativeMap(config));
+      return;
+    }
     if(!config || !config.map || !config.categories.length) {cleanup();return;}
     var native=findNativeMap(config),r=route();
     var masterRoute=site==="mojmajstor"&&/^\/(?:majstori|szakmesterek)$/.test(r);

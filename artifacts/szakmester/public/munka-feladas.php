@@ -41,4 +41,4 @@ $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8
 <label class="consent"><input name="consent" type="checkbox" required><span>Elolvastam az <a href="/adatvedelem" target="_blank" rel="noopener">adatkezelési tájékoztatót</a> és az <a href="/aszf" target="_blank" rel="noopener">ÁSZF-et</a>. Kérem a hirdetés ellenőrzését és jóváhagyás utáni megjelenését. A telefonszámom és e-mail-címem nem kerül a nyilvános hirdetésbe.</span></label>
 <button type="submit">Beküldés ellenőrzésre</button><p id="job-status" role="status" aria-live="polite"></p>
 </form><script defer src="/js/hu-job-intake.js?v=1"></script>
-<?php endif;?></main><footer><a href="/kontakt">Kapcsolat</a> · <a href="/">Főoldal</a> · Szakmester.hu</footer></body></html>
+<?php endif;?></main><footer><a href="/kontakt">Kapcsolat</a> · <a href="/">Főoldal</a> · Szakmester.hu</footer><script defer data-unified-map-search="hu-map-activity" data-site="szakmester" data-base="/" src="/js/map-finder.js?v=<?= (int) filemtime(__DIR__.'/js/map-finder.js') ?>"></script></body></html>

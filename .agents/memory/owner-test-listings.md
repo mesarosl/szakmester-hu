@@ -20,3 +20,9 @@ A mastrolavoro.it maradjon parkolóoldal; az olasz bemutató és a teszthirdeté
 **Why:** A tulajdonos az olasz bemutató és a hat teszthirdetés elindítására feltett kérdésre ezt választotta: „Nem, maradjon parkolóoldal”.
 
 **How to apply:** Az olasz domaint hagyd parkolva. Az összes országra szóló tesztkampányt ne tekintsd az olasz indulás jóváhagyásának; ehhez új, kifejezett tulajdonosi utasítás kell.
+
+A tulajdonos kifejezetten kérte: „az összes hirdetést meg kell jeleníteni, még ha teszthirdetésről is van szó”. A nyilvános hirdetési összesítésekben a megjelenő teszt- és bemutatóhirdetések is szerepeljenek, a tesztjelölés megtartásával.
+
+**Why:** A valós fiókoktól való elkülönítés nem indok arra, hogy a kért nyilvános teszthirdetéseket vagy azok hirdetési számait elrejtsük.
+
+**How to apply:** A hirdetésszám és a valódi regisztrációs statisztika külön fogalom. A tesztmegjelenések növelhetik az előbbit, de ne hozzanak létre valódi fiókot, ne fogyasszanak ajándékkeretet, és ne indítsanak tranzakciót.

@@ -1,0 +1,19 @@
+.hu-map-activity{width:min(calc(100% - 32px),1504px);margin:18px auto 28px;color:#0f1f4a}
+.hu-map-activity .network-map-finder{display:block;max-width:none;padding:22px;background:#fff;border:1px solid #dce3eb}
+.hu-map-activity__overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:24px;align-items:center}
+.hu-map-activity .nmf-map-area{grid-area:auto;margin:0;min-width:0}
+.hu-map-activity .nmf-map{width:100%;height:320px;max-height:320px;display:block}
+.hu-map-activity__table{width:100%;border-collapse:collapse;font-size:15px}
+.hu-map-activity__table caption{text-align:left;font-size:18px;font-weight:800;padding:0 0 14px}
+.hu-map-activity__table th,.hu-map-activity__table td{padding:17px 12px;border-bottom:1px solid #dce3eb}
+.hu-map-activity__table th{text-align:left;font-weight:700}.hu-map-activity__table td{text-align:right;font-weight:900;font-size:24px;color:#1e3a8a}
+.hu-map-activity__table a{color:inherit;text-decoration:none}.hu-map-activity__table a:hover{text-decoration:underline;color:#ea580c}
+.hu-map-activity__status{font-size:13px;color:#64748b;margin:10px 0}.hu-map-activity__clear{border:1px solid #cbd5e1;background:#f8fafc;padding:8px 12px;font-weight:700;cursor:pointer}
+.hu-map-activity__quick-title{font-size:17px;font-weight:800;margin:18px 0 12px}
+.hu-map-activity .nmf-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;margin:0;align-items:end}
+.hu-map-activity .nmf-status:empty,.hu-map-activity .nmf-results:empty{display:none}
+.hu-map-activity--compact{max-width:1100px}.hu-map-activity--compact .network-map-finder{padding:16px}.hu-map-activity--compact .nmf-map{height:190px;max-height:190px}
+.hu-map-activity--compact .hu-map-activity__table th,.hu-map-activity--compact .hu-map-activity__table td{padding:9px 10px}.hu-map-activity--compact .hu-map-activity__table td{font-size:21px}
+.hu-map-activity [hidden]{display:none!important}
+@media(max-width:720px){.hu-map-activity .network-map-finder{padding:14px}.hu-map-activity__overview{grid-template-columns:1fr;gap:12px}.hu-map-activity .nmf-map{height:auto;max-height:260px;aspect-ratio:1.8}.hu-map-activity .nmf-form{grid-template-columns:1fr 1fr}.hu-map-activity .nmf-submit{min-height:42px}.hu-map-activity__table th,.hu-map-activity__table td{padding:12px 8px}.hu-map-activity--compact .nmf-map{max-height:190px}}
+@media(max-width:420px){.hu-map-activity .nmf-form{grid-template-columns:1fr}}

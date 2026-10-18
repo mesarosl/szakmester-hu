@@ -109,3 +109,5 @@
 - [Éles SEO és SPA-átirányítás](live-head-spa-state.md) — a nyers HTTP-fejléc és a hash-es átirányítás utáni DOM külön ellenőrzendő; a régi helyőrzőcsere önmagában nem bizonyít javítást.
 - [Űrlapok mezőcsoport-zára](fieldset-readiness.md) — aktív gomb mellett is maradhat disabled fieldset; tényleges szerkeszthetőséget és hibás küldést kell ellenőrizni.
 - [Tulajdonosi Próba-teszthirdetések](owner-test-listings.md) — hat nyilvános, jelölt próba minden országos oldalon; nem valódi fiókok vagy tranzakciók.
+- [Magyar térképek megyeazonossága](hu-map-county-identity.md) — a régi Csongrád név és a hivatalos Csongrád-Csanád ugyanaz; felirat helyett kanonikus azonosságot egyeztess.
+- [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — minden országos oldal blokkjai számozottak maradnak; későbbi áthelyezésnél az azonosítót meg kell őrizni.

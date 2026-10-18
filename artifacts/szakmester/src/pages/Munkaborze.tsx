@@ -18,6 +18,8 @@ import type { Job } from "@workspace/api-client-react";
 import { Link } from "wouter";
 import { resolveCategoryLabel, useCategoryGroups } from "@/lib/categories-live";
 import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
+import { HungaryMap } from "@/components/home/HungaryMap";
+import { canonicalCountyName } from "@/hooks/useMapActivity";
 
 type PublishedSubcategory = { parentSlug: string; slug: string; name: string; keywords?: string };
 const PUBLIC_SUBMISSIONS_PAUSED = true;
@@ -191,6 +193,9 @@ export function Munkaborze() {
     }
   });
   const [searchCity, setSearchCity] = useState("");
+  const [countyFilter, setCountyFilter] = useState(() =>
+    typeof window === "undefined" ? "" : canonicalCountyName(new URLSearchParams(window.location.search).get("county") ?? ""),
+  );
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [jobSubcategories, setJobSubcategories] = useState<PublishedSubcategory[]>([]);
@@ -251,6 +256,7 @@ export function Munkaborze() {
   };
 
   const searchedJobs = jobs.filter((job) => {
+    if (countyFilter && job.county.toLocaleLowerCase("hu") !== countyFilter.toLocaleLowerCase("hu")) return false;
     if (!searchCity.trim()) return true;
     const query = normalize(searchCity.trim());
     const extra = job as Job & { subcategories?: PublishedSubcategory[]; workConstraints?: string };
@@ -458,7 +464,11 @@ export function Munkaborze() {
 
       {/* ── Ki mit csinál itt? ── */}
       <div className="bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8">
+        <HungaryMap compact selectedCounty={countyFilter} onCountyChange={(county) => {
+          setCountyFilter(county);
+          if (county) form.setValue("county", county);
+        }} />
           <p className="text-center text-xs font-black uppercase tracking-widest text-[#f97316] mb-4">Kinek szól a Munkabörze?</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
             {/* Megrendelők */}

@@ -77,7 +77,7 @@
 
     var submit = node("button", "nmf-submit", copy.show);
     submit.type = "submit";
-    submit.disabled = !(selectedCategory || selectedSubcategory);
+    submit.disabled = !options.allowAll && !(selectedCategory || selectedSubcategory);
     form.appendChild(regionLabel);
     form.appendChild(categoryLabel);
     form.appendChild(subcategoryLabel);
@@ -123,7 +123,7 @@
       regionSelect.value = selectedRegion;
       categorySelect.value = selectedCategory;
       subcategorySelect.value = selectedSubcategory;
-      submit.disabled = !(selectedCategory || selectedSubcategory) || state === "loading" || subcategoryLoading || subcategoryFailed;
+      submit.disabled = (!options.allowAll && !(selectedCategory || selectedSubcategory)) || state === "loading" || subcategoryLoading || subcategoryFailed;
       mapButtons.forEach(function (entry) {
         var active = entry.region.id === selectedRegion;
         entry.path.classList.toggle("is-selected", active);
@@ -221,7 +221,7 @@
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if ((!selectedCategory && !selectedSubcategory) || submit.disabled) return;
+      if ((!options.allowAll && !selectedCategory && !selectedSubcategory) || submit.disabled) return;
       if (typeof options.onSubmit === "function") options.onSubmit();
     });
     mapButtons.forEach(function (entry) {

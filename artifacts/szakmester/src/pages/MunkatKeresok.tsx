@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useWorkerProfessionGroups as useCategoryGroups } from "@/lib/worker-professions-live";
 import { ShareButtons } from "@/components/shared/ShareButtons";
+import { HungaryMap } from "@/components/home/HungaryMap";
+import { canonicalCountyName } from "@/hooks/useMapActivity";
 
 const HUNGARIAN_COUNTIES = [
   "Budapest", "Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén",
@@ -61,7 +63,9 @@ export function MunkatKeresok() {
   const queryClient = useQueryClient();
 
   /* ── Filter state ── */
-  const [countyFilter, setCountyFilter] = useState("");
+  const [countyFilter, setCountyFilter] = useState(() =>
+    typeof window === "undefined" ? "" : canonicalCountyName(new URLSearchParams(window.location.search).get("county") ?? ""),
+  );
   const [specialtyFilter, setSpecialtyFilter] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -274,6 +278,7 @@ export function MunkatKeresok() {
       </div>
 
       <div className="container mx-auto px-4 py-10">
+        <HungaryMap compact selectedCounty={countyFilter} onCountyChange={setCountyFilter} />
         {/* ── Loading skeletons ── */}
         {isLoading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

@@ -11,6 +11,8 @@ import { useCategoryGroups } from "@/lib/categories-live";
 import { CategoryGlyph } from "@/components/categories/CategoryGlyph";
 import { MASTER_BASE_PATH } from "@/lib/master-paths";
 import { HU_SETTLEMENTS, searchSettlements } from "@/lib/hu-settlements";
+import { HungaryMap } from "@/components/home/HungaryMap";
+import { canonicalCountyName } from "@/hooks/useMapActivity";
 
 /* ── Location search dropdown ────────────────────────── */
 function LocationPicker({ value, onChange }: {
@@ -222,6 +224,8 @@ export function Szakmesterek() {
     const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
     const slug = query.get("category");
     setUrlSubcategory(query.get("subcategory"));
+    setCounty(canonicalCountyName(query.get("county") ?? ""));
+    setSearch(query.get("search") ?? "");
     const group = categoryGroups.find((g) => g.categories.some((c) => c.slug === slug));
     if (group && slug) {
       setSelectedGroup(group.id);
@@ -481,6 +485,7 @@ export function Szakmesterek() {
       <div className="container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
         {/* Results */}
         <div className="flex-1 min-w-0">
+          <HungaryMap compact selectedCounty={county} onCountyChange={setCounty} />
           {/* Active filters bar */}
           {hasFilter && (
             <div className="flex flex-wrap items-center gap-2 mb-5 p-3 bg-white rounded-xl border">
