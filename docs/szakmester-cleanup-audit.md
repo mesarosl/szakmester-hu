@@ -3,15 +3,24 @@
 ## Határ és eredmény
 
 - Csak a szakmester.hu tisztítása; a testvéroldalak működése és közös adatai megőrzendők.
-- Ebben a vizsgálatban nem történt fájl-, rekord-, tábla- vagy adatbázis-törlés.
+- Az első kör 40 forrássegédjét a tulajdonos jóváhagyása után töröltük. Rekord-, tábla- vagy adatbázis-törlés nem történt.
 - Az éles vizsgáló segédfájl eltávolítva. A honlap futó kódja nem változott.
-- A teljes tisztítás még nincs kész. Ez az első törlési csomag előkészítése.
+- A teljes tisztítás még nincs kész. Az első jóváhagyott forráskód-törlési csomag elkészült.
 
-## Első forráskód-törlési jelöltek
+## Első forráskód-törlési csomag — elkészült
 
 A keresztprojekt-vizsgálat 2020 JS/TS fájlt vizsgált; a magyar UI-mappában 55 komponensből 40 nem kapott egyetlen feloldott importhivatkozást sem. Összesen 146335 bájt. A magyar src alatt nem talált feloldhatatlan dinamikus importot vagy modulglobot.
 
-Ezek sablonból megmaradt forrássegédek, nem a megjelenő oldal részeinek törlési engedélyei. A kiadási és tesztfüggőségek végső ellenőrzése, majd visszaállítható mentés és fordítási ellenőrzés szükséges. Jóváhagyás előtt ne töröld őket.
+Ezek sablonból megmaradt forrássegédek voltak, nem megjelenő oldalak vagy funkciók. Törlés előtt friss keresztprojekt-hivatkozásvizsgálat történt, a jelöltek nem tartalmaztak globális típusdeklarációt, és nem volt rajtuk másik munka módosítása.
+
+- Törölve: az alább felsorolt 40 fájl, összesen 146335 bájt és 4797 forrássor.
+- Mentés: `generated-artifacts/hu-cleanup/source-helpers-before-removal.tar.gz`; az archívumból mind a 40 fájl tartalma SHA-256 szerint visszaellenőrizve.
+- Jóváhagyási és mentési jegyzék: `generated-artifacts/hu-cleanup/approved-source-removal.json`.
+- Típusellenőrzés törlés előtt és után: sikeres.
+- Kiadási fordítás elkülönített ellenőrzési könyvtárba: sikeres; a fordító sourcemap- és csomagméret-figyelmeztetései nem állították le.
+- Az újraindított előnézet főoldala képi ellenőrzéssel betöltődik.
+- Az éles belépő HTML és átirányítási konfiguráció SHA-256 szerint változatlan; a főoldal HTTP 200.
+- Az éles tárhelyen nincsenek ezeknek megfelelő forrássegédek, ezért nem történt felesleges éles fájlművelet.
 
 - artifacts/szakmester/src/components/ui/accordion.tsx
 - artifacts/szakmester/src/components/ui/alert-dialog.tsx
@@ -94,6 +103,6 @@ Az alábbi eredmények csak a HTTP-elérhetőséget és átirányítást igazolj
 - /munka-feladas.php → 200 (/munka-feladas.php)
 - /premium-shop/index.php → 200 (/premium-shop/index.php)
 
-## Következő törlési kapu
+## Következő vizsgálati kör
 
-Az első csomag kizárólag a felsorolt 40 forrássegédre korlátozódhat, mentés és végső hivatkozás-/fordításellenőrzés után. Nem tartalmaz menüt, oldalt, éles JS-csomagot, képet vagy adatbázisobjektumot. A további tisztítás külön függőségi és éles használati ellenőrzést igényel.
+Az első csomag kizárólag a felsorolt 40 forrássegédre korlátozódott. Nem tartalmazott menüt, oldalt, éles JS-csomagot, képet vagy adatbázisobjektumot. A következő kör a 8 azonos tartalmú fájlcsoport teljes hivatkozási és mentettadat-vizsgálata lehet. Az azonosság önmagában továbbra sem törlési engedély.
