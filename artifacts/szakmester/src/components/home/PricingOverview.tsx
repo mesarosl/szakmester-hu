@@ -5,6 +5,7 @@ export type PricingPlan = {
   name: string;
   slug: string;
   description: string;
+  price?: string;
   features: string[];
   metaTitle: string;
   metaDescription: string;
@@ -90,6 +91,7 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
                 </div>
                 <h3 className="text-2xl font-black">{plan.name}</h3>
                 <p className="mt-3 min-h-12 leading-relaxed text-slate-600">{plan.description}</p>
+                {plan.price && <p data-package-price className="mt-5 text-3xl font-black text-[#0f1f4a]">{plan.price}</p>}
                 <p className="mt-6 text-xs font-black uppercase tracking-widest text-orange-600">A csomag tartalma</p>
                 <ul className="mt-3 space-y-3">
                   {plan.features.map((feature, featureIndex) => (

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var ownScript = document.currentScript;
-  if (!document.querySelector("script[data-community-forms]") && ownScript) {
+  if (!document.querySelector("script[data-community-forms],script[src*='community-forms.js']") && ownScript) {
     var communityStyle = document.createElement("link");
     communityStyle.rel = "stylesheet";
     communityStyle.href = new URL("../css/community-forms.css?v=1", ownScript.src).href;

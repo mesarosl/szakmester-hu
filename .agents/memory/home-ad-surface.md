@@ -3,6 +3,14 @@ name: Főoldali reklámfelület
 description: A tulajdonos a 2-es reklámhelyet teljes szélességű, alacsonyabb, kompakt felületként kéri.
 ---
 
+## Automatikus felugró reklám
+
+Az oldal betöltése után magától megjelenő kis felugró ablak hirdetést mutasson, ne hibaüzenetet vagy hibás tájékoztató szöveget.
+
+**Why:** A tulajdonos ismételten kérte: „ne hibat dobjon ki hanem a hirdetest amit eleje ota mondtam”, majd pontosította, hogy az ablak magától, az oldal betöltése után jelenik meg.
+
+**How to apply:** Ezt az automatikus reklámablakot különböztesd meg a kattintásra megnyíló mester-adatlapoktól és próbahirdetési ablakoktól. Ne helyettesítsd a tényleges hirdetést kitalált marketingállításokkal.
+
 ## Kategóriánkénti saját reklámok és külön mesterhirdetések
 
 A tulajdonos olyan reklámokat szeretne, amelyek minden kategóriában szöveggel jelennek meg, és az adminpanelben is szerepelnek. Ezek nélkül az oldalt üresnek tartja. Ezen keresztül szeretné feltárni, ha a rendszer valamely része nem úgy működik, ahogy korábban kérte.

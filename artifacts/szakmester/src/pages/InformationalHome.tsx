@@ -35,6 +35,24 @@ export function InformationalHome() {
 
       <div className="home-editorial">
         <BannerSlot slot="top" />
+        <section className="editorial-top" aria-labelledby="top-heading">
+          <div className="editorial-shell editorial-top__layout">
+            <div>
+              <span className="editorial-kicker">Kiemelt mesterek</span>
+              <h2 id="top-heading">Top 6 Szakmester</h2>
+              <p>A bemutatkozás helye készen áll, de jelenleg nem jelenítünk meg nyilvános mesterprofilokat. A szakmakategóriák változatlanul böngészhetők.</p>
+              <Link href={CATEGORY_BASE_PATH} className="editorial-link mt-6" data-testid="link-top-categories">Szakmakategóriák <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="editorial-top__card" data-testid="status-home-top-empty">
+              <img src={image("prof-villanyszerelo.png")} alt="Villanyszerelő munkavégzés közben – illusztráció, nem mesterprofil" loading="lazy" />
+              <div>
+                <Star size={22} strokeWidth={1.5} color="#b94f2b" aria-hidden="true" />
+                <h3>Most nincsenek kiemelt profilok.</h3>
+                <p>A kép illusztráció; nem egy regisztrált szakember bemutatkozása.</p>
+              </div>
+            </div>
+          </div>
+        </section>
         <HomePromotions />
 
         <section className="editorial-intro" aria-labelledby="intro-heading">
@@ -124,69 +142,8 @@ export function InformationalHome() {
           </div>
         </section>
 
-        <section className="editorial-top" aria-labelledby="top-heading">
-          <div className="editorial-shell editorial-top__layout">
-            <div>
-              <span className="editorial-kicker">Kiemelt mesterek</span>
-              <h2 id="top-heading">Top 6 Szakmester</h2>
-              <p>A bemutatkozás helye készen áll, de jelenleg nem jelenítünk meg nyilvános mesterprofilokat. A szakmakategóriák változatlanul böngészhetők.</p>
-              <Link href={CATEGORY_BASE_PATH} className="editorial-link mt-6" data-testid="link-top-categories">Szakmakategóriák <span aria-hidden="true">↗</span></Link>
-            </div>
-            <div className="editorial-top__card" data-testid="status-home-top-empty">
-              <img src={image("prof-villanyszerelo.png")} alt="Villanyszerelő munkavégzés közben – illusztráció, nem mesterprofil" loading="lazy" />
-              <div>
-                <Star size={22} strokeWidth={1.5} color="#b94f2b" aria-hidden="true" />
-                <h3>Most nincsenek kiemelt profilok.</h3>
-                <p>A kép illusztráció; nem egy regisztrált szakember bemutatkozása.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <div className="editorial-pricing"><PricingTable paused /></div>
 
-        <section className="editorial-categories" aria-labelledby="categories-heading">
-          <div className="editorial-shell">
-            <div className="editorial-section-head">
-              <div>
-                <span className="editorial-kicker">Szakmák szerint</span>
-                <h2 id="categories-heading">Szakmakategóriák</h2>
-                <p>Ismerje meg az oldalon megtalálható szakmákat.</p>
-              </div>
-              <Link href={CATEGORY_BASE_PATH} className="editorial-link" data-testid="link-all-categories">Összes kategória <span aria-hidden="true">↗</span></Link>
-            </div>
-            {error && <p role="alert" className="promotions-error">A kategóriák betöltése sikertelen: {error}</p>}
-            {loading && <div className="editorial-categories__loading" role="status" aria-label="Kategóriák betöltése"><span /><span /><span /></div>}
-            {!loading && !error && groups.length === 0 && <p role="status" className="promotions-error">Jelenleg nincsenek elérhető kategóriacsoportok. A teljes kategóriaoldalt továbbra is megnyithatja.</p>}
-            {!loading && groups.length > 0 && <div className="editorial-categories__grid">
-              {groups.map((group) => (
-                <Link key={group.label} href={CATEGORY_BASE_PATH} className="editorial-category" data-testid={`link-category-group-${group.id}`}>
-                  <div><h3>{group.label}</h3><p>{group.items.length} szakmakategória</p></div>
-                  <span>Megtekintés ↗</span>
-                </Link>
-              ))}
-            </div>}
-          </div>
-        </section>
-
-        <section className="editorial-information" aria-labelledby="information-heading">
-          <div className="editorial-shell">
-            <div className="editorial-section-head">
-              <div><span className="editorial-kicker">További tájékoztatás</span><h2 id="information-heading">A részletek is számítanak.</h2></div>
-            </div>
-            <div className="editorial-information__grid">
-              {[
-                { number: "01 / ISMERJEN MEG", title: "Rólunk", description: "Ismerje meg a Szakmester.hu célját.", href: "/rolunk" },
-                { number: "02 / KÉRDEZZEN", title: "Kapcsolat", description: "Elérhetőségeink és kapcsolatfelvétel.", href: "/kontakt" },
-                { number: "03 / TÁJÉKOZÓDJON", title: "Árjegyzék", description: "Tájékoztató a szolgáltatásokról.", href: "/arjegyzek" },
-              ].map((item) => (
-                <Link key={item.href} href={item.href} className="editorial-information__item" data-testid={`link-home-${item.href.slice(1)}`}>
-                  <span>{item.number}</span><h3>{item.title} ↗</h3><p>{item.description}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
         <div className="editorial-footer-strip">
           <div className="editorial-shell editorial-footer-strip__inner">
             {[

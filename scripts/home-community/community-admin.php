@@ -48,8 +48,8 @@ $communityEscape=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBST
   <?php if(!$communityRows): ?><p>Még nincs beérkezett javaslat ebben az országban.</p><?php else: ?>
   <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Típus / időpont</th><th>Javaslat</th><th>Állapot / művelet</th></tr></thead><tbody>
   <?php foreach(array_reverse($communityRows) as $row): ?>
-  <tr><td><?= ($row['kind']??'')==='master'?'Mesterajánlás':'Kategóriajavaslat' ?><br><small><?= $communityEscape($row['createdAt']??'') ?></small></td>
-    <td><?php foreach(['name'=>'Név','phone'=>'Telefon','company'=>'Cégnév','email'=>'E-mail','category'=>'Kategória','subcategory'=>'Alkategória','message'=>'Megjegyzés'] as $key=>$label): if(!empty($row[$key])): ?>
+  <tr><td><?= ($row['purpose']??'')==='invitation' ? (($row['kind']??'')==='worker'?'Álláskereső meghívása':'Mester meghívása') : match($row['kind']??'') {'master'=>'Mesterajánlás','worker'=>'Álláskereső-ajánlás',default=>'Kategóriajavaslat'} ?><br><small><?= $communityEscape($row['createdAt']??'') ?></small></td>
+    <td><?php foreach(['name'=>'Név','phone'=>'Telefon','company'=>'Cégnév','email'=>'E-mail','mailStatus'=>'Meghívó levélállapota','channel'=>'Választott üzenetküldő','category'=>'Kategória','subcategory'=>'Alkategória','message'=>'Megjegyzés'] as $key=>$label): if(!empty($row[$key])): ?>
       <div><strong><?= $label ?>:</strong> <?= nl2br($communityEscape($row[$key])) ?></div>
     <?php endif;endforeach; ?></td>
     <td><?= ($row['status']??'pending')==='reviewed'?'Átnézve':'Új' ?>

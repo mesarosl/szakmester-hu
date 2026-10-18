@@ -37,6 +37,16 @@ try {
     }
     if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE']??''),'application/json')) communityReply(415,['error'=>$messages[1]]);
     $fields=communityFields($input);
+    if ($fields['kind']==='worker' && $market!=='hu') throw new InvalidArgumentException('market');
+    $invitation=$market==='hu' && in_array($fields['kind'],['master','worker'],true);
+    if ($invitation) {
+        require_once __DIR__.'/community-invitations.php';
+        $fields=communityInvitationValidate($fields,$input);
+        $messages[0]='A meghívott e-mail-címére szóló meghívót átadtuk a levelezőszervernek. A kézbesítés némi időt vehet igénybe; a levélszemét mappát is érdemes ellenőrizni.';
+        $messages[2]='A meghívó küldését nem sikerült igazolni. Nem jelzünk sikeres küldést; kérjük, próbálja újra később.';
+    } elseif ($market==='hu') {
+        $messages[0]='Köszönjük, hogy segíti a munkánkat! A szakmajavaslatot megkaptuk, átnézzük.';
+    }
 } catch (InvalidArgumentException|JsonException $e) {
     communityReply(422,['error'=>communityMessages(isset(networkAdMarkets()[$market])?$market:'hu')[1]]);
 } catch (Throwable $e) { communityReply(503,['error'=>communityMessages('hu')[2]]); }
@@ -61,7 +71,9 @@ try {
             header('Retry-After: 60');communityReply(429,['error'=>$messages[3]]);
         }
         $id=bin2hex(random_bytes(16));
+        if ($invitation) communityInvitationSend($fields,$directory);
         $record=$fields+['id'=>$id,'market'=>$market,'createdAt'=>gmdate('c'),'status'=>'pending'];
+        if ($invitation) { $record['purpose']='invitation'; $record['mailStatus']='smtp-accepted'; }
         communityMutate($market,$root,static function(array $rows)use($record):array {
             if (count($rows)>=5000) throw new RuntimeException('Suggestion inbox full');
             $rows[]=$record;return $rows;
@@ -73,6 +85,10 @@ try {
     }
     flock($lock,LOCK_UN);fclose($lock);$lock=null;
     communityReply(201,$reply);
+} catch(LengthException $e) {
+    if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}
+    header('Retry-After: 86400');
+    communityReply(429,['error'=>$e->getMessage()]);
 } catch(Throwable $e) {
     if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}
     communityReply(503,['error'=>$messages[2]]);

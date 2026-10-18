@@ -231,6 +231,7 @@
       || footer?.parentElement;
     if(!main)return;
     for(const type of ["workers","masters"]){
+      if(country==="hu")continue;
       const kind=`home-${type}`;
       let section=main.querySelector(`[data-public-member-parity="${kind}"]`);
       if(!section){

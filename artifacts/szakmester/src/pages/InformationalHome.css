@@ -67,6 +67,14 @@
 .editorial-workflow > * { max-width: 100%; }
 .editorial-middle-banner { background: #fffefa; }
 .editorial-audiences { padding: 95px 0; background: #e9eee9; }
+@media (min-width: 1600px) {
+  .editorial-audiences > .editorial-shell {
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+}
 .editorial-audiences .editorial-section-head { margin-bottom: 35px; }
 .editorial-audiences__grid { display: grid; grid-template-columns: 1.08fr .96fr .96fr; gap: 15px; }
 .editorial-audience { position: relative; min-height: 450px; background: #152b4d; overflow: hidden; color: #fff9ed; }

@@ -51,7 +51,7 @@
 - [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.
 - [Csomagrészletek jóváhagyása](package-details-approval.md) — szögletes kártyák és felugró ablak, nem lenyíló panel; új tartalom csak közös átbeszélés után.
 - [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.
-- [Közösségi ajánlások](community-recommendations.md) — név, telefon vagy cégnév is elég; két egyforma, embereket ábrázoló kártya, külön hiányzó kategória/alkategória javaslat.
+- [Közösségi meghívók](community-recommendations.md) — HU: meghívotti név és e-mail kötelező, opcionális Viber/WhatsApp; saját álláskeresői csoportkép, külön szakmajavaslat.
 - [Tartalomvédelem biztonsági határai](content-protection-safety.md) — elérhetőségek másolhatók; a sebesség nem botbizonyíték, a korlátozó válasz 429/no-store/noindex.
 - [Bejárás és éles indítás](public-crawling-before-launch.md) — az új indítási utasítás felülírja a korábbi kódos szünetet; az azonosítás és a nyilvános jóváhagyás megmarad.
 - [Palacsinta live target](palacsinta-live-target.md) — a palacsintaklub.hu WordPress nem igazolt célpontja a palacsinta.com React-admin frissítéseinek.
@@ -102,8 +102,9 @@
 - [Országos biztosítási címzettek](country-insurance-routing.md) — a magyar partner nem automatikus fogadó; Fachmeisterben külön jóváhagyott országos kapcsolattartók kellenek.
 - [Zenegenerálás párhuzamossága](audio-generation-concurrency.md) — nagy katalógusnál korlátozott csoportokban generálj; a feladatkezelő nem szolgáltatói várólista.
 - [Mesterfiók elrendezésének egyeztetése](master-account-review-scope.md) — a teljes belépés utáni oldal és minden funkció legyen látható, ne csak a nyomtatható anyagok.
-- [Nyomtatás és CSS-rétegek](print-css-layer-boundaries.md) — a Tailwind fontos hidden-szabálya erősebb lehet a nyomtatási CSS-nél; a klónt külön CSS-szabállyal rejtsd.
+- [CSS-rétegek és nyomtatás](print-css-layer-boundaries.md) — a Tailwind rétegezett fontos szabályai a nyomtatási és szélességi javításokat is felülírhatják.
 - [Kódolt linkek DOM-tesztje](dom-test-url-attributes.md) — a Linkedom href-gettere újrakódolhatja a százalékjelet; a nyers attribútum és a valódi böngésző legyen a referencia.
+- [Linkedom fixture isolation](linkedom-window-isolation.md) — custom window globals may leak between fake documents; singleton and base-URI isolation must be explicit.
 - [Mobilos képkivágás](responsive-clipping-audits.md) — a vízszintes görgetés hiánya nem bizonyítja, hogy a szélső csempék és feliratok nem vágódnak le.
 - [Magyar javítás és tisztítás](szakmester-audit-repair-scope.md) — csak HU, újratervezés nélkül; ellenőrzött tisztítás, nincs új fejlécsáv, csak az aktuális menüpont narancssárga.
 - [Éles SEO és SPA-átirányítás](live-head-spa-state.md) — a nyers HTTP-fejléc és a hash-es átirányítás utáni DOM külön ellenőrzendő; a régi helyőrzőcsere önmagában nem bizonyít javítást.
@@ -112,3 +113,4 @@
 - [Magyar térképek megyeazonossága](hu-map-county-identity.md) — a régi Csongrád név és a hivatalos Csongrád-Csanád ugyanaz; felirat helyett kanonikus azonosságot egyeztess.
 - [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — most csak szakmester.hu: bal felső sarokból induló, megőrzendő blokkazonosítók a későbbi javításokhoz.
 - [PHP és HTML beszúrási határok](php-html-injection-boundaries.md) — a body-zárás PHP-idézetben is szerepelhet; csak a valódi kimeneti határt módosítsd, és feltöltés előtt lintelj.
+- [Főoldali képernyőfüggő panelek](home-responsive-panels.md) — tippek, képrács, próbasor; a legújabb mesterek Hírek fölötti helyét a szomszédos megjelenítők is tartsák meg.

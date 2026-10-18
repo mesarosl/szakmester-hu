@@ -1,14 +1,14 @@
 (function () {
   "use strict";
   var ownScript = document.currentScript;
-  if (!document.querySelector("script[data-community-forms]") && ownScript) {
+  if (!document.querySelector("script[data-community-forms],script[src*='community-forms.js?v=invite-52e39eed774d']") && ownScript) {
     var communityStyle = document.createElement("link");
     communityStyle.rel = "stylesheet";
-    communityStyle.href = new URL("../css/community-forms.css?v=1", ownScript.src).href;
+    communityStyle.href = new URL("../css/community-forms.css?v=invite-52e39eed774d", ownScript.src).href;
     document.head.appendChild(communityStyle);
     var communityScript = document.createElement("script");
     communityScript.dataset.communityForms = "";
-    communityScript.src = new URL("community-forms.js?v=2", ownScript.src).href;
+    communityScript.src = new URL("community-forms.js?v=invite-52e39eed774d", ownScript.src).href;
     document.head.appendChild(communityScript);
   }
   if (!document.querySelector("script[data-paid-ads]") && ownScript) {

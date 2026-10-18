@@ -74,6 +74,11 @@ export default defineConfig({
     allowedHosts: true,
     // The Loopia-admin catalogue is authoritative; do not preview an older local JSON snapshot.
     proxy: {
+      [`${previewPrefix}/php/pricing.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
       [`${previewPrefix}/php/map-activity.php`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,

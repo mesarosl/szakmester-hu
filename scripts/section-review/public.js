@@ -7,8 +7,16 @@
   var style=document.createElement("style");
   style.textContent="#section-review-layer{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}#section-review-layer .review-number{position:absolute;box-sizing:border-box;background:#fff8df;color:#142a4b;border:1px solid #b19653;border-radius:2px;font:700 11px/15px system-ui,sans-serif;padding:0 4px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #0002}@media print{#section-review-layer{display:none!important}}";
   document.head.appendChild(style);
+  // HU home 1.221: use the full available width without replacing flags or links.
+  style.textContent+='section[data-hu-wide-sites][data-network-footer-section]>div[data-network-footer-inner],section[data-hu-wide-sites][data-network-footer-section] div[data-network-footer-grid],section[data-hu-wide-sites][aria-labelledby="sister-platforms-heading"]>.container,section[data-hu-wide-sites][aria-labelledby="sister-platforms-heading"]>.container>.grid{width:100%;max-width:none;min-width:0;box-sizing:border-box}';
   style.textContent+='[data-review-layout-shell="home-workflow"]{padding-top:0!important}';
+  // Only the audience block containing 1.73–1.79; keep its content and ordering.
+  style.textContent+='@media(min-width:1600px){.editorial-audiences>.editorial-shell{width:calc(100% - 32px)!important;max-width:none!important;box-sizing:border-box;margin-inline:auto}}';
+  // Only the non-compact home map (1.18); keep every other map and breakpoint intact.
+  style.textContent+='@media(min-width:1600px){.hu-map-activity:not(.hu-map-activity--compact){width:calc(100% - 32px);max-width:none}.hu-map-activity:not(.hu-map-activity--compact) .network-map-finder{padding:clamp(22px,1.4vw,36px)}.hu-map-activity:not(.hu-map-activity--compact) .hu-map-activity__overview{gap:clamp(24px,2.5vw,64px)}.hu-map-activity:not(.hu-map-activity--compact) .nmf-map{height:clamp(320px,24vw,520px);max-height:520px}.hu-map-activity:not(.hu-map-activity--compact) .hu-map-activity__table{font-size:clamp(15px,.8vw,18px)}.hu-map-activity:not(.hu-map-activity--compact) .hu-map-activity__table td{font-size:clamp(24px,1.25vw,32px)}.hu-map-activity:not(.hu-map-activity--compact) .nmf-form{gap:clamp(12px,1vw,24px)}}';
   var layer=document.createElement("div");layer.id="section-review-layer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);
+  // HU home placement 1.22–1.24 only: responsive image geometry, no font/style changes.
+  style.textContent+='@media(min-width:1600px){.hu-map-activity:not(.hu-map-activity--compact)>.managed-banner-slot[data-slot-number="2"]{width:100%;max-width:none;box-sizing:border-box}.hu-map-activity:not(.hu-map-activity--compact)>.managed-banner-slot[data-slot-number="2"]>.managed-banner--editorial{width:100%;max-width:none;min-width:0;min-height:clamp(260px,13vw,440px)}.hu-map-activity:not(.hu-map-activity--compact)>.managed-banner-slot[data-slot-number="2"] .managed-banner__copy{align-self:stretch;align-content:center}.hu-map-activity:not(.hu-map-activity--compact)>.managed-banner-slot[data-slot-number="2"] .managed-banner__media img{object-fit:cover}}';
   function logicalPath(url){
     var p=decodeURI((url.hash.startsWith("#/")?url.hash.slice(1):url.pathname).split("?")[0]),root=base.pathname.replace(/\/$/,"");
     if(root&&(p===root||p.startsWith(root+"/")))p=p.slice(root.length)||"/";
@@ -62,6 +70,8 @@
     list=Array.from(new Set(list));
     list=list.filter(function(el){
       if(!visible(el))return false;
+      // One reference per community card; its body/form are not separate content.
+      if(el.closest(".community-card")&&!el.matches(".community-card"))return false;
       if(route()==="/"&&el.matches("[data-home-workflow]")){
         if(el.getAttribute("data-review-layout-shell")!=="home-workflow")el.setAttribute("data-review-layout-shell","home-workflow");
         if(el.hasAttribute("data-review-section"))el.removeAttribute("data-review-section");
@@ -83,8 +93,68 @@
     }).sort(function(a,b){if(a.tag==="footer"&&b.tag!=="footer")return 1;if(b.tag==="footer"&&a.tag!=="footer")return -1;return a.el.compareDocumentPosition(b.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
   }
   function remember(){try{localStorage.setItem(storage,JSON.stringify(registry));}catch(e){/* Storage is optional; server references remain authoritative. */}}
+  function positionHomeAudience(){
+    if(route()!=="/")return;
+    var audience=document.querySelector(".editorial-audiences"),tips=document.getElementById("home-tips-sticky");
+    if(!audience||!tips||audience.parentNode!==tips.parentNode)return;
+    if(audience.nextElementSibling!==tips)tips.parentNode.insertBefore(audience,tips);
+  }
+  function positionHomeLatestMasters(){
+    if(route()!=="/"||(host!=="szakmester.hu"&&base.pathname!=="/szakmester/"))return;
+    var latest=Array.from(document.querySelectorAll("section.editorial-top:not(.hu-home-workers)")).find(visible),news=Array.from(document.querySelectorAll("section.promotions-editorial")).find(visible);
+    if(!latest||!news||latest.parentNode!==news.parentNode)return;
+    if(latest.getAttribute("data-review-section")!=="1.81")latest.setAttribute("data-review-section","1.81");
+    if(news.getAttribute("data-review-section")!=="1.50")news.setAttribute("data-review-section","1.50");
+    var workers=document.querySelector("section.hu-home-workers");
+    if(workers&&workers.parentNode===latest.parentNode&&workers.getAttribute("data-review-section")!=="1.180")workers.setAttribute("data-review-section","1.180");
+    if(latest.hasAttribute("data-hu-latest-before-news")&&(latest.compareDocumentPosition(news)&Node.DOCUMENT_POSITION_FOLLOWING))return;
+    latest.setAttribute("data-hu-latest-before-news","");
+    if(latest.nextElementSibling!==news)news.parentNode.insertBefore(latest,news);
+  }
+  function extendHomeInsurance(){
+    if(route()!=="/"||(host!=="szakmester.hu"&&base.pathname!=="/szakmester/"))return;
+    var heading=document.getElementById("insurance-heading")||Array.from(document.querySelectorAll("h2")).find(function(n){return /Védett\s+szakember/i.test(n.textContent||"");});
+    var column=heading&&heading.parentElement;
+    if(!column||column.querySelector("[data-hu-insurance-residential]"))return;
+    var description=Array.from(column.children).find(function(n){return n.tagName==="P";});
+    if(!description)return;
+    var box=document.createElement("div");box.setAttribute("data-hu-insurance-residential","");
+    box.style.cssText="margin:24px 0;max-width:32rem;border-left:2px solid #fbbf24;padding-left:20px;color:#bfdbfe;line-height:1.75";
+    var title=document.createElement("h3");title.textContent="Lakossági biztosítás mindenkinek";title.style.cssText="margin:0 0 12px;font-size:20px;font-weight:700;color:white";
+    var intro=document.createElement("p");intro.style.cssText="margin:0 0 12px";
+    intro.textContent="A megfelelő védelem nemcsak szakembereknek és vállalkozásoknak fontos. Magánszemélyek és családok is tájékozódhatnak itt a lakossági biztosításokról: házra, lakásra, vagyontárgyakra, gépjárműre, valamint élet- és egészségbiztosításra is kérhet tájékoztatást.";
+    var offer=document.createElement("p");offer.style.margin="0";
+    var strong=document.createElement("strong");strong.textContent="Tájékozódjon, és kérjen ingyenes ajánlatot!";strong.style.color="white";
+    offer.append(strong,document.createTextNode(" Az itt található űrlapon válassza ki az Önt érdeklő biztosítást, és adja meg elérhetőségét. Az ingyenes ajánlatkérés minden érdeklődő számára elérhető, nem csak szakembereknek és vállalkozásoknak."));
+    box.append(title,intro,offer);description.after(box);
+  }
+  function removeHomeInformation(){
+    if(route()!=="/"||(host!=="szakmester.hu"&&base.pathname!=="/szakmester/"))return;
+    document.querySelectorAll('section[data-public-member-parity="home-workers"],section[data-public-member-parity="home-masters"]').forEach(function(section){section.remove();});
+    document.querySelectorAll("section.editorial-categories").forEach(function(section){
+      var title=section.querySelector("h2");
+      if(section.getAttribute("data-review-section")==="1.205"||(title&&(title.textContent||"").trim()==="Szakmakategóriák"))section.remove();
+    });
+    document.querySelectorAll("section.editorial-information").forEach(function(section){
+      var title=section.querySelector("h2");
+      if(section.getAttribute("data-review-section")==="1.210"||(title&&(title.textContent||"").trim()==="A részletek is számítanak."))section.remove();
+    });
+  }
+  function widenHomeSites(){
+    var enabled=route()==="/"&&(host==="szakmester.hu"||base.pathname==="/szakmester/");
+    document.querySelectorAll('section[data-network-footer-section],section[aria-labelledby="sister-platforms-heading"]').forEach(function(section){
+      if(enabled){if(!section.hasAttribute("data-hu-wide-sites"))section.setAttribute("data-hu-wide-sites","");}
+      else if(section.hasAttribute("data-hu-wide-sites"))section.removeAttribute("data-hu-wide-sites");
+    });
+  }
+  widenHomeSites();
   function scan(reset){
+    widenHomeSites();
     if(!ready)return;
+    removeHomeInformation();
+    positionHomeAudience();
+    positionHomeLatestMasters();
+    extendHomeInsurance();
     discoverMenu();
     var path=route(),prefix=String(area(path)),key=path,rows=collect(),saved=registry[key]||{page:prefix,blocks:{}};
     if(reset)saved={page:prefix,blocks:{}};

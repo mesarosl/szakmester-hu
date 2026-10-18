@@ -4,7 +4,7 @@ require_once __DIR__.'/ad-slider.php';
 
 function communityFields(array $input): array {
     $kind = $input['kind'] ?? null;
-    if (!in_array($kind, ['master','category'], true)) throw new InvalidArgumentException('kind');
+    if (!in_array($kind, ['master','category','worker'], true)) throw new InvalidArgumentException('kind');
     if (($input['consent'] ?? false) !== true || !empty($input['website'])) throw new InvalidArgumentException('consent');
     $result = ['kind'=>$kind];
     foreach (['name'=>160,'phone'=>40,'company'=>200,'email'=>254,'category'=>180,'subcategory'=>180,'message'=>2000] as $key=>$limit) {
@@ -17,6 +17,7 @@ function communityFields(array $input): array {
     if ($result['email'] !== '' && !filter_var($result['email'], FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('email');
     if ($result['phone'] !== '' && (!preg_match('/^[+0-9().\/\s-]{5,40}$/D', $result['phone']) || strlen(preg_replace('/\D/','',$result['phone'])) < 5)) throw new InvalidArgumentException('phone');
     if ($kind==='master' && $result['name']==='' && $result['phone']==='' && $result['company']==='' && $result['email']==='') throw new InvalidArgumentException('identifier');
+    if ($kind==='worker' && $result['name']==='' && $result['phone']==='' && $result['email']==='') throw new InvalidArgumentException('identifier');
     if ($kind==='category' && $result['category']==='' && $result['subcategory']==='') throw new InvalidArgumentException('category');
     return $result;
 }

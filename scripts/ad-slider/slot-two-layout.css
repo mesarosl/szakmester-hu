@@ -1,4 +1,25 @@
 /* slot-two-layout: full-width, compact advertising surface */
+/* HU home placement 1.22–1.24: fluid geometry only; retain all typography. */
+@media(min-width:1600px) {
+  .hu-map-activity:not(.hu-map-activity--compact) > .managed-banner-slot[data-slot-number="2"] {
+    width:100%;
+    max-width:none;
+    box-sizing:border-box;
+  }
+  .hu-map-activity:not(.hu-map-activity--compact) > .managed-banner-slot[data-slot-number="2"] > .managed-banner--editorial {
+    width:100%;
+    max-width:none;
+    min-width:0;
+    min-height:clamp(260px,13vw,440px);
+  }
+  .hu-map-activity:not(.hu-map-activity--compact) > .managed-banner-slot[data-slot-number="2"] .managed-banner__copy {
+    align-self:stretch;
+    align-content:center;
+  }
+  .hu-map-activity:not(.hu-map-activity--compact) > .managed-banner-slot[data-slot-number="2"] .managed-banner__media img {
+    object-fit:cover;
+  }
+}
 :root { --slot-two-label: "Reklám felület"; }
 :root:lang(de) { --slot-two-label: "Werbefläche"; }
 :root:lang(nl) { --slot-two-label: "Advertentieruimte"; }

@@ -34,3 +34,9 @@ A tulajdonos megadta a magyar havidíjakat: Minimalista 1 100 Ft/hó, Profi 1 70
 **Why:** A tulajdonos ezeket az összegeket és az ajándék Profi ajánlatot kérte a csomagok mellé. Az új jelentkezési ív megbeszélését kérte, megvalósítás nélkül.
 
 **How to apply:** Ne állítsd többé, hogy nincs megadott magyar csomagár. Ne következtess áfatartalomra, automatikus terhelésre, havi számlázásra vagy csomagváltási elszámolásra a havidíjakból. Az új célfolyamatban a privát cégadatok után csomagválasztás, majd külön nyilvános hirdetési adatok következnek; az egyeztetés nem élesítési engedély.
+
+Az egyeztetett magyar havidíjak nyilvánosak: a három csomagkártyán és a saját felugró részletablakukban is jelenjenek meg, ne csak az adminban. A Profi mellett legyen egyértelmű a hat hónapos ajándék lehetőség és a külön jóváhagyás/aktiválás feltétele.
+
+**Why:** A tulajdonos ismét kifogásolta, hogy a megjelölt három csomagkártya a korábbi utasítás ellenére hiányos maradt.
+
+**How to apply:** A látható éles kártyát és annak valóban megnyitott részletablakát együtt ellenőrizd. A havidíj közlése nem engedély automatikus fizetésre vagy az ajándékidőszak utáni automatikus fizetősítésre.

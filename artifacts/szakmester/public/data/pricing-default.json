@@ -4,8 +4,11 @@
       "name": "Minimalista",
       "slug": "minimalista",
       "description": "Egyszerű szakmai bemutatkozási lehetőség.",
-      "price": "",
-      "features": ["Szakmai bemutatkozás", "Kapcsolati adatok megadása"],
+      "price": "1 100 Ft/hó",
+      "features": [
+        "Szakmai bemutatkozás",
+        "Kapcsolati adatok megadása"
+      ],
       "metaTitle": "Minimalista csomag | Szakmester.hu",
       "metaDescription": "Minimalista szakmai bemutatkozási lehetőség a Szakmester.hu-n."
     },
@@ -13,8 +16,11 @@
       "name": "Profi",
       "slug": "profi",
       "description": "Részletesebb szakmai profil lehetősége.",
-      "price": "",
-      "features": ["Részletesebb bemutatkozás", "Referenciafotók bemutatásának lehetősége"],
+      "price": "1 700 Ft/hó",
+      "features": [
+        "Részletesebb bemutatkozás",
+        "Referenciafotók bemutatásának lehetősége"
+      ],
       "metaTitle": "Profi csomag | Szakmester.hu",
       "metaDescription": "Profi szakmai profil lehetősége a Szakmester.hu-n."
     },
@@ -22,8 +28,11 @@
       "name": "Maximalista",
       "slug": "maximalista",
       "description": "Bővített bemutatkozási lehetőségek.",
-      "price": "",
-      "features": ["Bővített szakmai bemutatkozás", "További referenciaanyagok bemutatásának lehetősége"],
+      "price": "3 200 Ft/hó",
+      "features": [
+        "Bővített szakmai bemutatkozás",
+        "További referenciaanyagok bemutatásának lehetősége"
+      ],
       "metaTitle": "Maximalista csomag | Szakmester.hu",
       "metaDescription": "Maximalista szakmai bemutatkozási lehetőségek a Szakmester.hu-n."
     }

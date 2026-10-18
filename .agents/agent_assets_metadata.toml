@@ -2715,3 +2715,17 @@ mtime_ms = 1792318038327
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/45ec7514-3804-469e-ae56-881907f6a5f7/c40c2e45-197f-4d9e-87a4-237e2cb247f7"
 storage_version_token = "1792318039159215"
 content_type = "text/html"
+
+[[outputs]]
+id = "beqWX3P_tA2CPxAYZBKuG"
+uri = "file://generated-artifacts/package-repair/live-desktop.jpg"
+type = "image"
+title = "Javított csomagok – éles szakmester.hu"
+description = "Az éles oldalon ellenőrzött három havidíj és a hat hónapos ajándék Profi tájékoztató."
+logical_id = "550922cc-0fd2-4d3a-bd2b-dd831b571507"
+content_hash = "sha256:92bca3696df83cd07f57d896af7533bf26a7b197505c1985b9e103fe4d22f7ad"
+size = 131770
+mtime_ms = 1792358357439
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/550922cc-0fd2-4d3a-bd2b-dd831b571507/7b0d1a1c-cdd7-4ff9-a7e9-c15e975e3735"
+storage_version_token = "1792358420011624"
+content_type = "image/jpeg"

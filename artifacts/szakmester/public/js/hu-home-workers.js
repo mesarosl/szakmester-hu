@@ -49,7 +49,11 @@
       link.href = preview ? base+"munkat-keresok" : "/#/munkat-keresok";
       const content = el("div","","hu-home-workers__content");
       content.dataset.huHomeWorkersContent = "true";
-      shell.append(heading,link,content);section.append(shell);anchor.after(section);
+      // Masters may have moved above news; workers keep the original lower slot.
+      const stats=document.querySelector(".editorial-stats"),news=document.querySelector(".promotions-editorial");
+      const relocated=anchor.hasAttribute("data-hu-latest-before-news")||!!(news&&(anchor.compareDocumentPosition(news)&Node.DOCUMENT_POSITION_FOLLOWING));
+      const placement=relocated&&stats?.parentElement===anchor.parentElement?stats:anchor;
+      shell.append(heading,link,content);section.append(shell);placement.after(section);
     }
     return section;
   }

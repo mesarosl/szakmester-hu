@@ -63,6 +63,21 @@ export function InsuranceSection() {
           <div>
             <h2 id="insurance-heading" className="text-4xl font-black leading-tight md:text-5xl">{insuranceTitle}</h2>
             <p className="mt-5 max-w-lg leading-7 text-blue-200">{insuranceDescription}</p>
+            <div data-hu-insurance-residential className="mt-6 max-w-lg border-l-2 border-[#fbbf24] pl-5 text-blue-200">
+              <h3 className="mb-3 text-xl font-bold text-white">Lakossági biztosítás mindenkinek</h3>
+              <p className="mb-3 leading-7">
+                A megfelelő védelem nemcsak szakembereknek és vállalkozásoknak fontos.
+                Magánszemélyek és családok is tájékozódhatnak itt a lakossági biztosításokról:
+                házra, lakásra, vagyontárgyakra, gépjárműre, valamint élet- és egészségbiztosításra
+                is kérhet tájékoztatást.
+              </p>
+              <p className="leading-7">
+                <strong className="text-white">Tájékozódjon, és kérjen ingyenes ajánlatot!</strong>{" "}
+                Az itt található űrlapon válassza ki az Önt érdeklő biztosítást, és adja meg
+                elérhetőségét. Az ingyenes ajánlatkérés minden érdeklődő számára elérhető,
+                nem csak szakembereknek és vállalkozásoknak.
+              </p>
+            </div>
             <div className="mt-9 space-y-4">
               {[
                 { number: "01", title: "Töltse ki az űrlapot", subtitle: "Adja meg nevét, telefonszámát és az érdeklődési területet." },

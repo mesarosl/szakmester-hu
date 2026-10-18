@@ -6,10 +6,16 @@ with tempfile.TemporaryDirectory() as temp:
     pub = pathlib.Path(temp) / "public"
     (pub / "php").mkdir(parents=True)
     (pub / "admin").mkdir()
-    for name in ("community-store.php", "community-suggestions.php"):
+    for name in ("community-store.php", "community-suggestions.php", "community-invitations.php"):
         shutil.copy(ROOT / "scripts/home-community" / name, pub / "php" / name)
     shutil.copy(ROOT / "scripts/ad-slider/ad-slider.php", pub / "php/ad-slider.php")
     shutil.copy(ROOT / "scripts/home-community/community-admin.php", pub / "admin/community-admin.php")
+    (pub / "php/email-registration-mailer.php").write_text("""<?php
+    function emailRegistrationSend(array $context,string $recipient,string $subject,string $body): bool {
+      if($recipient==='smtp-failure@example.invalid')return false;
+      file_put_contents(__DIR__.'/mail-test.jsonl',json_encode(compact('context','recipient','subject','body'))."\\n",FILE_APPEND);
+      return true;
+    }""")
     router = pathlib.Path(temp) / "router.php"
     router.write_text("""<?php
     $_SERVER['REMOTE_ADDR']=$_SERVER['HTTP_X_TEST_IP']??'127.0.0.1';
@@ -45,11 +51,19 @@ with tempfile.TemporaryDirectory() as temp:
                 time.sleep(0.1)
         assert call()[0] == 405
         for i, (key, value) in enumerate([("name", "Teszt mester"), ("phone", "+36 000 0000"), ("company", "Teszt vállalkozás"), ("email", "test@example.invalid")]):
-            body = {"kind": "master", "market": "hu", "consent": True, key: value}
+            body = {"kind": "master", "market": "hu", "consent": True, "name": "Meghívott Mester", "email": f"master{i}@example.invalid", key: value}
+            if key == "phone": body["channel"] = "whatsapp"
             status, response = call(body, ip=f"127.0.0.{i+2}")
             assert status == 201, response
             assert call(body, ip=f"127.0.0.{i+2}")[0] == 201  # idempotent retry
         assert len(json.loads((pub / "admin-data/community-suggestions-hu.json").read_text())) == 4
+        sent = [json.loads(line) for line in (pub / "php/mail-test.jsonl").read_text().splitlines()]
+        assert len(sent) == 4, "Idempotent retry must not send a second email"
+        assert sent[0]["recipient"] == "master0@example.invalid"
+        assert "/regisztracio/mester" in sent[0]["body"]
+        assert call({"kind": "worker", "market": "hu", "consent": True, "name": "Másik", "email": "master0@example.invalid"}, ip="127.0.0.50")[0] == 429, "Recipient limit survives sender/kind change"
+        assert call({"kind": "master", "market": "hu", "consent": True, "name": "Teszt", "email": "phone@example.invalid", "phone": "+36 30 1234567"}, ip="127.0.0.51")[0] == 422
+        assert call({"kind": "master", "market": "hu", "consent": True, "name": "Teszt", "email": "smtp-failure@example.invalid"}, ip="127.0.0.52")[0] == 503, "SMTP failure must not report success"
         for fields in ({}, {"email": "not-an-email"}, {"phone": "abc"}):
             assert call({"kind": "master", "market": "hu", "consent": True, **fields})[0] == 422
         assert call({"kind": "master", "market": "hu", "name": "Teszt"})[0] == 422
@@ -81,6 +95,19 @@ with tempfile.TemporaryDirectory() as temp:
         assert "jogosultsága" in call(path="/test-admin?role=moderator&suggest_market=nl")[1]
         assert not list(pub.glob("data/categories*.json")), "Suggestions must not publish taxonomy"
         assert (pub / "admin-data/.htaccess").exists()
-        print("Passed: four email-optional identifiers, persistence/retry, consent/honeypot, category/subcategory, rate limits, country isolation, CORS, admin visibility/escaping/permissions, review/delete/CSRF; no taxonomy mutation.")
+        status, worker = call({"kind": "worker", "market": "hu", "name": "Teszt Álláskereső", "email": "worker@example.invalid", "consent": True}, ip="127.0.0.31")
+        assert status == 201 and "levelezőszervernek" in json.loads(worker)["message"]
+        saved_worker = json.loads(store.read_text())[-1]
+        assert saved_worker["kind"] == "worker" and saved_worker["status"] == "pending"
+        assert saved_worker["name"] == "Teszt Álláskereső"
+        assert saved_worker["purpose"] == "invitation" and saved_worker["mailStatus"] == "smtp-accepted"
+        assert "Álláskereső meghívása" in call(path="/test-admin")[1]
+        assert "/regisztracio/munkas" in json.loads((pub / "php/mail-test.jsonl").read_text().splitlines()[-1])["body"]
+        assert call({"kind":"master","market":"de","company":"Csak cégnév","consent":True},host="fachmeister.eu",ip="127.0.0.60")[0] == 201, "Foreign recommendations retain optional email"
+        for fields in [{}, {"company": "Nem személy"}, {"email": "hibas-email"}, {"phone": "abc"}]:
+            assert call({"kind": "worker", "market": "hu", "consent": True, **fields}, ip="127.0.0.32")[0] == 422
+        assert call({"kind": "worker", "market": "de", "name": "Teszt", "consent": True}, host="fachmeister.eu")[0] == 422
+        assert call({"kind": "worker", "market": "hu", "name": "Teszt"}, ip="127.0.0.33")[0] == 422
+        print("Passed: master/category contracts plus private worker persistence, admin visibility, validation, consent and country isolation; no public profile creation.")
     finally:
         process.terminate(); process.wait(timeout=5); log.close()

@@ -47,7 +47,7 @@ module.exports = function installHomeTipsTrial(markup, tips) {
     scheduled = false;
     const existing = document.querySelector(selector);
     if (!home()) { existing?.remove(); document.querySelector(".sn-live-dialog")?.close(); return; }
-    const promotions = document.querySelector('section[aria-labelledby="home-promotions-title"]');
+    const promotions = document.querySelector('section[data-hu-latest-before-news]') || document.querySelector('section[aria-labelledby="home-promotions-title"]');
     if (!promotions) return;
     if (!existing) {
       const root = document.createElement("div");

@@ -73,6 +73,10 @@
   let existing=document.querySelector("[data-proba-test-ads]");
   if(!kind){existing?.remove();return;}
   const host=main();if(!host)return;
+  // HU_HOME_STABLE_MOUNT: the original renderer owns placement, not a second observer.
+  const huHome=kind==="home"&&(["szakmester.hu","www.szakmester.hu"].includes(location.hostname)||base.pathname==="/szakmester/");
+  const huLayout=huHome?window.HuHomeMastersStrip:null,huParent=huLayout?.parent();
+  if(huHome&&!huParent)return;
   if(existing&&!host.contains(existing)){existing.remove();existing=null;}
   const type=marketType(ctx);
   let items=kind==="home"?catalog.items:kind==="shop"?catalog.items.filter(i=>(type==="sale"?i.id==="flower":type==="rental"?i.id==="mixer":["flower","mixer"].includes(i.id))):catalog.items.filter(i=>i.id===kind);
@@ -85,7 +89,8 @@
   section.innerHTML=`<header class="proba-section-head"><div><span class="proba-badge">${escape(ctx.copy.badge)}</span><h2>${escape(ctx.copy.heading)}</h2></div><p>${escape(ctx.copy.note)}</p></header><div class="proba-grid">${items.map(i=>card(i,ctx)).join("")}</div>`;
   {
    const result=kind==="shop"?document.getElementById("market-results"):kind==="worker"?host.querySelector(".worker-live__results,.worker-search__results"):kind==="master"?host.querySelector(".flex-1.min-w-0"):null;
-   if(result){if(section.parentElement!==result)result.prepend(section);}
+   if(huHome){huLayout.prepare(section,huParent);if(section.parentElement!==huParent)huParent.append(section);}
+   else if(result){if(section.parentElement!==result)result.prepend(section);}
    else if(!existing&&kind==="home"&&host.tagName==="MAIN")host.prepend(section);
    else if(!existing){const footer=host.querySelector("footer");footer?footer.before(section):host.append(section);}
   }

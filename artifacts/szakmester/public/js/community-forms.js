@@ -4,6 +4,15 @@
   var endpointName = "php/community-suggestions.php";
   var ownScript = document.currentScript;
   var assetBase = ownScript ? new URL("../", ownScript.src) : new URL("./", location.href);
+  // Also support pages that load this script directly, without the ad loader.
+  if (!document.querySelector("link[href*='community-forms.css']")) {
+    var stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    var stylesheetUrl = new URL("css/community-forms.css", assetBase);
+    stylesheetUrl.searchParams.set("v", ownScript ? new URL(ownScript.src).searchParams.get("v") || "worker-1" : "worker-1");
+    stylesheet.href = stylesheetUrl.href;
+    document.head.appendChild(stylesheet);
+  }
   var marketCodes = {
     hu: "hu", at: "at", de: "de", si: "si", hr: "hr", ba: "ba",
     me: "me", rs: "rs", "rs-cyr": "rs-cyr", mk: "mk", nl: "nl",
@@ -20,15 +29,22 @@
     hu: {
       eyebrow: "Közösségi ajánlások", title: "Tegyük együtt jobbá a szakemberkeresést",
       intro: "Egy megbízható mester ajánlása és egy hiányzó szakma jelzése is sokat segít.",
-      masterTitle: "Ismer egy jó mestert? Szóljon neki!", masterText: "Elég, amit tud róla: a neve, telefonszáma, cégneve vagy e-mail-címe. Az e-mail nem kötelező.",
+      masterTitle: "Ismer egy jó mestert? Hívja meg!", masterText: "Adja meg a meghívott szakember nevét és e-mail-címét: neki küldjük el a Szakmester.hu meghívóját.",
       categoryTitle: "Hiányzik egy szakma?", categoryText: "Javasoljon új kategóriát vagy alkategóriát, hogy könnyebb legyen megtalálni a megfelelő szakembert.",
+      workerTitle: "Ismer egy álláskeresőt? Szóljon neki!",
+      workerText: "Hívja meg munkát kereső ismerősét! Magyarországon és minden olyan országban kereshet új állást, ahol felületeink elérhetők. A meghívót a megadott személynek küldjük.",
+      workerName: "Az álláskereső neve", workerNamePlaceholder: "Az ismerőse neve",
+      workerHint: "A meghívott neve és e-mail-címe kötelező. Telefonszámot csak akkor adjon meg, ha Viberen vagy WhatsAppon is elküldené a meghívót.",
+      workerRequiredContact: "Adjon meg legalább egy adatot: nevet, telefonszámot vagy e-mail-címet.",
+      workerAlt: "Nyugdíjas férfi, nő, diák és diplomaosztós sapkát viselő friss diplomás egy közösségben", submitWorker: "Meghívó küldése e-mailben",
+      successWorker: "Köszönjük, megkaptuk az álláskereső ajánlását.",
       name: "A szakember neve", phone: "Telefonszám", company: "Cégnév", email: "E-mail-cím",
       category: "Javasolt kategória", subcategory: "Javasolt alkategória", message: "Üzenet vagy kiegészítés",
       choose: "Adja meg legalább a kategóriát vagy az alkategóriát.",
       contactHint: "A név, telefonszám, cégnév és e-mail közül legalább egyet adjon meg.",
       consent: "Hozzájárulok, hogy a megadott adatokat a Szakmester szerkesztősége ajánlásom áttekintéséhez felhasználja.",
-      submitMaster: "Mester ajánlása", submitCategory: "Kategória javaslata", sending: "Küldés folyamatban…",
-      successMaster: "Köszönjük, megkaptuk a mester ajánlását.", successCategory: "Köszönjük, megkaptuk a kategóriajavaslatot.",
+      submitMaster: "Meghívó küldése e-mailben", submitCategory: "Kategória javaslata", sending: "Küldés folyamatban…",
+      successMaster: "A meghívót átadtuk a levelezőszervernek.", successCategory: "Köszönjük, hogy segíti a munkánkat! A szakmajavaslatot megkaptuk, átnézzük.",
       failure: "A küldés most nem sikerült. Kérjük, próbálja újra.", genericError: "Ellenőrizze a megadott adatokat.",
       requiredContact: "Adjon meg legalább egy elérhetőséget: nevet, telefonszámot, cégnevet vagy e-mail-címet.",
       requiredCategory: "Adjon meg kategóriát vagy alkategóriát.", consentError: "A küldéshez kérjük, járuljon hozzá az adatok szerkesztőségnek történő továbbításához.",
@@ -373,19 +389,45 @@
 
   function makeForm(kind, t) {
     var isMaster = kind === "master";
+    var isWorker = kind === "worker";
+    var invitation = currentMarket() === "hu" && (isMaster || isWorker);
     var id = "community-" + kind + "-" + Math.random().toString(36).slice(2, 8);
     var form = el("form", "community-form");
     form.id = id;
     form.noValidate = true;
     form.dataset.kind = kind;
-    form.setAttribute("aria-label", isMaster ? t.masterTitle : t.categoryTitle);
+    form.setAttribute("aria-label", isWorker ? t.workerTitle : isMaster ? t.masterTitle : t.categoryTitle);
     var fields = {};
-    if (isMaster) {
-      fields.name = inputField(form, "name", t.name, t.namePlaceholder, "text", "name");
-      fields.phone = inputField(form, "phone", t.phone, t.phonePlaceholder, "tel", "tel");
-      fields.company = inputField(form, "company", t.company, t.companyPlaceholder, "text", "organization");
-      fields.email = inputField(form, "email", t.email, t.emailPlaceholder, "email", "email");
-      var hint = el("p", "community-form__hint", t.contactHint);
+    if (isMaster || isWorker) {
+      fields.name = inputField(form, "name", (isWorker ? t.workerName : t.name) + (invitation ? " (kötelező)" : ""), isWorker ? t.workerNamePlaceholder : t.namePlaceholder, "text", "name");
+      fields.phone = inputField(form, "phone", invitation ? "A meghívott telefonszáma (nem kötelező)" : t.phone, t.phonePlaceholder, "tel", "tel");
+      if (isMaster) fields.company = inputField(form, "company", t.company, t.companyPlaceholder, "text", "organization");
+      fields.email = inputField(form, "email", invitation ? "A meghívott e-mail-címe (kötelező)" : t.email, t.emailPlaceholder, "email", "email");
+      if (invitation) {
+        fields.name.required = true;
+        fields.name.setAttribute("required", "");
+        fields.email.required = true;
+        fields.email.setAttribute("required", "");
+        var channelWrap = el("div", "community-form__field");
+        var channelLabel = el("label", "community-form__label", "Telefonos meghívó küldési módja");
+        fields.channel = el("select", "community-form__control");
+        fields.channel.name = "channel"; fields.channel.id = id + "-channel";
+        channelLabel.htmlFor = fields.channel.id;
+        [["", "Válasszon: Viber vagy WhatsApp"], ["whatsapp", "WhatsApp"], ["viber", "Viber"]].forEach(function(option) {
+          var node = el("option", "", option[1]); node.value = option[0]; fields.channel.appendChild(node);
+        });
+        function updateChannel() {
+          channelWrap.hidden = !fields.phone.value.trim();
+          fields.channel.disabled = channelWrap.hidden;
+          fields.channel.required = !channelWrap.hidden;
+          if (channelWrap.hidden) fields.channel.value = "";
+        }
+        fields.phone.addEventListener("input", updateChannel);
+        fields.updateChannel = updateChannel;
+        channelWrap.append(channelLabel, fields.channel); form.appendChild(channelWrap);
+        updateChannel();
+      }
+      var hint = el("p", "community-form__hint", invitation ? copy.hu.workerHint : isWorker ? t.workerHint : t.contactHint);
       hint.id = id + "-hint";
       fields.email.setAttribute("aria-describedby", hint.id);
       form.appendChild(hint);
@@ -413,8 +455,8 @@
     fields.consent.type = "checkbox";
     fields.consent.name = "consent";
     fields.consent.value = "true";
-    var consentCopy = el("span", "", t.consent + " ");
-    var privacy = el("span", "community-form__privacy", t.privacy);
+    var consentCopy = el("span", "", (invitation ? "Jogosult vagyok a megadott személynek egyszeri meghívót küldeni, és kérem annak elküldését." : t.consent) + " ");
+    var privacy = el("span", "community-form__privacy", invitation ? "A megadott adatok a meghívotté, nem a meghívóé. Nem készül nyilvános profil, és nem iratkoztatjuk fel hírlevélre. A telefonos üzenetet Ön küldi el az alkalmazásban." : t.privacy);
     consentCopy.appendChild(privacy);
     consentRow.append(fields.consent, consentCopy);
     form.appendChild(consentRow);
@@ -425,7 +467,7 @@
     fields.status.tabIndex = -1;
     form.appendChild(fields.status);
 
-    var submit = el("button", "community-form__submit", isMaster ? t.submitMaster : t.submitCategory);
+    var submit = el("button", "community-form__submit", isWorker ? t.submitWorker : isMaster ? t.submitMaster : t.submitCategory);
     submit.type = "submit";
     fields.submit = submit;
     form.appendChild(submit);
@@ -434,19 +476,22 @@
 
   function card(kind, t) {
     var isMaster = kind === "master";
+    var isWorker = kind === "worker";
     var article = el("article", "community-card community-card--" + kind);
     var visual = el("div", "community-card__visual");
     var image = el("img");
-    image.src = new URL("images/" + (isMaster ? "community-recommend.jpg" : "community-category.jpg"), assetBase).href;
-    image.alt = isMaster ? t.cardMasterAlt : t.cardCategoryAlt;
+    image.src = new URL("images/" + (isWorker ? "szakmester-allaskeresok-kozossege.webp" : isMaster ? "community-recommend.jpg" : "community-category.jpg"), assetBase).href;
+    image.alt = isWorker ? t.workerAlt : isMaster ? t.cardMasterAlt : t.cardCategoryAlt;
     image.loading = "eager";
     image.decoding = "async";
     visual.appendChild(image);
-    var visualTag = el("span", "community-card__visual-tag", isMaster ? "01" : "02");
-    visual.appendChild(visualTag);
+    if (currentMarket() !== "hu") {
+      var visualTag = el("span", "community-card__visual-tag", isMaster ? "01" : "02");
+      visual.appendChild(visualTag);
+    }
     var body = el("div", "community-card__body");
-    var heading = el("h3", "", isMaster ? t.masterTitle : t.categoryTitle);
-    var description = el("p", "community-card__description", isMaster ? t.masterText : t.categoryText);
+    var heading = el("h3", "", isWorker ? t.workerTitle : isMaster ? t.masterTitle : t.categoryTitle);
+    var description = el("p", "community-card__description", isWorker ? t.workerText : isMaster ? t.masterText : t.categoryText);
     body.append(heading, description);
     var form = makeForm(kind, t);
     body.appendChild(form.form);
@@ -475,6 +520,7 @@
 
   function submitForm(formInfo, root, t, market) {
     var form = formInfo.form, fields = formInfo.fields, kind = formInfo.kind;
+    var invitation = market === "hu" && (kind === "master" || kind === "worker");
     form.addEventListener("input", function(event) {
       if (event.target && event.target.removeAttribute) event.target.removeAttribute("aria-invalid");
     });
@@ -485,11 +531,22 @@
       event.preventDefault();
       fields.status.textContent = "";
       fields.status.className = "community-form__status";
+      form.querySelectorAll("[data-invitation-share]").forEach(function(node) { node.remove(); });
       if (fields.website.value.trim()) return;
-      if (kind === "master") {
-        var hasContact = [fields.name, fields.phone, fields.company, fields.email].some(function(field) { return field.value.trim(); });
-        if (!hasContact) return displayError(formInfo, t.requiredContact, fields.name);
-        if (fields.email.value.trim() && !fields.email.validity.valid) {
+      if (kind === "master" || kind === "worker") {
+        if (invitation) {
+          if (!fields.name.value.trim()) return displayError(formInfo, "Adja meg a meghívott nevét.", fields.name);
+          if (!fields.email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value.trim())) return displayError(formInfo, "Adja meg a meghívott érvényes e-mail-címét.", fields.email);
+          if (fields.phone.value.trim()) {
+            var digits = fields.phone.value.replace(/\D/g, "");
+            if (digits.startsWith("06")) digits = "36" + digits.slice(2);
+            if (!/^[1-9]\d{7,14}$/.test(digits)) return displayError(formInfo, "Adjon meg érvényes telefonszámot országkóddal, például +36 30 123 4567.", fields.phone);
+            if (!["viber", "whatsapp"].includes(fields.channel.value)) return displayError(formInfo, "Válasszon Vibert vagy WhatsAppot.", fields.channel);
+          }
+        }
+        var hasContact = [fields.name, fields.phone, fields.company, fields.email].filter(Boolean).some(function(field) { return field.value.trim(); });
+        if (!hasContact) return displayError(formInfo, kind === "worker" ? t.workerRequiredContact : t.requiredContact, fields.name);
+        if (fields.email.value.trim() && fields.email.validity && !fields.email.validity.valid) {
           return displayError(formInfo, t.genericError, fields.email);
         }
       } else if (!fields.category.value.trim() && !fields.subcategory.value.trim()) {
@@ -501,6 +558,7 @@
       ["name", "phone", "company", "email", "category", "subcategory", "message"].forEach(function(key) {
         if (fields[key] && fields[key].value.trim()) payload[key] = fields[key].value.trim();
       });
+      if (invitation && fields.phone.value.trim()) payload.channel = fields.channel.value;
       fields.submit.disabled = true;
       fields.submit.textContent = t.sending;
       form.setAttribute("aria-busy", "true");
@@ -516,13 +574,41 @@
           throw new Error(result && typeof result.error === "string" ? result.error : t.failure);
         }
         fields.status.className = "community-form__status is-success";
-        fields.status.textContent = result.message || (kind === "master" ? t.successMaster : t.successCategory);
+        fields.status.textContent = result.message || (kind === "worker" ? t.successWorker : kind === "master" ? t.successMaster : t.successCategory);
         form.reset();
+        if (fields.updateChannel) fields.updateChannel();
+        if (invitation && payload.phone) {
+          var phone = payload.phone.replace(/\D/g, "");
+          if (phone.startsWith("06")) phone = "36" + phone.slice(2);
+          var invitationUrl = "https://www.szakmester.hu/#/regisztracio/" + (kind === "worker" ? "munkas" : "mester");
+          var text = "Kedves " + payload.name + "! Meghívom a Szakmester.hu közösségébe. " + (kind === "worker" ? "Ismerje meg az álláskeresők lehetőségeit: " : "Mutassa be szakmai munkáját és ismerje meg a lehetőségeket: ") + invitationUrl;
+          var share = el("div", "community-form__share"); share.dataset.invitationShare = "";
+          share.appendChild(el("p", "community-form__hint", "Az e-mailes meghívót átadtuk a levelezőszervernek. A telefonos meghívó címzettje: " + payload.name + " (" + payload.phone + "). Az üzenetet az alkalmazásban Ön küldi el."));
+          if (payload.channel === "whatsapp") {
+            var link = el("a", "community-form__submit", "WhatsApp-meghívó megnyitása");
+            link.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+            link.target = "_blank"; link.rel = "noopener noreferrer"; share.appendChild(link);
+          } else {
+            share.appendChild(el("p", "community-form__hint", "A Viber nem támogat megbízható előkitöltést a telefonszámos beszélgetésben. Másolja a kész szöveget, majd nyissa meg a címzettet és illessze be."));
+            var ready = el("textarea", "community-form__control"); ready.value = text; ready.readOnly = true; ready.rows = 4; ready.setAttribute("aria-label", "Másolható Viber-meghívó");
+            var copyButton = el("button", "community-form__submit", "Meghívó másolása"); copyButton.type = "button";
+            copyButton.addEventListener("click", async function() {
+              try {
+                if (!window.navigator?.clipboard) throw new Error("Clipboard unavailable");
+                await window.navigator.clipboard.writeText(text); copyButton.textContent = "Meghívó másolva";
+              } catch (_) { ready.focus(); ready.select(); copyButton.textContent = "Jelölje ki és másolja a fenti szöveget"; }
+            });
+            var viber = el("a", "community-form__submit", "Címzett megnyitása Viberben");
+            viber.href = "viber://chat?number=" + encodeURIComponent("+" + phone);
+            share.append(ready, copyButton, viber);
+          }
+          fields.status.after(share);
+        }
       } catch (error) {
         displayError(formInfo, error && error.message ? error.message : t.failure);
       } finally {
         fields.submit.disabled = false;
-        fields.submit.textContent = kind === "master" ? t.submitMaster : t.submitCategory;
+        fields.submit.textContent = kind === "worker" ? t.submitWorker : kind === "master" ? t.submitMaster : t.submitCategory;
         form.removeAttribute("aria-busy");
       }
     });
@@ -533,7 +619,8 @@
     var key = languageKey();
     var t = copy[key] || copy.hu;
     var market = currentMarket();
-    var stamp = key + ":" + market;
+    var withWorker = key === "hu" && market === "hu" && isHome();
+    var stamp = key + ":" + market + (withWorker ? ":worker" : "");
     if (root.dataset.communityReady === stamp) return;
     root.dataset.communitySuggestions = "";
     root.removeAttribute("aria-labelledby");
@@ -541,12 +628,18 @@
     section.dataset.communityRendered = "";
     section.setAttribute("aria-labelledby", "community-suggestions-title");
     var intro = el("header", "community-suggestions__header");
-    intro.append(el("p", "community-suggestions__eyebrow", t.eyebrow), el("h2", "", t.title), el("p", "community-suggestions__intro", t.intro));
+    intro.append(el("p", "community-suggestions__eyebrow", t.eyebrow), el("h2", "", t.title), el("p", "community-suggestions__intro", withWorker ? "Egy megbízható mester vagy álláskereső ajánlása és egy hiányzó szakma jelzése is sokat segít." : t.intro));
     intro.querySelector("h2").id = "community-suggestions-title";
     var grid = el("div", "community-suggestions__grid");
     var master = card("master", t);
     var category = card("category", t);
     grid.append(master.article, category.article);
+    var worker;
+    if (withWorker) {
+      grid.classList.add("community-suggestions__grid--with-worker");
+      worker = card("worker", t);
+      grid.appendChild(worker.article);
+    }
     section.append(intro, grid);
     root.dataset.communityReady = stamp;
     root.className = "community-suggestions-mount";
@@ -555,6 +648,7 @@
     root.replaceChildren(section);
     submitForm(master.form, root, t, market);
     submitForm(category.form, root, t, market);
+    if (worker) submitForm(worker.form, root, t, market);
   }
 
   function findPricing() {
