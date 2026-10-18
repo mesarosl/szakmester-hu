@@ -33,6 +33,13 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  await new Promise(r=>setTimeout(r,20));
  for(const id of ["late-ad-column","late-ad","late-ad-picture","late-card"])assert(doc.getElementById(id).getAttribute("data-review-section"),"Late visible block gets a number: "+id);
  assert.equal(new Set(["late-ad-column","late-ad","late-ad-picture","late-card"].map(id=>doc.getElementById(id).getAttribute("data-review-section"))).size,4,"Ad column, advert and its separate visual block have distinct numbers");
+ const layoutShell=doc.createElement("section");layoutShell.setAttribute("data-home-workflow","");layoutShell.setAttribute("data-review-section","1.57");
+ layoutShell.innerHTML='<div id="retained-workflow-content" data-review-section="1.58"><h2>Hogyan működik a Munkabörze?</h2><p>Megőrzendő tájékoztató.</p></div>';
+ doc.querySelector("main").appendChild(layoutShell);ctx.SectionReview.snapshot();
+ assert(!layoutShell.hasAttribute("data-review-section"),"Presentation-only 1.57 wrapper is not a separate numbered block");
+ assert.equal(layoutShell.getAttribute("data-review-layout-shell"),"home-workflow");
+ assert.equal(doc.getElementById("retained-workflow-content").getAttribute("data-review-section"),"1.58","Actual 1.58 content keeps its number");
+ assert(layoutShell.textContent.includes("Megőrzendő tájékoztató."));
  assert.equal(doc.querySelector('input[name="county"]').value,"Pest");
  assert(doc.querySelector("article[data-master-id]"));assert(doc.querySelector("footer"));
  location.hash="#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai";ctx.SectionReview.snapshot();

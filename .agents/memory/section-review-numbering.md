@@ -19,3 +19,9 @@ Több oldal számainak közös rögzítésekor mindig csak az éppen ellenőrzö
 **Why:** Egy másik oldal új betöltése a szerver korábbi teljes jegyzékét is betöltheti. Az egész böngészős pillanatkép egyesítése így visszaírhatja a már ellenőrzött oldalak régi számait.
 
 **How to apply:** Az oldalanként ellenőrzött és végül elmentett hirdetésoszlop- és láblécazonosító egyezzen, mielőtt a közös jegyzéket publikálod.
+
+Ne adj külön ellenőrző számot egy saját tartalom nélküli külső elrendezési keretnek, ha a benne lévő valódi tartalmi blokk már külön számozott. Az ilyen üres keret javítása ne törölje a benne lévő tájékoztatót.
+
+**Why:** A tulajdonos jelezte, hogy az 1.57 egy üres téglalapnak látszik, a tartalom pedig az 1.58-nál van; a képernyőn látható felosztást kell követni, nem a teljes szülőelem tartalmát önálló új résznek tekinteni.
+
+**How to apply:** A javítás célja ilyenkor a duplázott keretjelölés és az üres hely megszüntetése. A tartalmi blokk és a többi meglévő azonosító maradjon meg; a kivont számot ne oszd újra.

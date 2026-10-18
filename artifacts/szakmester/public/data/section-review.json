@@ -342,6 +342,7 @@
         },
         "section|||Hogyan működik a Munkabörze?|0": {
           "number": 57,
+          "retired": true,
           "title": "Hogyan működik a Munkabörze?",
           "tag": "section",
           "identity": ""

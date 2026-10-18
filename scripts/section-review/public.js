@@ -7,6 +7,7 @@
   var style=document.createElement("style");
   style.textContent="#section-review-layer{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}#section-review-layer .review-number{position:absolute;box-sizing:border-box;background:#fff8df;color:#142a4b;border:1px solid #b19653;border-radius:2px;font:700 11px/15px system-ui,sans-serif;padding:0 4px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #0002}@media print{#section-review-layer{display:none!important}}";
   document.head.appendChild(style);
+  style.textContent+='[data-review-layout-shell="home-workflow"]{padding-top:0!important}';
   var layer=document.createElement("div");layer.id="section-review-layer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);
   function logicalPath(url){
     var p=decodeURI((url.hash.startsWith("#/")?url.hash.slice(1):url.pathname).split("?")[0]),root=base.pathname.replace(/\/$/,"");
@@ -61,6 +62,11 @@
     list=Array.from(new Set(list));
     list=list.filter(function(el){
       if(!visible(el))return false;
+      if(route()==="/"&&el.matches("[data-home-workflow]")){
+        if(el.getAttribute("data-review-layout-shell")!=="home-workflow")el.setAttribute("data-review-layout-shell","home-workflow");
+        if(el.hasAttribute("data-review-section"))el.removeAttribute("data-review-section");
+        return false;
+      }
       if(el.classList.contains("network-map-finder")&&el.closest("[data-hu-map-activity]"))return false;
       if(el.tagName==="DIV"&&!el.matches("[data-hu-map-activity],.hero,.direction-hero,.worker-promo,.worker-live,.job-live,.master-search,.site-desktop-navigation,"+visualBlocks)&&el.querySelector("header,main,footer,section"))return false;
       var r=el.getBoundingClientRect();return r.width>=(el.classList.contains("direction-hero__column")?40:100)&&r.height>=18;

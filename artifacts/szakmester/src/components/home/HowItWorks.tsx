@@ -248,8 +248,10 @@ export function HowItWorks({ paused = false }: { paused?: boolean }) {
       {/* ── Main how-it-works section ── */}
       <section
         ref={ref}
+        data-home-workflow=""
+        data-review-layout-shell="home-workflow"
         className="py-16 relative overflow-hidden"
-        style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 50%,#1a2d5a 100%)" }}
+        style={{ background: "linear-gradient(160deg,#0d1b3e 0%,#0f1f4a 50%,#1a2d5a 100%)", paddingTop: 0 }}
       >
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"
