@@ -110,4 +110,5 @@
 - [Űrlapok mezőcsoport-zára](fieldset-readiness.md) — aktív gomb mellett is maradhat disabled fieldset; tényleges szerkeszthetőséget és hibás küldést kell ellenőrizni.
 - [Tulajdonosi Próba-teszthirdetések](owner-test-listings.md) — hat nyilvános, jelölt próba minden országos oldalon; nem valódi fiókok vagy tranzakciók.
 - [Magyar térképek megyeazonossága](hu-map-county-identity.md) — a régi Csongrád név és a hivatalos Csongrád-Csanád ugyanaz; felirat helyett kanonikus azonosságot egyeztess.
-- [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — minden országos oldal blokkjai számozottak maradnak; későbbi áthelyezésnél az azonosítót meg kell őrizni.
+- [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — most csak szakmester.hu: bal felső sarokból induló, megőrzendő blokkazonosítók a későbbi javításokhoz.
+- [PHP és HTML beszúrási határok](php-html-injection-boundaries.md) — a body-zárás PHP-idézetben is szerepelhet; csak a valódi kimeneti határt módosítsd, és feltöltés előtt lintelj.

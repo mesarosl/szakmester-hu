@@ -1,14 +1,14 @@
 "use strict";
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs"),{parseHTML}=require("../node_modules/linkedom");
-const {html,php}=require("./publish.cjs");
+const {html,php}=require("./publish-hu.cjs");
 const {window}=parseHTML('<html><head></head><body><header id="site-header">Fejléc</header><nav>Menü</nav><main><section id="hero"><h1>Bevezető</h1></section><section id="ads"><h2>Hirdetések</h2><article data-master-id="test-one">Próba</article></section><form><input name="county" value="Pest"></form></main><footer>Lábléc</footer></body></html>');
 Object.defineProperty(window.document,"currentScript",{value:{src:"https://www.szakmester.hu/js/section-review.js"}});
 window.Element.prototype.getClientRects=function(){return [{}];};
 window.Element.prototype.getBoundingClientRect=function(){return {width:500,height:70,top:10,left:0,right:500,bottom:80};};
-const location=new URL("https://www.szakmester.hu/"),store=new Map();
+const location=new URL("https://www.szakmester.hu/"),store=new Map();let observeMutation;
 const ctx={window:null,document:window.document,location,URL,Node:window.Node,innerHeight:1000,innerWidth:1200,scrollX:0,scrollY:0,
  getComputedStyle:()=>({visibility:"visible"}),fetch:async()=>({ok:true,json:async()=>({routes:{}})}),
- localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},MutationObserver:class{observe(){}},
+  localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},MutationObserver:class{constructor(callback){observeMutation=callback;}observe(){}},
  addEventListener(){},setTimeout:fn=>setTimeout(fn,0),clearTimeout,console};
 ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"/public.js","utf8"),ctx);
 (async()=>{
@@ -18,6 +18,21 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  const heroId=doc.querySelector("#hero").getAttribute("data-review-section");
  doc.querySelector("main").appendChild(doc.querySelector("#hero"));ctx.SectionReview.snapshot();
  assert.equal(doc.querySelector("#hero").getAttribute("data-review-section"),heroId,"Moved block keeps identity");
+ const cards=doc.createElement("section");
+ cards.innerHTML='<article class="matching-card">Első</article><article class="matching-card">Második</article>';
+ doc.querySelector("main").appendChild(cards);ctx.SectionReview.snapshot();
+ const first=cards.firstElementChild,second=cards.lastElementChild;
+ const firstId=first.getAttribute("data-review-section"),secondId=second.getAttribute("data-review-section");
+ cards.insertBefore(second,first);ctx.SectionReview.snapshot();
+ assert.equal(first.getAttribute("data-review-section"),firstId);
+ assert.equal(second.getAttribute("data-review-section"),secondId,"Identical-looking moved blocks keep their own references");
+ const adColumn=doc.createElement("aside");adColumn.id="late-ad-column";
+ adColumn.innerHTML='<div class="managed-banner" id="late-ad"><figure id="late-ad-picture">Reklámkép</figure></div><div class="service-card" id="late-card">Információs kártya</div>';
+ doc.querySelector("main").appendChild(adColumn);
+ for(let i=0;i<20;i++)observeMutation([{target:adColumn}]);
+ await new Promise(r=>setTimeout(r,20));
+ for(const id of ["late-ad-column","late-ad","late-ad-picture","late-card"])assert(doc.getElementById(id).getAttribute("data-review-section"),"Late visible block gets a number: "+id);
+ assert.equal(new Set(["late-ad-column","late-ad","late-ad-picture","late-card"].map(id=>doc.getElementById(id).getAttribute("data-review-section"))).size,4,"Ad column, advert and its separate visual block have distinct numbers");
  assert.equal(doc.querySelector('input[name="county"]').value,"Pest");
  assert(doc.querySelector("article[data-master-id]"));assert(doc.querySelector("footer"));
  location.hash="#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai";ctx.SectionReview.snapshot();
@@ -29,5 +44,18 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  const wrapped=php('<?php declare(strict_types=1); ?><html><body>Űrlap</body></html>',"abc");
  require("node:child_process").execFileSync("php",["-l"],{input:wrapped});
  assert(wrapped.includes("Űrlap"));
+ const broken='<?php\n/* OWNER_SECTION_REVIEW */\nob_start(static function(string $html):string {\nif(stripos($html,"<script data-unified-map-search="abc" src="/js/map-finder.js?v=abc"></script></body>")===false)return $html;\nreturn $html;\n});\n?><html><body>Űrlap</body></html>';
+ const repaired=php(broken,"new");
+ require("node:child_process").execFileSync("php",["-l"],{input:repaired});
+ assert(repaired.includes('stripos($html,"</body>")'));
+ assert(repaired.endsWith('<script data-unified-map-search="abc" src="/js/map-finder.js?v=abc"></script></body></html>'));
+ doc.getElementById("section-review-layer").remove();
+ const previewCtx={...ctx,window:null,SectionReview:undefined,location:new URL("https://www.szakmester.hu/szakmester/")};
+ previewCtx.window=previewCtx;vm.createContext(previewCtx);
+ doc.currentScript.src="https://www.szakmester.hu/szakmester/js/section-review.js";
+ vm.runInContext(fs.readFileSync(__dirname+"/public.js","utf8"),previewCtx);
+ await new Promise(r=>setTimeout(r,20));
+ assert.equal(previewCtx.SectionReview.page().page,1,"Preview base path is not an extra page");
+ assert.equal(doc.querySelector("header").getAttribute("data-review-section"),"1.1");
  console.log("PASS: page prefixes 1/2/3, retained block references, no content/input removal, idempotent HTML/PHP injection.");
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});
