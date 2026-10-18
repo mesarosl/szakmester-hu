@@ -28,7 +28,6 @@ export function InformationalHome() {
     <div className="bg-slate-50">
       <HeroSlider paused />
       <section className="border-b border-amber-200 bg-amber-50 px-5 py-6 text-center text-[#0f1f4a]" role="status">
-        <p className="text-lg font-bold">A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.</p>
         <p className="mt-1 text-sm">A térkép, a szakmakategóriák és a tájékoztató oldalak továbbra is elérhetők.</p>
       </section>
       <div className="bg-[#0f1f4a] py-3 text-center text-xs font-black uppercase tracking-[0.25em] text-[#fbbf24]">

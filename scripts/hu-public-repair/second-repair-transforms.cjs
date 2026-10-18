@@ -56,7 +56,7 @@ ${marker}`,"authoritative category metadata");
  return once(text,"    return $head.$tail;",`    $result = $head.$tail;
     if (($config['site'] ?? '') === 'szakmester') {
         if ($huCategory && !str_contains($result, 'data-hu-crawl-fallback')) $result = str_replace('</body>', '<div data-hu-crawl-fallback>'.$huCategory['noscript'].'</div></body>', $result);
-        if (!str_contains($result, 'hu-function-repairs-v2.js')) $result = str_replace('</body>', '<script defer src="/js/hu-function-repairs-v2.js?v=hu-no-market-strip-20261018"></script></body>', $result);
+        if (!str_contains($result, 'hu-function-repairs-v2.js')) $result = str_replace('</body>', '<script defer src="/js/hu-function-repairs-v2.js?v=hu-no-home-registration-caption-v2-20261018"></script></body>', $result);
     }
     return $result;`,"HU runtime");
 }

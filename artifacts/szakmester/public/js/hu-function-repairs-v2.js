@@ -119,6 +119,13 @@
       // Retain the original /#/webshop page itself and its content.
       if (isShop(a.href) && !a.closest("[data-hu-shop-preview]")) a.setAttribute("href", shop);
     }
+    // Suppress only the old homepage caption; retain React-owned nodes and the map information.
+    if (route() === "/") for (const caption of document.querySelectorAll('section[role="status"] > p:first-child')) {
+      if (/^(?:E-mailes regisztráció\.?|A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek\.)$/iu.test(caption.textContent.trim())) {
+        if (!caption.hidden) caption.hidden = true;
+        if (caption.style.getPropertyValue("display") !== "none") caption.style.setProperty("display", "none", "important");
+      }
+    }
     // Remove the unrequested shortcut strip, including one left after SPA navigation.
     for (const entry of document.querySelectorAll("[data-hu-market-entry]")) entry.remove();
     const marker = document.querySelector('meta[name="hu-route-missing"]');

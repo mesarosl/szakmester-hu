@@ -27,6 +27,12 @@ Csak annak a főmenüpontnak és láblécbeli navigációs linknek a felirata le
 
 ## Ellenőrzéshez kötött tisztítás
 
+A főoldali slider alatti „E-mailes regisztráció.” feliratot ne állítsd vissza.
+
+**Why:** A tulajdonos kifejezetten kérte, hogy ez a slider alatti szöveg ne szerepeljen.
+
+**How to apply:** Csak ezt a feliratot távolítsd el; a regisztráció működését és a többi tájékoztatót ne szüntesd meg emiatt.
+
 A szakmester.hu javításakor és tisztításakor az ellenőrzötten nem használt részeket és adatbázisokat el kell távolítani; ne maradjon téves útvonal vagy szükségtelen rész.
 
 **Why:** A tulajdonos kifejezetten ezt kérte, és a törlést előzetes ellenőrzéshez kötötte.
