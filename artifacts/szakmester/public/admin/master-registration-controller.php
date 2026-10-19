@@ -19,7 +19,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['mr-action']))
             throw new RuntimeException('A biztonsági azonosító lejárt. Frissítse az oldalt.');
         }
         $actor = (string)(getAuthUser()['username'] ?? 'főadmin');
-        if ($_POST['mr-action'] === 'send-reminders') {
+        if ($_POST['mr-action'] === 'owner-invite') {
+            $invitation=huOwnerInvitationRecord($_POST,$actor);
+            if(($_POST['invite_send']??'')==='1'){
+                require_once __DIR__.'/../php/email-registration-mailer.php';
+                $link='https://www.szakmester.hu/registration.php?country=hu&role='.rawurlencode($invitation['role']);
+                $offer=$invitation['role']==='master'
+                    ? 'Tulajdonosi meghívás alapján 1 év ajándék Profi próbaidő jár, az adatlap jóváhagyásától és aktiválásától. Nincs automatikus fizetős hosszabbítás.'
+                    : 'A munkakeresői és munkafeladói hirdetés nem jár le automatikusan. Saját fiókjában dönthet a hirdetés elrejtéséről, illetve a munka lezárásáról.';
+                if(!emailRegistrationSend(['brand'=>'Szakmester.hu'],$invitation['email'],'Tulajdonosi meghívó – Szakmester.hu',
+                    "A Szakmester.hu üzemeltetője meghívta Önt.\n\n".$offer."\n\nRegisztráljon azzal az e-mail-címmel, amelyre ezt a meghívót kapta:\n".$link."\n\nA meghívó nem hoz létre fiókot. E-mailes azonosítás és a nyilvános megjelenéshez jóváhagyás szükséges.")){
+                    throw new RuntimeException('A meghívotti jogosultságot elmentettük, de a levelet nem sikerült átadni. Újabb mentéssel nem indul új próbaidő.');
+                }
+            }
+        } elseif ($_POST['mr-action'] === 'send-reminders') {
             registrationScheduleExpiry();
         } elseif ($_POST['mr-action'] === 'save-draft') {
             if (!is_array($_POST['draft'] ?? null)) throw new InvalidArgumentException('A javított adatok hiányoznak.');

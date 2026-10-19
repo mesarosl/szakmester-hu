@@ -3,11 +3,17 @@ name: Nyilvános robotbejárás és novemberi indulás
 description: Tulajdonosi utasítás a szakmester.hu és országos testvéroldalai indexelhetőségéről és a jelentkezések fogadásáról.
 ---
 
-**Legutóbbi indítási utasítás (2026-10-18):** A tulajdonos kifejezetten kéri a regisztrálás elindítását, az új hirdetések fogadását és alkalmazását a weboldalon, az összes funkció éles tesztelésének elindítását, valamint a hibás részek felírását és kijavítását. A szakmester.hu-ra vonatkozó aktuális indítási kérés felülírja a korábbi szünetet; a lent leírt teljes kódos zárolás nem állandó tiltás.
+**Legutóbbi indítási utasítás (2026-10-19):** „a szakmester.hu oldalon nem kell regisztracios kod lehessen kuldeni mindent es regisztralni is lehessen menet kozben javitunk mindent”. A magyar oldalon nincs előindítási hozzáférési kód, és a regisztráció meg a beküldés nem maradhat szüneteltetve a folyamatban lévő javítások miatt. Ez felülírja az alábbi korábbi magyar kódos zárolást.
 
 **Why:** A tulajdonos újabb, kifejezett indítási utasítást adott.
 
 **How to apply:** A nyitást ne akadályozd a korábbi szünettel. Az e-mailes azonosítás, a fiókhoz kötött adatkezelés és a külön nyilvános jóváhagyás megmarad; ne tekintsd a privát mentést közzétételnek vagy minden funkció bizonyított működésének. Az ellenőrzött és a még nem igazolt részeket külön naplózd.
+
+A böngészős kattintás- és küldéskezelő, a közvetlen régi regisztrációs URL, valamint a szerveroldali regisztrációs és beküldési végpont együttesen tartozik a nyitásba.
+
+**Why:** A tulajdonos a korábbi nyitás után is kódos korlátozást tapasztalt; egyetlen új regisztrációs belépő átvezetése nem szünteti meg a régi, közös zárolókat.
+
+**How to apply:** Későbbi közös modulfrissítés ne állítsa vissza a magyar kódos tiltást. Más ország nyitásához továbbra is külön utasítás kell.
 
 A tulajdonos kérése: „a kereső felületén egyelőre ne tiltsd le a robotokat”, a robotok minden nyilvános részt, oldalt, sitelinket és metaadatot beolvashassanak. Ez a szakmester.hu-ra és az országos testvéroldalakra vonatkozik.
 

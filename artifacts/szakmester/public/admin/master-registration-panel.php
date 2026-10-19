@@ -10,6 +10,9 @@ if (!function_exists('isAdmin') || !isAdmin()) {
     return;
 }
 
+if (function_exists('huOwnerRulesEnabled') && huOwnerRulesEnabled()) {
+    require __DIR__.'/owner-invitations-panel.php';
+}
 if (!function_exists('registrationReasons')) {
     function registrationReasons(): array
     {

@@ -1,4 +1,5 @@
 import { useSeo } from "@/hooks/useSeo";
+import { useCatalogCounts } from "@/hooks/useCatalogCounts";
 import { useListTopMasters, useGetSzakmesterStats, useListJobs, useCreateInsuranceLead } from "@workspace/api-client-react";
 import { MasterCard } from "@/components/shared/MasterCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
@@ -38,6 +39,7 @@ const INSURANCE_ITEMS = [
 ];
 
 export function Home() {
+  const catalogCounts = useCatalogCounts();
   const { groups } = useCategoryGroups();
   useSeo({
     title: "SZAKMESTER.HU – Jó mesterek, top szakemberek Magyarországon",
@@ -99,7 +101,7 @@ export function Home() {
               { value: stats?.totalMasters, label: "Regisztrált mester" },
               { value: stats?.totalJobs, label: "Kiadott munka" },
               { value: stats?.totalViews, label: "Profil megtekintés" },
-              { value: stats?.totalCategories, label: "Szakma kategória" },
+              { value: catalogCounts.data?.categoryCount, label: "Szakma kategória" },
               { value: stats?.totalCities, label: "Lefedett település" },
             ].map(({ value, label }) => (
               <div key={label} className="flex flex-col items-center">
@@ -107,6 +109,9 @@ export function Home() {
                   {value?.toLocaleString("hu-HU") ?? "..."}
                 </span>
                 <span className="text-xs text-blue-200 font-semibold uppercase tracking-wide">{label}</span>
+                {label === "Szakma kategória" && <span className="text-xs text-blue-200 mt-2" data-live-subcategory-count>
+                  {catalogCounts.data?.subcategoryCount.toLocaleString("hu-HU") ?? "…"} alkategória
+                </span>}
               </div>
             ))}
           </div>
@@ -327,11 +332,11 @@ export function Home() {
             {/* LEFT — content */}
             <div className="text-white">
               <h2 className="text-4xl md:text-5xl font-black leading-tight mb-4">
-                Védett szakember =<br />
-                <span className="text-[#fbbf24]">sikeres vállalkozás</span>
+                Biztosítás<br />
+                <span className="text-[#fbbf24]">mindenkinek</span>
               </h2>
               <p className="text-blue-200 text-base leading-relaxed mb-10 max-w-md">
-                Felelősségbiztosítás nélkül minden munkánál kockára teszi az egész vállalkozását. Partnereinkkel 24 órán belül megtaláljuk a legjobb ajánlatot.
+                Biztosítási lehetőségek mindenkinek: magánszemélyeknek, családoknak, mestereknek és vállalkozásoknak. Legyen szó lakossági vagy vállalkozói biztosításról, tájékozódjon, és kérjen ingyenes, személyre szabott ajánlatot!
               </p>
 
               {/* 3 steps */}

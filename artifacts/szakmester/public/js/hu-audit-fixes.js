@@ -12,7 +12,7 @@
   const css = document.createElement("link");
   css.rel = "stylesheet"; css.href = new URL("css/hu-audit-fixes.css?v=20261017-1", base).href;
   document.head.append(css);
-  let queued = false, categoryCount = null;
+  let queued = false;
   const contactStates = new WeakMap();
   function wireContact() {
     const path = decodeURIComponent(location.hash.slice(1).split("?")[0] || location.pathname);
@@ -82,18 +82,6 @@
     for (const node of document.querySelectorAll("header span,header p,header em,header i")) {
       if (!node.children.length && node.textContent.trim() === "DOLGOZZUNK EGYÜTT!") node.textContent = "Dolgozzunk együtt!";
     }
-    if (categoryCount !== null) {
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-        acceptNode(node) {
-          return node.parentElement?.closest("script,style,textarea,input,[contenteditable=true]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-        }
-      });
-      let node;
-      while ((node = walker.nextNode())) {
-        const next = node.nodeValue.replace(/\b139(\s+szakmakategória)/g, categoryCount + "$1");
-        if (next !== node.nodeValue) node.nodeValue = next;
-      }
-    }
     for (const frame of document.querySelectorAll('iframe[src*="youtube.com/embed/"],iframe[src*="youtube-nocookie.com/embed/"]')) {
       const id = new URL(frame.src).pathname.split("/embed/")[1]?.split("/")[0];
       if (!id || !/^[A-Za-z0-9_-]+$/.test(id) || frame.parentElement.querySelector("[data-hu-video-external]")) continue;
@@ -111,18 +99,10 @@
     if (!a || (a.href !== login && !isOldLogin(a.href)) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); event.stopImmediatePropagation(); location.assign(login);
   }, true);
-  async function summary() {
-    try {
-      const response = await fetch(new URL("php/public-catalog-summary.php", base), { credentials: "omit" });
-      if (!response.ok) return;
-      const data = await response.json();
-      if (data.ok === true && Number.isSafeInteger(data.count) && data.count > 0) { categoryCount = data.count; schedule(); }
-    } catch { /* Leave existing text visible if the public summary is unavailable. */ }
-  }
   function start() {
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
     addEventListener("hashchange", schedule); addEventListener("popstate", schedule); addEventListener("resize", schedule);
-    schedule(); summary();
+    schedule();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true }); else start();
 })();

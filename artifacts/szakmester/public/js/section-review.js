@@ -113,10 +113,27 @@
   }
   function extendHomeInsurance(){
     if(route()!=="/"||(host!=="szakmester.hu"&&base.pathname!=="/szakmester/"))return;
-    var heading=document.getElementById("insurance-heading")||Array.from(document.querySelectorAll("h2")).find(function(n){return /Védett\s+szakember/i.test(n.textContent||"");});
+    var heading=document.getElementById("insurance-heading")||Array.from(document.querySelectorAll("h2")).find(function(n){return /Védett\s+szakember|Biztosítás\s*mindenkinek/i.test(n.textContent||"");});
     var column=heading&&heading.parentElement;
-    if(!column||column.querySelector("[data-hu-insurance-residential]"))return;
+    if(!column)return;
+    // Update the primary message even when the residential supplement exists.
+    // Preserve React-owned nodes, heading styles and the original enquiry form.
+    if(/Védett\s+szakember/i.test(heading.textContent||"")){
+      var titleWalker=document.createTreeWalker(heading,4),titleNode;
+      while((titleNode=titleWalker.nextNode())){
+        var nextTitle=titleNode.nodeValue.replace(/Védett\s+szakember\s*=?\s*/gi,"Biztosítás ").replace(/sikeres\s+vállalkozás/gi,"mindenkinek");
+        if(nextTitle!==titleNode.nodeValue)titleNode.nodeValue=nextTitle;
+      }
+    }
     var description=Array.from(column.children).find(function(n){return n.tagName==="P";});
+    if(description&&/Felelősségbiztosítás nélkül|kockára teszi.*vállalkozását/i.test(description.textContent||"")){
+      var inclusive="Biztosítási lehetőségek mindenkinek: magánszemélyeknek, családoknak, mestereknek és vállalkozásoknak. Legyen szó lakossági vagy vállalkozói biztosításról, tájékozódjon, és kérjen ingyenes, személyre szabott ajánlatot!";
+      var copyWalker=document.createTreeWalker(description,4),copyNodes=[],copyNode;
+      while((copyNode=copyWalker.nextNode()))copyNodes.push(copyNode);
+      if(copyNodes.length){copyNodes[0].nodeValue=inclusive;for(var i=1;i<copyNodes.length;i++)copyNodes[i].nodeValue="";}
+      else description.textContent=inclusive;
+    }
+    if(column.querySelector("[data-hu-insurance-residential]"))return;
     if(!description)return;
     var box=document.createElement("div");box.setAttribute("data-hu-insurance-residential","");
     box.style.cssText="margin:24px 0;max-width:32rem;border-left:2px solid #fbbf24;padding-left:20px;color:#bfdbfe;line-height:1.75";

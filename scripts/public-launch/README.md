@@ -2,7 +2,9 @@
 
 The owner wants public content readable and indexable, positive service copy everywhere, and the November/temporary-registration notice only in the INFO strip. This does not authorize new public profiles, fictitious members, payments or public account creation.
 
-There are no valid registration codes. The code endpoint, `worker-account.php` (`register`, `verify`), `master-onboarding.php` (`start`, `complete`) and every `submit.php?type=register-*` action return HTTP 403 before storage or email delivery. This includes the old unauthenticated worker review queue. Direct legacy PHP application pages are stopped by a server-side code-only page; their `mode=login` variants keep login, with any new account mode gated. Existing status, authenticated private drafts and non-registration insurance requests are not blocked.
+HU is open by explicit owner instruction: no prelaunch registration code and no general submission pause on szakmester.hu. E-mail verification, authenticated writes, CSRF, validation and moderated publication remain required. The old code policy below is historical for HU; it must not be restored by a shared release.
+
+Outside HU there are no valid registration codes. The code endpoint, `worker-account.php` (`register`, `verify`), `master-onboarding.php` (`start`, `complete`) and every `submit.php?type=register-*` action remain closed unless separately authorized. Existing status, authenticated private drafts and non-registration insurance requests are not blocked.
 
 `copy.cjs` holds translated copy and the narrowly scoped availability-text cleaner. The production presentation layer retains React DOM ownership, all navigation, ordinary INFO rotation and demo labelling. It gates only account-registration controls; public service presentations remain visible.
 

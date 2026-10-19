@@ -45,7 +45,7 @@ try {
             'csrfToken' => $_SESSION['worker_csrf'], 'account' => $account,
             'draft' => $saved['draft'], 'media' => masterOnboardingMediaList($saved['media']),
             'application' => $account ? registrationApplication($account['id'], registrationCountry()) : null,
-            'campaign' => registrationCampaign(registrationCountry()),
+            'campaign' => registrationCampaign(registrationCountry(),$account),
             'publicationPaused' => !huLiveLaunchEnabled(),
             'imageUploadAvailable' => function_exists('imagewebp'),
         ]);

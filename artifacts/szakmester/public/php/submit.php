@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Listings and other registrations remain closed; worker applications are a
 // protected review queue, not public profiles or user accounts.
 $type = isset($_GET['type']) ? trim((string)$_GET['type']) : '';
-$publicSubmissionsPaused = true;
 require_once __DIR__.'/hu-live-launch.php';
+$publicSubmissionsPaused = !huLiveLaunchEnabled();
 $huJobAccount = $type === 'job' && huLiveLaunchEnabled() ? huLiveLaunchJobAuthorize() : null;
 if ($publicSubmissionsPaused && !in_array($type, ['insurance', 'register-worker'], true) && $huJobAccount === null) {
     header('Cache-Control: no-store');

@@ -72,6 +72,13 @@ function JobCard({ job }: { job: Job }) {
   const color = getCatColor(categoryLabel);
   const jobExtra = job as Job & { subcategories?: PublishedSubcategory[]; workConstraints?: string };
   const daysLeft = Math.max(0, Math.ceil((new Date(job.deadline).getTime() - Date.now()) / 86400000));
+  if ((job as Job & { isCompleted?: boolean }).isCompleted) return (
+    <article data-job-id={job.id} data-hu-completed="" className="bg-white rounded-2xl border border-gray-100 p-5">
+      <h3 className="font-black text-gray-900">{job.title}</h3>
+      <p className="text-sm text-gray-500">{categoryLabel} · {job.city}</p>
+      <p className="mt-3 font-bold text-green-800">Elvégzett munka</p>
+    </article>
+  );
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden">

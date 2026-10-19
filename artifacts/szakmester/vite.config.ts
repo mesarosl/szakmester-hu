@@ -74,6 +74,31 @@ export default defineConfig({
     allowedHosts: true,
     // The Loopia-admin catalogue is authoritative; do not preview an older local JSON snapshot.
     proxy: {
+      [`${previewPrefix}/php/public-catalog-summary.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/public-stats.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/data/stats.json`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/ad-slider.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/ad-surface.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
       [`${previewPrefix}/php/pricing.php`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,

@@ -1881,11 +1881,12 @@
     renderPlans() {
       const chosen = this.state.draft.plan;
       const giftOnly = this.state.campaign?.giftAvailable === true;
+      const giftMonths = this.state.campaign?.ownerInvitation === true ? 12 : 6;
       const item = PLANS[chosen];
       return `<div class="sm-notice">Havi tájékoztató csomagárak. A választás csak a privát kérelem része; az aktiválást kizárólag tulajdonosi jóváhagyás indíthatja el. A csomagjogosultságok csak aktív jóváhagyás után használhatók.</div>
-        ${giftOnly ? `<div class="sm-notice sm-notice--blue"><strong>Profi · 6 hónapos ajándék:</strong> A jogosultság kizárólag adminisztrátori jóváhagyással, aktiváláskor indul. Mindhárom csomag választható; az ajándékidő a Profi csomagra vonatkozik. ${Number.isFinite(Number(this.state.campaign?.remaining)) ? `Jelzett fennmaradó keret: ${escapeHtml(this.state.campaign.remaining)}.` : ""}</div>` : ""}
+        ${giftOnly ? `<div class="sm-notice sm-notice--blue"><strong>Profi · ${giftMonths} hónapos ajándék:</strong> A jogosultság kizárólag adminisztrátori jóváhagyással, aktiváláskor indul. Mindhárom csomag választható; az ajándékidő a Profi csomagra vonatkozik. ${this.state.campaign?.ownerInvitation ? "Tulajdonosi meghívó alapján." : Number.isFinite(Number(this.state.campaign?.remaining)) ? `Jelzett fennmaradó keret: ${escapeHtml(this.state.campaign.remaining)}.` : ""}</div>` : ""}
         <div class="sm-choice-grid">${Object.entries(PLANS).map(([slug, plan]) => `<button type="button" class="sm-choice${giftOnly && slug === "profi" ? " sm-choice--gift" : ""}" data-action="select-plan" data-plan="${slug}" aria-pressed="${chosen === slug}">
-          <span class="sm-choice-title">${plan.name}</span><span class="sm-choice-meta">${plan.price.toLocaleString("hu-HU")} Ft / hó${giftOnly && slug === "profi" ? " · 6 hónapos ajándék" : ""}</span>
+          <span class="sm-choice-title">${plan.name}</span><span class="sm-choice-meta">${plan.price.toLocaleString("hu-HU")} Ft / hó${giftOnly && slug === "profi" ? ` · ${giftMonths} hónapos ajándék` : ""}</span>
           <span class="sm-choice-desc">${plan.description}</span>
           <span class="sm-choice-desc" style="margin-top:7px">${plan.categories} kategória · ${plan.countries === 0 ? "csak Magyarország" : plan.countries === 12 ? "minden meglévő ország" : `${plan.countries} további ország`} · ${plan.photos} kép · ${plan.socials} közösségi oldal</span>
           <span class="sm-choice-desc" style="margin-top:6px">Saját aktív B2B hirdetés: ${plan.ownAds} · webshop: ${plan.shop} · bérbeadás: ${plan.rentals ? "Maximalista jogosultság" : "nem jár"}</span>
@@ -2072,7 +2073,7 @@
             <p><strong>Kapcsolattartó:</strong> ${escapeHtml(draft.business.contactName || "Nincs megadva")} · ${escapeHtml(draft.business.contactEmail || "Nincs megadva")} · ${escapeHtml(draft.business.contactPhone || "Nincs megadva")}</p>
             <p><strong>Számlázási e-mail:</strong> ${escapeHtml(draft.business.billingEmail || "Nincs megadva")} · <strong>Valóságerősítés:</strong> ${draft.business.truthConfirmed ? "elfogadva" : "nincs elfogadva"} · <span class="sm-private-label">kizárólag privát</span></p></section>
           <section class="sm-review-block"><div class="sm-review-head"><h3>2. Csomag · ${escapeHtml(PLANS[draft.plan].price.toLocaleString("hu-HU"))} Ft / hó</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="2">Szerkesztés</button></div>
-            <p><strong>${planName(draft.plan)}</strong> · ${this.state.campaign?.giftAvailable === true ? "Profi 6 hónapos ajándék kiemelve; csak adminisztrációs aktiválással" : "12 hónapos szokásos időtartam"} · a csomag nincs aktiválva.</p><p>${PLANS[draft.plan].categories} kategória · ${PLANS[draft.plan].countries} további országkeret · ${PLANS[draft.plan].photos} kép · ${PLANS[draft.plan].socials} közösségi oldal · ${PLANS[draft.plan].ownAds} saját aktív hirdetés · ${PLANS[draft.plan].shop} webshoptermék.</p></section>
+            <p><strong>${planName(draft.plan)}</strong> · ${this.state.campaign?.giftAvailable === true ? `Profi ${this.state.campaign?.ownerInvitation ? 12 : 6} hónapos ajándék kiemelve; csak adminisztrációs aktiválással` : "12 hónapos szokásos időtartam"} · a csomag nincs aktiválva.</p><p>${PLANS[draft.plan].categories} kategória · ${PLANS[draft.plan].countries} további országkeret · ${PLANS[draft.plan].photos} kép · ${PLANS[draft.plan].socials} közösségi oldal · ${PLANS[draft.plan].ownAds} saját aktív hirdetés · ${PLANS[draft.plan].shop} webshoptermék.</p></section>
           ${draft.listings.map((listing) => `<section class="sm-review-block"><div class="sm-review-head"><h3>3. ${escapeHtml(countryByCode(listing.country).name)} · nyilvános hirdetés</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-country" data-country="${listing.country}">Szerkesztés</button></div>
             <p><strong>Megjelenő név:</strong> ${escapeHtml(listing.displayName || "Nincs megadva")}</p>
             ${listing.country !== "HU" ? `<p><strong>Vállalkozási kapcsolat:</strong> ${escapeHtml(({ domestic: "Hazai vállalkozás adatai", branch: "Kirendeltség", subsidiary: "Leányvállalat", "separate-owned-company": "Külön saját vállalkozás" })[listing.businessRelationship] || "Hazai vállalkozás adatai")}${listing.foreignCompany?.companyName ? ` · ${escapeHtml(listing.foreignCompany.companyName)}` : ""}</p>` : ""}
@@ -2150,6 +2151,7 @@
     }
 
     renderCampaignNotice() {
+      if (this.state.campaign?.ownerInvitation === true) return `<div class="sm-notice sm-notice--blue"><strong>Tulajdonosi meghívó: 1 év ajándék Profi</strong><p>12 hónap a jóváhagyott aktiválás napjától, automatikus fizetős hosszabbítás nélkül.</p></div>`;
       const campaign = this.state.campaign;
       if (!campaign || typeof campaign !== "object" || campaign.giftAvailable !== true) return "";
       const country = countryByCode(campaign.country || "HU");

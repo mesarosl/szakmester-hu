@@ -29,17 +29,21 @@ export function SubcategoryList({ parentSlug }: { parentSlug: string }) {
     const controller = new AbortController();
     setItems([]);
     setError(false);
-    fetch(`${endpoint}?parent=${encodeURIComponent(parentSlug)}`, { cache: "no-store", signal: controller.signal })
+    const refresh = () => fetch(`${endpoint}?parent=${encodeURIComponent(parentSlug)}`, { cache: "no-store", signal: controller.signal })
       .then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json() as Promise<Subcategory[]>;
       })
       .then(data => {
         if (!Array.isArray(data)) throw new Error("Invalid subcategories");
+        setError(false);
         setItems(data);
       })
       .catch(err => { if (err.name !== "AbortError") setError(true); });
-    return () => controller.abort();
+    void refresh();
+    const timer = setInterval(() => { void refresh(); }, 30_000);
+    window.addEventListener("focus", refresh);
+    return () => { controller.abort(); clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, [parentSlug]);
 
   if (error) return <p role="alert" className="mx-auto max-w-4xl px-4 py-4 text-sm text-red-700">Az alkategóriák most nem tölthetők be. Próbálja újra később.</p>;

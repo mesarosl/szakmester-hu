@@ -7,7 +7,11 @@ description: A magyar biztosítási partner címét nem szabad automatikusan át
 
 A magyar biztosítási partner bemutatkozása a szakemberek és vállalkozások mellett a lakosságnak, magánszemélyeknek és családoknak is szóljon. Legyen egyértelmű, hogy bárki tájékozódhat és ingyenes ajánlatot kérhet.
 
-**Why:** A tulajdonos az 1.212-es szövegrészt sivárnak tartotta, és külön kérte a „védett szakember, sikeres vállalkozás” üzenet lakossági kibővítését.
+Az elsődleges főcím és bevezető is mindenkinek szóljon. Nem elég külön
+lakossági kiegészítést hozzáadni, ha a fő üzenet továbbra is kizárólag
+mesterekről és vállalkozásokról beszél.
+
+**Why:** A tulajdonos az 1.212-es szövegrészt sivárnak tartotta, és külön kérte a „védett szakember, sikeres vállalkozás” üzenet lakossági kibővítését. Ismét jelezte, hogy a rész nemcsak mestereknek nyújt biztosítást, hanem mindenkinek, lakossági ügyfeleknek is.
 
 **How to apply:** A magyar tájékoztató és a meglévő ajánlatkérő űrlap együtt maradjon elérhető. A közönség kibővítése nem engedély a címzett, az adattovábbítás vagy az országos fogadók módosítására.
 

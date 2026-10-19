@@ -3,6 +3,19 @@ name: Szakmester categories shared source
 description: Where category data lives, how many, and which components import from it
 ---
 
+## Automatikus kategória- és alkategóriaszámlálók
+
+A kategóriák és alkategóriák darabszámai automatikusan kövessék a tényleges
+katalógust; ne maradjon kint egy korábbi, már nem megfelelő szám.
+
+**Why:** A tulajdonos jelezte, hogy a számok nem frissülnek maguktól, és
+olyan kategóriadarabszám jelenik meg, amely szerinte nem létezik.
+
+**How to apply:** Előbb azonosítsd az érintett kijelzést és a hozzá tartozó
+kategóriaszintet. A nyers export rekordszámát ne tekintsd automatikusan
+a jóváhagyott, megjelenő kategóriák számának. A számláló javítása nem
+engedély kategóriák hozzáadására, törlésére vagy átsorolására.
+
 ## Natív URL-ütközések a bővítésnél
 
 Külön magyar kategóriarekordok azonos holland nevet és natív slugot kaphatnak. Ez nem engedély a rekordok összevonására: a meglévő helyi URL maradjon, ütközésnél csak az új rekord útvonala kapjon stabil ID-utótagot.

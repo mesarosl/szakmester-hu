@@ -7,6 +7,9 @@
   var script = document.currentScript;
   var base = script ? new URL('../', script.src) : new URL('./', document.baseURI);
   var endpoint = new URL('php/registration-access.php', base);
+  // HU is open. Keep the former prelaunch gate only on unchanged sister sites.
+  var huRegistrationOpen = /^(?:www\.)?szakmester\.hu$/i.test(location.hostname) ||
+    base.pathname === '/szakmester/';
   var queued = false;
   var modal = null;
   var previousFocus = null;
@@ -25,6 +28,7 @@
     return local ? Object.assign({}, marketing[locale()], local) : marketing[locale()];
   }
   function isRegistrationRoute() {
+    if (huRegistrationOpen) return false;
     var route = (location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : location.pathname);
     try { route = decodeURIComponent(route); } catch (_) {}
     return registrationPath.test(route) && !/[?&](?:mode|action)=login(?:&|$)/i.test(route + location.search);
@@ -113,13 +117,14 @@
         var parent = node.parentElement;
         if (!parent || parent.closest('script, style, textarea, [data-registration-access-gate], [data-country-registration-page], [data-public-start-info], [data-demo-notice]'))
           return NodeFilter.FILTER_REJECT;
-        return pause.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        return (pause.test(node.nodeValue) || (huRegistrationOpen && /^\s*A regisztráció átmenetileg\s*\.?\s*$/i.test(node.nodeValue))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
     var items = [];
     while (walker.nextNode()) items.push(walker.currentNode);
     items.forEach(function (item) {
-      var cleaned = cleanText(item.nodeValue, locale());
+      var cleaned = huRegistrationOpen && /^\s*A regisztráció átmenetileg\s*\.?\s*$/i.test(item.nodeValue)
+        ? copy().registration : cleanText(item.nodeValue, locale());
       if (cleaned !== item.nodeValue) item.nodeValue = cleaned;
     });
     document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (meta) {
@@ -208,6 +213,7 @@
     requestAnimationFrame(refresh);
   }
   document.addEventListener('click', function (event) {
+    if (huRegistrationOpen) return;
     if (!(event.target instanceof Element)) return;
     var control = event.target.closest('a, button');
     if (control && control.closest('[data-country-registration-page]')) return;
@@ -230,6 +236,7 @@
     openGate();
   }, true);
   document.addEventListener('submit', function (event) {
+    if (huRegistrationOpen) return;
     if (event.target.closest('[data-registration-access-gate], [data-country-registration-page]')) return;
     if (isRegistrationRoute()) {
       event.preventDefault();

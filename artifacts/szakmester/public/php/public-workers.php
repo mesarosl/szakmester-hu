@@ -79,6 +79,11 @@ function publicWorkerStringList($value, int $maxItems, int $maxItemLength): arra
 }
 
 function publicWorkerCanPublish(array $worker): bool {
+    if (in_array(strtolower((string)($_SERVER['HTTP_HOST']??'')),['szakmester.hu','www.szakmester.hu'],true)) {
+        require_once __DIR__.'/hu-owner-rules.php';
+        $lifecycle=$GLOBALS['huWorkerLifecycleSnapshot']??huOwnerLifecycleSnapshot();
+        if (huOwnerWorkerHidden($worker,$lifecycle)) return false;
+    }
     return ($worker['isApproved'] ?? null) === true
         && ($worker['rejected'] ?? false) !== true
         && ($worker['isActive'] ?? true) !== false
@@ -447,6 +452,10 @@ function runPublicWorkerSearch(): void {
         http_response_code(503);
         echo json_encode(['error' => 'A munkakeresői profilok jelenleg nem érhetők el.'], JSON_UNESCAPED_UNICODE);
         return;
+    }
+    if (in_array(strtolower((string)($_SERVER['HTTP_HOST']??'')),['szakmester.hu','www.szakmester.hu'],true)) {
+        require_once __DIR__.'/hu-owner-rules.php';
+        $GLOBALS['huWorkerLifecycleSnapshot']=huOwnerLifecycleSnapshot();
     }
     echo json_encode(filterPublicWorkers($rows, $filters, $countries, $market), JSON_UNESCAPED_UNICODE);
 }

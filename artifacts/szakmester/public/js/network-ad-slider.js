@@ -24,6 +24,11 @@
     document.head.appendChild(packageScript);
   }
   var api = ownScript && ownScript.dataset.api || "/php/ad-slider.php";
+  // HU preview and production both use their own origin and artifact prefix.
+  // Cross-origin live URLs can fail in the browser even when PHP is healthy.
+  if (ownScript && (ownScript.dataset.site === "szakmester.hu" || /^(www\.)?szakmester\.hu$/i.test(location.hostname))) {
+    api = new URL("../php/ad-slider.php", ownScript.src).href;
+  }
   var mounted = null, activeMarket = "", record = null, loading = false, scheduled = false;
   var pathKey = "";
   var retryAt = 0, attemptedMarket = "";
@@ -216,7 +221,12 @@
         window.dispatchEvent(new Event("network-ad-update"));
       }
       schedule();
-    } catch (error) { retryAt = Date.now() + 30000; console.error("Advertisement could not be loaded:", error.message); }
+    } catch (error) {
+      retryAt = Date.now() + 30000;
+      // Optional advertising must not trigger the application's fatal-error popup.
+      // Retain the last valid record, keep retrying, and leave diagnostics available.
+      console.warn("Advertisement temporarily unavailable; retry scheduled:", error.message);
+    }
     finally { loading = false; if (market() && market() !== next) void refresh(); }
   }
   new MutationObserver(function(changes) {

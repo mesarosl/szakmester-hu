@@ -61,6 +61,22 @@ korlátlan jogi felelősségkizárásként.
 
 ## Első 24 óra és önkéntes országos megjelenés
 
+### A feladó által lezárt munkák
+
+A munkafeladó saját maga döntse el, mikor zárja le a munkahirdetést, miután
+talált mestert vagy személyt a munkára. A lezárt alap hirdetési kártya
+maradjon meg **„Elvégzett munka”** jelzéssel, de ne legyen kattintható,
+és a részletes adatlap többé ne nyíljon meg.
+
+**Why:** A tulajdonos kifejezetten megőrzendő, nem megnyitható lezárt
+hirdetést kért, nem törlést vagy automatikus eltűnést.
+
+**How to apply:** A munka tervezett határideje ne legyen automatikus
+hirdetési lejárat. A lezárás csak a saját, igazolt fiókból legyen
+engedélyezett. A lezárt nyilvános vetületből a teljes leírás, képek és
+kapcsolatok is maradjanak ki; a közvetlen részletkérés se kerülhesse meg.
+A korábbi nyilvánossági hozzájárulást és moderációt továbbra is tartsd meg.
+
 Az első 24 órában csak a nálunk hirdető mesterek kapják meg a hirdetést.
 Más látogatók kizárólag a kategóriát, a munka kezdetét és a
 „csak mesterek számára elérhető” jelzést látják. A feladó személye,

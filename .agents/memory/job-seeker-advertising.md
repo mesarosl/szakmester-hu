@@ -5,6 +5,16 @@ description: A privát regisztrációtól elkülönített hirdetési adatok, el�
 
 ## Külön hirdetési adatok
 
+A meghívott munkakeresőknél nincs időkorlát: saját profiljukon ők döntik el,
+mikor veszik le a hirdetésüket.
+
+**Why:** A tulajdonos ezt külön meghatározta a mesterek egyéves próbája mellett.
+
+**How to apply:** Ne vezesd át a mesterek csomaglejáratát a munkakeresőkre.
+A saját hirdetés elrejtése azonnal érvényesüljön a nyilvános keresésben;
+a visszakapcsolás ne kerülhesse meg a jóváhagyást. A levételhez nem szükséges
+a privát fiók és a mentett hirdetési adatok megsemmisítése.
+
 A tulajdonos ismételten megerősítette: „az anonimitást megengedjük”, és „olyan nevet írhat be, amit szeretne”. A nyilvános név lehet választott név vagy becenév; nem szabad a privát regisztrációs névvel felülírni. Viber, WhatsApp és e-mail mellett saját személyes közösségi profilcímek is megadhatók, ha a hirdető szeretné.
 
 **Why:** A tulajdonos ezt a kezdetek óta érvényes elvként ismételte meg.

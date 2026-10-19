@@ -166,12 +166,20 @@ export function useListCategories() {
 export function useGetSzakmesterStats() {
   return useQuery({
     queryKey: ["stats"],
+    staleTime: 0,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
     queryFn: async () => {
-      const all = await fetchMasters();
+      const response = await fetch(`${BASE}data/stats.json`, { cache: "no-store" });
+      if (!response.ok) throw new Error("A statisztika jelenleg nem érhető el.");
+      const current = await response.json();
+      if (!Number.isSafeInteger(current.categories) || current.categories < 0) throw new Error("Hibás kategóriaösszesítés.");
       return {
-        masters: all.length,
-        cities: new Set(all.map((m) => m.city)).size,
-        categories: new Set(all.map((m) => m.category)).size,
+        ...current,
+        totalMasters: current.masters,
+        totalJobs: current.jobs,
+        totalCategories: current.categories,
+        totalCities: current.cities,
       } as SzakmesterStats;
     },
   });

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/master-onboarding-core.php';
+require_once __DIR__ . '/hu-owner-rules.php';
 
 const MASTER_REGISTRATION_TERMS = '2026-10-12';
 const MASTER_REGISTRATION_PREFIXES = ['HU'=>'SZM','RS'=>'MMSRB','HR'=>'MMHR','SI'=>'MMSLO','BA'=>'MMBIH','MK'=>'MMMAC','ME'=>'MMCG','AT'=>'FMAT','DE'=>'FMDE','PL'=>'DMPOL','RO'=>'ERO','NL'=>'WBHOLL','IT'=>'MLIT'];
@@ -64,10 +65,13 @@ function registrationReasons(): array {
     ];
 }
 
-function registrationCampaign(string $country): array {
-    return registrationWithStore(static function (&$state) use ($country) {
+function registrationCampaign(string $country, ?array $account = null): array {
+    return registrationWithStore(static function (&$state) use ($country,$account) {
         $remaining = max(0, 600 - (int)($state['giftUsed'][$country] ?? 0));
-        return [['country'=>$country,'remaining'=>$remaining,'giftAvailable'=>$remaining > 0], false];
+        $invited=$country==='HU' && $account!==null && ($account['role']??'')==='master'
+            && huOwnerInvitation($state,(string)($account['email']??''),'master')!==null;
+        return [['country'=>$country,'remaining'=>$remaining,'giftAvailable'=>$invited||$remaining > 0,
+            'ownerInvitation'=>$invited,'trialMonths'=>$invited?12:6], false];
     });
 }
 
@@ -171,11 +175,21 @@ function registrationReview(string $id, string $action, array $input, string $ac
         if ($action === 'approve-gift') {
             if ($row['status'] === 'approved' && isset($row['giftGrantedAt'])) return [$row,false];
             if ($row['status'] !== 'pending') throw new InvalidArgumentException('Csak ellenőrzésre váró kérelem aktiválható.');
-            if (($state['giftUsed'][$country] ?? 0) >= 600) throw new InvalidArgumentException('Ebben az országban elfogyott a 600 ajándékcsomag.');
+            $ownerInvite=$country==='HU'?huOwnerInvitation($state,(string)$row['email'],'master'):null;
+            if($ownerInvite && isset($ownerInvite['activatedFor']) && $ownerInvite['activatedFor']!==$row['ownerId'])
+                throw new InvalidArgumentException('Ezt a tulajdonosi meghívót már egy másik igazolt fiók aktiválta.');
+            if (!$ownerInvite && ($state['giftUsed'][$country] ?? 0) >= 600) throw new InvalidArgumentException('Ebben az országban elfogyott a 600 ajándékcsomag.');
             if (($row['draft']['plan'] ?? '') !== 'profi') throw new InvalidArgumentException('Az ajándékcsomag csak Profi lehet.');
-            $state['giftUsed'][$country] = ($state['giftUsed'][$country] ?? 0)+1;
+            if (!$ownerInvite) $state['giftUsed'][$country] = ($state['giftUsed'][$country] ?? 0)+1;
             $row['giftGrantedAt'] = gmdate('c');
-            $row['package'] = ['tier'=>'profi','startsAt'=>$today->format('Y-m-d'),'endsAt'=>registrationGiftEnd($today),'gift'=>true];
+            $row['package'] = ['tier'=>'profi','startsAt'=>$today->format('Y-m-d'),
+                'endsAt'=>$ownerInvite?huOwnerGiftEnd($today):registrationGiftEnd($today),'gift'=>true];
+            if ($ownerInvite) {
+                $row['package']['source']='owner-invitation';
+                $row['package']['trialMonths']=12;
+                $state['ownerInvitations'][$ownerInvite['id']]['activatedFor']=$row['ownerId'];
+                $state['ownerInvitations'][$ownerInvite['id']]['activatedAt']=gmdate('c');
+            }
         } elseif ($action === 'approve-changes') {
             if ($row['status']!=='approved'||($row['draft']['plan']??'')!==($row['package']['tier']??''))
                 throw new InvalidArgumentException('Csomagváltáshoz használja a külön csomagaktiválást.');

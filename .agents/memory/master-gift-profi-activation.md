@@ -1,6 +1,6 @@
 ---
 name: Ajándék Profi és tulajdonosi mesteraktiválás
-description: Országonként 600, hat hónapos ajándék Profi; kézi jóváhagyás, lejárati levél és országos előtagú dátum+sorszám.
+description: Általános hat hónapos Profi-kampány és magyar tulajdonosi meghívók egyéves Profi-kivétele; jóváhagyás és lejárati értesítés.
 ---
 
 ## Regisztráció, csomagválasztás és ellenőrzés
@@ -94,6 +94,26 @@ Az előtag megadása önmagában nem engedély egy előkészítés alatt álló
 országos oldal elindítására vagy regisztrációjának aktiválására.
 
 ## Aktiválás utáni felület és levél
+
+### Magyar tulajdonosi meghívás: egy év Profi
+
+A tulajdonos által személyesen e-mailben vagy telefonon meghívott mestereknek
+a szakmester.hu-n **1 év ajándék Profi** jár. A csomag nevét külön kérdésre
+kifejezetten Profiként erősítette meg.
+
+**Why:** Ez a személyes meghívottakra vonatkozó új kivétel, nem az általános
+hat hónapos kampány lecserélése, és nem utasítás a testvéroldalak módosítására.
+
+**How to apply:** A tulajdonosi admin rögzítse a meghívott regisztrációs
+e-mail-címét; a jogosultság igazolt fiókhoz kapcsolódjon. Egy látogató által
+beírt meghívói e-mail vagy telefonszám nem bizonyíték. A meglévő aktiválási
+elvet tartsd meg: az év a jóváhagyott aktiválástól indul, ismétléskor nem
+kezdődik újra, és nincs automatikus fizetős hosszabbítás. A személyes
+meghívást az általános kampány keretétől elkülönítve kezeljük, hogy annak
+elfogyása ne akadályozza a tulajdonos által ígért egyéves próbát. Fizetős vagy
+magasabb csomagot ne írj felül.
+
+### Általános ajándékkampány
 
 Az ajándék Profi az aktiválás napjától **6 hónapig érvényes**,
 nem az állandó csomagok korábban egyeztetett 12 hónapos idejéig.

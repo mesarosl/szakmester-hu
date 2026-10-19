@@ -19,7 +19,7 @@ header('X-Content-Type-Options: nosniff');
   <script defer src="/js/hu-worker-intake-bridge.js?v=1"></script>
   <script defer src="/js/worker-register-live-v2.js"></script>
 <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
-<script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
+<script defer src="/js/public-launch-v1.js?v=hu-open-543b883b7f92"></script>
 </head>
 <body>
   <header class="register-header">

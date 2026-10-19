@@ -90,7 +90,7 @@
 - [Hirdető országa az egész platformon](shared-advertiser-origin.md) — mesternél és munkakeresőnél is helyi nyelvű eredeti ország/lakóhely; a célország ezt nem írja át.
 - [Hirdetők nyelvtudása](advertiser-language-skills.md) — jóváhagyott CEFR-önértékelés: több nyelv, külön beszéd és írás; országonként választott nyilvános kapcsolatok.
 - [Hirdetői mezők éles kompatibilitása](advertiser-live-compatibility.md) — régebbi éles űrlapba célzott mezőillesztés; ne élesíts hallgatólagosan új profilfolyamatot.
-- [Ajándék Profi aktiválása](master-gift-profi-activation.md) — országonként 600, hat hónapos ajándék; csak aktiváláskor fogy a keret, lejárat előtt 14 nappal e-mail.
+- [Ajándék Profi aktiválása](master-gift-profi-activation.md) — általánosan 600×6 hónap országonként; magyar tulajdonosi meghívásra 1 év Profi, jóváhagyott aktiválástól.
 - [Főadmin csomagkezelés és ellenőrzés](master-admin-review-rules.md) — szűrés, egyedi hosszabbítás, elutasítás és újraküldés, kódex miatti kizárás, külföldi saját cégek.
 - [Szakmester Facebook-oldala](szakmester-facebook-page.md) — SzakMesterOnline: hivatalos oldal és a mesterek engedélyéhez kötött későbbi videóközzététel célja.
 - [Önálló PHP-függőségek](standalone-php-dependencies.md) — a monorepós képfeldolgozó-shim nem önálló Loopia-modul; az adatnézet ne függjön a médiabetöltéstől.
@@ -99,7 +99,7 @@
 - [Nemzetközi SEO határai](international-seo-scope.md) — csak igazolt élő országok; a külön statikus URL nem bizonyít egyedi címet, és a böngészős fejlécet is ellenőrizni kell.
 - [Hirdetői szövegek üzleti megszólítása](advertising-language-style.md) — jóváhagyott magyar mondat, „Amennyiben”, magázó hangnem és természetes országos fordítások.
 - [Országos dokumentumok és UI-futtató](fach-native-runtime-integrity.md) — a közös és helyi modul ne birtokolja egyszerre a felületet; a PDF aláírása fontosabb a MIME-típusnál.
-- [Országos biztosítási címzettek](country-insurance-routing.md) — a magyar partner nem automatikus fogadó; Fachmeisterben külön jóváhagyott országos kapcsolattartók kellenek.
+- [Biztosítás közönsége és címzettjei](country-insurance-routing.md) — HU: a főcím és bevezető is mindenkinek szóljon; külföldön külön jóváhagyott országos fogadók kellenek.
 - [Zenegenerálás párhuzamossága](audio-generation-concurrency.md) — nagy katalógusnál korlátozott csoportokban generálj; a feladatkezelő nem szolgáltatói várólista.
 - [Mesterfiók elrendezésének egyeztetése](master-account-review-scope.md) — a teljes belépés utáni oldal és minden funkció legyen látható, ne csak a nyomtatható anyagok.
 - [CSS-rétegek és nyomtatás](print-css-layer-boundaries.md) — a Tailwind rétegezett fontos szabályai a nyomtatási és szélességi javításokat is felülírhatják.
@@ -114,3 +114,5 @@
 - [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — most csak szakmester.hu: bal felső sarokból induló, megőrzendő blokkazonosítók a későbbi javításokhoz.
 - [PHP és HTML beszúrási határok](php-html-injection-boundaries.md) — a body-zárás PHP-idézetben is szerepelhet; csak a valódi kimeneti határt módosítsd, és feltöltés előtt lintelj.
 - [Főoldali képernyőfüggő panelek](home-responsive-panels.md) — tippek, képrács, próbasor; a legújabb mesterek Hírek fölötti helyét a szomszédos megjelenítők is tartsák meg.
+- [Nagy shell-kimenetek](large-shell-content.md) — a CodeExecution shellExec csonkolt fájltartalmat is adhat hamis truncated jelzéssel; teljes fájlhoz közvetlen olvasás kell.
+- [Főoldali reklámhiba](optional-ad-errors.md) — a hirdetés hálózati hibája ne okozzon felugró oldalhibát; javítás és ellenőrzés előnézetben és Loopia-élesben.

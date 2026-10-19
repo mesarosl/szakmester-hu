@@ -7,11 +7,14 @@ if (huLiveLaunchEnabled()) {
     $script = basename((string)($_SERVER['SCRIPT_FILENAME'] ?? ''));
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
         if ($script === 'munkakereso-jelentkezes.php' && huLiveLaunchAccount(['worker'])) return;
-        $role = $script === 'munkakereso-jelentkezes.php' ? 'worker' : 'master';
+        $role = $script === 'munkakereso-jelentkezes.php' ? 'worker'
+            : (($_GET['role'] ?? '') === 'megrendelo' ? 'megrendelo' : 'master');
         header('Cache-Control: no-store, private');
         header('Location: /registration.php?country=hu&role='.$role, true, 302);
         exit;
     }
+    // The page itself does not grant account access; its APIs enforce it.
+    return;
 }
 require_once __DIR__ . '/registration-access-gate.php';
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') registrationAccessDeny();
@@ -33,7 +36,7 @@ header('X-Robots-Tag: noindex, follow');
 <meta name="robots" content="noindex, follow">
 <title><?= registrationPageEscape($copy['title']) ?></title>
 <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
-<script defer src="/js/public-launch-v1.js?v=public-code-gate-final-20261008"></script>
+<script defer src="/js/public-launch-v1.js?v=hu-open-543b883b7f92"></script>
 </head>
 <body>
 <header><a href="/"><?= registrationPageEscape($host) ?></a></header>
