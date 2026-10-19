@@ -49,6 +49,7 @@ A teljes számlázási mezőlista további egyeztetési pontja: ország, telepü
 - A **Profi most 6 hónapig ajándék**. Az 1 700 Ft/hó a rendes havidíja; az ajándékidőszak alatt nem kezelhető fizetendő havidíjként.
 - Ha több lehetőségre van szüksége, az ügyfél időközben magasabb csomagra válthat. A váltás várakozási idejét és pénzügyi elszámolását nem szabad feltételezés alapján megvalósítani.
 - A három állandó csomag 12 hónapos.
+- A referenciafotók kerete mindhárom csomagnál 8, ezen felül 1 opcionális logóval. A Profi 3 és a Maximalista 15 aktív saját mesterhirdetése nem fényképszám.
 - Korábbi egyeztetésben egyhónapos várakozás szerepelt; ennek viszonyát az új, időközbeni váltási kéréshez még tisztázni kell.
 - A rendszernek a véglegesített váltási szabályt kell megmutatnia és betartatnia.
 - Váltáskor megmutatja a különbözetet és a 12 hónapos időszakhoz tartozó adatokat.
@@ -144,12 +145,12 @@ A közös regisztrációs és hirdetési adatlapfolyamatra épül, az alábbi jo
 - Minden választott országra külön ki kell tölteni a teljes hirdetési adatlapot.
 - Minden ország számára az ott használt nyelven kell megírni a bemutatkozásokat.
 - A Profi elérhetőségi és címmegadási lehetőségei itt is érvényesek.
-- **Vállalkozásonként összesen 50 webshoptermék** feltöltését használhatja. Az országos megjelenések közös termékkeretet használnak, nem országonként külön 50-et.
+- A későbbi tulajdonosi pontosítás szerint **minden megvásárolt csomaghoz** jár webshopos értékesítési lehetőség, a fiók eredeti regisztrációs országában. Az **50, 100 vagy 200 termékes keretet a főadmin állítja be**, nem a csomagnév határozza meg. A bérlési keret ettől külön kezelendő.
 - Ehhez a csomaghoz is jár a videó azonos lehetőségekkel, közzétételi és kommentelési kérdésekkel, valamint a videó végén QR-kóddal.
 
 A „minden ország” csomagjogosultság, nem a még el nem indult országos oldalak automatikus élesítésének engedélye. A tényleges megjelenés az országos platform indulási és jóváhagyási szabályait is követi.
 
-A webshop termékfeltöltési jogosultsága a Maximalista csomaghoz rögzített. A korábban megbeszélt termékmoderálást, termékmezőket és rendelési feltételeket nem helyettesíti.
+A korábbi, csak Maximalistához kötött webshopfeltételt a minden megvásárolt csomagra vonatkozó, főadmin által beállított keret váltotta fel. Ez a korábban megbeszélt termékmoderálást, termékmezőket és rendelési feltételeket nem helyettesíti.
 
 ## 9. Országos adatlapok és még pontosítandó keretek
 
@@ -157,7 +158,7 @@ A webshop termékfeltöltési jogosultsága a Maximalista csomaghoz rögzített.
 - A felhasználó által megadott, helyi nyelvű bemutatkozások szükségesek; nem tölthető ki helyettük automatikusan a magyar szöveg.
 - A regisztrációs és hivatalos számlázási cím továbbra is belső adat. Más országos hirdetés címe nem változtatja meg automatikusan a vállalkozás hivatalos címét.
 - A 6, illetve 12 kategóriás keret országonkénti vagy vállalkozás egészére vonatkozó értelmezése még egyeztetendő. Ne szorozzuk automatikusan a keretet az országok számával.
-- Az **50 webshoptermék vállalkozásonként összesített, közös országos keret**. Ugyanazon termék országos/nyelvi változatainak számítása még pontosítandó; a közös keret nem jogosít országonként külön 50 termékre.
+- A webshop főadmin által beállított termékkerete vállalkozásonként közös; nem ad automatikusan országonként külön 50/100/200 terméket. Ugyanazon termék országos/nyelvi változatainak számítása még pontosítandó. Az értékesítési ország a fiók eredeti regisztrációs országa.
 - A csomagváltás elszámolási kérdése továbbra is nyitott; az előző kérdésre nem érkezett választás.
 
 ## 10. Új adminisztrátori elbírálás – egyeztetési követelmények

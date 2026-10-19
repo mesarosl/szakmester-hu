@@ -24,6 +24,53 @@ $draft=['version'=>1,'formVersion'=>2,'plan'=>'profi',
     'terms'=>['accepted'=>true,'version'=>MASTER_REGISTRATION_TERMS],'video'=>[],'advertiserDetails'=>advertiserDetailsEmpty()];
 $draft=masterOnboardingValidateDraft($draft);
 masterFormValidate($draft,true);verify(true,'full v2 private and public sheet validates separately');
+$socialPlatforms=['facebook','instagram','tiktok','youtube','twitter'];
+foreach (['minimalista'=>3,'profi'=>6,'maximalista'=>12] as $tier=>$categoryLimit) {
+    $packageDraft=$draft;$packageDraft['plan']=$tier;
+    $packageDraft['listings'][0]['socials']=[];
+    $packageDraft['listings'][0]['shortBio']=str_repeat('á',500);
+    $packageDraft['listings'][0]['longBio']=str_repeat('ő',3000);
+    $packageDraft['listings'][0]['categorySlugs']=array_map(static fn($n)=>'szakma-'.$n,range(1,$categoryLimit));
+    $packageDraft['listings'][0]['mediaIds']=array_map(static fn($n)=>str_pad((string)$n,32,'a'),range(1,8));
+    $packageDraft['business']['logoPublicConsent']=true;
+    foreach ($tier==='minimalista'?['youtube']:$socialPlatforms as $platform)
+        $packageDraft['listings'][0]['socials'][$platform]='https://example.invalid/'.$platform;
+    if ($tier!=='minimalista') $packageDraft['listings'][0]['viber']='+36201234567';
+    masterOnboardingValidateDraft($packageDraft);
+    verify(true,$tier.': category ceiling, 8 photos, separate logo, 500/3000 accents and allowed social/messenger fields accepted');
+    $invalidPackage=$packageDraft;$invalidPackage['listings'][0]['categorySlugs'][]='tul-sok';
+    refuses(fn()=>masterOnboardingValidateDraft($invalidPackage),$tier.': excessive categories rejected');
+    $invalidPackage=$packageDraft;$invalidPackage['listings'][0]['mediaIds'][]=str_repeat('b',32);
+    refuses(fn()=>masterOnboardingValidateDraft($invalidPackage),$tier.': ninth reference photo rejected');
+    $invalidPackage=$packageDraft;$invalidPackage['listings'][0]['shortBio'].='á';
+    refuses(fn()=>masterOnboardingValidateDraft($invalidPackage),$tier.': 501-character short introduction rejected');
+    $invalidPackage=$packageDraft;$invalidPackage['listings'][0]['longBio'].='ő';
+    refuses(fn()=>masterOnboardingValidateDraft($invalidPackage),$tier.': 3001-character long introduction rejected');
+}
+$minimal=$draft;$minimal['plan']='minimalista';
+$minimal['listings'][0]['socials']=['youtube'=>'https://youtube.com/example'];
+masterOnboardingValidateDraft($minimal);verify(true,'Minimalista supports YouTube as the one chosen social profile');
+$invalid=$minimal;$invalid['listings'][0]['socialContent']=['facebook'=>'https://facebook.com/example'];
+refuses(fn()=>masterOnboardingValidateDraft($invalid),'splitting profiles between legacy/current field names cannot bypass social limit');
+$invalid=$minimal;$invalid['listings'][0]['viber']='+36201234567';
+refuses(fn()=>masterOnboardingValidateDraft($invalid),'Minimalista rejects simultaneous WhatsApp and Viber');
+$invalid=$minimal;unset($invalid['formVersion']);$invalid['listings'][0]['viber']='+36201234567';
+refuses(fn()=>masterOnboardingValidateDraft($invalid),'removing formVersion cannot bypass package fields');
+$invalid=$minimal;$invalid['listings'][0]['socials']['youtube']='javascript:alert(1)';
+refuses(fn()=>masterOnboardingValidateDraft($invalid),'YouTube field rejects unsafe links');
+foreach (['minimalista'=>0,'profi'=>3,'maximalista'=>12] as $tier=>$extra) {
+    $countryDraft=$minimal;$countryDraft['plan']=$tier;
+    foreach (array_slice(array_values(array_diff(MASTER_ONBOARDING_COUNTRIES,['HU'])),0,$extra) as $country) {
+        $listing=$countryDraft['listings'][0];$listing['country']=$country;$listing['shortBio']='Local-language fixture';
+        $countryDraft['listings'][]=$listing;
+    }
+    masterOnboardingValidateDraft($countryDraft);verify(true,$tier.': allowed national listings accepted independently');
+    if ($extra<12) {
+        $listing=$countryDraft['listings'][0];$listing['country']=array_values(array_diff(MASTER_ONBOARDING_COUNTRIES,array_column($countryDraft['listings'],'country')))[0];
+        $countryDraft['listings'][]=$listing;
+        refuses(fn()=>masterOnboardingValidateDraft($countryDraft),$tier.': one country above quota rejected');
+    }
+}
 $invalid=$draft;$invalid['business']['truthConfirmed']=false;
 refuses(fn()=>masterFormValidate($invalid,true),'truth confirmation is required on submission');
 $invalid=$draft;$invalid['plan']='minimalista';

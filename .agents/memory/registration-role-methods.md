@@ -82,17 +82,19 @@ A hirdetésen azt az e-mail-címet kell megjeleníteni, amelyet a mester a hirde
 
 **How to apply:** A regisztrációs, számlázási és hirdetési elérhetőségek külön adatcélok legyenek. A regisztrációs vagy számlázási e-mail ne váljon automatikusan a hirdetés nyilvános e-mail-címévé; a nyilvános adatokat a hirdetéshez megadott mezőkből vedd.
 
-A csomagválasztás induló korlátját és a tulajdonosi aktiválás legújabb
-szabályait az [Ajándék Profi aktiválása](master-gift-profi-activation.md)
-írja le: most az országonkénti 600 ajándék Profi választható, nem mindhárom csomag.
+A csomagválasztásnál mindhárom állandó csomag választható; a Profi
+ajándékidő tájékoztató, nem negyedik fizetős csomag, és nem tiltja
+a másik kettő választását. A jóváhagyástól induló országos ajándékkeretet
+és a magyar tulajdonosi meghívás kivételét az
+[Ajándék Profi aktiválása](master-gift-profi-activation.md) írja le.
 
 **Why:** A tulajdonos megkülönböztette a belső regisztrációt a nyilvános hirdetéstől, és részletesen megadta a Minimalista mezőit, a videós hozzájárulásokat és a QR-kód használatát.
 
 **How to apply:** A későbbi megvalósításnál ezt a leírást használd: már a Profi és Maximalista tulajdonos által megadott eltéréseit is tartalmazza. A belső számlázási adatok nem válnak automatikusan nyilvánossá.
 
-A Profi hazai megjelenés mellett három további országot és 6 kategóriát ad; a Maximalista minden országos megjelenést, 12 kategóriát és vállalkozásonként összesen 50 webshopterméket, közös országos termékkerettel. Az országos bemutatkozásokat az ügyfél az adott ország nyelvén írja, teljes országos hirdetési adatlapot ad meg, használhatja saját magyar címét vagy helyi kirendeltségi adatokat. Mindkettőhöz minden megadott közösségi felület és WhatsApp/Viber-elérhetőség, valamint azonos feltételekkel reklámvideó tartozik.
+A Profi hazai megjelenés mellett három további országot és 6 kategóriát ad; a Maximalista minden országos megjelenést és 12 kategóriát. Az országos bemutatkozásokat az ügyfél az adott ország nyelvén írja, teljes országos hirdetési adatlapot ad meg, használhatja saját magyar címét vagy helyi kirendeltségi adatokat. Mindkettőhöz minden megadott közösségi felület és WhatsApp/Viber-elérhetőség, valamint azonos feltételekkel reklámvideó tartozik. A korábbi, csak Maximalistához kapcsolt 50 termékes szabályt felülírja a [Webshop és gépbérlés](webshop-marketplace-rules.md) későbbi tulajdonosi döntése.
 
-**Why:** A tulajdonos külön részletezte a második és harmadik csomag tartalmát, és kifejezetten a „Vállalkozásonként összesen 50 termék” keretet választotta.
+**Why:** A tulajdonos külön részletezte a második és harmadik csomag tartalmát, később pedig minden megvásárolt csomaghoz saját adminisztrátori termékkeretet kért.
 
 **How to apply:** Az országos megjelenéseknek ne adj külön 50 termékes keretet. A még nyitott országonkénti/összesített kategóriakeretet, ugyanazon termék nyelvi változatainak számítását és a csomagváltás elszámolását ne döntsd el helyette. Az országos csomagjogosultság nem oldja fel az országos indulási korlátozásokat.
 

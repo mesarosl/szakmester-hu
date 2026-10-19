@@ -21,8 +21,8 @@
   ];
   const PLANS = {
     minimalista: { name: "Minimalista", price: 1100, categories: 3, countries: 0, photos: 8, socials: 1, ownAds: 0, shop: 0, rentals: false, description: "Magyar megjelenés, legfeljebb 3 szakmakategória." },
-    profi: { name: "Profi", price: 1700, categories: 6, countries: 3, photos: 8, socials: 2, ownAds: 3, shop: 0, rentals: false, description: "Magyarország és legfeljebb 3 további ország, legfeljebb 6 kategória." },
-    maximalista: { name: "Maximalista", price: 3200, categories: 12, countries: 12, photos: 15, socials: 4, ownAds: 15, shop: 50, rentals: true, description: "Magyarország és minden elérhető ország, legfeljebb 12 kategória." },
+    profi: { name: "Profi", price: 1700, categories: 6, countries: 3, photos: 8, socials: 5, ownAds: 3, shop: 0, rentals: false, description: "Magyarország és legfeljebb 3 további ország, legfeljebb 6 kategória." },
+    maximalista: { name: "Maximalista", price: 3200, categories: 12, countries: 12, photos: 8, socials: 5, ownAds: 15, shop: 0, rentals: false, description: "Magyarország és minden elérhető ország, legfeljebb 12 kategória." },
   };
   const FLOW = ["Azonosítás", "Privát vállalkozás", "Csomag", "Nyilvános hirdetés", "Képek", "Áttekintés"];
   const FIELD_LABELS = {
@@ -580,7 +580,8 @@
       const cap = PLANS[nextPlan].categories;
       const countryCap = PLANS[nextPlan].countries;
       return this.state.draft.listings.some((row) => row.categorySlugs.length > cap ||
-        Object.entries(row.socials).filter(([name, value]) => name !== "youtube" && asText(value).trim()).length > PLANS[nextPlan].socials) ||
+        Object.values(row.socials).filter((value) => asText(value).trim()).length > PLANS[nextPlan].socials ||
+        (nextPlan === "minimalista" && asText(row.whatsapp).trim() && asText(row.viber).trim())) ||
         selectedListingCount(this.state.draft) > countryCap ||
         this.state.media.concat(this.state.localMedia).filter((item) => item.kind === "photo").length > PLANS[nextPlan].photos;
     }
@@ -632,11 +633,15 @@
           row.categorySlugs = row.categorySlugs.slice(0, PLANS[next].categories);
           row.subcategories = row.subcategories.filter((sub) => row.categorySlugs.includes(sub.parentSlug));
             let keptSocial = 0;
-            for (const platform of ["facebook", "tiktok", "instagram", "twitter"]) {
+            for (const platform of ["facebook", "tiktok", "instagram", "twitter", "youtube"]) {
               if (!asText(row.socials[platform]).trim()) continue;
               if (keptSocial >= PLANS[next].socials) row.socials[platform] = "";
               else keptSocial += 1;
             }
+          if (next === "minimalista" && asText(row.whatsapp).trim() && asText(row.viber).trim()) {
+            row.viber = "";
+            row.visibility.viber = false;
+          }
         }
         this.state.draft.listings = kept.length ? kept : [blankListing("HU")];
         this.state.draft.plan = next;
@@ -996,7 +1001,11 @@
           this.state.activeCountry = listing.country;
           return `${countryByCode(listing.country).name}: a csomag legfeljebb ${plan.categories} kategóriát enged ezen az adatlap-űrlapon. A kategóriakeret teljes hatóköre egyeztetés alatt áll.`;
         }
-        if (Object.entries(listing.socials).filter(([name, value]) => name !== "youtube" && asText(value).trim()).length > plan.socials) {
+        if (this.state.draft.plan === "minimalista" && asText(listing.whatsapp).trim() && asText(listing.viber).trim()) {
+          this.state.activeCountry = listing.country;
+          return `${countryByCode(listing.country).name}: a Minimalista csomagban egy választott WhatsApp- vagy Viber-szám adható meg.`;
+        }
+        if (Object.values(listing.socials).filter((value) => asText(value).trim()).length > plan.socials) {
           this.state.activeCountry = listing.country;
           return `${countryByCode(listing.country).name}: a ${plan.name} csomagban legfeljebb ${plan.socials} közösségi hivatkozás adható meg.`;
         }
@@ -1049,6 +1058,7 @@
           officialPhone: this.state.draft.business.officialPhone,
           billingAddress: this.state.draft.business.billingAddress,
           billingEmail: this.state.draft.business.billingEmail,
+          logoPublicConsent: this.state.draft.business.logoPublicConsent === true,
           phones: [...this.state.draft.business.phones],
           whatsapp: this.state.draft.business.whatsapp,
           viber: this.state.draft.business.viber,
@@ -1077,6 +1087,7 @@
           viber: listing.viber,
           website: listing.website,
           socialContent: { ...listing.socials },
+          socials: { ...listing.socials },
           workingHours: listing.workingHours,
           messageEmail: listing.messageEmail,
           publicEmail: listing.publicEmail,
@@ -1089,13 +1100,15 @@
           categorySuggestion: listing.categorySuggestion,
           shortDescription: listing.shortBio,
           longDescription: listing.longBio,
+          shortBio: listing.shortBio,
+          longBio: listing.longBio,
           categorySlugs: [...listing.categorySlugs],
           subcategories: listing.subcategories.map((sub) => ({ parentSlug: sub.parentSlug, slug: sub.slug })),
           regionMode: listing.regionMode,
           regions: [...listing.regions],
           mediaIds: [...new Set([
-            ...listing.mediaIds,
-            ...this.state.media.map((item) => item.id),
+            ...listing.mediaIds.filter((id) => this.state.media.some((item) => item.id === id && item.kind === "photo")),
+            ...this.state.media.filter((item) => item.kind === "photo").map((item) => item.id),
           ])],
         })),
         video: {
@@ -1143,6 +1156,7 @@
       const target = event.target;
       if (target.dataset.model && target.type !== "radio") {
         this.setFieldValue(target, target.value);
+        this.syncPackageFields();
         const countNode = target.closest(".sm-field")?.querySelector("[data-char-count]");
         if (countNode) countNode.textContent = `${target.value.length} / ${target.maxLength}`;
       }
@@ -1233,8 +1247,8 @@
           this.render();
           continue;
         }
-        if (kind === "photo" && this.state.media.filter((item) => item.kind === "photo").length + this.state.localMedia.filter((item) => item.kind === "photo").length >= 15) {
-          this.state.error = "A privát médiatár legfeljebb 15 munkafényképet fogad. A nyilvános hirdetésen a csomag szerinti 8 vagy 15 kép jelenhet meg.";
+        if (kind === "photo" && this.state.media.filter((item) => item.kind === "photo").length + this.state.localMedia.filter((item) => item.kind === "photo").length >= PLANS[this.state.draft.plan].photos) {
+          this.state.error = `A ${PLANS[this.state.draft.plan].name} csomagban legfeljebb ${PLANS[this.state.draft.plan].photos} referenciafotó adható meg, az opcionális logón felül.`;
           this.render();
           continue;
         }
@@ -1500,8 +1514,8 @@
     }
 
     field(label, model, value, options = {}) {
-      const { type = "text", required = false, placeholder = "", wide = false, maxLength, help = "", autocomplete = "", pattern = "" } = options;
-      const attrs = `${required ? "required" : ""} ${maxLength ? `maxlength="${maxLength}"` : ""} ${autocomplete ? `autocomplete="${autocomplete}"` : ""} ${pattern ? `pattern="${attr(pattern)}"` : ""}`;
+      const { type = "text", required = false, placeholder = "", wide = false, maxLength, help = "", autocomplete = "", pattern = "", disabled = false, packageGroup = "" } = options;
+      const attrs = `${required ? "required" : ""} ${disabled ? "disabled" : ""} ${packageGroup ? `data-package-group="${attr(packageGroup)}"` : ""} ${maxLength ? `maxlength="${maxLength}"` : ""} ${autocomplete ? `autocomplete="${autocomplete}"` : ""} ${pattern ? `pattern="${attr(pattern)}"` : ""}`;
       const privateHelp = model.startsWith("business.") ? "Valós, hivatalos adatot adjon meg. Kizárólag belső használatra; nem kerül át a nyilvános hirdetésbe." : "";
       const localizedLabel = this.localizeLabel(label, model);
       return `<label class="sm-field${wide ? " sm-field--wide" : ""}">${escapeHtml(localizedLabel)}${required ? ' <span aria-hidden="true">*</span>' : ""}
@@ -1555,6 +1569,7 @@
     }
 
     renderOpeningHours(listing, prefix) {
+      const code = listing.country;
       const localeCode = listing.country === "AT" ? "DE" : listing.country;
       const days = WEEKDAYS[localeCode] || WEEKDAYS.HU;
       const [dayLabel, hoursLabel, closedLabel] = HOURS_LABELS[localeCode] || HOURS_LABELS.HU;
@@ -1625,10 +1640,25 @@
     }
 
     socialFields(listing) {
-      return `<div class="sm-grid">${["facebook", "tiktok", "instagram", "twitter"].map((name) =>
+      const limit = PLANS[this.state.draft.plan].socials;
+      const used = Object.values(listing.socials).filter((value) => asText(value).trim()).length;
+      return `<p class="sm-help">${limit === 1 ? "Egy közösségi oldalt választhat. Másik választásához először ürítse a kitöltött hivatkozást." : "Valamennyi megadott közösségi oldal használható."}</p><div class="sm-grid">${["facebook", "tiktok", "instagram", "twitter", "youtube"].map((name) =>
         this.field(name[0].toUpperCase() + name.slice(1), `listings.${listing.country}.socials.${name}`, listing.socials[name], {
           type: "url", placeholder: "https://…", help: "A nyilvános adatlap hivatkozása.",
-        })).join("")}</div><p class="sm-help">A profiloldal megnyitásával másolja ki a pontos hivatkozást: Megosztás → Hivatkozás másolása. YouTube-csatorna nem számít közösségi profilnak; videóhivatkozás külön kérjük alább.</p>`;
+          packageGroup: "social", disabled: !asText(listing.socials[name]).trim() && used >= limit,
+        })).join("")}</div><p class="sm-help">A profiloldal megnyitásával másolja ki a pontos hivatkozást: Megosztás → Hivatkozás másolása. A YouTube-csatorna is közösségi oldal; a konkrét videó hivatkozása a videómezőben adható meg.</p>`;
+    }
+
+    syncPackageFields() {
+      for (const input of this.querySelectorAll("[data-package-group]")) {
+        const code = input.dataset.model.split(".")[1];
+        const listing = listingFor(this.state.draft, code);
+        if (!listing) continue;
+        const social = input.dataset.packageGroup === "social";
+        const values = social ? Object.values(listing.socials) : [listing.whatsapp, listing.viber];
+        const limit = social ? PLANS[this.state.draft.plan].socials : this.state.draft.plan === "minimalista" ? 1 : 2;
+        input.disabled = !input.value.trim() && values.filter((value) => asText(value).trim()).length >= limit;
+      }
     }
 
     renderStatus() {
@@ -1665,7 +1695,7 @@
         <div class="sm-inline-actions" style="margin-top:9px"><button class="sm-btn sm-btn--quiet" type="button" data-action="preview">Űrlap megtekintése mentés nélkül</button></div></div>` : "";
       const planDialog = state.showPlanConflict ? `<section class="sm-notice sm-notice--error" role="alertdialog" aria-labelledby="sm-plan-conflict-title">
         <h3 id="sm-plan-conflict-title">A csomagváltás meglévő választásokat érint</h3>
-        <p>A ${escapeHtml(PLANS[state.pendingPlan].name)} csomag alacsonyabb kategória-, ország-, képszám- vagy közösségioldal-keretet adna. A folytatás kifejezetten eltávolítaná a kereten kívüli országokat, kategóriákat, azok alkategória-jelöléseit, közösségi hivatkozásokat és fényképeket. Elutasítás esetén semmilyen adat nem változik.</p>
+        <p>A ${escapeHtml(PLANS[state.pendingPlan].name)} csomag alacsonyabb kategória-, ország-, képszám- vagy közösségioldal-keretet adna. A folytatás kifejezetten eltávolítaná a kereten kívüli országokat, kategóriákat, azok alkategória-jelöléseit, közösségi hivatkozásokat és fényképeket. Minimalistára váltva, ha mindkét üzenetküldő meg van adva, a WhatsApp marad meg, a Viber és annak nyilvános jelölése törlődik. Elutasítás esetén semmilyen adat nem változik.</p>
         <div class="sm-inline-actions"><button class="sm-btn sm-btn--danger" type="button" data-action="resolve-plan" data-accept="yes"${state.busy ? " disabled" : ""}>Váltás és kereten túli adatok eltávolítása</button><button class="sm-btn sm-btn--secondary" type="button" data-action="resolve-plan" data-accept="no"${state.busy ? " disabled" : ""}>Mégsem</button></div>
       </section>` : "";
       const authNavigation = state.account
@@ -1712,8 +1742,8 @@
       const entitlements = approved ? PLANS[tier] : null;
       const links = approved ? [
         { title: "Saját hirdetések és munkák", href: "/hirdetes-feladasa", enabled: entitlements?.ownAds > 0, note: entitlements?.ownAds ? `${entitlements.ownAds} aktív saját B2B hirdetés` : "Ehhez a csomaghoz nem tartozik saját B2B hirdetés." },
-        { title: "Bérbeadás", href: "/premium-shop/index.php?type=rental", enabled: entitlements?.rentals, note: entitlements?.rentals ? "Maximalista csomag · a tényleges keret a felületen látható." : "Bérbeadási jogosultság nincs." },
-        { title: "Webshop", href: "/premium-shop/index.php", enabled: entitlements?.shop > 0, note: entitlements?.shop ? `${entitlements.shop} termék` : "Webshopkeret nem jár ehhez a csomaghoz." },
+        { title: "Bérbeadás", href: "/premium-shop/index.php?type=rental", enabled: Boolean(entitlements), note: "Külön, főadmin által beállított bérlési keret; a felület ellenőrzi a tényleges jogosultságot." },
+        { title: "Webshop", href: "/premium-shop/index.php", enabled: Boolean(entitlements), note: "Megvásárolt csomaghoz, a regisztráció eredeti országában; az 50/100/200 termékes keretet a főadmin állítja be." },
         { title: "Mesteri felület", href: "/master/dashboard.php", enabled: true, note: "Saját felület és elérhető fiókeszközök." },
       ] : [];
       return `<section class="sm-owner-dashboard"><div class="sm-owner-heading"><span class="sm-kicker">Személyes mesterfelület</span><h2>Üdvözöljük, ${escapeHtml(this.state.account.username || this.state.account.email || "mester")}.</h2>
@@ -1888,11 +1918,11 @@
         <div class="sm-choice-grid">${Object.entries(PLANS).map(([slug, plan]) => `<button type="button" class="sm-choice${giftOnly && slug === "profi" ? " sm-choice--gift" : ""}" data-action="select-plan" data-plan="${slug}" aria-pressed="${chosen === slug}">
           <span class="sm-choice-title">${plan.name}</span><span class="sm-choice-meta">${plan.price.toLocaleString("hu-HU")} Ft / hó${giftOnly && slug === "profi" ? ` · ${giftMonths} hónapos ajándék` : ""}</span>
           <span class="sm-choice-desc">${plan.description}</span>
-          <span class="sm-choice-desc" style="margin-top:7px">${plan.categories} kategória · ${plan.countries === 0 ? "csak Magyarország" : plan.countries === 12 ? "minden meglévő ország" : `${plan.countries} további ország`} · ${plan.photos} kép · ${plan.socials} közösségi oldal</span>
-          <span class="sm-choice-desc" style="margin-top:6px">Saját aktív B2B hirdetés: ${plan.ownAds} · webshop: ${plan.shop} · bérbeadás: ${plan.rentals ? "Maximalista jogosultság" : "nem jár"}</span>
+          <span class="sm-choice-desc" style="margin-top:7px">${plan.categories} kategória és valamennyi alkategóriájuk · ${plan.countries === 0 ? "csak Magyarország" : plan.countries === 12 ? "minden meglévő ország" : `${plan.countries} további ország`} · ${plan.photos} kép + 1 opcionális logó · ${plan.socials === 1 ? "1 választott közösségi oldal; WhatsApp vagy Viber" : "valamennyi közösségi oldal; WhatsApp és Viber"}</span>
+          <span class="sm-choice-desc" style="margin-top:6px">Saját aktív B2B hirdetés: ${plan.ownAds} · webshop megvásárolt csomaghoz, főadmin által beállított termékkerettel · külön bérlési keret</span>
           <span class="sm-choice-mark">${chosen === slug ? "Kiválasztva" : "Ezt választom"}</span>
         </button>`).join("")}</div>
-        <div class="sm-policy"><strong>${item.name} csomagjogosultságai</strong><ul><li>${item.categories} szakmakategória</li><li>${item.countries === 0 ? "0" : item.countries === 12 ? "Minden meglévő" : item.countries} további ország</li><li>${item.photos} fénykép</li><li>${item.socials} közösségi oldal · külön YouTube-videólink</li><li>${item.ownAds} saját aktív B2B hirdetés · ${item.shop} webshoptermék · bérbeadás ${item.rentals ? "legfeljebb a csomagkeretig" : "nincs"}</li></ul></div>`;
+        <div class="sm-policy"><strong>${item.name} — mi tölthető ki?</strong><ul><li>A privát vállalkozási és számlázási adatok minden csomagban külön maradnak a nyilvános hirdetéstől.</li><li>Nyilvános vállalkozásnév, cím, telefon, weboldal, munkaidő és külön, privát üzenetfogadó e-mail.</li><li>${item.categories} szakmakategória és a kiválasztott kategóriák valamennyi alkategóriája.</li><li>${item.countries === 0 ? "Csak magyar adatlap" : item.countries === 12 ? "Magyar és minden elérhető országos adatlap" : `Magyar és legfeljebb ${item.countries} további országos adatlap`}; országonként saját cím, kapcsolatok, megjelenési terület és helyi nyelvű bemutatkozás.</li><li>500 karakteres rövid és 3000 karakteres hosszú bemutatkozás.</li><li>${item.photos} referenciafotó és 1 opcionális logó.</li><li>${item.socials === 1 ? "Egy választott közösségi oldal; egy WhatsApp- vagy Viber-szám." : "Valamennyi megadott közösségi oldal, WhatsApp és Viber."} Külön videóhivatkozás is megadható.</li><li>${item.ownAds} saját aktív B2B hirdetés. A webshophoz megvásárolt csomag szükséges; az 50/100/200 termékes keretet a főadmin állítja be. A bérlésnek külön főadmini kerete van.</li><li>A közösségi videóközzététel és a kommentelés külön hozzájárulás; a használható QR-kód csak jóváhagyott, aktív adatlaphoz jelenik meg.</li></ul></div>`;
     }
 
     renderListings() {
@@ -1949,8 +1979,8 @@
           ${this.field("Telephely megye / tartomány (képfájlnévhez)", `${prefix}.province`, listing.province || "", { autocomplete: "address-level1" })}
           ${this.field("Címkiegészítés (opcionális)", `${prefix}.address`, listing.address, { wide: true, help: "Például épület, emelet vagy egyéb címrészlet." })}
           ${this.phoneFields(listing, "listing", code)}
-          ${this.field("WhatsApp-szám", `${prefix}.whatsapp`, listing.whatsapp, { type: "tel" })}
-          ${this.field("Viber-szám", `${prefix}.viber`, listing.viber, { type: "tel" })}
+          ${this.field("WhatsApp-szám", `${prefix}.whatsapp`, listing.whatsapp, { type: "tel", packageGroup: "messenger", disabled: this.state.draft.plan === "minimalista" && !asText(listing.whatsapp).trim() && Boolean(asText(listing.viber).trim()), help: this.state.draft.plan === "minimalista" ? "WhatsApp vagy Viber: egy választható. Váltáshoz először ürítse a másik számot." : "A WhatsApp és a Viber egyaránt megadható." })}
+          ${this.field("Viber-szám", `${prefix}.viber`, listing.viber, { type: "tel", packageGroup: "messenger", disabled: this.state.draft.plan === "minimalista" && !asText(listing.viber).trim() && Boolean(asText(listing.whatsapp).trim()) })}
         ${this.field("Weboldal", `${prefix}.website`, listing.website, { type: "url", placeholder: "https://…" })}
           ${this.field("Munkaidő", `${prefix}.workingHours`, listing.workingHours, { wide: true, placeholder: "Például H–P 8:00–17:00" })}
           ${this.field("Messenger-hivatkozás", `${prefix}.messenger`, listing.messenger || "", { type: "url", wide: true, placeholder: "https://m.me/…" })}
@@ -2045,12 +2075,12 @@
 
     renderMedia() {
       const photos = this.state.media.concat(this.state.localMedia);
-      return `<div class="sm-notice sm-notice--blue">A privát médiatár legfeljebb 15 fényképet tárol. A nyilvános hirdetésen a választott csomag szerint Minimalista: 8, Profi: 8, Maximalista: 15 kép jelenhet meg. Egy opcionális logó adható hozzá. JPEG, PNG vagy WebP, fájlonként legfeljebb 8 MB; SVG nem engedélyezett.</div>
+      return `<div class="sm-notice sm-notice--blue">A ${PLANS[this.state.draft.plan].name} csomaghoz legfeljebb ${PLANS[this.state.draft.plan].photos} referenciafotó és külön egy opcionális logó adható meg. A logó nem számít bele a nyolc képbe. JPEG, PNG vagy WebP, fájlonként legfeljebb 8 MB; SVG nem engedélyezett.</div>
         <div class="sm-grid">
           <div class="sm-field sm-field--wide">Logó <span class="sm-help">Opcionális, egy fájl. Ha nincs logója, hagyja üresen.</span>
             <label><input type="checkbox" data-model="business.logoPublicConsent"${this.state.draft.business.logoPublicConsent ? " checked" : ""}> A privát vállalkozási logó a nyilvános hirdetésen is megjelenhet.</label>
             <div class="sm-upload-box"><label for="sm-upload-logo">Logófájl kiválasztása</label><input id="sm-upload-logo" data-media-file="logo" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
-          <div class="sm-field sm-field--wide">Munkákról készült képek <span class="sm-help">Privát tárhely: ${photos.filter((item) => item.kind === "photo").length} / 15 · nyilvános csomagkeret: ${PLANS[this.state.draft.plan].photos}</span>
+          <div class="sm-field sm-field--wide">Munkákról készült képek <span class="sm-help">Referenciafotók: ${photos.filter((item) => item.kind === "photo").length} / ${PLANS[this.state.draft.plan].photos} · a logó külön számít</span>
             <div class="sm-upload-box"><label for="sm-upload-photo">Képek kiválasztása</label><input id="sm-upload-photo" data-media-file="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple></div></div>
         </div>
         ${photos.length ? `<div class="sm-media-grid">${photos.map((item) => `<figure class="sm-media"><img src="${attr(item.url)}" alt="${item.kind === "logo" ? "Vállalkozás logója" : "Munkáról készült kép"}" loading="lazy"><figcaption>${item.kind === "logo" ? "Logó" : item.name ? `Csak helyi előnézet · ${escapeHtml(item.name)}` : "Fénykép"}</figcaption>
@@ -2073,7 +2103,7 @@
             <p><strong>Kapcsolattartó:</strong> ${escapeHtml(draft.business.contactName || "Nincs megadva")} · ${escapeHtml(draft.business.contactEmail || "Nincs megadva")} · ${escapeHtml(draft.business.contactPhone || "Nincs megadva")}</p>
             <p><strong>Számlázási e-mail:</strong> ${escapeHtml(draft.business.billingEmail || "Nincs megadva")} · <strong>Valóságerősítés:</strong> ${draft.business.truthConfirmed ? "elfogadva" : "nincs elfogadva"} · <span class="sm-private-label">kizárólag privát</span></p></section>
           <section class="sm-review-block"><div class="sm-review-head"><h3>2. Csomag · ${escapeHtml(PLANS[draft.plan].price.toLocaleString("hu-HU"))} Ft / hó</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="2">Szerkesztés</button></div>
-            <p><strong>${planName(draft.plan)}</strong> · ${this.state.campaign?.giftAvailable === true ? `Profi ${this.state.campaign?.ownerInvitation ? 12 : 6} hónapos ajándék kiemelve; csak adminisztrációs aktiválással` : "12 hónapos szokásos időtartam"} · a csomag nincs aktiválva.</p><p>${PLANS[draft.plan].categories} kategória · ${PLANS[draft.plan].countries} további országkeret · ${PLANS[draft.plan].photos} kép · ${PLANS[draft.plan].socials} közösségi oldal · ${PLANS[draft.plan].ownAds} saját aktív hirdetés · ${PLANS[draft.plan].shop} webshoptermék.</p></section>
+            <p><strong>${planName(draft.plan)}</strong> · ${this.state.campaign?.giftAvailable === true && draft.plan === "profi" ? `Profi ${this.state.campaign?.ownerInvitation ? 12 : 6} hónapos ajándék; csak adminisztrációs aktiválással, automatikus fizetős hosszabbítás nélkül` : "12 hónapos szokásos időtartam"} · a csomag nincs aktiválva.</p><p>${PLANS[draft.plan].categories} kategória · ${PLANS[draft.plan].countries} további országkeret · ${PLANS[draft.plan].photos} kép + opcionális logó · ${PLANS[draft.plan].socials === 1 ? "1 választott" : "valamennyi megadott"} közösségi oldal · ${PLANS[draft.plan].ownAds} saját aktív hirdetés · webshop: megvásárolt csomaghoz, főadmin által beállított 50/100/200 termékes keret; külön bérlési keret.</p></section>
           ${draft.listings.map((listing) => `<section class="sm-review-block"><div class="sm-review-head"><h3>3. ${escapeHtml(countryByCode(listing.country).name)} · nyilvános hirdetés</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-country" data-country="${listing.country}">Szerkesztés</button></div>
             <p><strong>Megjelenő név:</strong> ${escapeHtml(listing.displayName || "Nincs megadva")}</p>
             ${listing.country !== "HU" ? `<p><strong>Vállalkozási kapcsolat:</strong> ${escapeHtml(({ domestic: "Hazai vállalkozás adatai", branch: "Kirendeltség", subsidiary: "Leányvállalat", "separate-owned-company": "Külön saját vállalkozás" })[listing.businessRelationship] || "Hazai vállalkozás adatai")}${listing.foreignCompany?.companyName ? ` · ${escapeHtml(listing.foreignCompany.companyName)}` : ""}</p>` : ""}

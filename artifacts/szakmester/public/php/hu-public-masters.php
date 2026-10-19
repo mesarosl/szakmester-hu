@@ -41,7 +41,17 @@ function huPublicMasterRows(array $masters, array $promotions): array {
                 'subcategories' => $row['subcategories'] ?? $row['subcategoryIds'] ?? [],
             ];
             if ($safe['city'] === 'Budapest' && $safe['county'] === '') $safe['county'] = 'Budapest';
-            $result[$id] = huAdEnrich($safe,$row,$categoryNames);
+            $safe = huAdEnrich($safe,$row,$categoryNames);
+            if (($row['isTest']??false)===true) {
+                $safe['isTest']=true; $safe['isFictional']=true; $safe['isRealMember']=false;
+                $safe['countInRealStatistics']=false; $safe['inquiryAvailable']=false;
+                $safe['canSendMessages']=false; $safe['canOrder']=false; $safe['canRent']=false;
+                $safe['originCountry']=$text($row['originCountry']??'');
+                $safe['originCountryName']=$text($row['originCountryName']??'');
+                $safe['originCity']=$text($row['originCity']??'');
+                $safe['zipCodes']=array_values(array_filter($row['zipCodes']??[], 'is_string'));
+            }
+            $result[$id] = $safe;
         }
     }
     $result = array_values($result);
@@ -62,7 +72,15 @@ function huPublicPublishedRecords(): array {
         require_once __DIR__.'/platform-category-ads-core.php';
         if(!defined('HU_AD_GOOGLE_PROVIDER_ENABLED'))define('HU_AD_GOOGLE_PROVIDER_ENABLED',true);
         $state=platformAdState(dirname(__DIR__),'hu');
-        return $records=huPublicMasterRows($projection['items'],$state['records']);
+        $all=huPublicMasterRows($projection['items'],$state['records']);
+        $foreign=[]; $local=[]; $actual=[];
+        foreach ($all as $row) {
+            if (($row['isTest']??false)!==true) $actual[]=$row;
+            elseif (($row['originCountry']??'HU')==='HU') $local[]=$row;
+            else $foreign[]=$row;
+        }
+        // Both requested types must be visible on the first result page, without hiding actual ads.
+        return $records=array_merge(array_slice($foreign,0,3),array_slice($local,0,3),$actual,array_slice($foreign,3),array_slice($local,3));
     } finally {
         while(ob_get_level()>$level)ob_end_clean();
         $_SERVER['REQUEST_METHOD']=$method;

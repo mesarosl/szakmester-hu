@@ -5,8 +5,8 @@ declare(strict_types=1);
 function masterFormPolicy(string $tier): array {
     $policies = [
         'minimalista'=>['price'=>1100,'photos'=>8,'socials'=>1,'categories'=>3,'countries'=>1,'ads'=>0,'products'=>0,'rentals'=>false],
-        'profi'=>['price'=>1700,'photos'=>8,'socials'=>2,'categories'=>6,'countries'=>4,'ads'=>3,'products'=>0,'rentals'=>false],
-        'maximalista'=>['price'=>3200,'photos'=>15,'socials'=>4,'categories'=>12,'countries'=>13,'ads'=>15,'products'=>50,'rentals'=>true],
+        'profi'=>['price'=>1700,'photos'=>8,'socials'=>5,'categories'=>6,'countries'=>4,'ads'=>3,'products'=>0,'rentals'=>false],
+        'maximalista'=>['price'=>3200,'photos'=>8,'socials'=>5,'categories'=>12,'countries'=>13,'ads'=>15,'products'=>0,'rentals'=>false],
     ];
     if (!isset($policies[$tier])) throw new InvalidArgumentException('Válasszon érvényes csomagot.');
     return $policies[$tier];
@@ -53,8 +53,31 @@ function masterFormMapProof(array $listing,array $map): string {
 }
 
 function masterFormValidate(array $draft,bool $complete=false): void {
-    if (($draft['formVersion']??0)!==2) return;
     $policy=masterFormPolicy($draft['plan']);
+    foreach ($draft['listings']??[] as $listing) {
+        if (!is_array($listing)) throw new InvalidArgumentException('Hibás hirdetési adatlap.');
+        $profiles=[];
+        foreach (['socialContent','socials'] as $alias) {
+            if (isset($listing[$alias])&&!is_array($listing[$alias])) throw new InvalidArgumentException('Hibás közösségi hivatkozások.');
+            foreach ($listing[$alias]??[] as $name=>$value) {
+                if (!is_string($value)) throw new InvalidArgumentException('Hibás közösségi hivatkozás.');
+                if (trim($value)==='') continue;
+                if (!masterFormWeb($value)) throw new InvalidArgumentException('Érvényes közösségi hivatkozás szükséges.');
+                if (isset($profiles[$name])&&$profiles[$name]!==$value) throw new InvalidArgumentException('Eltérő közösségi hivatkozások ugyanahhoz a felülethez.');
+                $profiles[$name]=$value;
+            }
+        }
+        if (count($profiles)>$policy['socials']) throw new InvalidArgumentException('A csomag közösségiprofil-kerete túllépve.');
+        if ($draft['plan']==='minimalista'&&trim((string)($listing['whatsapp']??''))!==''&&trim((string)($listing['viber']??''))!=='')
+            throw new InvalidArgumentException('A Minimalista csomagban egy választott WhatsApp- vagy Viber-szám adható meg.');
+        foreach (['shortBio','shortDescription','shortIntroduction'] as $key)
+            if (isset($listing[$key])&&(!is_string($listing[$key])||mb_strlen($listing[$key])>500)) throw new InvalidArgumentException('A rövid bemutatkozás legfeljebb 500 karakter.');
+        foreach (['longBio','longDescription','longIntroduction'] as $key)
+            if (isset($listing[$key])&&(!is_string($listing[$key])||mb_strlen($listing[$key])>3000)) throw new InvalidArgumentException('A hosszú bemutatkozás legfeljebb 3000 karakter.');
+        if (!is_array($listing['mediaIds']??[])||count($listing['mediaIds']??[])>$policy['photos'])
+            throw new InvalidArgumentException('A csomag képkerete túllépve.');
+    }
+    if (($draft['formVersion']??0)!==2) return;
     $business=$draft['business'];
     if ($complete) {
         foreach (['companyName','address','zip','city','county','taxNumber','registeredAddress','officialPhone','email','contactName','contactEmail','contactPhone'] as $key)
@@ -69,23 +92,12 @@ function masterFormValidate(array $draft,bool $complete=false): void {
                 if (!is_string($listing[$key]??null)||trim($listing[$key])==='') throw new InvalidArgumentException('Hiányzó hirdetési adat ('.$listing['country'].'): '.$key);
             if (empty($listing['categorySlugs'])) throw new InvalidArgumentException('Minden országhoz válasszon kategóriát.');
         }
-        if (mb_strlen((string)($listing['shortBio']??''))>800) throw new InvalidArgumentException('A bemutatkozás legfeljebb 800 karakter.');
         foreach (['publicEmail','messageEmail'] as $key)
             if (!empty($listing[$key])&&!filter_var($listing[$key],FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Hibás hirdetési e-mail-cím.');
         if (isset($listing['visibility'])) {
             if (!is_array($listing['visibility'])) throw new InvalidArgumentException('Hibás láthatósági választás.');
             foreach ($listing['visibility'] as $value) if (!is_bool($value)) throw new InvalidArgumentException('A láthatóság Igen vagy Nem lehet.');
         }
-        $socials=0;
-        foreach (['facebook','tiktok','instagram','twitter'] as $key) {
-            $value=$listing['socials'][$key]??'';
-            if ($value!=='') {
-                if (!masterFormWeb($value)) throw new InvalidArgumentException('Érvényes közösségi hivatkozás szükséges.');
-                $socials++;
-            }
-        }
-        if ($socials>$policy['socials']) throw new InvalidArgumentException('A csomag közösségiprofil-kerete túllépve.');
-        if (count($listing['mediaIds']??[])>$policy['photos']) throw new InvalidArgumentException('A csomag képkerete túllépve.');
         foreach ($listing['openingHours']??[] as $hours) {
             if (!is_array($hours)||!is_int($hours['day']??null)||$hours['day']<0||$hours['day']>6||!is_bool($hours['closed']??null))
                 throw new InvalidArgumentException('Hibás nyitvatartási sor.');

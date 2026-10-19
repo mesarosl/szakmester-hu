@@ -7,7 +7,7 @@ A közös bootstrap célzott frissítése csak a saját jelölt blokkját cseré
 
 **Why:** Ha egy másik kiegészítés a korábbi blokk után kerül, a csak fájlvégi blokkra kereső csere nem távolítja el a régi verziót. Az új kód ugyan feltölthető, de a régi példány inicializálási őre miatt rejtetten inaktív maradhat.
 
-**How to apply:** Több blokk mindkét sorrendjét és az ismételt frissítést szöveges fixture-ökön ellenőrizd. Ne az egyik ország teljes bootstrapját másold a többire. A kiadás utáni fájlegyezés mellett a valóban aktív böngészős viselkedést is igazold.
+**How to apply:** Több blokk mindkét sorrendjét és az ismételt frissítést szöveges fixture-ökön ellenőrizd. A saját komponens nem feltétlenül a fájl vége: az előtte ÉS utána álló modulokat őrizd meg és ellenőrizd. Ne az egyik ország teljes bootstrapját másold a többire. A kiadás utáni fájlegyezés mellett a valóban aktív böngészős viselkedést is igazold.
 
 Az örökölt betöltők ugyanazt a hirdetésmegjelenítőt több gyorsítótár-verziós
 URL-ről is futtathatják. A „modul telepítve” állapot nem bizonyítja, hogy

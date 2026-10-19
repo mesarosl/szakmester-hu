@@ -26,3 +26,9 @@ A tulajdonos kifejezetten kérte: „az összes hirdetést meg kell jeleníteni,
 **Why:** A valós fiókoktól való elkülönítés nem indok arra, hogy a kért nyilvános teszthirdetéseket vagy azok hirdetési számait elrejtsük.
 
 **How to apply:** A hirdetésszám és a valódi regisztrációs statisztika külön fogalom. A tesztmegjelenések növelhetik az előbbit, de ne hozzanak létre valódi fiókot, ne fogyasszanak ajándékkeretet, és ne indítsanak tranzakciót.
+
+Minden településen legyen legalább egy próba-szakemberhirdetés, és legyenek láthatók más országokból érkező próbahirdetések is.
+
+**Why:** A tulajdonos ismételten jelezte, hogy ezt már kérte; az országonkénti külön bemutatókártya nem teljesíti a településenként kereshető szakemberhirdetés követelményét.
+
+**How to apply:** A próbahirdetések a normál szakemberkeresőben, település-, megye- és irányítószám-szűréssel is jelenjenek meg. A külföldi eredet és a magyar megjelenési település külön adat; a külföldi példákat ne rejtse el a rendezés vagy a lapozás. A valódi fiókoktól és jóváhagyott adatoktól elkülönített, egyértelműen fiktív megjelenés maradjon. A magyar pótlás nem engedély más ország vagy parkoló domain indítására.

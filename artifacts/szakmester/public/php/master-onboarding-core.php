@@ -84,7 +84,7 @@ function masterOnboardingValidateDraft(mixed $input): array
             }
         }
         foreach (['shortDescription', 'shortIntroduction', 'shortBio'] as $field) {
-            $bioLimit=($clean['formVersion']??0)===2 ? 800 : 500;
+            $bioLimit=500;
             if (isset($listing[$field]) && (!is_string($listing[$field]) || mb_strlen($listing[$field]) > $bioLimit)) {
                 throw new InvalidArgumentException('A rövid bemutatkozás legfeljebb '.$bioLimit.' karakter lehet.');
             }

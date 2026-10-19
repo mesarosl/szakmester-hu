@@ -245,8 +245,8 @@ try {
         $context = imageUploadContext($metadata, 'master');
         $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($kind, $webp, $context): array {
                 $count = count(array_filter($state['media'], static fn(array $row): bool => $row['kind'] === $kind));
-                // Private storage capacity; publication separately enforces the chosen plan's 8/8/15 limit.
-                if ($count >= ($kind === 'logo' ? 1 : 15)) throw new InvalidArgumentException('A képkeret megtelt. Előbb távolítson el egy korábbi képet.');
+                // Registration allows eight reference photos, plus one separately counted logo.
+                if ($count >= ($kind === 'logo' ? 1 : 8)) throw new InvalidArgumentException('Legfeljebb 8 referenciafotó és 1 külön logó adható meg. A meglévő képeket nem töröltük.');
                 $id = bin2hex(random_bytes(16));
                 $filename = $id . '.webp';
                 if ($context !== null) {

@@ -883,10 +883,14 @@
     header.append(identity);
     if (window.SMMasterFavorites) header.append(window.SMMasterFavorites.createButton(record.id));
     const body = text("div", "", "hu-master-card__copy sm-card-meta");
-    const badge = text("span", record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
+    const badge = text("span", record.isTest === true ? "Próba — nem valódi szakember" : record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
     const meta = text("span", [...new Set([record.city, record.county].filter(Boolean))].join(" · "), "hu-master-card__meta");
     const summary = text("span", record.description || "", "hu-master-card__summary");
     body.append(badge, meta);
+    if (record.isTest === true) {
+      article.dataset.isTest = "true";
+      body.append(text("span", `Hirdető országa: ${record.originCountryName || "Magyarország"} · származási település: ${record.originCity || record.city}`, "hu-master-card__meta"));
+    }
     if (summary.textContent) body.append(summary);
     if (record.kind === "platform") {
       const preview = text("span","","hu-master-card__public-preview");
@@ -956,6 +960,23 @@
     const logo = record.kind === "platform" || record.imageType === "logo";
     if (logo) d.classList.add("hu-master-dialog--logo");
     d.setAttribute("aria-labelledby", "hu-master-dialog-title");
+    if (record.isTest === true) {
+      d.dataset.masterId = String(record.id);
+      const shell = text("div", "", "hu-master-dialog__shell");
+      const close = text("button", "Bezárás", "hu-master-dialog__close");
+      close.type = "button"; close.addEventListener("click", closeDialog);
+      const title = text("h2", record.name, "hu-master-dialog__title");
+      title.id = "hu-master-dialog-title";
+      shell.append(close, text("p", "Próba — nem valódi szakember vagy vállalkozás", "hu-master-dialog__eyebrow"), title,
+        text("p", record.category), text("p", `Megjelenési település: ${record.city} · ${record.county}`),
+        text("p", `Hirdető országa: ${record.originCountryName} · származási település: ${record.originCity}`),
+        text("p", record.description),
+        text("p", "Ez tulajdonosi tesztmegjelenés. Nem hoz létre valódi regisztrációt; üzenetküldés, megrendelés és fizetés nem indítható."));
+      d.append(shell);
+      d.addEventListener("cancel", event => { event.preventDefault(); closeDialog(); });
+      d.addEventListener("click", event => { if (event.target === d) closeDialog(); });
+      document.body.append(d); dialog = d; d.showModal(); close.focus(); return;
+    }
     if (window.HuAdDetail?.mount) {
       d.dataset.masterId=String(record.id);
       const endpoint=new URL("../php/hu-master-inquiry.php",script?.src||location.href).href;
@@ -1125,7 +1146,7 @@
       if (record.parentSlug) subValues.push(record.categoryId,record.categorySlug,record.category,...aliases);
       const selectedSub = String(filters.subcategory || "").split(":").pop();
       return matchesTerm(categoryValues, filters.category)
-        && (!filters.postcode || record.zip === filters.postcode || places.some(place => matchesLocation([record.city], place.city)))
+        && (!filters.postcode || record.zip === filters.postcode || (record.zipCodes || []).includes(filters.postcode) || places.some(place => matchesLocation([record.city], place.city)))
         && matchesTerm(subValues, selectedSub)
         && matchesLocation([record.city], filters.city)
         && matchesLocation([record.county], filters.county)
@@ -1212,7 +1233,7 @@
       const item = main?.querySelector(selector);
       changeLabel(item, value);
     }
-    const filtered = sortedRows(filterRecords(records, filters));
+    const filtered = filterRecords(records, filters);
     const legacyStatus = document.querySelector("[data-testid='status-profiles-paused']");
     if (legacyStatus) {
       legacyStatus.dataset.huPublicLoadedStatus = "true";
