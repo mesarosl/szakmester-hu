@@ -293,12 +293,14 @@ if (file_exists($admSettingsFile)) {
     if (is_array($decoded)) $admSettings = $decoded;
 }
 $to              = $admSettings['contact_email'] ?? 'mesarosl@gmail.com';
-$insuranceEmail  = $admSettings['insurance_email'] ?? 'hajnal.luca@generalimail.hu';
-$siteConfigFile = __DIR__ . '/../admin-data/site-config.json';
-if (file_exists($siteConfigFile)) {
-    $siteConfig = json_decode((string)file_get_contents($siteConfigFile), true);
-    if (is_array($siteConfig) && !empty($siteConfig['insurance_email'])) {
-        $insuranceEmail = $siteConfig['insurance_email'];
+$insuranceEmail = '';
+if ($type === 'insurance') {
+    require_once __DIR__.'/insurance-routing.php';
+    try { $insuranceEmail = huInsuranceRoutingRecipient(dirname(__DIR__)); }
+    catch (Throwable $exception) {
+        http_response_code(503);
+        echo json_encode(['error'=>'A biztosítási ajánlatkérés jelenleg nem érhető el.'],JSON_UNESCAPED_UNICODE);
+        exit;
     }
 }
 if ($type === 'insurance' && !filter_var($insuranceEmail, FILTER_VALIDATE_EMAIL)) {

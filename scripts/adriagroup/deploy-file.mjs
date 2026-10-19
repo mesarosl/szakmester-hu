@@ -17,7 +17,7 @@ const domains=[
   ["dobrymistrz.pl",["pl"],false],["werkbijons.eu",["nl"],false],
 ];
 const shared=["file-store.php","team.php","native-source.php","native-guard.php","staff-inbox.php"];
-const ownerFiles=[...shared,"country-registry.php","file-nexus.php","file-controller.php","core.php","schema.php","mail.php","email-template.php","ui.php","ui.js","ui.css",
+const ownerFiles=[...shared,"country-registry.php","file-nexus.php","file-controller.php","insurance-admin.php","core.php","schema.php","mail.php","email-template.php","ui.php","ui.js","ui.css",
   "database-config.php","setup-controller.php","setup-view.php","setup.css"];
 let stage="preflight";
 async function get(path) {
@@ -106,6 +106,7 @@ try {
   stage="owner-module";
   const root="/szakmester.hu/public_html";
   for(const f of ownerFiles)await put(root+"/services/adriagroup/module/"+f,readFileSync("scripts/adriagroup/module/"+f));
+  await put(root+"/php/insurance-routing.php",readFileSync("artifacts/szakmester/public/php/insurance-routing.php"));
   // Keep the user-provided database name for the optional SQL settings, without probing SQL.
   const draft=root+"/admin-data/adriagroup-nexus/config/prefill.php";
   const draftLocal=join(temp,"prefill.php");

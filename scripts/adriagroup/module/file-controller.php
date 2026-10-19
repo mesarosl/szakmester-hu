@@ -49,6 +49,10 @@ try {
     $method=$_SERVER['REQUEST_METHOD']??'GET';
     $action=is_string($_GET['action']??null)?$_GET['action']:'';
     $json=$action!=='' || str_contains($_SERVER['HTTP_ACCEPT']??'','application/json');
+    if ($auth && !$json && ($_GET['view']??'')==='insurance' && in_array($method,['GET','POST'],true)) {
+        require_once __DIR__.'/insurance-admin.php';
+        adrInsuranceAdminPage(dirname($private,2),$_SESSION['csrf']);
+    }
     if ($method==='GET' && !$json) {
         if($auth && ($_GET['view']??'')==='platform-category-ads'){
             $nexus=new AdriaFileNexus(dirname($private,2),$private,$key);

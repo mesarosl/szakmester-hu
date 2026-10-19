@@ -7,9 +7,9 @@ description: A tippek és a reklám feletti próbahirdetési sor tulajdonosi ké
 
 A szakmester.hu főoldalának és többi nyilvános oldalának szakaszai és hirdetései nagy monitoron is teljes rendelkezésre álló szélességben jelenjenek meg. A tulajdonos az 1.269-es hirdetést külön kifogásolta, és jelezte, hogy ezt már az elején így beszéltük meg. Egy darabig minden más maradjon úgy, ahogy elkészült.
 
-**Why:** Ismételt tulajdonosi utasítás: „a tobbi oldalon is telejs hosszusagokat kerek es minden maradjon egy darabig ugy ahogy kesziteetted”.
+**Why:** Ismételt tulajdonosi utasítás: „a tobbi oldalon is telejs hosszusagokat kerek es minden maradjon egy darabig ugy ahogy kesziteetted”. Újra hangsúlyozta, hogy sem nagy, sem kis monitoron nem megfelelő, és az oldal minden tartalmának a rendelkezésre álló szélességhez kell igazodnia.
 
-**How to apply:** Csak a szélességi korlátokat és az ezekből eredő levágást javítsd. A széles külső háttér mellett a belső keretet és a reklám oldalsó kitöltését is ellenőrizd. Tartalmat, sorrendet, számozást, színeket vagy működést emiatt ne változtass. A korábbi, egyes főoldali blokkokra korlátozott szélesítési utasítás helyett most minden magyar nyilvános oldal az engedélyezett szélességi határ; más országok továbbra sem.
+**How to apply:** Csak a szélességi korlátokat és az ezekből eredő levágást javítsd. A széles külső háttér mellett a belső keretet és a reklám oldalsó kitöltését is ellenőrizd. Ez ne csak egy nagy asztali töréspont fölött érvényesüljön: a nagy, a kisebb és a mobilméreteket is vizsgáld. Tartalmat, sorrendet, számozást, színeket vagy működést emiatt ne változtass. A korábbi, egyes főoldali blokkokra korlátozott szélesítési utasítás helyett most minden magyar nyilvános oldal az engedélyezett szélességi határ; más országok továbbra sem.
 
 Az 1.221-es „Oldalaink a környező országokban” zászlós rész a magyar főoldalon teljes rendelkezésre álló szélességben jelenjen meg; a zászlók, országok és hivatkozások maradjanak meg.
 

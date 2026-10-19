@@ -7,6 +7,7 @@ $ownerOverviewCountry = isset($_GET['country']) ? strtolower((string) $_GET['cou
 $safe = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
 <link rel="stylesheet" href="../services/adriagroup/overview-ui/panel.css?v=owner-overview-1">
+<p><a href="adriagroup-nexus.php?view=insurance">Biztosítás – fogadó e-mail-cím beállítása (szakmester.hu)</a></p>
 <section class="owner-overview" id="owner-overview"
   data-endpoint="<?= $safe($ownerOverviewEndpoint) ?>"
   data-csrf="<?= $safe($ownerOverviewCsrf) ?>"

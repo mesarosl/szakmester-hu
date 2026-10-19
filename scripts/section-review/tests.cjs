@@ -15,9 +15,14 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  await new Promise(r=>setTimeout(r,20));
  const doc=window.document;
  const originalBody=doc.body.innerHTML;
- vm.runInContext(fs.readFileSync(__dirname+"/public-widths.js","utf8"),ctx);
+ const widthSource=fs.readFileSync(__dirname+"/public-widths.js","utf8");
+ assert(widthSource.includes(".mx-auto[class*='max-w-']"),"Arbitrary public max-width containers must expand, not only four Tailwind sizes");
+ assert(widthSource.includes('".information-guide__free",".community-suggestions__header"'),"Inner public copy containers must not remain fixed-width");
+ assert(widthSource.includes('.category-scenes__feature-copy{width:auto!important;max-width:none!important;'),"Absolute hero/category copy must retain both responsive insets");
+ vm.runInContext(widthSource,ctx);
  assert(doc.documentElement.hasAttribute("data-hu-fluid-public"),"HU public pages use the approved full-width layout");
- assert.match(doc.querySelector("[data-hu-public-width-style]").textContent,/@layer theme\{@media\(min-width:1200px\)/,"Width overrides must also beat Tailwind's layered important utilities");
+ assert.match(doc.querySelector("[data-hu-public-width-style]").textContent,/@layer theme\{/,"Width overrides must beat Tailwind's layered important utilities");
+ assert(!doc.querySelector("[data-hu-public-width-style]").textContent.includes("@media"),"Full-width public layout also applies on smaller monitors");
  assert.equal(doc.body.innerHTML,originalBody,"Width update preserves every original node, content and number");
  location.hash="#/kontakt";ctx.HuPublicFluidWidths.apply();
  assert(doc.documentElement.hasAttribute("data-hu-fluid-public"),"The requested width convention also covers other public pages");

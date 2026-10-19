@@ -5,6 +5,12 @@ description: A magyar biztosítási partner címét nem szabad automatikusan át
 
 ## Magyar biztosítási partner: minden érdeklődőnek
 
+A szakmester.hu biztosítási kérelmeinek fogadó e-mail-címét a központi főadminból lehessen beírni és menteni, ne csak a régi országos adminból.
+
+**Why:** A tulajdonos ismételten jelezte, hogy a biztosítási munka nincs elvégezve, és a fogadó e-mail-cím mezője hiányzik a főadminból.
+
+**How to apply:** A főadmin kezdőnézetéből és országos áttekintéséből egyaránt legyen elérhető a magyar biztosítás beállítása. A mentés és a tényleges ajánlatkérés ugyanazt a címzettbeállítást használja; ne külön, hatástalan adminpéldányt tároljon. Más ország címzettjét ez a magyar kérés nem módosíthatja. A címzett szerkeszthetősége nem bizonyítja levél kézbesítését; éles teszt ne írjon be kitalált címet, és ne küldjön kéretlen tesztlevelet.
+
 A magyar biztosítási partner bemutatkozása a szakemberek és vállalkozások mellett a lakosságnak, magánszemélyeknek és családoknak is szóljon. Legyen egyértelmű, hogy bárki tájékozódhat és ingyenes ajánlatot kérhet.
 
 Az elsődleges főcím és bevezető is mindenkinek szóljon. Nem elég külön
