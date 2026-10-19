@@ -747,7 +747,7 @@
   function selectors(list){return list.map(function(s){return scope+s+exclude;}).join(",");}
   // Tailwind's important utilities are layered. Unlayered !important rules lose
   // to them; use the existing first layer for this explicitly approved override.
-  style.textContent="@layer theme{@media(min-width:1200px){"+
+  style.textContent="@layer theme{"+
     selectors(containers)+"{width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box}"+
     selectors(shells)+"{width:calc(100% - 32px)!important;max-width:none!important;min-width:0;box-sizing:border-box;margin-inline:auto!important}"+
     scope+".banner-region:not(.banner-region--floating){width:100%!important;max-width:none!important;padding-inline:16px!important;box-sizing:border-box}"+
@@ -755,11 +755,11 @@
     scope+".managed-banner-slot>.managed-banner--editorial{width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box}"+
     scope+".community-suggestions-mount>.community-suggestions{width:100%!important}"+
     scope+".sos-app{padding-inline:0!important}"+
-    "}}";
+    "}";
   document.head.appendChild(style);
   function apply(){
     var path=(location.hash.startsWith("#/")?location.hash.slice(1):location.pathname).split("?")[0];
-    var enabled=!/(?:^|\/)(?:admin|master|dashboard|fiokom|mesterfiok|mester-fiok)(?:\/|$)/i.test(path);
+    var enabled=/(?:^|\/)regisztracio(?:\/|$)/i.test(path)||!/(?:^|\/)(?:admin|master|dashboard|fiokom|mesterfiok|mester-fiok)(?:\/|$)/i.test(path);
     if(enabled)document.documentElement.setAttribute("data-hu-fluid-public","");
     else document.documentElement.removeAttribute("data-hu-fluid-public");
     return enabled;

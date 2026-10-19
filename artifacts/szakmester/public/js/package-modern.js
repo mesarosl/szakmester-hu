@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var words = {
-    hu: ["Csomagok", "Négy csomag.", "Világos lehetőségek."],
+    hu: ["Csomagok", "Három csomag.", "Hat hónap Profi-ajándék."],
     de: ["Pakete", "Vier Pakete.", "Klare Möglichkeiten."],
     nl: ["Pakketten", "Vier pakketten.", "Duidelijke mogelijkheden."],
     sl: ["Paketi", "Štirje paketi.", "Jasne možnosti."],
@@ -112,6 +112,8 @@
     var language = local();
     var info = root.hasAttribute("data-package-info");
     var caption = root.dataset.packageCaption || language.words[0].toUpperCase();
+    var huTrialLayout = language.key === "hu" && root.querySelector("[data-package-hu-trial]");
+    var indexLabel = huTrialLayout ? "3 CSOMAG + AJÁNDÉK INFORMÁCIÓ" : caption+" / "+String(cards.length).padStart(2,"0");
     var page = root.closest(".country-pricing-page");
     if (info && page) { var status = page.querySelector(".country-pricing-hero aside p"); if (status) note = status.textContent.trim(); }
     root.style.setProperty("--modern-package-columns", String(cards.length));
@@ -119,7 +121,8 @@
     if (info) root.classList.add("modern-package-info");
     cards.forEach(function(card, i) {
       var title = card.querySelector("[data-package-name], h3, h4");
-      var lucky = card.matches("section[aria-labelledby='lucky-heading']") || (!info && i === 3);
+      var isHuTrial = language.key === "hu" && root.querySelector("[data-package-hu-trial]");
+      var lucky = card.matches("section[aria-labelledby='lucky-heading']") || (!info && i === 3 && !isHuTrial);
       card.classList.add("modern-card");
       if (lucky) card.classList.add("modern-card-lucky");
       var parent = card.parentElement;
@@ -170,10 +173,10 @@
       }
     });
     if (root.hasAttribute("data-package-modern")) {
+      var index = root.querySelector(".modern-aside-index");
+      if (index && index.textContent !== indexLabel) index.textContent = indexLabel;
       if (root.dataset.packageModernLanguage !== language.key) {
         root.dataset.packageModernLanguage = language.key;
-        var index = root.querySelector(".modern-aside-index");
-        if (index) index.textContent = caption+" / "+String(cards.length).padStart(2,"0");
         var asideNote = root.querySelector(".modern-aside-note");
         if (asideNote && cards.length === 4 && !info) asideNote.replaceChildren(document.createTextNode(language.words[1]),document.createElement("br"),document.createTextNode(language.words[2]));
         var sectionLabel = root.querySelector(".modern-section-line > span");
@@ -202,10 +205,8 @@
       var header = title.parentElement;
       if (header !== root && !header.querySelector("[data-package-card]")) {
         header.classList.add("modern-heading", "modern-package-heading");
-        if (language.key === "hu" && /^(Szakmester csomagok|Válassza ki a megfelelő csomagot!?)$/.test(title.textContent.trim())) {
-          title.replaceChildren(document.createTextNode("Szakmester"), document.createElement("br"), document.createTextNode(" "));
-          title.appendChild(el("em","", "csomagok"));
-        }
+        // Keep React-owned heading text and child nodes intact. Layout and type
+        // styling are applied through classes and CSS rather than DOM replacement.
         var kicker = header.querySelector(":scope > span, :scope > .inline-block, :scope > p:first-child");
         if (kicker) {
           kicker.classList.add("modern-kicker");
@@ -216,7 +217,7 @@
           kicker.prepend(mark,brand,rule);
         }
         var aside = el("div","modern-heading-aside");
-        aside.appendChild(el("span","modern-aside-index",caption+" / "+String(cards.length).padStart(2,"0")));
+        aside.appendChild(el("span","modern-aside-index",indexLabel));
         var art = el("span","modern-aside-art"); art.setAttribute("aria-hidden","true");
         for (var j=0;j<4;j++) art.appendChild(el("span",""));
         aside.appendChild(art);
@@ -228,7 +229,7 @@
         header.appendChild(aside);
       }
       var line = el("div","modern-section-line");
-      line.append(el("span","",caption),el("span","","01 — "+String(cards.length).padStart(2,"0")));
+      line.append(el("span","",caption),el("span","",huTrialLayout ? "03 CSOMAG + 01 TÁJÉKOZTATÓ" : "01 — "+String(cards.length).padStart(2,"0")));
       var first = cards[0];
       var cardGrid = first.parentElement;
       if (cardGrid !== root && cardGrid.contains(cards[1])) cardGrid.parentElement.insertBefore(line,cardGrid);

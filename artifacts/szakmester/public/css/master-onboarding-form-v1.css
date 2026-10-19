@@ -31,7 +31,7 @@ szakmester-registration-form .sm-shell {
   min-height:100dvh;padding:clamp(19px,4vw,48px) 16px 64px;
   background:radial-gradient(ellipse at 7% 1%,#e1edda 0,transparent 35%),linear-gradient(145deg,#dbe9d4,#edf2e3 54%,#d9e7d2);
 }
-szakmester-registration-form .sm-wrap { width:min(100%,940px);margin:0 auto; }
+szakmester-registration-form .sm-wrap { width:100%;max-width:none;margin:0 auto; }
 szakmester-registration-form .sm-head { margin:0 auto 27px;color:var(--sm-ink);text-align:center; }
 szakmester-registration-form .sm-brand { display:inline-flex;align-items:flex-start;color:var(--sm-green);font:800 24px/1 "Fraunces",serif;letter-spacing:-.055em;text-decoration:none; }
 szakmester-registration-form .sm-brand span { color:var(--sm-red); }

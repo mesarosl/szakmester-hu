@@ -15,8 +15,8 @@ A „Hogyan működik a Munkabörze?” tartalmát a tulajdonos teljesen jónak 
 
 **How to apply:** A szöveget, illusztrációkat és működést őrizd meg. A közös országos formajavítás nem engedély új szakaszok aktiválására az indulás előtt álló oldalakon.
 
-A nyilvános országos oldalak közös külső keretet használjanak: a fejléc, főmenü, oldalszakaszok és lábléc ugyanahhoz a szélességhez igazodjanak, ne oldalonként külön keskenyebb vagy szélesebb blokkokhoz.
+A teljes rendelkezésre álló oldalszélesség szabálya minden részre érvényes, kisebb monitoron is. A fejléc, főmenü, oldalszakaszok, regisztrációs felületek és lábléc közös külső kerethez igazodjanak, ne külön keskenyebb vagy féloldalas blokkokhoz.
 
-**Why:** A tulajdonos ismét hangsúlyozta: „nem eleg hosszu a fejlec ... egy egyseget kell letrehozni minden oldalon nem minden oldl maskepp nezzen ki es minden resz egyszer rovidebb egyszer meg hosszabb”.
+**Why:** A tulajdonos ismét hangsúlyozta: „nem eleg hosszu a fejlec ... egy egyseget kell letrehozni minden oldalon nem minden oldl maskepp nezzen ki es minden resz egyszer rovidebb egyszer meg hosszabb”, majd megerősítette: „minden reszre tovabbra is erveenyes a szabaly hogy teljes hosszusagban legyen nem felig eghy kis monitoron”.
 
-**How to apply:** A közös elrendezési keretet javítsd, ne újabb oldalspecifikus kivételeket adj. A belső olvasható szövegoszlopok és az űrlapok saját szerkezete megmaradhat, de a teljes oldalszakaszok külső szélei legyenek egységesek.
+**How to apply:** A közös elrendezési keretet javítsd, ne újabb oldalspecifikus kivételeket adj. A szabály ne csak nagy monitoron érvényesüljön. A belső olvasható szövegoszlopok és az űrlapok saját szerkezete megmaradhat, de a teljes oldalszakaszok külső szélei legyenek egységesek. Más ország éles módosításához a meglévő külön engedélyezési határ megmarad.

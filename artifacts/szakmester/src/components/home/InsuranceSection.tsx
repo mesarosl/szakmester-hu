@@ -56,7 +56,7 @@ export function InsuranceSection() {
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-10 flex justify-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#fbbf24]/30 bg-[#fbbf24]/10 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#fbbf24]">
-            <Shield className="h-4 w-4" /> Biztosítási partner
+            <Shield className="h-4 w-4" /> Lakossági és vállalkozói biztosítás
           </span>
         </div>
         <div className="grid items-center gap-14 lg:grid-cols-2">

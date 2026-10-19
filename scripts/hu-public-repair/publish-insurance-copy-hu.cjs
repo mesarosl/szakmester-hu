@@ -23,7 +23,12 @@ const {connect,read,sha}=require("../daily-tips/remote.cjs");
    }else if(name==="php/live-catalog-bootstrap.php"){
     const a=text.indexOf("    /* HU_INSURANCE_COPY_VERSION */"),b=text.indexOf("    $end=");
     if(b<0)throw Error("Unknown live output callback");
-    text=a<0?text.slice(0,b)+versionBlock+text.slice(b):text.slice(0,a)+versionBlock+text.slice(b);
+    if(a<0)text=text.slice(0,b)+versionBlock+text.slice(b);
+    else{
+     const owned=/^[ \t]*\/\* HU_INSURANCE_COPY_VERSION \*\/\r?\n[ \t]*\$html=preg_replace\([^\r\n]*\);\r?\n/m;
+     if(!owned.test(text))throw Error("Unknown insurance version block; preserve other releases");
+     text=text.replace(owned,versionBlock);
+    }
    }else text=text.replace(/section-review\.js(?:\?[^"'<> \t\r\n]*)?/g,"section-review.js?v="+version);
    const after=Buffer.from(text);
    if(name.endsWith(".js"))execFileSync("node",["--check"],{input:after,stdio:["pipe","pipe","pipe"]});

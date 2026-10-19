@@ -3,50 +3,92 @@
     {
       "name": "Minimalista",
       "slug": "minimalista",
-      "description": "Egyszerű szakmai bemutatkozási lehetőség.",
+      "description": "Hazai szakmai adatlap az alapvető bemutatkozáshoz és kapcsolatfelvételhez.",
       "price": "1 100 Ft/hó",
       "features": [
-        "Szakmai bemutatkozás",
-        "Kapcsolati adatok megadása"
+        "Legfeljebb 3 szakmai kategória és valamennyi hozzájuk tartozó alkategória.",
+        "1 opcionális logó és legfeljebb 8, webre optimalizált referenciafotó.",
+        "500 karakteres rövid és legfeljebb 3000 karakteres hosszú bemutatkozás.",
+        "Vállalkozás neve; nyilvános utca, házszám, kerület és irányítószám; telefon, saját weboldal és munkaidő.",
+        "Egy választott WhatsApp- vagy Viber-elérhetőség.",
+        "Egy választott közösségi oldal: Facebook, Instagram, TikTok vagy YouTube.",
+        "A választott közösségi felületről egy kép megadása vagy egy videó belinkelése.",
+        "Kapcsolatfelvételi üzenetek külön megadott fogadó e-mail-címre; ez nem válik automatikusan nyilvános adattá.",
+        "Reklámvideó a nyilvános hirdetési adatokból; a saját videó letölthető.",
+        "Saját adatlapra vezető, letölthető és nyomtatható QR-kód, csak jóváhagyott és aktív nyilvános profil után. A QR-kód a reklámvideó végére is bekerül.",
+        "A Facebook-, Instagram-, TikTok- és YouTube-közzétételhez, valamint a kommenteléshez külön választás szükséges; nincs automatikus közösségi publikálás.",
+        "A csomagot megvásárló mesterek webshopos értékesítési lehetőséget kapnak a fiók eredeti regisztrációs országában.",
+        "Az 50, 100 vagy 200 termékes keretet ellenőrzéskor a főadmin állítja be. Több termékhez külön egyeztetés szükséges; a keret nem automatikusan csomagnévhez kötött.",
+        "A bérelhető gépek hirdetéseihez külön, a tulajdonos által beállítható keret tartozik, az eladásra kínált termékek keretétől függetlenül.",
+        "Az állandó csomag időtartama 12 hónap; a feltüntetett ár havidíj."
       ],
       "metaTitle": "Minimalista csomag | Szakmester.hu",
-      "metaDescription": "Minimalista szakmai bemutatkozási lehetőség a Szakmester.hu-n."
+      "metaDescription": "Minimalista csomag: 3 kategória, legfeljebb 8 referenciafotó, részletes bemutatkozás és kapcsolati adatok. 1 100 Ft/hó."
     },
     {
       "name": "Profi",
       "slug": "profi",
-      "description": "Részletesebb szakmai profil lehetősége.",
+      "description": "Bővebb hazai és nemzetközi megjelenés, több szakmával és kapcsolati lehetőséggel.",
       "price": "1 700 Ft/hó",
       "features": [
-        "Részletesebb bemutatkozás",
-        "Referenciafotók bemutatásának lehetősége"
+        "Legfeljebb 6 szakmai kategória és valamennyi hozzájuk tartozó alkategória.",
+        "Hazai megjelenés mellett 3 további ország; választható valamennyi megye vagy csak a kijelölt megyék.",
+        "1 opcionális logó és legfeljebb 8, webre optimalizált referenciafotó.",
+        "Valamennyi megadott közösségi médiafelület, WhatsApp- és Viber-elérhetőség használható.",
+        "Legfeljebb 3 aktív mesterhirdetés egyszerre; a moderálásra váró hirdetések is beleszámítanak a keretbe.",
+        "500 karakteres rövid és legfeljebb 3000 karakteres hosszú bemutatkozás.",
+        "Országonként megadott hirdetési cím és telefonszámok; saját hazai cím vagy meglévő helyi kirendeltség adatai is használhatók.",
+        "Minden választott ország számára az adott ország nyelvén megírt bemutatkozás szükséges.",
+        "Vállalkozás neve, nyilvános címe, weboldala és munkaideje; külön üzenetfogadó e-mail-cím, amely nem lesz automatikusan nyilvános.",
+        "Reklámvideó az alapcsomagéval azonos feltételekkel; a saját videó letölthető, a végére a saját adatlap QR-kódja is bekerül.",
+        "Letölthető és nyomtatható QR-kód csak jóváhagyott, aktív nyilvános profilhoz; közösségi közzététel és kommentelés külön hozzájárulással.",
+        "Az országos megjelenés az adott platform indulási és adminisztrátori jóváhagyási szabályait is követi.",
+        "A csomagot megvásárló mesterek webshopos értékesítési lehetőséget kapnak a fiók eredeti regisztrációs országában.",
+        "Az 50, 100 vagy 200 termékes keretet ellenőrzéskor a főadmin állítja be. Több termékhez külön egyeztetés szükséges; a keret nem automatikusan csomagnévhez kötött.",
+        "A bérelhető gépek hirdetéseihez külön, a tulajdonos által beállítható keret tartozik, az eladásra kínált termékek keretétől függetlenül.",
+        "Az állandó csomag időtartama 12 hónap. Az ajándék Profi próbaidő ettől külön, jóváhagyás és aktiválás után 6 hónap; nincs automatikus fizetős hosszabbítás."
       ],
       "metaTitle": "Profi csomag | Szakmester.hu",
-      "metaDescription": "Profi szakmai profil lehetősége a Szakmester.hu-n."
+      "metaDescription": "Profi csomag: 6 kategória, hazai és 3 további országos megjelenés, 8 referenciafotó és 3 aktív mesterhirdetés. 1 700 Ft/hó."
     },
     {
       "name": "Maximalista",
       "slug": "maximalista",
-      "description": "Bővített bemutatkozási lehetőségek.",
+      "description": "A legszélesebb szakmai és nemzetközi megjelenés, webshopos értékesítési lehetőséggel.",
       "price": "3 200 Ft/hó",
       "features": [
-        "Bővített szakmai bemutatkozás",
-        "További referenciaanyagok bemutatásának lehetősége"
+        "Legfeljebb 12 szakmai kategória és valamennyi hozzájuk tartozó alkategória.",
+        "Megjelenési jogosultság minden országban, a Profi három további országos korlátja nélkül.",
+        "Legfeljebb 15 aktív mesterhirdetés egyszerre; a moderálásra váró hirdetések is beleszámítanak a keretbe.",
+        "A csomagot megvásárló mesterek webshopos értékesítési lehetőséget kapnak a fiók eredeti regisztrációs országában.",
+        "Az 50, 100 vagy 200 termékes keretet ellenőrzéskor a főadmin állítja be. Több termékhez külön egyeztetés szükséges; a keret nem automatikusan csomagnévhez kötött.",
+        "A bérelhető gépek hirdetéseihez külön, a tulajdonos által beállítható keret tartozik, az eladásra kínált termékek keretétől függetlenül.",
+        "1 opcionális logó és legfeljebb 8, webre optimalizált referenciafotó; 500 karakteres rövid és legfeljebb 3000 karakteres hosszú bemutatkozás.",
+        "Minden megadott közösségi médiafelület, WhatsApp- és Viber-elérhetőség használható.",
+        "Minden választott országra külön teljes hirdetési adatlap és az adott ország nyelvén megírt bemutatkozás szükséges.",
+        "Országonként megadható saját hazai cím vagy meglévő helyi kirendeltség címe és helyi telefonszámai.",
+        "Vállalkozás neve, nyilvános címe, weboldala és munkaideje; külön üzenetfogadó e-mail-cím, amely nem lesz automatikusan nyilvános.",
+        "Reklámvideó letölthető saját videóval, külön közösségi közzétételi és kommentelési hozzájárulásokkal.",
+        "Saját adatlapra vezető, letölthető és nyomtatható QR-kód, a videó végén is; csak jóváhagyott, aktív nyilvános profil után.",
+        "A több országos megjelenés nem ad automatikusan új termékkeretet országonként, és nem indít el még nem működő országos oldalt.",
+        "Az állandó csomag időtartama 12 hónap; a feltüntetett ár havidíj."
       ],
       "metaTitle": "Maximalista csomag | Szakmester.hu",
-      "metaDescription": "Maximalista szakmai bemutatkozási lehetőségek a Szakmester.hu-n."
+      "metaDescription": "Maximalista csomag: 12 kategória, minden országos megjelenési jogosultság, 15 aktív mesterhirdetés és webshopos értékesítés. 3 200 Ft/hó."
     }
   ],
   "lucky": {
-    "name": "Szerencsés csomag",
+    "name": "6 hónap ajándék Profi",
     "slug": "szerencses-csomag",
-    "description": "Az első 600 mesternek 6 hónap ingyenes regisztráció. A szerencsés profilok további ajándék időszakot kaphatnak.",
+    "description": "Próbálja ki a Profi csomagot, és utána döntse el, elegendő-e egy kisebb csomag, vagy Maximalistára van szüksége.",
     "price": "",
     "features": [
-      "Az első 600 mesternek 6 hónap ingyenes regisztráció",
-      "A szerencsés profiloknak ajándék 2, 3, 4 vagy akár 6 hónap"
+      "Az első 600, ajándékra jogosult és jóváhagyott magyarországi mesternek 6 hónap ajándék Profi.",
+      "A 6 hónap a jóváhagyott aktiválástól indul, nem az e-mailes fióklétrehozástól.",
+      "A próba után szabadon választhat Minimalista, Profi vagy Maximalista csomagot.",
+      "Nincs automatikus fizetős hosszabbítás. Ha időközben több lehetőségre van szüksége, magasabb csomagra váltást kérhet."
     ],
-    "metaTitle": "Szerencsés csomag | Szakmester.hu",
-    "metaDescription": "Az első 600 mesternek 6 hónap ingyenes regisztráció, szerencsés profiloknak ajándék hónapok."
+    "metaTitle": "6 hónap ajándék Profi | Szakmester.hu",
+    "metaDescription": "Az első 600 jóváhagyott magyarországi mesternek 6 hónap ajándék Profi, majd szabad csomagválasztás automatikus fizetős hosszabbítás nélkül."
   }
 }

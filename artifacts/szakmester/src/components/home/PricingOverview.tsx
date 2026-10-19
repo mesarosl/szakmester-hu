@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Crown, Gift, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, Crown, ShieldCheck, Sparkles } from "lucide-react";
 
 export type PricingPlan = {
   name: string;
@@ -70,7 +70,7 @@ function RecommendMaster() {
   return <div data-community-suggestions="" />;
 }
 
-export function PricingOverview({ heading = "Szakmester csomagok", paused = true }: { heading?: string; paused?: boolean }) {
+export function PricingOverview({ heading = "Szakmester csomagok", paused: _paused = true }: { heading?: string; paused?: boolean }) {
   const { data, error } = usePricing();
   return (
     <section aria-label="Szakmester csomagok">
@@ -81,11 +81,11 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
       </div>
       {error && <p role="alert" className="mb-5 rounded-xl bg-amber-50 p-4 text-amber-900">Az élő árlista jelenleg nem tölthető be. Az alapértelmezett tájékoztatót mutatjuk.</p>}
       {!data ? <p className="text-center text-slate-600">Csomagok betöltése…</p> : (
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-4" data-package-grid="">
           {data.plans.map((plan, index) => {
             const Icon = icons[index];
             return (
-              <article key={plan.slug} className={`rounded-3xl border-2 p-7 text-[#0f1f4a] ${cards[index]}`}>
+              <article key={plan.slug} data-testid={`card-package-${plan.slug}`} className={`rounded-none border-2 p-7 text-[#0f1f4a] ${cards[index]}`}>
                 <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${index === 1 ? "bg-orange-100 text-orange-600" : "bg-slate-100 text-[#0f1f4a]"}`}>
                   <Icon aria-hidden="true" className="h-7 w-7" />
                 </div>
@@ -100,27 +100,32 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused = true
                     </li>
                   ))}
                 </ul>
+                {(plan.slug === "profi" || plan.slug === "maximalista") && (
+                  <p data-package-information="" className="hu-plan-entitlement">
+                    <strong>Külön jogosultság · Mesterhirdetések</strong>
+                    {plan.slug === "profi" ? "Legfeljebb 3 aktív mesterhirdetés egyszerre." : "Legfeljebb 15 aktív mesterhirdetés egyszerre."}
+                  </p>
+                )}
               </article>
             );
           })}
+          <article
+            data-package-hu-trial=""
+            data-testid="card-package-profi-trial-information"
+            className="rounded-none border-2 p-7"
+          >
+            <h3 className="text-2xl font-black">Hat hónap Profi ajándék</h3>
+            <span className="hu-trial-mark">Próbálja ki, aztán döntsön</span>
+            <p className="mt-3 leading-relaxed">
+              Az első 600 magyarországi mesternek a jóváhagyás és aktiválás után 6 hónapig ajándék a Profi csomag.
+            </p>
+            <div className="hu-trial-points">
+              <p>A próba után Ön választhat: Minimalista, Profi vagy Maximalista csomagot.</p>
+              <p>Nincs automatikus fizetős megújulás.</p>
+            </div>
+          </article>
         </div>
       )}
-      <section aria-labelledby="lucky-heading" className="mt-7 overflow-hidden rounded-3xl bg-[#0f1f4a] text-white shadow-xl">
-        <div className="flex flex-col gap-5 p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-4 py-1.5 text-xs font-black uppercase tracking-wider"><Gift aria-hidden="true" className="h-4 w-4" /> Negyedik csomag · első 600 mester</span>
-            <h3 id="lucky-heading" className="mt-5 text-3xl font-black md:text-4xl">{data?.lucky.name || "Szerencsés csomag"}</h3>
-            {data && <>
-              <p className="mt-3 text-lg text-blue-100">{data.lucky.description}</p>
-              <ul className="mt-4 space-y-2 text-blue-100">
-                {data.lucky.features.map((feature, index) => <li key={index} className="flex items-start gap-2"><Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-amber-300" />{feature}</li>)}
-              </ul>
-            </>}
-            {paused && <p className="mt-4 text-sm font-semibold text-amber-200">A nyilvános regisztráció jelenleg átmenetileg szünetel; ez a lehetőség most nem igényelhető.</p>}
-          </div>
-          <Crown aria-hidden="true" className="hidden h-24 w-24 shrink-0 text-amber-300 md:block" strokeWidth={1.2} />
-        </div>
-      </section>
       <RecommendMaster />
     </section>
   );

@@ -5,6 +5,12 @@ description: A tulajdonos a 2-es reklámhelyet teljes szélességű, alacsonyabb
 
 ## Automatikus felugró reklám
 
+A Szakmester.hu reklámfelületein a mesterekhez és munkakereséshez kapcsolódó, jóváhagyott képek maradjanak. A hibás kép javítása nem engedély új kép tervezésére vagy újratervezésre.
+
+**Why:** A tulajdonos az 1.22-es reklámfelületen megjelenő fagyis/desszertes képet kifejezetten kifogásolta: „ez a szakmester .hu weblap ez mesterekrol szol munka keresokrol”, és nem kért tervezést.
+
+**How to apply:** Csak a téves képet vagy annak hibás hivatkozását javítsd; őrizd meg a jóváhagyott elrendezést és tartalmat. Előnézetben a ténylegesen betöltött képet is nézd meg: az azonos fájlnév és szakmai alt szöveg nem bizonyítja, hogy a böngésző a megfelelő termék képét tölti be.
+
 Az oldal betöltése után magától megjelenő kis felugró ablak hirdetést mutasson, ne hibaüzenetet vagy hibás tájékoztató szöveget.
 
 **Why:** A tulajdonos ismételten kérte: „ne hibat dobjon ki hanem a hirdetest amit eleje ota mondtam”, majd pontosította, hogy az ablak magától, az oldal betöltése után jelenik meg.

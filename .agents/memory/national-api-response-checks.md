@@ -9,6 +9,12 @@ National-site API availability must not be inferred from HTTP 200 alone or from 
 
 **How to apply:** Check response type and the expected API contract, then separately verify authorized registration, persistence and email delivery when that work is permitted. A JSON status response does not prove a completed registration or delivery. Keep working country services intact during frontend-only fixes.
 
+Registration checks must include a fresh browser session, not only sequential API requests with a manually maintained cookie jar.
+
+**Why:** Sequential API account creation and actual mail delivery passed while an initial browser submission received a security rejection; reopening the same flow later succeeded. Overlapping requests alone did not establish the underlying cause.
+
+**How to apply:** Verify the email-link-to-authenticated-account transition with fresh cookies and retain sanitized response codes. Distinguish verified account creation from later company-data attestation and public-profile submission; do not falsely attest synthetic business records in production.
+
 A private-editor save and an unknown-public-ID 404 do not verify the positive approved-public-profile path. Disposable test storage must follow the full real approval schema, and the test must call the real public endpoint.
 
 **Why:** Private save/reload passed while an incomplete synthetic approval store blocked the public response; a positive approval case also exposed a mistaken assumption about the storage callback's result envelope.

@@ -18,7 +18,6 @@
   let pending = false;
   let scheduled = false;
   let observer = null;
-  let errorPanel = null;
   let hiddenLegacy = new Map();
 
   function currentRoute() {
@@ -54,7 +53,12 @@
     if (!text || /[\u0000-\u001f\u007f]/.test(text) || text.startsWith("//") || text.startsWith("/\\")) return null;
     try {
       if (image) {
-        const url = new URL(text, window.location.origin + "/");
+        const url = new URL(text, window.location.origin + basePath + "/");
+        // Local media belongs to this artifact, not to a different app at "/".
+        if (basePath && url.origin === window.location.origin
+          && url.pathname !== basePath && !url.pathname.startsWith(basePath + "/")) {
+          url.pathname = basePath + url.pathname;
+        }
         return ["http:", "https:"].includes(url.protocol) ? url.href : null;
       }
       if (/^mailto:/i.test(text)) {
@@ -387,28 +391,9 @@
     document.querySelectorAll(ownedSelector).forEach((slot) => slot.remove());
   }
 
-  function showError(message) {
-    if (!document.body) return;
-    if (!errorPanel) {
-      errorPanel = document.createElement("div");
-      errorPanel.setAttribute("role", "status");
-      errorPanel.setAttribute("aria-live", "polite");
-      errorPanel.style.cssText = "position:fixed;z-index:99999;right:12px;bottom:12px;max-width:min(92vw,420px);padding:10px 12px;background:#fff9ef;color:#14223c;border:1px solid #d5cbbd;box-shadow:0 4px 18px #14223c22;font:13px/1.45 Arial,sans-serif";
-      const text = document.createElement("span");
-      text.dataset.bannerStudioErrorText = "true";
-      const retry = document.createElement("button");
-      retry.type = "button";
-      retry.textContent = "Újrapróbálás";
-      retry.style.cssText = "margin-left:10px;border:0;background:#f97316;color:#14223c;padding:5px 8px;font-weight:700;cursor:pointer";
-      retry.addEventListener("click", () => { void fetchBanners(); });
-      errorPanel.append(text, retry);
-    }
-    errorPanel.querySelector("[data-banner-studio-error-text]").textContent = message;
-    if (!errorPanel.isConnected) document.body.appendChild(errorPanel);
-  }
-
   function clearError() {
-    if (errorPanel && errorPanel.isConnected) errorPanel.remove();
+    // Remove only this module's old error notification, never other site messages.
+    document.querySelectorAll("[data-banner-studio-error-text]").forEach((text) => text.parentElement?.remove());
   }
 
   async function fetchBanners() {
@@ -423,8 +408,10 @@
       clearError();
       schedule();
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "ismeretlen hiba";
-      showError("A hirdetések most nem tölthetők be (" + reason + "). A meglévő hirdetések változatlanok maradnak.");
+      clearError();
+      // Optional advertisements must never produce a popup or a fatal page error.
+      // Keep previously loaded banners; the existing timer/focus handlers retry.
+      console.warn("Advertisement list temporarily unavailable; retry remains enabled:", error?.message || "network failure");
     } finally {
       pending = false;
     }
@@ -498,6 +485,7 @@
 
   function start() {
     if (!document.documentElement) return;
+    clearError();
     observer = new MutationObserver((changes) => {
       const relevant = changes.some((change) => {
         if (change.type === "attributes") return !change.target.closest?.(ownedSelector);

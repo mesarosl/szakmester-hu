@@ -48,3 +48,19 @@ A privát üzenetfogadó e-mail nem válik nyilvános elérhetőséggé. Az érd
 **Why:** A tulajdonos részletesen felsorolta, mit kell mutatnia a kinyitott hirdetésnek; az egyszerű logó–leírás megjelenítés nem elég.
 
 **How to apply:** A valódi mentett és nyilvános céges adatokat használd; a hiányzó saját adatokat és referenciákat kérd be. Ne tüntess fel kitalált értékelést, nem igazolt referenciamunkát vagy nem vállalt szakmát valós céges adatként. Őrizd meg a meglévő nyilvános tartalmat, a privát adatok védelmét és az országindítási korlátokat.
+
+## A beküldött vizuális kód az irányadó
+
+A tulajdonos ismételten a saját beküldött kódja szerinti vizuális cserét
+kéri a szakmesterhirdetésekhez, nem egy hasonló vagy köztes saját tervet.
+A legutóbbi fehér kártyás, sötétkék–arany adatlapos referencia:
+`attached_assets/Pasted--DOCTYPE-html-html-lang-hu-head-meta-charset-UTF-8-meta_1792337255963.txt`.
+Ez a mesterprofil-kártyák és a megnyitott adatlap referenciája; ne
+keverjük össze a külön B2B-hirdetőtábla vagy a csomagok átalakításával.
+
+**Why:** A tulajdonos kifogásolta, hogy a pontos vizuális utasítás és az
+elküldött kód ellenére sem történt meg a csere.
+
+**How to apply:** A beküldött kódot illeszd a tényleges adatlaphoz az adatok,
+kapcsolati jogosultságok és funkciók megtartásával. A referencia
+megjelenését ne helyettesítsd más színekkel, méretekkel vagy elrendezéssel.

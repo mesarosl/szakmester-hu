@@ -19,13 +19,37 @@
     toggle.textContent=mode==="start"?copy.login:copy.new;
     button.disabled=busy||!csrf||(mode==="start"&&!enabled);
   }
-  async function request(action,data){
+  async function request(action,data,retried=false){
     const url=new URL(api);url.searchParams.set("action",action);
-    const response=await fetch(url,{method:data?"POST":"GET",credentials:"same-origin",cache:"no-store",
-      headers:{Accept:"application/json",...(data?{"Content-Type":"application/json","X-CSRF-Token":csrf}:{})},...(data?{body:JSON.stringify(data)}:{})});
-    if(!(response.headers.get("content-type")||"").includes("application/json"))throw Error(copy.error);
-    const result=await response.json();
-    if(!response.ok||result.ok!==true)throw Error(result.code==="TOKEN"?copy.token:result.code==="BIRTH"?copy.birthError:result.code==="AVAILABILITY"?copy.availabilityError:copy.error);
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+    let response,result;
+    try{
+      response=await fetch(url,{method:data?"POST":"GET",credentials:"same-origin",cache:"no-store",signal:controller.signal,
+        headers:{Accept:"application/json",...(data?{"Content-Type":"application/json","X-CSRF-Token":csrf}:{})},...(data?{body:JSON.stringify(data)}:{})});
+      if(!(response.headers.get("content-type")||"").includes("application/json"))throw Error(copy.error);
+      result=await response.json();
+    }catch(error){
+      if(error.name==="AbortError")throw Error(root.dataset.country==="hu"?"A kapcsolat időtúllépés miatt megszakadt. Az adatai megmaradtak; próbálja újra.":copy.error);
+      throw error;
+    }finally{clearTimeout(timeout);}
+    // The API rejects CSRF before sending mail or writing account data.
+    // Refresh the current session token once; never retry an uncertain write.
+    if(data&&response.status===403&&result.code==="CSRF"&&!retried){
+      const state=await request("status");
+      csrf=typeof state.csrfToken==="string"?state.csrfToken:"";
+      if(csrf)return request(action,data,true);
+    }
+    if(!response.ok||result.ok!==true){
+      const hu=root.dataset.country==="hu"?{
+        CSRF:"A biztonságos kapcsolat nem állt helyre. Frissítse az oldalt, majd próbálja újra.",
+        LIMIT:"Túl sok próbálkozás történt. Kérjük, várjon, mielőtt újra próbálkozik.",
+        MAIL:"Az ellenőrző levelet most nem sikerült elküldeni. Kérjük, próbálja újra később.",
+        MAIL_NOT_VERIFIED:"Az e-mail-küldő szolgáltatás jelenleg nem érhető el. Kérjük, próbálja újra később.",
+        LOGIN:"Az e-mail-cím vagy a jelszó nem megfelelő.",
+        INPUT:"Ellenőrizze a megadott adatokat. A felhasználónév 2–60 karakter, a jelszó legalább 12 karakter legyen."
+      }:{};
+      throw Error(result.code==="TOKEN"?copy.token:result.code==="BIRTH"?copy.birthError:result.code==="AVAILABILITY"?copy.availabilityError:hu[result.code]||copy.error);
+    }
     return result;
   }
   async function refresh(){

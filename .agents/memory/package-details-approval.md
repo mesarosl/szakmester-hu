@@ -40,3 +40,46 @@ Az egyeztetett magyar havidíjak nyilvánosak: a három csomagkártyán és a sa
 **Why:** A tulajdonos ismét kifogásolta, hogy a megjelölt három csomagkártya a korábbi utasítás ellenére hiányos maradt.
 
 **How to apply:** A látható éles kártyát és annak valóban megnyitott részletablakát együtt ellenőrizd. A havidíj közlése nem engedély automatikus fizetésre vagy az ajándékidőszak utáni automatikus fizetősítésre.
+
+## Három ajánlat és egy ajándék próbaidős tájékoztató
+
+A magyar oldalon három modern csomagajánlat szerepeljen: Minimalista,
+Profi és Maximalista. A negyedik kártya információs legyen a regisztráló
+mestereknek adott hat hónapos ajándék Profi próbaidőről. A próba után
+eldönthetik, hogy kisebb csomag elegendő-e, vagy Maximalistát választanak.
+Ez felülírja a korábbi négy egyenrangú csomagként történő bemutatást.
+
+**Why:** A tulajdonos kifejezetten „3 ajánlat” és negyedik információs
+kártya megjelenítését kérte, a korábbi csomagtartalmak előkeresésével.
+
+**How to apply:** A főoldali és árjegyzékbeli kártyák, valamint részletablakaik
+ugyanezt a különbséget mutassák. A próbaidő nem új fizetős csomag és nem
+automatikus fizetős hosszabbítás; a korábban elfogadott jogosultságokat ne
+bővítsd találgatással.
+
+A kért négy kártyán túl a régi Szerencsés blokk sem maradhat külön
+látható tájékoztatóként: az is ötödik kártyának számít.
+
+**Why:** A tulajdonos ismét kifogásolta az ötödik kártyát és a hiányos
+csomagrészleteket; a régi blokk külön megőrzését nem kérte.
+
+**How to apply:** A látható blokkokat számold, ne csak a részletgombokat.
+A részletek hiteles forrása a
+`docs/szakmester-mesterek-regisztracio-egyeztetes.md` 4–8. szakasza:
+a korábbi rövid alapértelmezett árlista nem helyettesíti ezt az egyeztetést.
+A termékkeretnél a későbbi, külön tulajdonosi beállításról szóló szabály
+az irányadó; a régi fix webshopkeretet ne rendeld automatikusan csomagnévhez.
+
+A csomagtartalmat ne csonkítsd önkényesen négy látható tételre.
+A webshop nem csak Maximalista-lehetőség: a megvásárolt csomagoknál
+az értékesítést, a tulajdonosi 50/100/200-as keretbeállítást és a
+külön gépbérlési keretet is a későbbi webshop-egyeztetés szerint mutasd.
+
+**Why:** A tulajdonos ismét jelezte, hogy az elküldött csomagtartalom
+nem megfelelően szerepel; a rövidített adatlap nem helyettesíti a kért
+„mi jár a csomagba” tájékoztatást.
+
+**How to apply:** A kártyák és a megnyitott részletablakok látható
+szövegét vesd össze az eredeti regisztrációs és a későbbi webshopos
+utasításokkal is. Ne csak az adatfájl vagy az egyetlen árjegyzékoldal
+betöltését ellenőrizd.

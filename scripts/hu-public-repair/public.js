@@ -136,7 +136,7 @@
     article.dataset.masterId = String(record.id);
     const trigger = document.createElement("button");
     trigger.type = "button";
-    trigger.className = "hu-master-card__open sm-card-btn";
+    trigger.className = "hu-master-card__open sm-card-btn btn-gold";
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.textContent = "Adatlap megnyitása";
     const header = text("div", "", "sm-card-header");

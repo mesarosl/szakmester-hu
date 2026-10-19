@@ -50,8 +50,8 @@ const DEFAULT_CONFIG: SiteConfig = {
     "💡 Tippek és trükkök otthoni felújításhoz – nézze meg cikkeinket!",
     "📋 A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek.",
   ],
-  insuranceTitle: "Biztosítás mindenkinek",
-  insuranceDescription: "Biztosítási lehetőségek mindenkinek: magánszemélyeknek, családoknak, mestereknek és vállalkozásoknak. Legyen szó lakossági vagy vállalkozói biztosításról, tájékozódjon, és kérjen ingyenes, személyre szabott ajánlatot!",
+  insuranceTitle: "Lakossági és vállalkozói biztosítások",
+  insuranceDescription: "Lakossági és vállalkozói biztosítások magánszemélyeknek, családoknak, mestereknek és vállalkozásoknak. Tájékozódjon otthona, vagyontárgyai, gépjárműve, élete és egészsége biztosításáról, és kérjen ingyenes, személyre szabott ajánlatot!",
   sliders: [
     {
       image: "hero-1.png",

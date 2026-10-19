@@ -108,7 +108,7 @@
     update(); load();
   }
   function decorate(dialog, record, signal) {
-    dialog.classList.add("hu-master-dialog--premium", "sm-modal-backdrop");
+    dialog.classList.add("hu-master-dialog--premium", "sm-modal-backdrop", "sm-premium-modal");
     const color = (value, fallback) => /^#[a-f\d]{6}$/i.test(value || "") ? value : fallback;
     dialog.style.setProperty("--master-primary", color(record.colors?.primaryColor, "#D4AF37"));
     dialog.style.setProperty("--master-secondary", color(record.colors?.secondaryColor, "#0B2545"));
@@ -122,7 +122,8 @@
       country.querySelector(".hu-ad-detail__platform-logo")?.classList.add("sm-site-logo");
       shell.insertBefore(country, hero);
     }
-    hero.classList.add("sm-brand-section");
+    hero.classList.add("sm-brand-section", "sm-premium-modal-header");
+    hero.querySelector(".hu-master-dialog__title")?.classList.add("sm-premium-modal-title");
     const brandLeft = node("div", "sm-brand-left");
     const identity = hero.querySelector(".hu-ad-detail__identity");
     const logo = hero.querySelector(".hu-ad-detail__logo");
@@ -134,7 +135,7 @@
     if (close) { close.textContent = "×"; close.classList.add("sm-close-btn"); brandActions.append(close); }
     hero.append(brandLeft, brandActions);
     const sections = Array.from(content.children);
-    content.classList.add("sm-modal-body");
+    content.classList.add("sm-modal-body", "sm-premium-modal-body");
     const left = node("div", "hu-premium-left sm-col"), right = node("div", "hu-premium-right sm-col");
     sections.forEach(section => {
       section.classList.add("sm-card-box");
@@ -193,7 +194,7 @@
     let actions = shell.querySelector(".hu-ad-detail__actions");
     if (!actions) { actions = node("div", "hu-ad-detail__actions"); shell.append(actions); }
     actions.classList.add("sm-print-action-bar");
-    const print = node("button", "sm-print-btn", "MESTER ADATLAP NYOMTATÁSA / PDF"); print.type = "button";
+    const print = node("button", "sm-print-btn btn-gold", "MESTER ADATLAP NYOMTATÁSA / PDF"); print.type = "button";
     print.addEventListener("click", () => {
       try { printProfile(dialog, signal); }
       catch(error) { feedback.textContent = "A nyomtatás nem indult el. Próbálja újra."; }
@@ -214,7 +215,7 @@
     close.type = "button"; close.setAttribute("aria-label", "Hirdetés bezárása");
     close.addEventListener("click", () => options.close?.(), { signal });
     dialog.dataset.masterId = String(record.id);
-    dialog.classList.add("hu-master-dialog--premium");
+    dialog.classList.add("hu-master-dialog--premium", "sm-premium-modal");
     dialog.setAttribute("aria-label", "Szakmester hirdetés");
     shell.append(close, message); dialog.replaceChildren(shell);
     const load = async () => {

@@ -2233,3 +2233,113 @@ dialog.hu-master-dialog.hu-master-dialog--premium .sm-recommendation-section :fo
     flex-basis: 230px;
   }
 }
+
+/* Supplied HU premium card/modal skin: the real master-profile DOM hooks. */
+:root {
+  --primary-dark: #0a192f;
+  --premium-gold: #d4af37;
+  --premium-gold-hover: #aa8c2c;
+  --text-light: #f8f9fa;
+  --text-dark: #333333;
+  --bg-card: #ffffff;
+}
+
+article.hu-master-card.sm-master-card {
+  background: var(--bg-card);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, .05);
+  transition: transform .2s;
+}
+
+article.hu-master-card.sm-master-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--premium-gold);
+}
+
+article.hu-master-card.sm-master-card h3,
+article.hu-master-card.sm-master-card h3.sm-card-name {
+  color: var(--primary-dark);
+  margin-top: 0;
+}
+
+article.hu-master-card.sm-master-card .sm-card-btn.btn-gold,
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .btn-gold {
+  background-color: var(--premium-gold) !important;
+  color: var(--primary-dark) !important;
+  border: none !important;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 4px !important;
+  cursor: pointer;
+}
+
+article.hu-master-card.sm-master-card .sm-card-btn.btn-gold:hover,
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .btn-gold:hover {
+  background-color: var(--premium-gold-hover) !important;
+}
+
+article.hu-master-card.sm-master-card .sm-fav-btn,
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-fav-btn {
+  color: #ff4d4d !important;
+}
+
+article.hu-master-card.sm-master-card .sm-fav-btn[aria-pressed="true"],
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-fav-btn[aria-pressed="true"] {
+  border-color: #ff4d4d;
+  background: #fff;
+  color: #ff4d4d !important;
+}
+
+article.hu-master-card.sm-master-card .sm-fav-btn[aria-pressed="true"] svg path,
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-fav-btn[aria-pressed="true"] svg path {
+  fill: currentColor;
+}
+
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal {
+  width: min(500px, calc(100vw - 28px)) !important;
+  max-width: 500px !important;
+  border: 2px solid var(--premium-gold) !important;
+  border-radius: 12px !important;
+  background-color: var(--primary-dark) !important;
+  color: var(--text-light) !important;
+}
+
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .hu-master-dialog__shell {
+  background: var(--primary-dark) !important;
+}
+
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-premium-modal-header {
+  background: linear-gradient(135deg, var(--primary-dark), #172a45) !important;
+  padding: 20px !important;
+  border-bottom: 2px solid var(--premium-gold) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-premium-modal-title {
+  color: var(--premium-gold) !important;
+  font-size: 1.5rem !important;
+  font-weight: bold !important;
+  margin: 0 !important;
+}
+
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-premium-modal-body {
+  padding: 25px !important;
+  background-color: #112240 !important;
+}
+
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .hu-ad-detail__submit,
+dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .hu-ad-detail__load-map {
+  color: var(--primary-dark) !important;
+  background-color: var(--premium-gold) !important;
+  border-radius: 4px !important;
+}
+
+@media (max-width: 700px) {
+  dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .sm-premium-modal-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

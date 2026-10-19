@@ -16,7 +16,7 @@ if(!$account){header('Location: /registration.php?country=hu&role=master',true,3
 <link rel="stylesheet" href="/css/email-registration.css">
 <link rel="stylesheet" href="/css/master-onboarding-form-v1.css">
 <script defer src="/js/master-onboarding-form-v1.js"></script>
-<style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:calc(100% - 32px);max-width:1280px;margin:24px auto}footer{text-align:center;padding:24px}</style>
+<style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:calc(100% - 32px);max-width:none;margin:24px auto}footer{text-align:center;padding:24px}</style>
 </head><body><header><a href="/">Szakmester.hu</a><a href="/registration.php?country=hu&amp;role=master">Saját fiók</a></header>
 <main><h1>Mesteradatlap kitöltése és beküldése</h1>
 <p>Ez a teljes, meglévő mesteradatlap-űrlap. A privát mentés nem közzététel; a hirdetés csak külön ellenőrzés és jóváhagyás után jelenhet meg.</p>

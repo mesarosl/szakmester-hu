@@ -399,7 +399,7 @@
     const mapQuery = google.consent === true ? textValue(google.mapQuery) : "";
     if (google.consent === true && mapQuery) {
       googleSection.append(make("p", "hu-ad-detail__google-note", "A térképet csak a gomb megnyomása után töltjük be."));
-      const mapButton = make("button", "hu-ad-detail__load-map", "Térkép betöltése");
+      const mapButton = make("button", "hu-ad-detail__load-map btn-gold", "Térkép betöltése");
       mapButton.type = "button";
       mapButton.addEventListener("click", () => {
         if (google.consent !== true || googleSection.querySelector("iframe")) return;
@@ -471,7 +471,7 @@
     const status = make("p", "hu-ad-detail__status", "");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    const submit = make("button", "hu-ad-detail__submit", "Üzenet elküldése");
+    const submit = make("button", "hu-ad-detail__submit btn-gold", "Üzenet elküldése");
     submit.type = "submit";
     form.append(nameLabel, phoneLabel, messageLabel, consentLabel, honeypotLabel, submit, status);
     const sosInput=make("input");sosInput.type="checkbox";

@@ -13,3 +13,16 @@ rejtsd el. Az opcionális hirdetés átmeneti hálózati hibája ne váljon
 végzetes oldalhibává; maradjon újrapróbálható és diagnosztizálható.
 A működő hirdetéseket és az oldal többi hibajelzését ne kapcsold ki.
 Előnézetben és Loopia-élesben is ellenőrizd.
+
+Az összes önálló hirdetésbetöltő hibajelzését ellenőrizd: az egyik
+modul javítása nem akadályozza meg, hogy egy másik saját lebegő
+hibaüzenetet hozzon létre. Hálózati hibával is igazolni kell, hogy
+nem jön létre új felugró, nem elég a sikeres betöltés képernyőképe.
+
+**Why:** A tulajdonos a korábbi javítás után ismét jelezte:
+„ezt a pop up üzenetet töröld … nincs pop up”.
+
+**How to apply:** Csak a hirdetésbetöltési hibafelugrót szüntesd meg,
+ne a felhasználó által kért adatlapokat, az űrlaphibákat vagy más
+fontos üzeneteket. A régi változat gyorsítótárát az éles belépőnél
+is frissítsd.

@@ -15,6 +15,19 @@ mesterekről és vállalkozásokról beszél.
 
 **How to apply:** A magyar tájékoztató és a meglévő ajánlatkérő űrlap együtt maradjon elérhető. A közönség kibővítése nem engedély a címzett, az adattovábbítás vagy az országos fogadók módosítására.
 
+A magyar főcímben kifejezetten szerepeljen a lakossági biztosítás:
+„Lakossági és vállalkozói biztosítások”. Az általános „Biztosítás
+mindenkinek” és egy előnézetben meglévő kiegészítés önmagában nem elég.
+
+**Why:** A tulajdonos újra jelezte a lakossági rész hiányát; az éles
+főoldalon továbbra is a régi vállalkozói üzenet látszott, noha az újabb
+szkript betöltődött.
+
+**How to apply:** A biztosítási szöveg inicializálása ne függjön az
+ellenőrző számozás tárolójának betöltésétől vagy annak régi példányától.
+A ténylegesen látható főcímet, bevezetőt és lakossági leírást ellenőrizd
+az éles oldalon is, a már kitöltött űrlap megőrzésével.
+
 A Fachmeister osztrák és német biztosítási megkeresései a tulajdonos által jóváhagyott országos Fachmeister-kapcsolattartókhoz menjenek, ne a magyar mintában szereplő biztosítási partnerhez.
 
 **Why:** A magyar mintájú űrlap átvételekor a tulajdonos külön osztrák és német fogadó kapcsolattartót adott meg. A magyar partner átvétele nem lenne ugyanennek az üzleti döntésnek a megvalósítása.

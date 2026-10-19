@@ -6,12 +6,12 @@
   if (ownScript && ownScript.src) {
     var style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = new URL("../css/package-modern.css?v=modern-5", ownScript.src).href;
+     style.href = new URL("../css/package-modern.css?v=hu-complete-entitlements-1", ownScript.src).href;
     document.head.appendChild(style);
     if (!window.NetworkPackageModern && !document.querySelector("script[data-package-modern-script]")) {
       var modern = document.createElement("script");
       modern.dataset.packageModernScript = "";
-      modern.src = new URL("package-modern.js?v=modern-5", ownScript.src).href;
+       modern.src = new URL("package-modern.js?v=hu-complete-entitlements-1", ownScript.src).href;
       document.head.appendChild(modern);
     }
   }
@@ -61,7 +61,7 @@
   }
   function copyInformation(card, body) {
     Array.from(card.querySelectorAll("p, ul, [data-package-information]")).filter(function(source) {
-      return !source.closest("[data-package-panel], [data-package-toggle], form") &&
+      return !source.closest("[data-package-panel], [data-package-toggle], form, [data-hu-replaced-package-content]") &&
         !(source.tagName === "P" && source.closest("ul")) &&
         !source.parentElement.closest("[data-package-information]");
     }).forEach(function(source) {
@@ -160,9 +160,13 @@
     return group;
   }
   function enhance(root) {
+    var isHungarian = /^hu(?:-|$)/i.test(document.documentElement.lang || "hu");
     var cards = Array.from(root.querySelectorAll(root.querySelector("[data-package-grid]") ? "[data-package-grid] > *, section[aria-labelledby='lucky-heading']" : "article, .grid > div, section[aria-labelledby='lucky-heading']"))
       .filter(function(card) {
-        return card.querySelector("[data-package-name], h3, h4") && !card.closest("[data-package-panel]") &&
+        var title = card.querySelector("[data-package-name], h3, h4");
+        var isSecondaryLucky = isHungarian && (card.hasAttribute("data-hu-lucky-secondary") ||
+          (title && /szerencs[eé]s/i.test(title.textContent || "")));
+        return !isSecondaryLucky && title && !card.closest("[data-package-panel]") &&
           !card.querySelector("form") && !card.parentElement.closest("[data-package-card]");
       });
     if (!cards.length) return;
@@ -204,6 +208,11 @@
       }
     });
     if (/\/admin(?:\/|$)/.test(location.pathname)) return;
+    if (/^hu(?:-|$)/i.test(document.documentElement.lang || "hu")) {
+      document.querySelectorAll("section[aria-labelledby='lucky-heading']").forEach(function(lucky) {
+        lucky.setAttribute("data-hu-lucky-secondary", "");
+      });
+    }
     if (window.NetworkPackageModern) window.NetworkPackageModern.prepare();
     var roots = new Set();
     document.querySelectorAll("section[aria-label='Szakmester csomagok'], [data-package-section]").forEach(function(root) { roots.add(root); });
