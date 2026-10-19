@@ -2729,3 +2729,17 @@ mtime_ms = 1792358357439
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/550922cc-0fd2-4d3a-bd2b-dd831b571507/7b0d1a1c-cdd7-4ff9-a7e9-c15e975e3735"
 storage_version_token = "1792358420011624"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "iS3Wldauf8U0yW5GL11W3"
+uri = "file://generated-artifacts/community-image-replacement/live-desktop.jpg"
+type = "image"
+title = "Lecserélt közösségi kép – éles szakmester.hu"
+description = "Az új kép az éles oldalon: természetes kéz- és kartartás, változatlan szöveg és elrendezés."
+logical_id = "e94345c1-e07b-4fb1-a048-e6a29a43793d"
+content_hash = "sha256:2a35bfaf383baf9f246277a339801b34d6f23b3353e3a906ad4ac11879878688"
+size = 175048
+mtime_ms = 1792403061135
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e94345c1-e07b-4fb1-a048-e6a29a43793d/ca9eee30-a309-4465-b0bc-694917f936aa"
+storage_version_token = "1792403093633403"
+content_type = "image/jpeg"
