@@ -326,6 +326,17 @@
 
   function placeOtherSlot(root, slot, position) {
     const route = location.hash.indexOf("#/") === 0 ? location.hash.slice(1) : location.pathname;
+    // Owner: the existing 4.4 advert belongs immediately before the 4.27 job-search header.
+    const huJobBoard = (location.hostname.replace(/^www\./, "") === "szakmester.hu"
+      || /^\/szakmester\/?$/.test(basePath))
+      && /^\/munkaborze(?:[-/?#]|$)/.test(route);
+    if (huJobBoard && position === 1) {
+      const target = root.querySelector(".job-search__hero");
+      if (!target || !target.parentNode) return false;
+      if (slot.parentNode !== target.parentNode || slot.nextElementSibling !== target)
+        target.parentNode.insertBefore(slot, target);
+      return true;
+    }
     const careerTarget = /\/munkat-keresok\/?(?:[?#]|$)/.test(route)
       ? document.querySelector("[data-jst-contact-banner]") : null;
     if (careerTarget) {

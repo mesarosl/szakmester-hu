@@ -1,3 +1,4 @@
+- [Munkabörze reklámhelye](job-board-ad-placement.md) — a meglévő 4.4-es reklám közvetlenül a 4.27-es rész fölé tartozik, nem az oldal elejére.
 - [Loopia SMTP futtatókörnyezet](loopia-smtp-runtime.md) — Node 465 működhet, miközben az éles PHP nem éri el; PHP-ban 587/STARTTLS és külön kézbesítési bizonyíték kell.
 - [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
 - [Loopia PHP cookie auth](loopia-php-cookie-auth.md) — use explicit cookie headers and canonicalize www/apex before login; host-only cookies vanish across host redirects.
