@@ -1,4 +1,5 @@
 - [Munkabörze reklámhelye](job-board-ad-placement.md) — a meglévő 4.4-es reklám közvetlenül a 4.27-es rész fölé tartozik, nem az oldal elejére.
+- [Munkabörze keresése](job-board-search-behavior.md) — megye, kategória, alkategória, település; azonnali találatok, 20-as oldalak és Tovább gomb.
 - [Loopia SMTP futtatókörnyezet](loopia-smtp-runtime.md) — Node 465 működhet, miközben az éles PHP nem éri el; PHP-ban 587/STARTTLS és külön kézbesítési bizonyíték kell.
 - [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
 - [Loopia PHP cookie auth](loopia-php-cookie-auth.md) — use explicit cookie headers and canonicalize www/apex before login; host-only cookies vanish across host redirects.
@@ -26,7 +27,7 @@
 - [Közös országos UI ellenőrzése](shared-ui-verification.md) — újraépített deklarációk, valódi lapozóállapot és közvetlen régi regisztrációs útvonalak is kellenek.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
 - [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
-- [Munkabörze működése és képei](munkaborze-release.md) — öt munkakép, 60 km-es értesítés, 24 órás mesteri elsőbbség; országos megjelenés csak a feladó döntésével.
+- [Munkabörze működése és képei](munkaborze-release.md) — öt munkakép, 60 km-es értesítés, választható 24/48 órás elsőbbség; kapcsolatok és üzenetek a feladó engedélyével.
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.
 - [Főoldali slider vizuális iránya](home-slider-visual-direction.md) — az öt gyors menüpont mindegyike legyen képes és olvasható; a sötét, függőleges feliratú oszlopok nem feleltek meg.

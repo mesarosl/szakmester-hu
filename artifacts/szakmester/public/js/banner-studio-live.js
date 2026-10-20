@@ -325,7 +325,7 @@
   }
 
   function placeOtherSlot(root, slot, position) {
-    const route = location.hash.indexOf("#/") === 0 ? location.hash.slice(1) : location.pathname;
+    const route = currentRoute();
     // Owner: the existing 4.4 advert belongs immediately before the 4.27 job-search header.
     const huJobBoard = (location.hostname.replace(/^www\./, "") === "szakmester.hu"
       || /^\/szakmester\/?$/.test(basePath))
@@ -410,8 +410,10 @@
   async function fetchBanners() {
     if (pending) return;
     pending = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin" });
+      const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const result = await response.json();
       if (!Array.isArray(result)) throw new Error("Érvénytelen hirdetési lista");
@@ -424,6 +426,7 @@
       // Keep previously loaded banners; the existing timer/focus handlers retry.
       console.warn("Advertisement list temporarily unavailable; retry remains enabled:", error?.message || "network failure");
     } finally {
+      window.clearTimeout(timeout);
       pending = false;
     }
   }
@@ -467,15 +470,29 @@
         record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords, record._key
       ]);
       let slot = existing;
-      if (!slot || slot.dataset.bannerRecordKey !== key) {
-        if (slot) slot.remove();
-        slot = position === 1 && window.SzakmesterAdTrial
-          ? window.SzakmesterAdTrial.build(record, position)
-          : buildBanner(record, position);
-        slot.dataset.bannerRecordKey = key;
+      try {
+        if (!slot || slot.dataset.bannerRecordKey !== key) {
+          // Build and place the replacement before retiring a working advert.
+          // A bad creative must not remove the existing advert or escape into
+          // the application's global error handler.
+          slot = position === 1 && window.SzakmesterAdTrial
+            ? window.SzakmesterAdTrial.build(record, position)
+            : buildBanner(record, position);
+          slot.dataset.bannerRecordKey = key;
+        }
+        const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);
+        if (placed && existing && slot !== existing) existing.remove();
+        if (!placed && slot !== existing) {
+          slot.dispatchEvent(new Event("sza-trial-dispose"));
+          if (slot.isConnected) slot.remove();
+        }
+      } catch (error) {
+        if (slot && slot !== existing) {
+          slot.dispatchEvent(new Event("sza-trial-dispose"));
+          if (slot.isConnected) slot.remove();
+        }
+        console.warn("Advertisement rendering temporarily unavailable; existing advert retained:", error?.message || "render failure");
       }
-      const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);
-      if (!placed && slot.isConnected) slot.remove();
     }
     if (home) hideHomeLegacyRegions();
     else restoreLegacyRegions();

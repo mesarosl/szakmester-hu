@@ -1,0 +1,154 @@
+body.market-site-body {
+  min-height: 100%;
+  margin: 0;
+  background: #fff !important;
+}
+
+body.market-site-body {
+  color: #0f1f4a;
+}
+
+.market-site-page {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: #fff;
+}
+
+.market-site-page > header.relative.z-50 {
+  flex: 0 0 auto;
+}
+
+.market-site-page > header .site-desktop-navigation {
+  display: block;
+}
+
+.market-site-page > header .site-mobile-navigation-toggle {
+  display: none;
+}
+
+.market-site-page > header .site-mobile-navigation {
+  display: none !important;
+}
+
+.market-site-main.sm-wrap {
+  width: min(1360px, calc(100% - 2 * clamp(16px, 2.4vw, 40px)));
+  max-width: 1360px;
+  flex: 1 0 auto;
+  margin: 28px auto 56px;
+}
+
+.market-site-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 20px;
+  width: min(1360px, calc(100% - 2 * clamp(16px, 2.4vw, 40px)));
+  margin: 14px auto 0;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #e6e9ee;
+  color: #23406d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.market-site-tools a {
+  text-decoration: none;
+}
+
+.market-site-tools a:hover,
+.market-site-tools a:focus-visible {
+  color: #f97316;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.market-site-legacy-explainer {
+  width: min(1360px, calc(100% - 2 * clamp(16px, 2.4vw, 40px)));
+  margin: 0 auto;
+}
+
+.market-site-legacy-explainer .master-suite-footer-explainer {
+  margin-bottom: 14px;
+}
+
+.market-site-footer-note {
+  width: min(1360px, calc(100% - 2 * clamp(16px, 2.4vw, 40px)));
+  margin: 0 auto 20px;
+  color: #425674;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.market-site-page > footer[data-platform-final-footer] {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: auto !important;
+}
+
+#paused-registration-options {
+  position: absolute;
+  right: 0;
+  z-index: 100;
+  min-width: 220px;
+}
+
+#paused-registration-options[hidden],
+#paused-mobile-navigation.hidden {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .market-site-page > header .site-desktop-navigation {
+    display: none !important;
+  }
+  .market-site-page > header .site-mobile-navigation-toggle {
+    display: inline-flex !important;
+  }
+  .market-site-page > header .site-mobile-navigation:not(.hidden) {
+    display: flex !important;
+  }
+  .market-site-page > header [data-hu-mobile-account-access] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 12px 10px;
+    background: #0f1f4a;
+  }
+  .market-site-page > header [data-hu-mobile-account-access] a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid #ffffff40;
+    border-radius: 4px;
+    color: #fff !important;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .market-site-main.sm-wrap {
+    width: calc(100% - 28px);
+    margin-top: 22px;
+    margin-bottom: 40px;
+  }
+  .market-site-tools {
+    width: calc(100% - 28px);
+    justify-content: flex-start;
+    gap: 7px 16px;
+    font-size: 12px;
+  }
+  .market-site-legacy-explainer,
+  .market-site-footer-note {
+    width: calc(100% - 28px);
+  }
+}
+
+@media (min-width: 768px) {
+  .market-site-page > header [data-hu-mobile-account-access] {
+    display: none !important;
+  }
+}

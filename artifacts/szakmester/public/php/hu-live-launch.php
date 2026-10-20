@@ -110,5 +110,6 @@ function huLiveLaunchJobInput(array $input, array $account, array $categories): 
     $data['consentAt']=gmdate('c'); $data['approved']=false;
     $data['contactPublicationConsent']=false;
     $data['nationalVisibility']=($input['nationalVisibility']??false)===true;
-    return $data;
+    require_once __DIR__.'/hu-job-board-core.php';
+    return huJobExtendedInput($input,$data,$account);
 }

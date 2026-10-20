@@ -91,6 +91,17 @@ Az eladási és bérlési értesítések Szakmester.hu eredetét külön jelezni
 
 ## Elnevezés és országos elhelyezés
 
+A magyar „Online piac és bérlés” oldal ne kapjon a többi oldaltól eltérő
+oldalkeretet: a meglévő fejlécet, teljes főmenüt, tájékoztató sávot és
+láblécet használja, a piactéri funkciók megtartásával.
+
+**Why:** A tulajdonos jelezte, hogy az online piac menüpontja nem úgy néz ki,
+mint a többi oldal.
+
+**How to apply:** A tényleges éles oldalkeret legyen a referencia, ne
+egy új, egyszerűsített piactéri fejléc. A termékadatlap is ugyanahhoz
+a piactéri oldalkerethez tartozik.
+
 A hiányzó piactéri SQL-adatbázis javítása a jóváhagyott 425 eredeti
 termékcsoport és 210 SALE/RENTAL tétel üzemszerű bekötését jelenti,
 nem a szakmák kategória-adatbázisának javítását. A tulajdonos engedélyezte,
@@ -104,6 +115,10 @@ szolgáltatás hiányát pontosította, és a hiányzó adatbázis létrehozás�
 az igazolt központi SQL-adattárhoz kösd. Ne téveszd össze a szakmakatalógussal,
 ne állíts kész működést referencialisták alapján, és ne módosítsd a meglévő
 regisztrációs tárolást a piactéri adatbázis bekötése miatt.
+A webshop és bérbeadás teljesítéséhez a kategóriákon túl a kosarat,
+az eladónkénti rendelésközvetítést, a bérlési kérelmet és az eladói kezelést
+is működő folyamatként ellenőrizd; a tulajdonos ezek befejezését külön
+ismételten kérte.
 
 A szakasz neve „Online piac és bérlés”, a testvéroldalakon ennek helyi megfelelője.
 A tulajdonos az országos weboldalakat és adminjaikat választotta célként,

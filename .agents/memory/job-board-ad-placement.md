@@ -8,3 +8,9 @@ A magyar Munkabörze meglévő, 4.4-es reklámblokkja közvetlenül a 4.27-es r�
 **Why:** A tulajdonos jelezte, hogy a felső elhelyezést nem kérte, és pontosított: „annak a helye nem oltt van hanem a 4.27 felett”.
 
 **How to apply:** Az eredeti teljes reklámblokkot helyezd oda, tartalmával és azonosítóival együtt. Ne hozz létre másolatot, ne számozd át a részeket, és ne változtasd emiatt a főoldalt vagy más országokat.
+
+A reklám később sem ugorhat vissza, és az oldal sem görgethet vissza rá önállóan.
+
+**Why:** A tulajdonos ismét jelezte: „vissza ugrik továbbra is”, a pontos elhelyezési parancs ellenére.
+
+**How to apply:** Közvetlen előnézeti útvonallal és hash-es címmel is ellenőrizd; az előnézeti hirdetésparaméter se vegye át a görgetést. Az éles PHP-bootstrap átírhatja a JS-verziókat, ezért a tényleges HTTP-választ ellenőrizd, ne csak az FTP-n feltöltött HTML-t.

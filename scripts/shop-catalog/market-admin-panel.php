@@ -61,6 +61,7 @@ if ($marketCountry === 'hu' && in_array($_SERVER['HTTP_HOST'] ?? '', ['szakmeste
     </ul>
   </details>
   <?php endif; ?>
+  <?php if (!$marketPublic && $marketCountry === 'hu') require __DIR__.'/seller-grants.php'; ?>
   <h3><?= $marketEsc($marketCopy[2]) ?></h3>
   <label><?= $marketEsc($marketCopy[3]) ?> <input type="search" id="market-reference-search" class="form-control" autocomplete="off"></label>
   <p id="market-reference-count" role="status"></p>

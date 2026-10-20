@@ -34,6 +34,14 @@
       return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : "";
     } catch (_) { return ""; }
   };
+  const safeVideoHref = (value) => {
+    const href = safeHref(value);
+    if (!href) return "";
+    try {
+      const parsed = new URL(href);
+      return parsed.protocol === "https:" && /(^|\.)((youtube\.com)|(youtu\.be)|(vimeo\.com))$/i.test(parsed.hostname) ? parsed.href : "";
+    } catch (_) { return ""; }
+  };
   function categorySymbol(icon = "") {
     const path = {
       scaffold: '<path d="M5 20V4m14 16V4M3 8h18M3 15h18M8 8v7m8-7v7"/>',
@@ -56,7 +64,13 @@
     const imageMarkup = images.length ? `<div class="sm-market-gallery" aria-label="Termékképek">${images.map((image, index) => `<img src="${esc(safeHref(image.url))}" alt="${esc(image.name || `${product.title} — ${index + 1}. kép`)}" ${Number(image.width) > 0 ? `width="${Number(image.width)}"` : ""} ${Number(image.height) > 0 ? `height="${Number(image.height)}"` : ""} loading="lazy">`).join("")}</div>` : "";
     const href = safeHref(product.productUrl);
     const title = href ? `<a href="${esc(href)}">${esc(product.title)}</a>` : esc(product.title);
-    return `<article class="sm-card sm-item market-product-card">${imageMarkup}<div class="sm-item-top"><div><span class="sm-pill">${rental ? "Bérelhető gép / eszköz" : "Eladó termék"}</span><h3 class="sm-market-title">${title}</h3></div><span class="sm-price">${money(product.price)}${rental ? "<small> / nap</small>" : ""}</span></div><p>${esc(product.description || "A hirdető nem adott meg leírást.")}</p><div class="sm-product-contact"><span><strong>${esc(product.publicName || "Hirdető mester")}</strong>${product.createdAt ? `<br><span class="sm-meta">${date(product.createdAt)}</span>` : ""}</span>${phone ? `<a href="tel:${esc(phone)}" aria-label="Hívás: ${esc(product.publicName || "hirdető")}">Kapcsolat · ${esc(product.publicPhone)}</a>` : `<span class="sm-field-hint">Nyilvános telefonszám nem érhető el</span>`}</div></article>`;
+    const commerce = Number(product.commerceVersion) === 1;
+    const variants = Array.isArray(product.variants) ? product.variants : [];
+    const variantMarkup = commerce && variants.length ? `<label class="sm-field sm-commerce-variant"><span>Változat</span><select data-market-variant="${esc(product.id)}">${variants.map((variant) => `<option value="${esc(variant.id)}" ${Number(variant.stock) < 1 ? "disabled" : ""}>${esc([variant.size, variant.color].filter(Boolean).join(" · ") || "Alapváltozat")} · ${Number(variant.stock) > 0 ? `készlet: ${Number(variant.stock)}` : "elfogyott"}</option>`).join("")}</select></label>` : "";
+    const videoHref = safeVideoHref(product.videoUrl);
+    const meta = commerce ? `<div class="sm-commerce-facts">${product.model ? `<span>Modell · ${esc(product.model)}</span>` : ""}${product.dimensions ? `<span>Méret · ${esc(product.dimensions)}</span>` : ""}${product.warranty ? `<span>Garancia · ${esc(product.warranty)}</span>` : ""}${product.carrier ? `<span>Szállító · ${esc(product.carrier)}</span>` : ""}${product.arrival ? `<span>Érkezés · ${esc(product.arrival)}</span>` : ""}${Number(product.stock) >= 0 ? `<span>Készlet · ${Number(product.stock)}</span>` : ""}${Number(product.shippingFee) > 0 ? `<span>Szállítás · ${money(product.shippingFee)}</span>` : ""}${Number(product.previousPrice) > Number(product.price) ? `<span class="sm-commerce-old-price">Korábban ${money(product.previousPrice)}</span>` : ""}${videoHref ? `<a href="${esc(videoHref)}" target="_blank" rel="noopener noreferrer">Videó megtekintése</a>` : ""}</div>` : "";
+    const action = commerce ? `<div class="sm-commerce-quick">${variantMarkup}<label class="sm-field"><span>Mennyiség</span><input type="number" min="1" step="1" value="1" data-market-quantity="${esc(product.id)}"></label><button type="button" class="sm-button" data-market-add="${esc(product.id)}">${rental ? "Bérleti ajánlat kérése" : "Kosárba"}</button><span class="sm-field-hint">Ajánlatkérés, nem online fizetés. A készletet a szerver ellenőrzi.</span></div>` : `<span class="sm-field-hint">Régi hirdetés – online ajánlatkérés nem érhető el.</span>`;
+    return `<article class="sm-card sm-item market-product-card" data-product-id="${esc(product.id)}">${imageMarkup}<div class="sm-item-top"><div><span class="sm-pill">${rental ? "Bérelhető gép / eszköz" : "Eladó termék"}</span><h3 class="sm-market-title">${title}</h3></div><span class="sm-price">${money(product.price)}${rental ? `<small> / ${product.rentalUnit === "hour" ? "óra" : "nap"}</small>` : ""}</span></div><p>${esc(product.description || "A hirdető nem adott meg leírást.")}</p>${meta}<div class="sm-product-contact"><span><strong>${esc(product.publicName || "Hirdető mester")}</strong>${product.createdAt ? `<br><span class="sm-meta">${date(product.createdAt)}</span>` : ""}</span>${phone ? `<a href="tel:${esc(phone)}" aria-label="Hívás: ${esc(product.publicName || "hirdető")}">Kapcsolat · ${esc(product.publicPhone)}</a>` : `<span class="sm-field-hint">Nyilvános telefonszám nem érhető el</span>`}</div>${action}</article>`;
   }
   async function fetchCategories(transactionType) {
     const response = await fetch(`${endpoint}?action=categories&transaction_type=${transactionType}`, { credentials: "include", headers: { Accept: "application/json" } });
@@ -108,6 +122,7 @@
       if (!response.ok || !data.ok) throw new Error(data.error || "A hirdetések most nem tölthetők be.");
       if (sequence !== requestSequence) return;
       const products = Array.isArray(data.products) ? data.products : [];
+      window.dispatchEvent(new CustomEvent("szakmester:market-products", { detail: { products, endpoint } }));
       count.textContent = `${new Intl.NumberFormat("hu-HU").format(Number(data.total ?? products.length))} hirdetés`;
       if (!products.length) {
         results.className = "";

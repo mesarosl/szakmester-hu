@@ -804,7 +804,7 @@ switch ($type) {
             echo json_encode(['error' => 'Adjon meg érvényes email-címet.'], JSON_UNESCAPED_UNICODE);
             exit;
         }
-        $data['images'] = [];
+        if ($huJobAccount === null) $data['images'] = [];
         $data['workConstraints'] = isset($data['workConstraints']) && is_string($data['workConstraints'])
             ? trim($data['workConstraints']) : '';
         if (mb_strlen($data['workConstraints']) > 1000) {

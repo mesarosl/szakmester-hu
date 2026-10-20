@@ -26,3 +26,13 @@ nem jön létre új felugró, nem elég a sikeres betöltés képernyőképe.
 ne a felhasználó által kért adatlapokat, az űrlaphibákat vagy más
 fontos üzeneteket. A régi változat gyorsítótárát az éles belépőnél
 is frissítsd.
+
+A Munkabörze betöltése után jelentkező reklámhibára is vonatkozik
+az oldal működésének megőrzése.
+
+**Why:** A tulajdonos ismét jelezte, hogy a Munkabörze nehezen töltődik,
+és a hirdetés a betöltés után dob hibát.
+
+**How to apply:** Hibás új reklám és beragadó kérés mellett is ellenőrizd
+a működő oldal megőrzését. A korábbi reklámot csak sikeres csere után
+szabad eltávolítani; a sikertelen új példány időzítőit is le kell állítani.

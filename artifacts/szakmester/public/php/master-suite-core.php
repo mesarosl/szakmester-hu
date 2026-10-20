@@ -63,6 +63,10 @@ function suiteWithStore(callable $callback,bool $write=false): mixed {
             if (!is_array($state) || ($state['version'] ?? null)!==1) throw new RuntimeException('Hibás tárolóverzió.');
             foreach (['brigades','invitations','products'] as $key) if (!is_array($state[$key] ?? null)) throw new RuntimeException('Sérült privát adat.');
         }
+        foreach(['sellerGrants','marketOrders','marketRequests'] as $key){
+            if(!isset($state[$key]))$state[$key]=[];
+            if(!is_array($state[$key]))throw new RuntimeException('Sérült piactéri adat.');
+        }
         $result=$callback($state);
         if ($write) {
             $json=json_encode($state,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
@@ -95,12 +99,14 @@ function suiteOwnedProduct(array $s,string $id,string $owner): array {
     return $p;
 }
 function suitePublicProducts(array $s,array $accounts,array $profiles,string $type,string $query): array {
+    require_once __DIR__.'/market-commerce-core.php';
     $out=[];
     foreach ($s['products'] as $p) {
         $a=$accounts[$p['ownerId']] ?? null;
-        if (!$a || !$p['published'] || !$p['available'] || !sosApproved($a,$profiles) || !suiteMaximalista($a)) continue;
+        if (!$a || !$p['published'] || !$p['available'] || !sosApproved($a,$profiles) || !marketSellerAllowed($s,$a,$p)) continue;
         if ($type!=='all' && $p['trade_type']!==$type) continue;
         if ($query!=='' && mb_stripos($p['title'].' '.$p['description'],$query)===false) continue;
+        $p['sellerKey']=hash('sha256','market-seller|'.$p['ownerId']);
         if (!empty($p['images']) && !empty($p['categoryName'])) {
             $p['images']=suitePublicMedia($p);
             $p['productUrl']=rtrim((string)($GLOBALS['sosPreviewBase'] ?? ''),'/').'/premium-shop/product.php?id='.$p['id'];

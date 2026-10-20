@@ -53,7 +53,9 @@ $suiteMarket = $suiteBasePath . '/premium-shop/index.php';
   </main>
   <footer class="sm-footer"><?php require __DIR__.'/master-suite-footer-view.php'; ?>Szakmester.hu · A készenlét önkéntes vállalás, nem garantált kiszállás.<p>© <?= date('Y') ?> Szakmester.hu — Minden jog fenntartva.</p></footer>
 </div>
-<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-dashboard.js?v=shop-media-20261011" defer></script>
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/market-commerce.css?v=<?= (int)filemtime(__DIR__.'/../css/market-commerce.css') ?>">
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-dashboard.js?v=<?= (int)filemtime(__DIR__.'/../js/master-suite-dashboard.js') ?>" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/market-commerce.js?v=<?= (int)filemtime(__DIR__.'/../js/market-commerce.js') ?>" defer></script>
 <script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-favorites.js?v=luxury-account-20261017" defer></script>
 </body>
 </html>

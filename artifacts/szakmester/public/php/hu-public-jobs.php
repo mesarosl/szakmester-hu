@@ -2,8 +2,9 @@
 declare(strict_types=1);
 
 /** Public projection: private owner/contact/consent fields never leave PHP. */
-function huPublicJobProjection(array $rows, int $now, bool $master, ?string $ownerId): array {
+function huPublicJobProjection(array $rows, int $now, bool $master, ?string $ownerId, bool $includeRestricted=false): array {
     require_once __DIR__.'/hu-owner-rules.php';
+    require_once __DIR__.'/hu-job-board-core.php';
     $lifecycle=huOwnerLifecycleSnapshot();
     $known=[];
     foreach($rows as $row)if(is_array($row)&&isset($row['id']))$known[(string)$row['id']]=true;
@@ -23,20 +24,41 @@ function huPublicJobProjection(array $rows, int $now, bool $master, ?string $own
         $own=$ownerId!==null && is_string($row['ownerAccountId']??null) && hash_equals($row['ownerAccountId'],$ownerId);
         // Newly received local jobs are not made nationwide without the poster's
         // separate decision. Their local notification workflow remains separate.
-        if(isset($row['ownerAccountId']) && ($row['nationalVisibility']??false)!==true && !$own) continue;
-        if($now<$approved+86400 && !$master && !$own) continue;
+        $priorityHours=huJobPriorityHours($row);
+        $priorityEnds=$approved+$priorityHours*3600;
+        $restricted=(!$master&&!$own)&&($now<$priorityEnds
+            ||(isset($row['ownerAccountId'])&&($row['nationalVisibility']??false)!==true));
+        if($restricted&&!$includeRestricted)continue;
         if (($lifecycle['job:'.(string)($row['id']??'')]['completed']??false)===true) {
+            if($restricted)continue;
             $result[]=huOwnerBasicJob($row);
+            continue;
+        }
+        if($restricted){
+            $result[]=['id'=>$row['id'],'title'=>$row['title']??'Munkafeladat',
+                'description'=>$row['description']??'',
+                'category'=>$row['category']??'','categoryLabel'=>$row['categoryLabel']??'',
+                'startDate'=>$row['startDate']??'','createdAt'=>$row['createdAt']??'',
+                'approvedAt'=>$row['approvedAt']??'','restricted'=>true,
+                'priorityHours'=>$priorityHours,'priorityEndsAt'=>gmdate('c',$priorityEnds),'allowMessages'=>false];
             continue;
         }
         $public=[];
         foreach(['id','title','description','category','categoryLabel','city','county','startDate','deadline',
-            'posterName','createdAt','approvedAt','expiresAt','approved','images','subcategories','workConstraints'] as $key) {
+            'posterName','createdAt','approvedAt','expiresAt','approved','images','subcategories','workConstraints',
+            'startTime','deadlineTime','budgetHuf','budgetMode'] as $key) {
             if(array_key_exists($key,$row)) $public[$key]=$row[$key];
         }
         // Explicitly empty for older bundles that expect these fields.
         $public['phone']='';$public['email']='';
         $public['contactPrivacy']='A kapcsolattartási adatok nem nyilvánosak.';
+        require_once __DIR__.'/hu-job-board-core.php';
+        $public['contact']=huJobContactProjection($row);
+        $public['allowMessages']=($row['allowMessages']??false)===true;
+        $public['priorityHours']=$priorityHours;
+        $public['priorityEndsAt']=gmdate('c',$priorityEnds);
+        $public['locationArea']=['county'=>$row['county']??'','city'=>$row['city']??'','radiusKm'=>60];
+        $public['restricted']=false;
         $result[]=$public;
     }
     return $result;
@@ -55,7 +77,7 @@ try {
     $account=huLiveLaunchAccount(['master','megrendelo','worker']);
     $rows=json_decode((string)file_get_contents(dirname(__DIR__).'/data/jobs-munkaborze.json'),true,512,JSON_THROW_ON_ERROR);
     if(!is_array($rows)) throw new RuntimeException('Invalid job data');
-    $public=huPublicJobProjection($rows,time(),($account['role']??'')==='master',$account['id']??null);
+    $public=huPublicJobProjection($rows,time(),($account['role']??'')==='master',$account['id']??null,true);
     if(isset($_GET['id'])){
         foreach($public as $item)if((string)($item['id']??'')===(string)$_GET['id']){
             if(!empty($item['isCompleted'])){http_response_code(410);echo '{"error":"Elvégzett munka. A részletes hirdetés már nem nyitható meg."}';exit;}

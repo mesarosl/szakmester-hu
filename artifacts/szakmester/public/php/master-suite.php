@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/master-suite-core.php';
+require_once __DIR__.'/market-commerce-core.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
@@ -48,7 +49,8 @@ try {
             }
             suiteReply(200,array_merge(['ok'=>true,'csrf'=>$_SESSION['worker_csrf'],
                 'account'=>$account?['id'=>$account['id'],'name'=>suiteName($account)]:null,
-                'verifiedMaster'=>(bool)$verified,'maximalista'=>(bool)$max,'quota'=>50,
+                'verifiedMaster'=>(bool)$verified,'maximalista'=>(bool)$max,
+                'marketGrant'=>$verified?suiteWithStore(static fn(array &$s)=>marketGrant($s,suiteAccountMap()[$account['id']]??$account)):['enabled'=>false,'saleLimit'=>0,'rentalLimit'=>0],
                 'catalogRequired'=>PremiumShopCatalog::configured()],$data));
         }
         if ($action==='products') {
@@ -99,13 +101,15 @@ try {
     if (!$verified) suiteReply(403,['ok'=>false,'error'=>'Jóváhagyott, aktív mesterfiók szükséges.']);
     $memberActions=['invitation-respond','brigade-leave','brigade-close','product-delete'];
     if ($action==='product-publish' && ($in['published'] ?? null)===false) $memberActions[]='product-publish';
-    if (!$max && !in_array($action,$memberActions,true)) suiteReply(403,['ok'=>false,'error'=>'Aktív Maximalista csomag szükséges ehhez a művelethez.']);
+    $productAction=in_array($action,['product-save','product-publish','product-delete'],true);
+    if (!$max && !$productAction && !in_array($action,$memberActions,true)) suiteReply(403,['ok'=>false,'error'=>'Aktív Maximalista csomag szükséges ehhez a művelethez.']);
     $accounts=suiteAccountMap(); $owner=$account['id'];
-    $out=suiteWithStore(static function(array &$s) use($action,$in,$owner,$account,$accounts,$memberActions): array {
+    $out=suiteWithStore(static function(array &$s) use($action,$in,$owner,$account,$accounts,$memberActions,$productAction): array {
         // Re-read moderation under the exclusive store lock: no stale public cache grants access.
         $profiles=sosLoadProfiles();$fresh=workerCurrentAccount('master');
         if (!$fresh || $fresh['id']!==$owner || !sosApproved($fresh,$profiles)) throw new DomainException('A profil jelenleg nem aktív.');
-        if (!in_array($action,$memberActions,true) && !suiteMaximalista($fresh)) throw new DomainException('Aktív Maximalista csomag szükséges.');
+        if (!$productAction && !in_array($action,$memberActions,true) && !suiteMaximalista($fresh)) throw new DomainException('Aktív Maximalista csomag szükséges.');
+        $seller=suiteAccountMap()[$owner]??$fresh;
         if ($action==='brigade-create') {
             $name=sosText($in,'name',100,3);
             $active=array_filter($s['brigades'],static fn($b)=>$b['leaderId']===$owner && $b['active']);
@@ -166,8 +170,12 @@ try {
             $name=sosText($in,'publicName',120,2);
             $id=isset($in['id']) && $in['id']!=='' ? suiteId($in) : bin2hex(random_bytes(16));
             $old=isset($in['id']) && $in['id']!=='' ? suiteOwnedProduct($s,$id,$owner):null;
-            $mine=array_filter($s['products'],static fn($p)=>$p['ownerId']===$owner);
-            if (!$old && count($mine)>=50) throw new InvalidArgumentException('Elérte az ötven termékből álló teljes vállalkozási keretet.');
+            marketCheckQuota($s,$seller,$type,$old);
+            $commerce=marketProductInput($in,$type);
+            if($commerce['previousPrice']>0&&$commerce['previousPrice']<=(float)$in['price'])throw new InvalidArgumentException('A régi ár legyen nagyobb a jelenlegi árnál, vagy nulla.');
+            if($old)foreach($s['marketOrders'] as $order)if(in_array($order['status'],['requested','confirmed'],true))foreach($order['items'] as $line)
+                if($line['id']===$old['id']&&($old['trade_type']!==$type||array_column($old['variants']??[],'id')!==array_column($commerce['variants'],'id')))
+                    throw new DomainException('Nyitott rendelés mellett a típus és a méret–szín változatok nem törölhetők vagy cserélhetők.');
             $price=round((float)$in['price'],2);
             $previous=$old && $old['published'] && $old['available'] && $old['trade_type']===$type && $old['price']>$price ? $old['price']:null;
             $categoryKey=$in['category_key'] ?? ($old['categoryKey'] ?? '');
@@ -197,7 +205,7 @@ try {
             $s['products'][$id]=array_merge(['id'=>$id,'ownerId'=>$owner,'title'=>$title,'description'=>$description,
                 'trade_type'=>$type,'price'=>$price,'currency'=>'HUF','published'=>false,'available'=>$in['available'],
                 'publicName'=>$name,'publicPhone'=>$phone,'previousPrice'=>$previous,
-                'createdAt'=>$old['createdAt'] ?? time(),'updatedAt'=>time()],$categoryData);
+                'createdAt'=>$old['createdAt'] ?? time(),'updatedAt'=>time()],$categoryData,$commerce);
             if($images)$s['products'][$id]['images']=$images;
             return ['id'=>$id];
         }
@@ -205,12 +213,15 @@ try {
             $id=suiteId($in); $p=suiteOwnedProduct($s,$id,$owner);
             if (!is_bool($in['published'] ?? null)) throw new InvalidArgumentException('Hibás közzétételi állapot.');
             if ($in['published'] && ($in['contactConsent'] ?? false)!==true) throw new InvalidArgumentException('A név és telefon nyilvános megjelenítéséhez hozzájárulás szükséges.');
+            if($in['published'])marketCheckQuota($s,$seller,$p['trade_type'],$p);
             $s['products'][$id]['published']=$in['published'];
             $s['products'][$id]['updatedAt']=time();
             return [];
         }
         if ($action==='product-delete') {
             $id=suiteId($in); suiteOwnedProduct($s,$id,$owner);
+            foreach($s['marketOrders'] as $order)if(in_array($order['status'],['requested','confirmed'],true))foreach($order['items'] as $line)
+                if($line['id']===$id)throw new DomainException('Előbb rendezze a termék nyitott rendeléseit vagy bérlési kérelmeit. A hirdetés addig visszavonható.');
             unset($s['products'][$id]); return [];
         }
         throw new InvalidArgumentException('Ismeretlen művelet.');

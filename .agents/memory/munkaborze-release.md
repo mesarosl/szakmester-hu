@@ -1,6 +1,6 @@
 ---
 name: Munkabörze feladatok és feloldás
-description: Az öt bemutatójelenet, a munkafeladás adatai, 60 km-es értesítés, 24 órás mesteri elsőbbség és beleegyezéshez kötött országos megjelenés.
+description: Öt bemutatójelenet, munkafeladási adatok, 60 km-es értesítés, választható 24/48 órás elsőbbség és engedélyezett kapcsolattartás.
 ---
 
 A Munkabörze sliderének új bemutatója öt képből álljon. Először a képeket javítjuk, utána írjuk hozzá a szöveget arról, hogyan tegyék fel a munkát és miről szól a Munkabörze. Ez a Munkabörze, nem a Kategóriák nyolcképes slidere.
@@ -59,7 +59,35 @@ közvetítői szerepének megértését, és óvatossági tájékoztatást kért
 Ne ígérj garantált munkavégzést, és a közvetítői szerepet ne írd át
 korlátlan jogi felelősségkizárásként.
 
-## Első 24 óra és önkéntes országos megjelenés
+## Választható 24/48 órás elsőbbség és önkéntes országos megjelenés
+
+A feladó válasszon 24 vagy 48 órás szakmesteri elsőbbséget. Az időszak a
+hirdetés jóváhagyásától indul. Ez felülírja a kizárólag 24 órás elsőbbségre
+vonatkozó korábbi meghatározást.
+
+**Why:** A tulajdonos kifejezetten a „A feladó válasszon 24 vagy 48 órás
+elsőbbséget” lehetőséget választotta.
+
+**How to apply:** A feladáskor választott időt tiszteletben kell tartani a
+listában, részletes adatlapon, kontaktoknál, képeknél és üzenetküldésnél.
+Az idő lejárta ne helyettesítse a feladó külön közzétételi engedélyét.
+
+### A feladó által választott kapcsolattartás
+
+A bejelentkezett szakmesterek a teljes munkahirdetést és a feladó által
+engedélyezett kontaktlehetőségeket láthassák. A többi látogató az
+elsőbbségi időszak után a feladó által megadott kapcsolati lehetőségeket
+is elérhesse, és írhasson neki, ha a feladó így szeretne kommunikálni.
+Az elsőbbségi időszakban mások csak azt lássák, miről szól a munka,
+kontaktadatokat ne kapjanak.
+
+**Why:** A tulajdonos külön kiemelte a szakmesteri belépéshez kötött teljes
+hozzáférést, majd pontosította az időkorlát utáni, feladó által választott
+elérhetőséget és írásos kapcsolattartást.
+
+**How to apply:** Az elérhetőségek és az üzenetküldés nyilvánosságát a
+feladó választása határozza meg; a fiók belső adatai ne váljanak
+automatikusan nyilvánossá.
 
 ### A feladó által lezárt munkák
 
@@ -77,13 +105,13 @@ engedélyezett. A lezárt nyilvános vetületből a teljes leírás, képek és
 kapcsolatok is maradjanak ki; a közvetlen részletkérés se kerülhesse meg.
 A korábbi nyilvánossági hozzájárulást és moderációt továbbra is tartsd meg.
 
-Az első 24 órában csak a nálunk hirdető mesterek kapják meg a hirdetést.
-Más látogatók kizárólag a kategóriát, a munka kezdetét és a
-„csak mesterek számára elérhető” jelzést látják. A feladó személye,
+A választott első 24 vagy 48 órában csak a nálunk hirdető mesterek
+férnek hozzá a teljes hirdetéshez. Más látogatók a munka címét és
+ismertetését is láthatják, a feladó személye,
 a munkavégzési hely és az elérhetőségek nem jelennek meg ebben a jelzésben;
 a teljes adatlap csak jogosult mestereknek hozzáférhető.
 
-Ha 24 órán belül senki nem jelentkezik, a feladó kérésére a hirdetés
+A választott elsőbbségi idő után a feladó kérésére a hirdetés
 Magyarország egész területére kiterjeszthető. Ekkor minden látogató
 láthatja a feladó által nyilvánosra választott hirdetési adatokat.
 A belső regisztrációs adatok és a nyilvános megjelenésre nem engedélyezett
@@ -91,9 +119,9 @@ elérhetőségek továbbra is privátak. Ha nem szeretné az országos megjelen�
 akkor továbbra is csak a mesterek férnek hozzá a teljes adatlaphoz,
 másoknak csak a korlátozott jelzés marad.
 
-**Why:** A tulajdonos legújabb meghatározása a senki által nem
-megválaszolt hirdetés 24 óra utáni, saját döntésű országos megjelenése.
-Ez felülírja a korábbi, 48 órás automatikus feloldásra vonatkozó jegyzetet.
+**Why:** A tulajdonos az országos megjelenést saját döntéséhez kötötte;
+az újabb pontosításban a feladó 24 vagy 48 órás elsőbbséget választhat.
+Egyik időhatár sem jelent engedély nélküli automatikus nyilvánosságot.
 A tulajdonos az országos közönséget is kifejezetten megadta:
 „Minden látogató, a feladó által nyilvánosra választott hirdetési adatokkal”.
 
@@ -101,5 +129,15 @@ A tulajdonos az országos közönséget is kifejezetten megadta:
 A teljes adatlap, képek és elérhetőségek hozzáférését szerveroldalon
 korlátozd, ne csak vizuálisan rejtsd el. Az országos nyilvános változat
 csak a feladó által engedélyezett hirdetési adatokat tartalmazhatja;
-ne a teljes belső fiókot vagy adatlapot tedd nyilvánossá. A szabály egyeztetése nem utasítás
-a weboldal vagy a működő fiókok mostani átalakítására.
+ne a teljes belső fiókot vagy adatlapot tedd nyilvánossá.
+
+## Munkaterület és fiókhely különbsége
+
+A fiókban szereplő település csak előtöltési segítség; a feladó a munka
+tényleges vármegyéjét és települését válassza ki. A körzettérkép
+településalapú, hozzávetőleg 60 km-es tájékoztatás, nem pontos munkacím.
+
+**Why:** A tulajdonos értelmes helyszínválasztást és a pontos cím elrejtését kérte.
+
+**How to apply:** A belépés vagy az eszköz helyét ne minősítsd automatikusan
+munkaterületnek, és ne közölj pontos lakcímet vagy eszköz-GPS-t a hirdetésben.

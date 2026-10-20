@@ -85,14 +85,14 @@
   }
 
   function productCard(product) {
-    const type = product.trade_type === "rental" ? "Bérlés · napi díj" : "Eladó termék";
+    const type = product.trade_type === "rental" ? `Bérlés · ${product.rentalUnit === "hour" ? "óradíj" : "napidíj"}` : "Eladó termék";
     const status = product.published ? "Közzétéve" : "Piszkozat";
     const approved = Boolean(context?.verifiedMaster);
-    const canManage = approved && Boolean(context?.maximalista);
+    const canManage = approved && Boolean(context?.marketGrant?.enabled);
     const actions = approved ? `<div class="sm-button-row">${canManage ? `<button class="sm-button secondary" type="button" data-action="product-edit" data-id="${esc(product.id)}">Szerkesztés</button>` : ""}${product.published ? `<button class="sm-button secondary" type="button" data-action="product-publish" data-id="${esc(product.id)}" data-published="false">Visszavonás</button>` : canManage ? `<button class="sm-button" type="button" data-action="product-publish" data-id="${esc(product.id)}" data-published="true">Közzététel</button>` : ""}<button class="sm-button danger" type="button" data-action="product-delete" data-id="${esc(product.id)}">Törlés</button></div>` : "";
      const images = Array.isArray(product.images) ? product.images : [];
      const imageMarkup = images.length ? `<div class="sm-seller-images" aria-label="Hirdetés képei">${images.map((image) => `<img src="${esc(image.url)}" alt="${esc(image.name || product.title)}" loading="lazy">`).join("")}</div>` : "";
-     return `<article class="sm-item"><div class="sm-item-top"><div><h3>${esc(product.title)}</h3><p>${esc(product.description || "Leírás nélkül")}</p><div class="sm-button-row"><span class="sm-pill">${type}</span><span class="sm-pill ${product.published ? "live" : "draft"}">${status}</span><span class="sm-pill ${product.available ? "live" : "unavailable"}">${product.available ? "Elérhető" : "Nem elérhető"}</span></div></div><span class="sm-price">${money(product.price)}${product.trade_type === "rental" ? "<small> / nap</small>" : ""}</span></div>${imageMarkup}<p class="sm-meta">Frissítve: ${date(product.updatedAt)}</p>${actions}</article>`;
+      return `<article class="sm-item"><div class="sm-item-top"><div><h3>${esc(product.title)}</h3><p>${esc(product.description || "Leírás nélkül")}</p><div class="sm-button-row"><span class="sm-pill">${type}</span><span class="sm-pill ${product.published ? "live" : "draft"}">${status}</span><span class="sm-pill ${product.available ? "live" : "unavailable"}">${product.available ? "Elérhető" : "Nem elérhető"}</span></div></div><span class="sm-price">${money(product.price)}${product.trade_type === "rental" ? `<small> / ${product.rentalUnit === "hour" ? "óra" : "nap"}</small>` : ""}</span></div>${imageMarkup}<p class="sm-meta">Frissítve: ${date(product.updatedAt)}</p>${actions}</article>`;
   }
 
   async function getCategories(tradeType) {
@@ -200,23 +200,34 @@
     return `<form class="sm-form" data-form="product-save" data-edit-id="${editing ? esc(product.id) : ""}" data-legacy-no-category="${editing && !hasCategory ? "true" : "false"}" data-existing-images="${hasImages ? "true" : "false"}" data-has-images="${photosExist ? "true" : "false"}" data-has-category="${hasCategory ? "true" : "false"}" data-legacy-fallback="false"><h3>${editing ? "Hirdetés szerkesztése" : "Új hirdetés"}</h3><div data-catalog-notice role="status"></div>
       <div class="sm-field"><label for="product-title">Megnevezés</label><input id="product-title" name="title" maxlength="180" required value="${esc(product?.title || "")}"></div>
       <div class="sm-field"><label for="product-description">Leírás</label><textarea id="product-description" name="description" maxlength="3000">${esc(product?.description || "")}</textarea></div>
-      <div class="sm-row"><div class="sm-field"><label for="trade-type">Hirdetés típusa</label><select id="trade-type" name="trade_type"><option value="sale" ${product?.trade_type !== "rental" ? "selected" : ""}>Eladó termék</option><option value="rental" ${product?.trade_type === "rental" ? "selected" : ""}>Bérelhető gép/szerszám</option></select></div>
-      <div class="sm-field"><label for="product-price" id="price-label">${product?.trade_type === "rental" ? "Napi díj (Ft)" : "Ár (Ft)"}</label><input id="product-price" name="price" type="number" min="0" step="1" inputmode="numeric" required value="${product ? esc(product.price) : ""}"></div></div>
+       <div class="sm-row"><div class="sm-field"><label for="trade-type">Hirdetés típusa</label><select id="trade-type" name="trade_type"><option value="sale" ${product?.trade_type !== "rental" ? "selected" : ""}>Eladó termék</option><option value="rental" ${product?.trade_type === "rental" ? "selected" : ""}>Bérelhető gép/szerszám</option></select></div>
+       <div class="sm-field"><label for="product-price" id="price-label">${product?.trade_type === "rental" ? (product?.rentalUnit === "hour" ? "Óradíj (Ft)" : "Napidíj (Ft)") : "Ár (Ft)"}</label><input id="product-price" name="price" type="number" min="0" step="1" inputmode="numeric" required value="${product ? esc(product.price) : ""}"></div></div>
       <div class="sm-field"><label for="product-category">Kategória${editing && !hasCategory ? " (régi hirdetésnél nem kötelező)" : ""}</label><select id="product-category" name="category_key" data-category-select ${!editing || hasCategory ? "required" : ""}><option value="">Kategóriák betöltése…</option></select><span class="sm-field-hint" data-category-state role="status">A központi kategóriák betöltése…</span></div>
       <div class="sm-field"><label for="product-images">Termékfotók${editing && hasImages ? " (megtarthatod vagy lecserélheted)" : ""}</label><input id="product-images" name="images[]" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple ${!editing || (!hasImages && !(editing && !hasCategory && !photosExist)) ? "required" : ""} aria-describedby="product-image-help"><span class="sm-field-hint" id="product-image-help">${editing && hasImages ? "Ha új képeket választasz, 1–3 fájlt adj meg. A meglévő képek fájlválasztás nélkül megmaradnak." : editing && !hasCategory && !photosExist ? "Ez régi, kép nélküli hirdetés. Választhatsz 1–3 képet, vagy a kategória és képmező érintetlenül hagyásával szerkesztheted tovább." : "Legalább 1, legfeljebb 3 JPG/JPEG/PNG kép, legfeljebb 8 MiB fájlonként."}</span><div class="sm-image-preview" data-image-preview aria-live="polite"></div>${photosExist ? `<div class="sm-existing-images" aria-label="Jelenlegi képek">${photos.map((image) => `<img src="${esc(image.url)}" alt="${esc(image.name || product.title)}" loading="lazy">`).join("")}</div>` : ""}</div>
       <div class="sm-field"><label><input type="checkbox" name="available" ${product?.available !== false ? "checked" : ""}> Jelenleg elérhető</label><span class="sm-field-hint">Az elérhetőség a közzétételtől külön állapot.</span></div>
       <div class="sm-row"><div class="sm-field"><label for="public-name">Nyilvános név</label><input id="public-name" name="publicName" maxlength="120" required value="${esc(product?.publicName || context?.account?.name || "")}"></div>
       <div class="sm-field"><label for="public-phone">Nyilvános telefonszám</label><input id="public-phone" name="publicPhone" type="tel" maxlength="40" required value="${esc(product?.publicPhone || "")}"></div></div>
+      <h4 class="sm-commerce-form-heading">Webshop és bérlés adatai</h4>
+      <div class="sm-row"><div class="sm-field"><label for="product-stock">Készlet / elérhető mennyiség</label><input id="product-stock" name="stock" type="number" min="0" step="1" value="${esc(product?.stock ?? 0)}"></div><div class="sm-field"><label for="product-prev-price">Korábbi ár (Ft, opcionális)</label><input id="product-prev-price" name="previousPrice" type="number" min="0" step="1" value="${esc(product?.previousPrice ?? "")}"></div></div>
+      <div class="sm-row"><div class="sm-field"><label for="product-shipping">Szállítási díj (Ft)</label><input id="product-shipping" name="shippingFee" type="number" min="0" step="1" value="${esc(product?.shippingFee ?? 0)}"></div><div class="sm-field"><label for="product-rental-unit">Bérleti díj egysége</label><select id="product-rental-unit" name="rentalUnit"><option value="day" ${product?.rentalUnit !== "hour" ? "selected" : ""}>Nap</option><option value="hour" ${product?.rentalUnit === "hour" ? "selected" : ""}>Óra</option></select></div></div>
+      <div class="sm-row"><div class="sm-field"><label for="product-model">Modell</label><input id="product-model" name="model" maxlength="160" value="${esc(product?.model || "")}"></div><div class="sm-field"><label for="product-dimensions">Méretek</label><input id="product-dimensions" name="dimensions" maxlength="160" value="${esc(product?.dimensions || "")}"></div></div>
+      <div class="sm-row"><div class="sm-field"><label for="product-warranty">Garancia</label><input id="product-warranty" name="warranty" maxlength="160" value="${esc(product?.warranty || "")}"></div><div class="sm-field"><label for="product-carrier">Szállító</label><input id="product-carrier" name="carrier" maxlength="160" value="${esc(product?.carrier || "")}"></div></div>
+      <div class="sm-row"><div class="sm-field"><label for="product-arrival">Várható érkezés</label><input id="product-arrival" name="arrival" maxlength="160" value="${esc(product?.arrival || "")}"></div><div class="sm-field"><label for="product-video">Videó URL (YouTube / Vimeo HTTPS)</label><input id="product-video" name="videoUrl" type="url" maxlength="500" value="${esc(product?.videoUrl || "")}"></div></div>
+      <div class="sm-field"><label for="product-variants">Változatok (soronként: méret; szín; készlet)</label><textarea id="product-variants" name="variantRows" rows="4" placeholder="M; fekete; 4">${(Array.isArray(product?.variants) ? product.variants : []).map((variant) => `${variant.size || ""}; ${variant.color || ""}; ${variant.stock ?? 0}`).join("\n")}</textarea><span class="sm-field-hint">Példa: M; fekete; 4. A szerver véglegesíti és ellenőrzi a változatokat.</span></div>
        ${editing && product.published ? notice("warn", "A mentés módosítja a közzétett hirdetést; a rendszer a módosított hirdetést visszavonja. Mentés után újra közzé kell tenned.") : ""}
       <div class="sm-button-row"><button class="sm-button" type="submit">${editing ? "Módosítás mentése" : "Piszkozat létrehozása"}</button><button class="sm-button secondary" type="button" data-action="product-cancel">Mégse</button></div><div data-form-error></div></form>`;
   }
 
   function productsView() {
     const products = Array.isArray(context?.products) ? context.products : [];
-    const limit = Number(context?.quota) || 50;
-    return `<p class="sm-eyebrow">03 / Hirdetések</p><h2>Gép- és Eszközbérlet Kezelés</h2><p class="sm-panel-lead">Kezeld saját hirdetéseidet. Legfeljebb ${limit} termék vagy bérleti ajánlat tartható nyilván; az új hirdetés piszkozatként készül.</p>${accessRestriction()}
-      ${context?.account && context.verifiedMaster && !context.maximalista ? notice("warn", "A Maximalista hozzáférés jelenleg nem aktív. Új hirdetést nem hozhatsz létre, a meglévő hirdetéseidet nem szerkesztheted és nem teheted közzé újra. Saját hirdetésed visszavonása és törlése továbbra is elérhető.") : ""}
-      ${context?.account && context.verifiedMaster ? `<div class="sm-item-top"><div><h3>Saját hirdetéseid</h3><p>A közzétett és piszkozat állapot, valamint az elérhetőség külön látható.</p></div><span class="sm-pill">${products.length}${context.maximalista ? ` / ${limit}` : ""}</span></div>${context.maximalista ? products.length >= limit ? notice("warn", `Elérted az ${limit} hirdetéses keretet. Új hirdetést most nem lehet létrehozni.`) : productForm() : ""}<div class="sm-list">${products.map(productCard).join("") || `<div class="sm-empty"><strong>Még nincs saját hirdetésed</strong>${context.maximalista ? "Az első eladó terméked vagy bérleti ajánlatod piszkozatként indul." : "Jelenleg nincs olyan saját hirdetésed, amelyet vissza kellene vonnod vagy törölnöd."}</div>`}</div>` : ""}`;
+    const grant = context?.marketGrant || {};
+    const marketAccess = Boolean(context?.verifiedMaster && grant.enabled);
+    const totalLimit = Number(grant.saleLimit || 0) + Number(grant.rentalLimit || 0);
+    const saleCount = products.filter((product) => product.trade_type !== "rental").length;
+    const rentalCount = products.filter((product) => product.trade_type === "rental").length;
+    const restriction = !context?.account ? `${notice("warn", "A hirdetéskezeléshez jelentkezz be a mesterfiókoddal.")}${signInMarkup()}` : !context.verifiedMaster ? notice("warn", "A webshop kezelése jóváhagyott mesterfiókhoz érhető el.") : !grant.enabled ? notice("warn", "A webshop-hozzáférés még nincs hozzárendelve. Kérd a tulajdonostól a piactéri jogosultság aktiválását; itt nincs automatikus kvóta.") : "";
+    return `<p class="sm-eyebrow">03 / Hirdetések</p><h2>Gép- és Eszközbérlet Kezelés</h2><p class="sm-panel-lead">Kezeld saját eladó és bérelhető hirdetéseidet. Az ajánlatkérés nem jelent automatikus foglalást vagy online fizetést.</p>${restriction}
+      ${context?.account && context.verifiedMaster ? `<div class="sm-item-top"><div><h3>Saját hirdetéseid</h3><p>A közzétett és piszkozat állapot, valamint az elérhetőség külön látható.</p></div><span class="sm-pill">${products.length} · eladó ${saleCount}${grant.enabled ? `/${Number(grant.saleLimit)}` : ""} · bérlés ${rentalCount}${grant.enabled ? `/${Number(grant.rentalLimit)}` : ""}</span></div>${marketAccess ? (saleCount >= Number(grant.saleLimit) && rentalCount >= Number(grant.rentalLimit) ? notice("warn", "A beállított eladó és bérleti keretek beteltek.") : productForm()) : ""}<div class="sm-list">${products.map(productCard).join("") || `<div class="sm-empty"><strong>Még nincs saját hirdetésed</strong>${marketAccess ? "Az első eladó terméked vagy bérleti ajánlatod piszkozatként indul." : "Saját hirdetéseid a jogosultság hozzárendelése után jelennek meg."}</div>`}</div>` : ""}`;
   }
 
   function render() {
@@ -233,15 +244,19 @@
       panel.insertAdjacentHTML("afterbegin", notice("success", panel.dataset.flash));
       delete panel.dataset.flash;
     }
+    window.dispatchEvent(new CustomEvent("szakmester:dashboard-rendered", { detail: { context } }));
   }
 
   async function refresh({ preserveFocus = false } = {}) {
     try {
       const next = await getContext();
       const accessChanged = !context || next.account?.id !== context.account?.id
-        || next.verifiedMaster !== context.verifiedMaster || next.maximalista !== context.maximalista;
+        || next.verifiedMaster !== context.verifiedMaster || next.maximalista !== context.maximalista
+        || JSON.stringify(next.marketGrant || {}) !== JSON.stringify(context.marketGrant || {});
       context = next;
       if (accessChanged || !(preserveFocus && (busy || formDirty || panel.contains(document.activeElement)))) render();
+      window.__szakmesterDashboardContext = context;
+      window.dispatchEvent(new CustomEvent("szakmester:dashboard-context", { detail: { context, endpoint } }));
       return true;
     } catch (error) {
       if (!context) {
@@ -334,8 +349,33 @@
       available: formData.has("available") ? "true" : "false",
       publicName: String(formData.get("publicName") || "").trim(),
       publicPhone: String(formData.get("publicPhone") || "").trim(),
-      category_key: categoryKey
+      category_key: categoryKey,
+      stock: String(formData.get("stock") || "0"),
+      previousPrice: String(formData.get("previousPrice") || ""),
+      shippingFee: String(formData.get("shippingFee") || "0"),
+      model: String(formData.get("model") || "").trim(),
+      dimensions: String(formData.get("dimensions") || "").trim(),
+      warranty: String(formData.get("warranty") || "").trim(),
+      carrier: String(formData.get("carrier") || "").trim(),
+      arrival: String(formData.get("arrival") || "").trim(),
+      videoUrl: String(formData.get("videoUrl") || "").trim(),
+      rentalUnit: String(formData.get("rentalUnit") || "day"),
+      variantRows: String(formData.get("variantRows") || "")
     };
+    if (!editing) {
+      const grant = context?.marketGrant || {};
+      if (!context?.verifiedMaster || !grant.enabled) {
+        showError("Új hirdetéshez jóváhagyott mesterfiók és aktív piactéri jogosultság szükséges.", form);
+        return;
+      }
+      const rental = values.trade_type === "rental";
+      const count = (context.products || []).filter((item) => (item.trade_type === "rental") === rental).length;
+      const limit = Number(rental ? grant.rentalLimit : grant.saleLimit);
+      if (count >= limit) {
+        showError(`A(z) ${rental ? "bérleti" : "eladó"} hirdetések beállított kerete betelt (${limit}).`, form);
+        return;
+      }
+    }
     if (form.dataset.editId) values.id = form.dataset.editId;
 
     // Legacy listings without a category or photos retain their original JSON save path.
@@ -434,8 +474,8 @@
     if (event.target.matches('[name="images[]"]')) {
       const form = event.target.closest('form[data-form="product-save"]');
       const files = [...event.target.files];
-      if (files.length && files.length !== 3) {
-        event.target.setCustomValidity("Pontosan 3 képet válassz ki.");
+      if (files.length > 3) {
+        event.target.setCustomValidity("Legfeljebb 3 képet válassz ki.");
         event.target.reportValidity();
       } else {
         event.target.setCustomValidity("");
@@ -445,9 +485,14 @@
     formDirty = true;
     if (event.target.id === "trade-type") {
       const label = panel.querySelector("#price-label");
-      if (label) label.textContent = event.target.value === "rental" ? "Napi díj (Ft)" : "Ár (Ft)";
+      if (label) label.textContent = event.target.value === "rental" ? (panel.querySelector('[name="rentalUnit"]')?.value === "hour" ? "Óradíj (Ft)" : "Napidíj (Ft)") : "Ár (Ft)";
       const form = event.target.closest('form[data-form="product-save"]');
       if (form) populateProductCategories(form);
+    }
+    if (event.target.name === "rentalUnit") {
+      const type = event.target.closest('form[data-form="product-save"]')?.querySelector('[name="trade_type"]')?.value;
+      const label = panel.querySelector("#price-label");
+      if (type === "rental" && label) label.textContent = event.target.value === "hour" ? "Óradíj (Ft)" : "Napidíj (Ft)";
     }
   });
 
@@ -475,6 +520,10 @@
       return;
     }
     if (action === "product-edit") {
+      if (!context?.verifiedMaster || !context?.marketGrant?.enabled) {
+        showError("A hirdetés szerkesztéséhez aktív piactéri jogosultság szükséges.");
+        return;
+      }
       const product = context.products.find((item) => String(item.id) === button.dataset.id);
       if (!product) return;
       panel.querySelector(".sm-form[data-form=product-save]")?.remove();
@@ -496,6 +545,10 @@
     }
     if (action === "product-publish") {
       if (button.dataset.published === "true") {
+        if (!context?.verifiedMaster || !context?.marketGrant?.enabled) {
+          showError("A hirdetés közzétételéhez aktív piactéri jogosultság szükséges.");
+          return;
+        }
         const product = context.products.find((item) => String(item.id) === button.dataset.id);
         const accepted = window.confirm(`Nyilvános közzététel: a hirdetésen szereplő név (${product?.publicName || "—"}) és telefonszám (${product?.publicPhone || "—"}) bárki számára látható lesz. Hozzájárulsz ehhez?`);
         if (!accepted) return;

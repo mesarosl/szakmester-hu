@@ -5,6 +5,15 @@ $suiteEndpoint = $suiteBasePath . '/php/master-suite.php';
 $suiteHome = $suiteBasePath . '/';
 $suiteSos = $suiteBasePath . '/sos-mentoszolgalat.php';
 $suiteDashboard = $suiteBasePath . '/master/dashboard.php';
+require_once __DIR__.'/market-site-shell.php';
+$commerceCss = __DIR__.'/../css/market-commerce.css';
+$commerceJs = __DIR__.'/../js/market-commerce.js';
+$siteShellCss = __DIR__.'/../css/market-site-shell.css';
+$siteShellJs = __DIR__.'/../js/market-site-shell.js';
+$commerceCssVersion = is_file($commerceCss) ? (string)filemtime($commerceCss) : '1';
+$commerceJsVersion = is_file($commerceJs) ? (string)filemtime($commerceJs) : '1';
+$siteShellCssVersion = is_file($siteShellCss) ? (string)filemtime($siteShellCss) : '1';
+$siteShellJsVersion = is_file($siteShellJs) ? (string)filemtime($siteShellJs) : '1';
 $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true) ? ($_GET['type'] ?? 'all') : 'all';
 ?>
 <!doctype html>
@@ -29,23 +38,22 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= $suiteEsc($marketSeo['title']) ?>">
 <meta name="twitter:description" content="<?= $suiteEsc($marketSeo['description']) ?>">
+<link rel="stylesheet" href="https://www.szakmester.hu/assets/index-DZWKaadK.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/platform-shell-v1.css?v=public-frame-1360-1">
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/hu-audit-fixes.css?v=20261017-1">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=shop-media-20261011">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
-<?php require __DIR__.'/master-suite-preserved-head.php'; ?>
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/market-commerce.css?v=<?= $suiteEsc($commerceCssVersion) ?>">
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/market-site-shell.css?v=<?= $suiteEsc($siteShellCssVersion) ?>">
+<style data-platform-slogan-typeface>@font-face{font-family:"Szakmester Slogan Reference";font-style:normal;font-weight:700;font-display:swap;src:url("https://www.szakmester.hu/fonts/DancingScript-Bold.ttf") format("truetype")} [data-platform-slogan-font]{font-family:"Szakmester Slogan Reference",cursive!important;font-weight:700!important;font-style:normal!important;font-size:20px!important;line-height:28px!important;letter-spacing:normal!important;font-synthesis:none!important}</style>
 </head>
-<body>
-<div class="sm-shell" id="master-market" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-type="<?= $suiteEsc($suiteType) ?>" data-category="<?= $suiteEsc($_GET['category'] ?? '') ?>">
-  <header class="sm-topbar"><div class="sm-topbar-inner">
-    <a class="sm-brand" href="<?= $suiteEsc($suiteHome) ?>">Szak<span>Mester</span><b>.hu</b></a>
-    <nav class="sm-toplinks" aria-label="Fő navigáció">
-      <a href="<?= $suiteEsc($suiteHome) ?>">Főoldal</a>
-      <a class="sm-sos-link" href="<?= $suiteEsc($suiteSos) ?>">SOS 0–24</a>
-      <a href="<?= $suiteEsc($suiteDashboard) ?>">Mesteri felület</a>
-      <a href="<?= $suiteEsc($suiteHome) ?>#/webshop" data-hu-shop-preview>Tájékoztató és korábbi bemutató</a>
-      <a href="<?= $suiteEsc($suiteBasePath . '/premium-shop/index.php') ?>" aria-current="page">Online piac és bérlés</a>
-    </nav>
-  </div></header>
-  <main class="sm-wrap">
+<body class="market-site-body">
+<div class="market-site-page" id="master-market" data-endpoint="<?= $suiteEsc($suiteEndpoint) ?>" data-commerce-endpoint="<?= $suiteEsc($suiteBasePath . '/php/market-commerce.php') ?>" data-base="<?= $suiteEsc($suiteBasePath) ?>" data-type="<?= $suiteEsc($suiteType) ?>" data-category="<?= $suiteEsc($_GET['category'] ?? '') ?>">
+  <?php marketSiteRenderHeader(); ?>
+  <?php marketSiteRenderNoticeStrip(); ?>
+  <?php marketSiteRenderUtilityNav($suiteBasePath); ?>
+  <main class="sm-wrap market-site-main">
     <section class="sm-heading">
       <div><p class="sm-eyebrow">Jóváhagyott mesterek hirdetései</p><h1>Online piac és bérlés</h1><p>Válaszd külön a bérelhető gépeket és eszközöket az eladó termékektől. Közvetlen kapcsolat a jóváhagyott hirdető mesterrel; egyeztetés és fizetés külön történik.</p></div>
     </section>
@@ -61,8 +69,12 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
     <div class="sm-toolbar"><span class="sm-count" id="market-count" aria-live="polite"></span></div>
     <section id="market-results" class="sm-product-grid" aria-live="polite"><div class="sm-loader"><div class="sm-skeleton"></div><div class="sm-skeleton"></div></div></section>
   </main>
-  <footer class="sm-footer"><?php require __DIR__.'/master-suite-footer-view.php'; ?>A hirdetővel történő egyeztetés és fizetés közvetlenül, külön megállapodás szerint zajlik.<p>© <?= date('Y') ?> Szakmester.hu — Minden jog fenntartva.</p></footer>
+  <?php marketSiteRenderLegacyFooterExplainer($suiteBasePath); ?>
+  <p class="market-site-footer-note">A hirdetővel történő egyeztetés és fizetés közvetlenül, külön megállapodás szerint zajlik.</p>
+  <?php marketSiteRenderFooter(); ?>
 </div>
-<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-market.js?v=shop-media-20261011" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-market.js?v=<?= $suiteEsc((string)(@filemtime(__DIR__.'/../js/master-suite-market.js') ?: 'shop-media-20261011')) ?>" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/market-commerce.js?v=<?= $suiteEsc($commerceJsVersion) ?>" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/js/market-site-shell.js?v=<?= $suiteEsc($siteShellJsVersion) ?>" defer></script>
 </body>
 </html>

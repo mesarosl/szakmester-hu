@@ -140,6 +140,16 @@ export function PausedJobSearch() {
           <div className="job-search__form">
             <div className="job-search__fields">
               <div className="job-search__field">
+                <label htmlFor="job-county">Megye</label>
+                <div className="job-search__input-wrap">
+                  <MapPin size={17} aria-hidden="true" />
+                  <select id="job-county" value={county} onChange={(event) => { setCounty(event.target.value); setCity(""); }} data-testid="select-county">
+                    <option value="">Bármely megye</option>
+                    {counties.map((name) => <option key={name} value={name}>{name}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div className="job-search__field">
                 <label htmlFor="job-category">Szakmai kategória</label>
                 {loading ? (
                   <div className="job-search__skeleton" role="status" data-testid="status-categories-loading">
@@ -184,16 +194,6 @@ export function PausedJobSearch() {
                     {subcategoryItems.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
                   </select>
                 )}
-              </div>
-              <div className="job-search__field">
-                <label htmlFor="job-county">Megye</label>
-                <div className="job-search__input-wrap">
-                  <MapPin size={17} aria-hidden="true" />
-                  <select id="job-county" value={county} onChange={(event) => { setCounty(event.target.value); setCity(""); }} data-testid="select-county">
-                    <option value="">Bármely megye</option>
-                    {counties.map((name) => <option key={name} value={name}>{name}</option>)}
-                  </select>
-                </div>
               </div>
               <div className="job-search__field">
                 <label htmlFor="job-city">Település</label>
