@@ -72,7 +72,7 @@
   }
   function findFinderHero(doc) {
     var finder = doc.querySelector && doc.querySelector('main.master-search, main[data-independent-master-filter="true"]');
-    if (finder && finder.parentElement && finder.querySelector('h1')) return { hero: finder, before: finder, input: finder.querySelector(searchSelector) };
+    if (finder && finder.parentElement && (finder.querySelector('h1') || finder.hasAttribute('data-hu-map-replaces-intro'))) return { hero: finder, before: finder, input: finder.querySelector(searchSelector) };
     // Standalone paused country finders deliberately have no input fields.
     // The caller already restricts this discovery to master-finder routes.
     var paused = doc.querySelector && doc.querySelector('main');

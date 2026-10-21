@@ -13,6 +13,15 @@ ob_start(static function(string $html): string {
         $html=preg_replace('~'.preg_quote($name,'~').'\.js(?:\?[^"\'<>\s]*)?~',$name.'.js?v=hu-job-placement-'.$version,$html);
     }
     /* END_HU_JOB_AD_PLACEMENT_VERSIONS */
+    /* HU_MASTER_SEARCH_ASSET_VERSION */
+    $searchAsset=dirname(__DIR__).'/js/hu-public-repair.js';
+    if(is_file($searchAsset)){
+        $searchHash=hash_file('sha256',$searchAsset);
+        if(is_string($searchHash)){
+            $html=preg_replace('~hu-public-repair\.js(?:\?[^"\'<>\s]*)?~','hu-public-repair.js?v='.substr($searchHash,0,16),$html);
+        }
+    }
+    /* END_HU_MASTER_SEARCH_ASSET_VERSION */
     $end=stripos($html,'</head>');
     if($end===false)return $html;
     if(!headers_sent())header('Cache-Control: no-cache, max-age=0, must-revalidate');

@@ -79,3 +79,13 @@ térképes összesítés és a megyeválasztás is stabilan működött.
 
 **How to apply:** Csak hiányzó saját elemet hozz létre. Ne indíts újra
 adatkérést vagy mozgatást minden olyan mutációra, amelyet maga a widget okoz.
+
+Lapozópróbánál a valódi kártyamegjelenítőt is futtasd, ne csak egy
+hozzáfűzést feltételező helyettesítőt.
+
+**Why:** A hozzáfűzést utánzó próba sikeres volt, miközben az éles
+kártyamegjelenítő alapból törölte a korábbi kártyákat; a következő húsz
+hirdetés ezért nem a meglévők után jelent meg.
+
+**How to apply:** Több egymás utáni betöltést és az azonosítók egyediségét
+ellenőrizd az eredeti megjelenítővel. A szűrésváltás külön visszaállítási eset.

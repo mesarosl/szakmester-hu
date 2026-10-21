@@ -25,18 +25,22 @@
       if (existing) existing.remove();
       return null;
     }
-    var header = document.querySelector("[data-info-strip],.info-strip,.information-strip,.site-header,header");
-    if (existing) return existing;
-    if (!header && document.getElementById("root") && !document.getElementById("root").firstElementChild) return null;
+    var target = document.querySelector("[data-hu-master-map-summary]");
+    if (!target || target.hasAttribute("data-hu-master-summary-compact")) {
+      if (existing) existing.remove();
+      return null;
+    }
+    if (existing) {
+      if (existing.parentNode !== target) target.prepend(existing);
+      return existing;
+    }
 
     var field = document.createElement("div");
     field.id = mountId;
     field.className = "hu-map-new-advertisers";
     field.setAttribute("aria-label", "Új hirdetők");
     field.innerHTML = '<span class="hu-map-new-advertisers__label">Új hirdetők száma · elmúlt 24 óra</span><strong class="hu-map-new-advertisers__value" role="status" aria-live="polite">Betöltés…</strong><span class="hu-map-new-advertisers__note" hidden></span>';
-    if (header && header.parentNode) header.insertAdjacentElement("afterend", field);
-    else if (document.querySelector("main")) document.querySelector("main").insertAdjacentElement("beforebegin", field);
-    else document.body.prepend(field);
+    target.prepend(field);
     return field;
   }
 

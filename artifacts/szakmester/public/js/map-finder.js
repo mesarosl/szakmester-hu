@@ -493,10 +493,21 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
   if (!document.querySelector("[data-hu-map-activity-style]")) {
     var style=document.createElement("style");
     style.dataset.huMapActivityStyle="";
-    style.textContent=".hu-map-activity--masters{width:100%;max-width:none;margin:18px 0 28px}.hu-map-activity--masters .network-map-finder{width:100%;box-sizing:border-box}.hu-map-activity--masters .hu-map-activity__overview{display:flex;flex-direction:column;align-items:stretch;gap:18px}.hu-map-activity--masters .nmf-map-area{width:100%}.hu-map-activity--masters .nmf-map{height:clamp(320px,40vw,650px);max-height:650px;aspect-ratio:auto}.hu-map-activity--masters .hu-map-activity__summary{width:100%}.hu-map-activity__master-total{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 18px;margin:0 0 8px;background:#f4f7fa;border-left:4px solid #ef7d22;color:#102b50;font-weight:750}.hu-map-activity__master-total strong{font-size:clamp(24px,3vw,38px);color:#e46f19;font-variant-numeric:tabular-nums}.hu-map-activity__disclosure{margin:8px 0 18px;color:#596b7c;font-size:13px;line-height:1.5}.hu-map-activity--masters .hu-map-activity__table{table-layout:fixed}.hu-map-activity--masters .hu-map-activity__table th,.hu-map-activity--masters .hu-map-activity__table td{padding:11px 14px}.hu-map-activity--masters .hu-map-activity__table th{width:72%;text-align:left}.hu-map-activity--masters .hu-map-activity__table td{font-size:18px}.hu-map-activity--masters .hu-map-activity__table caption{text-align:left}@media(max-width:720px){.hu-map-activity--masters{margin:10px 0 20px}.hu-map-activity--masters .network-map-finder{padding:12px}.hu-map-activity--masters .nmf-map{height:clamp(320px,88vw,460px);max-height:460px}}";
+    style.textContent=".hu-map-activity--masters{width:min(100% - 32px,1240px);max-width:1240px;margin:16px auto 24px}.hu-map-activity--masters .network-map-finder{width:100%;box-sizing:border-box;padding:14px}.hu-map-activity--masters .hu-map-activity__overview{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);align-items:start;gap:16px}.hu-map-activity--masters .nmf-map-area{width:100%;min-width:0}.hu-map-activity--masters .nmf-map{width:100%;height:clamp(210px,25vw,300px);max-height:300px;aspect-ratio:1.8/1;object-fit:contain}.hu-map-activity--masters .hu-map-activity__summary{width:100%;min-width:0;max-height:460px;overflow:auto}.hu-map-activity--masters .hu-map-activity__table{table-layout:fixed}.hu-map-activity--masters .hu-map-activity__table th,.hu-map-activity--masters .hu-map-activity__table td{padding:5px 8px}.hu-map-activity--masters .hu-map-activity__table th{width:auto;text-align:left}.hu-map-activity--masters .hu-map-activity__table td{font-size:14px}.hu-map-activity--masters .hu-map-activity__table caption{text-align:left}.hu-map-activity__master-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;margin:0 0 7px;background:#f4f7fa;border-left:4px solid #ef7d22;color:#102b50;font-weight:750}.hu-map-activity__master-total strong{font-size:25px;color:#e46f19;font-variant-numeric:tabular-nums}.hu-map-activity__disclosure{margin:6px 0 10px;color:#596b7c;font-size:12px;line-height:1.45}.hu-map-activity--masters .hu-map-activity__quick-title{margin:8px 0 5px}.hu-map-activity--masters .nmf-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end;gap:8px;margin-top:12px;padding:10px;background:#f7f8f5;border-radius:10px}.hu-map-activity--masters .nmf-form label{min-width:0}.hu-map-activity--masters .nmf-form input,.hu-map-activity--masters .nmf-form select{height:38px;max-width:100%;box-sizing:border-box}.hu-map-activity--masters .hu-map-activity__latest{margin-top:12px;padding-top:10px;border-top:1px solid #dbe2e7}.hu-map-activity--masters .hu-map-activity__latest h3{margin:0 0 4px;font-size:16px;color:#102b50}.hu-map-activity--masters .hu-map-activity__latest-count{margin:0 0 7px;color:#64748b;font-size:12px}.hu-map-activity--masters .hu-map-activity__latest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0;padding:0;list-style:none}.hu-map-activity--masters .hu-map-activity__latest-list li{display:grid;gap:2px;min-width:0;padding:6px 8px;border-radius:8px;background:#f7f8f5;font-size:12px}.hu-map-activity--masters .hu-map-activity__latest-list strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#102b50}.hu-map-activity--masters .hu-map-activity__latest-list span,.hu-map-activity--masters .hu-map-activity__latest-list time{color:#64748b}.hu-map-activity--masters .nmf-map svg{width:100%;height:100%;max-height:100%;object-fit:contain}@media(max-width:720px){.hu-map-activity--masters{width:calc(100% - 24px);margin:10px auto 18px}.hu-map-activity--masters .network-map-finder{padding:10px}.hu-map-activity--masters .hu-map-activity__overview{grid-template-columns:1fr;gap:10px}.hu-map-activity--masters .nmf-map{height:220px;max-height:220px;aspect-ratio:1.5/1}.hu-map-activity--masters .hu-map-activity__summary{max-height:none}.hu-map-activity--masters .nmf-form{grid-template-columns:repeat(2,minmax(0,1fr))}.hu-map-activity--masters .hu-map-activity__latest-list{grid-template-columns:1fr}}";
+    style.textContent += ".hu-map-activity--masters .nmf-form{grid-template-columns:minmax(130px,.8fr) minmax(145px,.9fr) minmax(110px,.65fr) minmax(170px,1.1fr) minmax(170px,1.1fr) auto}.hu-map-activity--masters .nmf-category-count{display:block;margin-top:4px;color:#536779;font-size:11px;line-height:1.25}.hu-map-activity--masters .nmf-category-count:empty{display:none}@media(max-width:1050px){.hu-map-activity--masters .nmf-form{grid-template-columns:repeat(3,minmax(0,1fr))}.hu-map-activity--masters .nmf-submit{grid-column:1/-1}}@media(max-width:720px){.hu-map-activity--masters .nmf-form{grid-template-columns:repeat(2,minmax(0,1fr))}}";
+    style.textContent += "[data-hu-master-search-integrated]>.hu-map-activity--masters{width:100%;max-width:none!important;margin:0;box-sizing:border-box}.master-search__panel[data-hu-master-search-integrated]>.hu-map-activity--masters>.network-map-finder{border:0;border-radius:0;box-shadow:none;background:transparent}.master-search__panel>[data-hu-master-search-legacy]{display:none!important}";
+    style.textContent += '[data-hu-map-activity] .nmf-map-region{fill:#93c5fd;fill-opacity:1!important;opacity:1!important}[data-hu-map-activity] .nmf-map-region.is-selected{fill:#1e3a8a!important}[data-hu-map-activity] .nmf-map-region:hover,[data-hu-map-activity] .nmf-map-region:focus-visible,[data-hu-map-react] svg path[role="button"]:hover,[data-hu-map-react] svg path[role="button"]:focus-visible{fill:#f97316!important;fill-opacity:1!important;opacity:1!important}[data-hu-map-activity] .hu-map-activity__table,[data-hu-map-activity] .hu-map-activity__table th,[data-hu-map-activity] .hu-map-activity__table td,[data-hu-map-activity] .hu-map-activity__table a{color:#102b50!important;opacity:1!important}';
+    style.textContent += '[data-hu-map-react] svg path[aria-pressed="true"]{fill:#1e3a8a!important}[data-hu-map-react] svg circle{fill:#1e3a8a}';
+    style.textContent += '.master-search [data-hu-master-summary-compact]{align-self:start;min-height:0;max-height:none;overflow:visible}.master-search [data-hu-master-summary-compact] .hu-map-activity__summary{padding:0;max-height:none;overflow:visible;font-size:13px}.master-search [data-hu-master-summary-compact] .hu-map-activity__latest{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;padding:7px 10px}.master-search [data-hu-master-summary-compact] .hu-map-activity__latest h3{margin:0;font-size:13px}.master-search [data-hu-master-summary-compact] .hu-map-activity__latest-count{margin:0;font-size:20px;font-weight:800;color:#bd5d2b}.master-search [data-hu-master-summary-compact] .hu-map-activity__table caption{padding:6px 8px;font-size:13px}.master-search [data-hu-master-summary-compact] .hu-map-activity__table th,.master-search [data-hu-master-summary-compact] .hu-map-activity__table td{padding:6px 8px;font-size:13px;line-height:1.25}.master-search [data-hu-master-summary-compact] .hu-map-activity__status:empty{display:none}';
+    style.textContent += '.master-search .hu-map-activity--masters .nmf-form{grid-template-columns:repeat(6,minmax(0,1fr)) auto;align-items:start}.hu-map-activity--masters .hu-map-county-count{fill:#102b50;font:800 26px system-ui,sans-serif;stroke:#fff;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;dominant-baseline:central;pointer-events:none}@media(max-width:1100px){.master-search .hu-map-activity--masters .nmf-form{grid-template-columns:repeat(3,minmax(0,1fr))}.master-search .hu-map-activity--masters .nmf-submit{grid-column:1/-1}}@media(max-width:650px){.master-search .hu-map-activity--masters .nmf-form{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+    style.textContent += '.master-search[data-hu-map-replaces-intro]{width:100%;max-width:none;box-sizing:border-box}.master-search[data-hu-map-replaces-intro]>[data-hu-master-search-slot]{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}.master-search[data-hu-map-replaces-intro]>[data-hu-master-search-slot]>.hu-map-activity--masters,.master-search[data-hu-map-replaces-intro]>[data-hu-master-search-slot]>.hu-map-activity--masters>.network-map-finder{width:100%;max-width:none;margin:0;box-sizing:border-box}';
+    style.textContent += '.master-search[data-hu-map-replaces-intro]>[data-hu-master-search-slot]>.hu-map-activity--masters{width:100%!important;max-width:none!important;margin:0!important}.master-search[data-hu-map-replaces-intro]>[data-hu-master-search-slot]>.hu-map-activity--masters>.network-map-finder{width:100%!important;max-width:none!important;margin:0!important}';
     document.head.appendChild(style);
   }
+  var mapBasePath=document.currentScript&&document.currentScript.src ? new URL("../",document.currentScript.src).pathname.replace(/\/$/,"") : "";
   var active = null, feed = null, feedTime = 0, pending = null;
+  var searchSnapshot = null;
+  var huCategoryCatalog = null, huCategoryCatalogPending = null;
   var masterPath = "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester";
   var jobPath = "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok";
   var categoryPath = "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai";
@@ -511,12 +522,26 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (location.hash.includes("?")) new URLSearchParams(location.hash.split("?")[1]).forEach(function (v, k) { result.set(k, v); });
     return result;
   }
-  function route() { return (location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname).split("?")[0].replace(/\/$/, "") || "/"; }
+  function route() {
+    var path=(location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname).split("?")[0];
+    if(mapBasePath&&(path===mapBasePath||path.indexOf(mapBasePath+"/")===0))path=path.slice(mapBasePath.length);
+    return path.replace(/\/$/, "")||"/";
+  }
   function lookup(config, value) {
     var normalized = global.NetworkMapFinderCore.normalize(value);
     return config.map.regions.find(function (r) {
       return [r.id, r.name].concat(r.aliases || []).some(function (s) { return global.NetworkMapFinderCore.normalize(s) === normalized; });
     }) || null;
+  }
+  function recentApprovedMasters(rows, now) {
+    var cutoff=now-7*24*60*60*1000;
+    return rows.filter(function(row){
+      if(row.kind!=="master"||row.isTest||row.isFictional||row.isRealMember===false||row.countInRealStatistics===false)return false;
+      var date=Date.parse(row.firstPublishedAt||row.publishedAt||row.approvedAt||"");
+      return Number.isFinite(date)&&date>=cutoff&&date<=now;
+    }).sort(function(a,b){
+      return (Date.parse(b.firstPublishedAt||b.publishedAt||b.approvedAt||"")||0)-(Date.parse(a.firstPublishedAt||a.publishedAt||a.approvedAt||"")||0);
+    });
   }
   function link(path, county, selection) {
     var url = new URL(location.href);
@@ -525,6 +550,9 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (county) q.set("county", county);
     if (selection && selection.category) q.set("category", selection.category);
     if (selection && selection.subcategory) q.set("subcategory", selection.subcategory);
+    if (selection && selection.categoryGroup) q.set("categoryGroup", selection.categoryGroup);
+    if (selection && selection.postcode) q.set("postcode", selection.postcode);
+     if (selection && selection.company) q.set("company", selection.company);
     url.search = "";
     url.hash = path + (q.size ? "?" + q : "");
     return url.href;
@@ -535,48 +563,167 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (region) q.set("county", region.name); else q.delete("county");
     if (instance.category) q.set("category", instance.category); else q.delete("category");
     if (instance.subcategory) q.set("subcategory", instance.subcategory); else q.delete("subcategory");
+    if (instance.categoryGroup) q.set("categoryGroup", instance.categoryGroup); else q.delete("categoryGroup");
+    if (instance.postcode) q.set("postcode", instance.postcode); else q.delete("postcode");
+     if (instance.company) q.set("company", instance.company); else q.delete("company");
     q.delete("subcategoryParent");
     var url = new URL(location.href);
     if (url.hash.startsWith("#/")) {
       url.hash = url.hash.split("?")[0] + (q.size ? "?" + q : "");
-      ["county","region","category","subcategory","subcategoryParent"].forEach(function (key) { url.searchParams.delete(key); });
+      ["county","region","category","subcategory","subcategoryParent","categoryGroup","postcode","company"].forEach(function (key) { url.searchParams.delete(key); });
     } else url.search = q.toString();
     if (url.href !== location.href) history.replaceState(history.state, "", url);
+  }
+  function summarizeMasterRows(rows,regions,normalize) {
+    var aliases=new Map(),keys=new Map(),countyCounts=new Map(),cityCounts=new Map(),leadingCities=new Map();
+    regions.forEach(function(region){
+      [region.id,region.name].concat(region.aliases||[]).forEach(function(name){aliases.set(normalize(name),region.id);});
+    });
+    function countyKey(value){
+      var raw=String(value||"");
+      if(!keys.has(raw)){var key=normalize(raw);keys.set(raw,aliases.get(key)||key);}
+      return keys.get(raw);
+    }
+    function cityKey(value){
+      var key=normalize(value);
+      return key.indexOf("budapest")===0 ? "budapest" : key;
+    }
+    rows.forEach(function(row){
+      var county=countyKey(row.county);
+      countyCounts.set(county,(countyCounts.get(county)||0)+1);
+      if(!row.city)return;
+      var cities=cityCounts.get(county);
+      if(!cities){cities=new Map();cityCounts.set(county,cities);}
+      var key=cityKey(row.city),city=cities.get(key);
+      if(!city){city={city:key==="budapest"?"Budapest":row.city,count:0};cities.set(key,city);}
+      city.count++;
+    });
+    var compare=new Intl.Collator("hu").compare;
+    cityCounts.forEach(function(cities,county){
+      var leader=null;
+      cities.forEach(function(city){
+        if(!leader||city.count>leader.count||city.count===leader.count&&compare(city.city,leader.city)<0)leader=city;
+      });
+      leadingCities.set(county,leader);
+    });
+    return {countyKey:countyKey,cityKey:cityKey,countyCounts:countyCounts,cityCounts:cityCounts,leadingCities:leadingCities};
+  }
+  function countyMapFill(ratio,selected) {
+    if(selected)return "#1e3a8a";
+    var value=Math.max(0,Math.min(1,Number(ratio)||0));
+    return "rgb("+Math.round(147-value*117)+","+Math.round(197-value*139)+","+Math.round(253-value*115)+")";
+  }
+  function countyCountPosition(path,occupied) {
+    var box=path.getBBox(),svg=path.ownerSVGElement,point=svg.createSVGPoint();
+    var fallback=null;
+    for(var y of [.5,.4,.6,.3,.7,.2,.8,.1,.9])for(var x of [.5,.4,.6,.3,.7,.2,.8,.1,.9]){
+      point.x=box.x+box.width*x;point.y=box.y+box.height*y;
+      if(!path.isPointInFill||path.isPointInFill(point)){
+        if(!fallback)fallback={x:point.x,y:point.y};
+        if(!(occupied||[]).some(function(p){return Math.abs(p.x-point.x)<84&&Math.abs(p.y-point.y)<36;}))return {x:point.x,y:point.y};
+      }
+    }
+    return fallback;
+  }
+  function ensureCountyCounts(instance) {
+    if(!instance.map)return;
+    var svg=instance.map.querySelector("svg");if(!svg)return;
+    if(!instance.countyLabels){
+      instance.countyLabels=new Map();
+      instance.countyCountLayer=document.createElementNS("http://www.w3.org/2000/svg","g");
+      instance.countyCountLayer.setAttribute("aria-hidden","true");
+      instance.countyCountLayer.style.pointerEvents="none";
+      svg.appendChild(instance.countyCountLayer);
+    }
+    if(instance.countyLabels.size===instance.config.map.regions.length)return;
+    var occupied=Array.from(instance.countyLabels.values()).map(function(label){return {x:Number(label.getAttribute("x")),y:Number(label.getAttribute("y"))};});
+    var paths=Array.from(instance.map.querySelectorAll("[data-region-id]")).map(function(path){var box=path.getBBox();return {path:path,area:box.width*box.height};}).sort(function(a,b){return a.area-b.area;});
+    paths.forEach(function(entry){
+      var path=entry.path;
+      var id=path.getAttribute("data-region-id");if(instance.countyLabels.has(id))return;
+      var position=countyCountPosition(path,occupied);if(!position)return;
+      occupied.push(position);
+      var label=document.createElementNS("http://www.w3.org/2000/svg","text"),region=lookup(instance.config,id);
+      label.setAttribute("x",position.x);label.setAttribute("y",position.y);
+      label.setAttribute("class","hu-map-county-count");
+      label.dataset.huCountyCount=id;label.dataset.countyName=region ? region.name : id;
+      label.textContent="…";instance.countyCountLayer.appendChild(label);
+      instance.countyLabels.set(id,label);
+    });
+  }
+  function masterSummaryRows(aggregate,recent,regions,countyStats,region) {
+    if(region){
+      var cities=recent.cityCounts.get(recent.countyKey(region.name));
+      return countyStats ? countyStats.largestCities.slice(0,5).map(function(city){
+        var entry=cities&&cities.get(recent.cityKey(city.city));
+        return {city:city.city,count:entry ? entry.count : 0};
+      }) : [];
+    }
+    return regions.map(function(county){
+      var leader=aggregate.leadingCities.get(aggregate.countyKey(county.name));
+      return {county:county.name,city:leader ? leader.city : "",count:leader ? leader.count : 0};
+    }).filter(function(row){return row.count>0;}).sort(function(a,b){
+      return b.count-a.count||a.county.localeCompare(b.county,"hu");
+    }).slice(0,4);
   }
   function render(instance) {
     if (active !== instance) return;
     var region = lookup(instance.config, instance.region);
-    instance.caption.textContent = instance.isMaster
-      ? (region ? region.name + " · 5 legnépesebb települése" : "Legtöbb hirdetéssel rendelkező település megyénként")
-      : (region ? region.name : "Magyarország összesen");
+    if(!instance.isMaster)instance.caption.textContent=region ? region.name : "Magyarország összesen";
     instance.clear.hidden = !region;
     if (instance.isMaster) {
       var stats = feed && feed.masterStats;
+      var snapshot = searchSnapshot && searchSnapshot.path === route() ? searchSnapshot : null;
+      if(!instance.masterAggregate||instance.masterAggregateSnapshot!==snapshot){
+        instance.masterAggregate=summarizeMasterRows(snapshot ? snapshot.rows : [],instance.config.map.regions,global.NetworkMapFinderCore.normalize);
+        instance.masterAggregateSnapshot=snapshot;
+        instance.masterHasTests=!!snapshot&&snapshot.rows.some(function(row){return row.isTest||row.isFictional||row.countInRealStatistics===false;});
+      }
+      var aggregate=instance.masterAggregate;
+      var minute=Math.floor(Date.now()/60000);
+      if(!instance.masterRecentAggregate||instance.masterRecentSnapshot!==snapshot||instance.masterRecentMinute!==minute){
+        instance.masterRecentRows=recentApprovedMasters(snapshot ? snapshot.rows : [],Date.now());
+        instance.masterRecentAggregate=summarizeMasterRows(instance.masterRecentRows,instance.config.map.regions,global.NetworkMapFinderCore.normalize);
+        instance.masterRecentSnapshot=snapshot;instance.masterRecentMinute=minute;
+      }
+      var recent=instance.masterRecentAggregate;
+      instance.latestCount.textContent=!snapshot ? "…" : Number(region ? recent.countyCounts.get(recent.countyKey(region.name))||0 : instance.masterRecentRows.length).toLocaleString("hu-HU");
+      instance.caption.textContent=region ? region.name+(region.name==="Budapest" ? "" : " · 5 legnépesebb település") : "Legtöbb hirdetés"+(instance.masterHasTests ? " · próbákkal" : "");
+      ensureCountyCounts(instance);
+      function sameCounty(a,b) {
+        return aggregate.countyKey(a)===aggregate.countyKey(b);
+      }
+      function countForCounty(county) {
+        return snapshot ? aggregate.countyCounts.get(aggregate.countyKey(county))||0 : null;
+      }
       var countyStats = stats && stats.counties.find(function (r) {
         return lookup(instance.config, r.county) && lookup(instance.config, r.county).id === (region && region.id);
       });
-      instance.masterTotal.textContent = stats ? Number(region ? countyStats && countyStats.total || 0 : stats.total).toLocaleString("hu-HU") : instance.error ? "Nem elérhető" : "…";
-      instance.masterDisclosure.hidden = !stats || !stats.demoTotal;
-      if (stats && stats.demoTotal) instance.masterDisclosure.textContent = "Az összes hirdetésből " + Number(stats.demoTotal).toLocaleString("hu-HU") + " teszt-hirdetés; ezeket a nyilvános kínálat tartalmazza, nem valódi regisztrációk.";
       while (instance.masterBody.firstChild) instance.masterBody.removeChild(instance.masterBody.firstChild);
-      var rows = region ? countyStats && countyStats.largestCities : stats && stats.counties.map(function (c) {
-        return c.leadingCity ? {city:c.leadingCity.city,count:c.leadingCity.count,county:c.county} : {city:"Nincs hirdetés",count:c.total,county:c.county};
-      });
+      var rows = snapshot ? masterSummaryRows(aggregate,recent,instance.config.map.regions,countyStats,region) : null;
       if (rows) rows.forEach(function (r) {
-        var tr=node("tr"), th=node("th","",region ? r.city : r.county + " · " + r.city), td=node("td","",r.count == null ? "—" : Number(r.count).toLocaleString("hu-HU"));
+        var tr=node("tr"), th=node("th","",region||sameCounty(r.county,r.city) ? r.city : r.county + " · " + r.city), td=node("td","",Number(r.count).toLocaleString("hu-HU"));
         th.scope="row"; tr.append(th,td); instance.masterBody.appendChild(tr);
       });
-      instance.populationNote.hidden = !region || !stats || !stats.populationSource;
-      if (!instance.populationNote.hidden) {
-        while (instance.populationNote.firstChild) instance.populationNote.removeChild(instance.populationNote.firstChild);
-        var sourceUrl=stats.populationSource.url;
-        if (/^https?:\/\//i.test(sourceUrl || "")) {
-          var sourceLink=node("a","","Népességi adatforrás");
-          sourceLink.href=sourceUrl;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";
-          instance.populationNote.append(sourceLink,document.createTextNode(" · " + (stats.populationSource.date || "")));
-        }
+      if(snapshot && instance.map) {
+        var values=instance.config.map.regions.map(function(c){return countForCounty(c.id)||0;});
+        var max=Math.max(1,...(values||[]));
+        instance.map.querySelectorAll("[data-region-id]").forEach(function(path,index){
+          var id=path.getAttribute("data-region-id"),count=countForCounty(id)||0,ratio=count/max;
+          var fill=countyMapFill(ratio,region&&sameCounty(region.name,id));
+          if(path.dataset.huMapFill!==fill){path.style.fill=fill;path.dataset.huMapFill=fill;}
+          var label=instance.countyLabels&&instance.countyLabels.get(id),display=Number(count).toLocaleString("hu-HU");
+          if(label&&label.textContent!==display)label.textContent=display;
+          if(path.dataset.huFilteredCount!==String(count)){
+            path.dataset.huFilteredCount=String(count);
+            path.setAttribute("aria-description",display+" szűrt hirdetés");
+            var title=path.querySelector("title"),r=lookup(instance.config,id);
+            if(title)title.textContent=(r ? r.name : id)+": "+display+" hirdetés";
+          }
+        });
       }
-      instance.status.textContent = instance.error ? "A hirdetési összesítés nem érhető el. Próbálja újra." : !stats ? "Összesítés betöltése…" : "";
+      instance.root.dataset.huSearchSnapshotReady = snapshot ? "true" : "false";
+      instance.status.textContent = instance.error ? "A hirdetési összesítés nem érhető el. Próbálja újra." : !snapshot ? "A szűrt térképadatok betöltése…" : !stats ? "A népességi településlista betöltése…" : "";
       instance.retry.hidden = !instance.error;
       return;
     }
@@ -702,8 +849,53 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       instance.view.setSubcategories(options, instance.subcategory, false, false);
     }).catch(function () { if (active === instance) instance.view.setSubcategories([], "", false, true); });
   }
+  function loadHuCategoryCatalog(instance) {
+    if (huCategoryCatalog) return Promise.resolve(huCategoryCatalog);
+    if(!global.__huMasterCategoryCatalogPromise)global.__huMasterCategoryCatalogPromise=instance.fetch(new URL("data/categories.json",instance.config.publicOrigin),{cache:"no-store"})
+      .then(function(response){if(!response.ok)throw Error("HU category catalogue unavailable");return response.json();})
+      .catch(function(error){global.__huMasterCategoryCatalogPromise=null;throw error;});
+    if (!huCategoryCatalogPending) huCategoryCatalogPending = global.__huMasterCategoryCatalogPromise.then(function(rows){
+        if(!Array.isArray(rows)||!rows.every(function(row){return row&&typeof row.group==="string"&&typeof row.slug==="string"&&typeof row.name==="string"&&typeof row.isActive==="boolean";}))throw Error("Invalid HU category catalogue");
+        huCategoryCatalog=rows.filter(function(row){return row.isActive&&["haz","auto","egyeb"].includes(row.group);});
+        return huCategoryCatalog;
+      }).catch(function(error){huCategoryCatalogPending=null;throw error;});
+    return huCategoryCatalogPending;
+  }
+  function huMapCategoryIds(instance, group) {
+    if(!huCategoryCatalog)return [];
+    return huCategoryCatalog.filter(function(item){return !group||item.group===group;}).map(function(item){
+      var tokens=[String(item.id),item.slug,item.name];
+      var match=instance.config.categories.find(function(category){
+        return [category.id,category.name].concat(category.aliases||[]).some(function(value){
+          return tokens.some(function(token){return global.NetworkMapFinderCore.normalize(value)===global.NetworkMapFinderCore.normalize(token);});
+        });
+      });
+      return match&&match.id;
+    }).filter(Boolean);
+  }
+  function applyHuMapGroup(instance, clearIncompatible) {
+    if(!instance||!instance.categorySelect||!instance.categoryGroupSelect)return;
+    var ids=huMapCategoryIds(instance,instance.categoryGroupSelect.value),allowed=new Set(ids.map(String));
+    Array.from(instance.categorySelect.options).forEach(function(option,index){
+      var visible=!instance.categoryGroupSelect.value||index===0||allowed.size===0||allowed.has(String(option.value));
+      if(option.hidden!==!visible)option.hidden=!visible;
+    });
+    var selected=instance.categorySelect.value;
+    if(clearIncompatible&&selected&&allowed.size&&!allowed.has(String(selected))){
+      instance.view.setCategory("");
+      instance.category="";
+      instance.subcategory="";
+      instance.view.setSubcategories([], "", false, false);
+      save(instance);
+      return true;
+    }
+    return false;
+  }
   function cleanup() {
     if (!active) return;
+    if(active.panelResetButton&&active.panelResetHandler)active.panelResetButton.removeEventListener("click",active.panelResetHandler);
+    if(active.hostPanel)active.hostPanel.removeAttribute("data-hu-master-search-integrated");
+    (active.legacySearchNodes||[]).forEach(function(el){el.removeAttribute("data-hu-master-search-legacy");});
     active.view.destroy(); active.root.remove();
     if (active.original) {
       active.original.hidden = active.originalHidden;
@@ -727,11 +919,14 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
         active.region = selected && selected.id || ""; active.view.setRegion(active.region); render(active);
       }
       if(!active.initialSync){
-        var q=params(),nextCategory=q.get("category")||"",nextChild=q.get("subcategory")||"";
+        var q=params(),nextCategory=q.get("category")||"",nextChild=q.get("subcategory")||"",nextGroup=q.get("categoryGroup")||"",nextPostcode=q.get("postcode")||"",nextCompany=q.get("company")||"";
         if(active.category!==nextCategory||active.subcategory!==nextChild){
           active.category=nextCategory;active.subcategory=nextChild;
           active.view.setCategory(nextCategory);children(active,nextChild);
         }
+        if(active.categoryGroup!==nextGroup){active.categoryGroup=nextGroup;if(active.categoryGroupSelect)active.categoryGroupSelect.value=nextGroup;applyHuMapGroup(active,false);}
+        if(active.postcode!==nextPostcode){active.postcode=nextPostcode;if(active.postcodeInput)active.postcodeInput.value=nextPostcode;}
+        if(active.company!==nextCompany){active.company=nextCompany;if(active.companyInput)active.companyInput.value=nextCompany;}
       }
       if(!home&&active.initialSync&&syncNative(active,selected ? selected.name : ""))active.initialSync=false;
       return;
@@ -741,14 +936,31 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     var main = document.querySelector("main") || document.getElementById("root");
     if (!main) return;
     var isMaster = [masterPath,"/szakmesterek"].includes(path);
+    var hostPanel = isMaster ? main.querySelector("[data-hu-master-search-slot],.master-search__panel") : null;
+    // Wait for the existing search section; never attach to its introductory hero.
+    if(isMaster&&!hostPanel)return;
     var root = node("div", "hu-map-activity" + (home ? "" : " hu-map-activity--compact") + (isMaster ? " hu-map-activity--masters" : ""));
     root.dataset.huMapActivity = "";
-    if (isMaster) {
-      root.style.setProperty("width", "calc(100vw - 32px)", "important");
-      root.style.setProperty("max-width", "none", "important");
-      root.style.setProperty("margin-left", "calc(50% - 50vw + 16px)", "important");
+    var legacySearchNodes=[];
+    if(hostPanel){
+      Array.from(hostPanel.children).forEach(function(el){
+        if(el.matches(".master-search__panel-header"))return;
+        if(el.matches("form,.master-search__panel-footer")||el.querySelector("input,select")){
+          el.setAttribute("data-hu-master-search-legacy","");
+          legacySearchNodes.push(el);
+        }
+      });
+      hostPanel.setAttribute("data-hu-master-search-integrated","");
+      if(hostPanel.closest("[data-hu-map-replaces-intro]")){
+        root.style.setProperty("width","100%","important");
+        root.style.setProperty("max-width","none","important");
+        root.style.setProperty("margin","0","important");
+      }
+      var panelHeader=hostPanel.querySelector(":scope > .master-search__panel-header");
+      if(panelHeader)panelHeader.insertAdjacentElement("afterend",root);
+      else hostPanel.prepend(root);
     }
-    if (original) original.insertAdjacentElement("beforebegin", root);
+    else if (original) original.insertAdjacentElement("beforebegin", root);
     else {
       var heading = main.querySelector("h1");
       var hero = heading && (heading.closest("section") || heading.closest(".container"));
@@ -758,7 +970,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     }
     var initial = params(), selected = lookup(config, initial.get("county") || initial.get("region") || "");
     var instance = {path:path,config:config,fetch:requestFetch,root:root,original:original,isMaster:isMaster,region:selected && selected.id || "",
-      category:initial.get("category") || "",subcategory:initial.get("subcategory") || "",cells:[],error:false,initialSync:!home&&path!==categoryPath&&(path!=="/munka-feladas.php"||!!selected)};
+      category:initial.get("category") || "",subcategory:initial.get("subcategory") || "",categoryGroup:initial.get("categoryGroup")||"",postcode:initial.get("postcode")||"",company:initial.get("company")||"",cells:[],error:false,hostPanel:hostPanel,legacySearchNodes:legacySearchNodes,initialSync:!isMaster&&!home&&path!==categoryPath&&(path!=="/munka-feladas.php"||!!selected)};
     if (original) {
       instance.originalHidden = original.hidden;
       instance.originalDisplay = original.style.getPropertyValue("display");
@@ -781,27 +993,94 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
         var category=instance.category || option && option.parentId || "";
         var sub=instance.subcategory.includes(":") ? instance.subcategory.split(":").slice(1).join(":") : instance.subcategory;
         var region=lookup(config,instance.region);
-        location.assign(link(masterPath,region && region.name,{category:category,subcategory:sub}));
+         location.assign(link(masterPath,region && region.name,{category:category,subcategory:sub,categoryGroup:instance.categoryGroup,postcode:instance.postcode,company:instance.company}));
       }
     });
     var wrapper=root.querySelector(".network-map-finder"), form=root.querySelector(".nmf-form"), map=root.querySelector(".nmf-map-area");
     var overview=node("div","hu-map-activity__overview"), summary=node("div","hu-map-activity__summary");
+    instance.map=map;
+    if(isMaster){
+      var groupLabel=node("label","nmf-field"),groupCaption=node("span","nmf-label","Főkategória");
+      instance.categoryGroupSelect=node("select","nmf-select");
+      instance.categoryGroupSelect.name="categoryGroup";
+      instance.categoryGroupSelect.dataset.huMapFilter="";
+      instance.categoryGroupSelect.dataset.testid="master-map-category-group";
+      instance.categoryGroupSelect.setAttribute("aria-label","Főkategória");
+      [["","Minden főkategória"],["haz","Ház & Lakás"],["auto","Autó & Jármű"],["egyeb","Egyéb szolgáltatások"]].forEach(function(row){
+        var option=node("option","",row[1]);option.value=row[0];instance.categoryGroupSelect.appendChild(option);
+      });
+      instance.categoryGroupSelect.value=instance.categoryGroup;
+      groupLabel.append(groupCaption,instance.categoryGroupSelect);
+      var postcodeLabel=node("label","nmf-field"),postcodeCaption=node("span","nmf-label","Irányítószám");
+      instance.postcodeInput=node("input","nmf-input");
+      instance.postcodeInput.type="text";instance.postcodeInput.name="postcode";instance.postcodeInput.inputMode="numeric";
+      instance.postcodeInput.maxLength=4;instance.postcodeInput.placeholder="Pl. 1051";instance.postcodeInput.value=instance.postcode;
+      instance.postcodeInput.dataset.huMapFilter="";instance.postcodeInput.dataset.testid="master-map-postcode";
+      instance.postcodeInput.setAttribute("aria-label","Irányítószám");
+      postcodeLabel.append(postcodeCaption,instance.postcodeInput);
+      var companyLabel=node("label","nmf-field");
+      instance.companyInput=node("input","nmf-input");
+      instance.companyInput.type="search";instance.companyInput.name="company";instance.companyInput.maxLength=120;
+      instance.companyInput.value=instance.company;instance.companyInput.placeholder="Cégnév vagy névrészlet";
+      instance.companyInput.dataset.huMapFilter="";instance.companyInput.dataset.testid="master-map-company";
+      instance.companyInput.setAttribute("aria-label","Cégnév");
+      companyLabel.append(node("span","nmf-label","Cégnév"),instance.companyInput);
+      var categoryLabel=form.querySelector('[data-testid="nmf-category"]')?.closest("label");
+      instance.categorySelect=categoryLabel&&categoryLabel.querySelector("select");
+      instance.subcategorySelect=form.querySelector('[data-testid="nmf-subcategory"]');
+      var regionSelect=form.querySelector(".nmf-field select");
+      if(regionSelect){regionSelect.name="county";regionSelect.dataset.huMapFilter="";}
+      if(instance.categorySelect){instance.categorySelect.name="category";instance.categorySelect.dataset.huMapFilter="";}
+      if(instance.subcategorySelect){instance.subcategorySelect.name="subcategory";instance.subcategorySelect.dataset.huMapFilter="";}
+      form.insertBefore(groupLabel,regionSelect ? regionSelect.closest("label") : categoryLabel||form.firstChild);
+      var submitButton=form.querySelector('button[type="submit"]');
+      form.insertBefore(companyLabel,submitButton);
+      form.insertBefore(postcodeLabel,submitButton);
+      instance.categoryCount=node("span","nmf-category-count");
+      instance.categoryCount.dataset.testid="master-map-category-count";
+      instance.categoryCount.dataset.huSelectedCategoryCount="";
+      instance.categoryCount.setAttribute("aria-live","polite");
+      instance.categoryCount.textContent="A szűrt találatok betöltése…";
+      if(categoryLabel)categoryLabel.appendChild(instance.categoryCount);
+      instance.categoryGroupSelect.addEventListener("change",function(){
+        instance.categoryGroup=instance.categoryGroupSelect.value;
+        var cleared=applyHuMapGroup(instance,true);
+        if(cleared){instance.category="";instance.subcategory="";children(instance,"");}
+        save(instance);
+      });
+      instance.postcodeInput.addEventListener("input",function(){
+        var clean=instance.postcodeInput.value.replace(/\D/g,"").slice(0,4);
+        if(instance.postcodeInput.value!==clean)instance.postcodeInput.value=clean;
+        instance.postcode=clean;save(instance);
+      });
+      instance.companyInput.addEventListener("input",function(){
+        instance.company=instance.companyInput.value;save(instance);
+      });
+      loadHuCategoryCatalog(instance).then(function(){
+        if(active!==instance)return;
+        var cleared=applyHuMapGroup(instance,true);
+        if(cleared){instance.category="";instance.subcategory="";children(instance,"");}
+      }).catch(function(){if(active===instance)instance.categoryGroupSelect.dataset.catalogUnavailable="true";});
+      applyHuMapGroup(instance,false);
+    }
     var table=node("table","hu-map-activity__table");
     instance.caption=node("caption","","Magyarország összesen");table.appendChild(instance.caption);
     var tbody=node("tbody");
     if (isMaster) {
-      var totalRow=node("div","hu-map-activity__master-total");
-      totalRow.append(node("span","","Nyilvános mesterhirdetések"),node("strong","","…"));
-      instance.masterTotal=totalRow.querySelector("strong");
-      instance.masterDisclosure=node("p","hu-map-activity__disclosure");
-      instance.masterDisclosure.hidden=true;
-      summary.append(totalRow,instance.masterDisclosure);
-      var masterTable=node("table","hu-map-activity__table"),masterCaption=node("caption","","Legtöbb hirdetéssel rendelkező település megyénként");
+       instance.latest=node("section","hu-map-activity__latest");
+       instance.latest.setAttribute("aria-labelledby","hu-map-latest-title");
+        var latestTitle=node("h3","","Legújabb hirdetések · 7 nap");
+       latestTitle.id="hu-map-latest-title";
+        instance.latestCount=node("p","hu-map-activity__latest-count","…");
+       instance.latestCount.dataset.testid="hu-seven-day-count";
+       instance.latestCount.dataset.huSevenDayCount="";
+        instance.latestCount.setAttribute("aria-live","polite");
+        instance.latest.append(latestTitle,instance.latestCount);
+        summary.appendChild(instance.latest);
+       var masterTable=node("table","hu-map-activity__table"),masterCaption=node("caption","","Legtöbb hirdetés");
       instance.caption=masterCaption;
       masterTable.appendChild(masterCaption);
       instance.masterBody=node("tbody");masterTable.appendChild(instance.masterBody);summary.appendChild(masterTable);
-      instance.populationNote=node("p","hu-map-activity__disclosure");
-      instance.populationNote.hidden=true;summary.appendChild(instance.populationNote);
     } else [["masters","Összes hirdetés",masterPath],["workers","Összes munkakereső","/munkat-keresok"],["jobs","Összes feltett munka",jobPath]].forEach(function (row) {
       var tr=node("tr"),th=node("th"),a=node("a","",row[1]),td=node("td","","…");
       th.scope="row";th.appendChild(a);tr.append(th,td);tbody.appendChild(tr);
@@ -811,25 +1090,43 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     instance.status=node("p","hu-map-activity__status");instance.status.setAttribute("role","status");summary.appendChild(instance.status);
     instance.retry=node("button","nmf-retry","Újrapróbálom");instance.retry.type="button";instance.retry.hidden=true;instance.retry.onclick=function () { feed=null;load(instance); };summary.appendChild(instance.retry);
     instance.clear=node("button","hu-map-activity__clear","Összes megye");instance.clear.type="button";instance.clear.onclick=function () { choose(instance,""); };summary.appendChild(instance.clear);
-    overview.append(map,summary);wrapper.insertBefore(overview,form);
-    if (isMaster) {
-      var fullMap = map.querySelector("svg");
-      if (fullMap) {
-        fullMap.style.setProperty("width", "100%", "important");
-        fullMap.style.setProperty("height", "auto", "important");
-        fullMap.style.setProperty("max-height", "none", "important");
-        var box = fullMap.viewBox.baseVal;
-        if (box.width > 0 && box.height > 0) fullMap.style.setProperty("aspect-ratio", box.width + " / " + box.height);
-      }
-    }
+    var information=node("div","hu-map-activity__information");
+    information.dataset.huMasterMapSummary="";
+     if(isMaster)information.dataset.huMasterSummaryCompact="";
+    information.append(summary);
+    overview.append(map,information);wrapper.insertBefore(overview,form);
     var title=node("h3","hu-map-activity__quick-title","Gyorskereső");wrapper.insertBefore(title,form);
     map.querySelectorAll("[data-region-id]").forEach(function (p) {
       var r=lookup(config,p.getAttribute("data-region-id")),title=document.createElementNS("http://www.w3.org/2000/svg","title");
       title.textContent=r ? r.name : "";p.appendChild(title);
     });
+    if(hostPanel){
+      instance.panelResetButton=hostPanel.querySelector(".master-search__reset");
+      instance.panelResetHandler=function(){
+        instance.categoryGroupSelect.value="";instance.categoryGroupSelect.dispatchEvent(new Event("change",{bubbles:true}));
+        instance.postcodeInput.value="";instance.postcodeInput.dispatchEvent(new Event("input",{bubbles:true}));
+        instance.companyInput.value="";instance.companyInput.dispatchEvent(new Event("input",{bubbles:true}));
+        choose(instance,"");
+      };
+      if(instance.panelResetButton)instance.panelResetButton.addEventListener("click",instance.panelResetHandler);
+    }
     render(instance);load(instance);children(instance,instance.subcategory);
+    if(isMaster&&searchSnapshot&&searchSnapshot.path===route())global.dispatchEvent(new CustomEvent("hu:master-search-snapshot",{detail:searchSnapshot}));
   }
   global.HuMapActivity = {scan:scan,cleanup:cleanup};
+  global.addEventListener("hu:master-search-snapshot",function(event){
+    var detail=event.detail;
+    if(!detail||!Array.isArray(detail.rows))return;
+    searchSnapshot=detail;
+    if(active&&active.isMaster){
+      active.root.dataset.huSearchSnapshotReady="true";
+      if(active.categoryCount){
+        var selection=detail.filters||{},categorySelected=!!selection.category,groupSelected=!!selection.categoryGroup;
+        active.categoryCount.textContent=detail.rows.length.toLocaleString("hu-HU")+" mester "+(categorySelected?"a kiválasztott kategóriában":groupSelected?"a kiválasztott főkategóriában":"a kiválasztott feltételekkel");
+      }
+      render(active);
+    }
+  });
   global.addEventListener("focus", function () { if (active) load(active); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && active) load(active); });
 })(window);

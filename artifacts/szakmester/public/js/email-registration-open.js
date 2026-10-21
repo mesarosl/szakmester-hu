@@ -121,19 +121,30 @@
       const value=element.getAttribute(attribute);if(value&&paused.test(value))element.setAttribute(attribute,caption);
     }
   }
-  function addAdvertiserLink(){
-    const links=[...document.querySelectorAll("a[href]")].filter(a=>linkTarget(a));
+  function addAdvertiserLink(root){
+    const scope=root&&typeof root.querySelectorAll==="function"?root:document;
+    const candidates=[...scope.querySelectorAll("a[href]")];
+    if(scope.matches?.("a[href]"))candidates.unshift(scope);
+    const links=candidates.filter(a=>linkTarget(a));
     for(const link of links){
       const trigger=registrationGroup(link);
       if(trigger)cleanRegistrationGroup(trigger);
-      link.href=linkTarget(link);
+      const destination=linkTarget(link);
+      if(link.href!==destination)link.href=destination;
       if(preview){link.target="_blank";link.rel="noopener";}
     }
     // A fourth role is available on the account page without replacing site navigation.
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addAdvertiserLink);else addAdvertiserLink();
   const observe=()=>{
-    const observer=new MutationObserver(addAdvertiserLink);
+    const observer=new MutationObserver((changes)=>{
+      const roots=new Set();
+      for(const change of changes)for(const node of change.addedNodes){
+        if(node.nodeType===1)roots.add(node);
+        else {const link=change.target.closest?.("a[href]");if(link)roots.add(link);}
+      }
+      for(const root of roots)addAdvertiserLink(root);
+    });
     observer.observe(document.body,{childList:true,subtree:true});
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observe);else observe();

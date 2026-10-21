@@ -71,7 +71,7 @@ const directions = [
     cta: "Online piac és bérlés",
     href: "/webshop",
     image: image("hero-shop.jpg"),
-    fallback: image("hero-3.png"),
+    fallback: image("hero-3-1408.webp"),
     alt: "Asztalos munkája és szerszámai egy műhelyben",
   },
 ] as const;

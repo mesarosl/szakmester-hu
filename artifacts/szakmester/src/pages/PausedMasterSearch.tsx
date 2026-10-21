@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "wouter";
-import { ArrowLeft, ArrowRight, Clock3, MapPin, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups } from "@/lib/categories-live";
-import { CATEGORY_BASE_PATH } from "@/lib/category-paths";
 import { MASTER_BASE_PATH } from "@/lib/master-paths";
 import { HU_SETTLEMENTS } from "@/lib/hu-settlements";
 import { MasterRegistrationPresentation } from "@/components/MasterRegistrationPresentation";
@@ -89,148 +86,10 @@ export function PausedMasterSearch() {
   };
 
   return (
-    <main className="master-search" data-independent-master-filter="true">
-      <div className="master-search__hero">
-        <div className="master-search__hero-inner">
-          <Link href={CATEGORY_BASE_PATH} className="master-search__back" data-testid="link-back-categories">
-            <ArrowLeft size={16} aria-hidden="true" />
-            Vissza a kategóriákhoz
-          </Link>
-
-          <div className="master-search__hero-content">
-            <div className="master-search__intro">
-              <div className="master-search__eyebrow"><span className="master-search__eyebrow-line" /> SZAKMESTER.HU <span className="master-search__eyebrow-dot" /> SZAKEMBEREK</div>
-              <h1 data-testid="text-search-heading">
-                {category ? <>{category.label}<span> szakemberek</span></> : <>A megfelelő szakember<br /><span>keresése itt kezdődik.</span></>}
-              </h1>
-              <p className="master-search__lead">
-                 Keressen alkategóriára önállóan, vagy szűkítsen szakma és megye szerint is. A nyilvános mesterprofilok megjelenítése jelenleg átmenetileg szünetel.
-              </p>
-            </div>
-            <div className="master-search__drawing" aria-hidden="true">
-              <div className="master-search__drawing-grid" />
-              <div className="master-search__drawing-circle master-search__drawing-circle--outer" />
-              <div className="master-search__drawing-circle master-search__drawing-circle--inner" />
-              <div className="master-search__drawing-cross master-search__drawing-cross--top">+</div>
-              <div className="master-search__drawing-cross master-search__drawing-cross--bottom">+</div>
-              <div className="master-search__drawing-mark">SZ<span> / </span>M</div>
-              <div className="master-search__drawing-rule">PONTOSAN. HELYBEN. SZAKSZERŰEN.</div>
-              <div className="master-search__drawing-number">01 / KERESŐ</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <main className="master-search" data-independent-master-filter="true" data-hu-map-replaces-intro="" data-review-section="3.8">
+      <div className="hu-master-search-slot" data-hu-master-search-slot="" />
 
       <div className="master-search__body">
-        <section className="master-search__panel" aria-labelledby="master-filter-heading">
-          <div className="master-search__panel-header">
-            <div className="master-search__panel-heading">
-              <div className="master-search__panel-icon"><SlidersHorizontal size={21} strokeWidth={2} aria-hidden="true" /></div>
-              <div>
-                <p className="master-search__section-kicker">KERESÉSI SZEMPONTOK</p>
-                <h2 id="master-filter-heading">Milyen szakembert keres?</h2>
-              </div>
-            </div>
-            <span className="master-search__paused-pill"><span /> Profilok szünetelnek</span>
-          </div>
-
-          {loading ? (
-            <div className="master-search__skeletons" role="status" aria-label="Kategóriák betöltése" data-testid="status-categories-loading">
-              <span className="master-search__skeleton" /><span className="master-search__skeleton" />
-              <span className="master-search__skeleton" /><span className="master-search__skeleton" />
-              <span className="sr-only">Kategóriák betöltése…</span>
-            </div>
-          ) : error ? (
-            <div className="master-search__error" role="alert" data-testid="status-categories-error">
-              <p>A kategóriák betöltése sikertelen: {error}</p>
-              <button type="button" onClick={() => window.location.reload()} data-testid="button-retry-categories">Újrapróbálkozás <ArrowRight size={16} aria-hidden="true" /></button>
-            </div>
-          ) : (
-            <>
-              <div className="master-search__fields">
-                <label className="master-search__field">
-                  <span className="master-search__label">Szakma</span>
-                  <span className="master-search__control">
-                    <Search size={18} aria-hidden="true" />
-                     <select value={category?.id ?? ""} data-testid="select-category" onChange={(event) => {
-                       const keep = subcategory && (!event.target.value || subcategory.parentSlug === event.target.value);
-                       changeSelection({ category: event.target.value, subcategory: keep ? subcategory.slug : "", parent: keep ? subcategory.parentSlug : "" });
-                     }}>
-                      <option value="">Minden szakma</option>
-                      {categories.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-                    </select>
-                  </span>
-                </label>
-                <div className="master-search__field">
-                  <label className="master-search__label" htmlFor="master-subcategory">Alkategória</label>
-                  <span className="master-search__control">
-                    <Search size={18} aria-hidden="true" />
-                     <input type="search" value={subcategorySearch} onChange={(event) => setSubcategorySearch(event.target.value)} placeholder="Alkategória keresése" aria-label="Alkategória keresése" data-testid="input-subcategory-search" />
-                   </span>
-                   <span className="master-search__control">
-                    <select
-                      id="master-subcategory"
-                       value={subcategory ? `${subcategory.parentSlug}:${subcategory.slug}` : ""}
-                       disabled={subcategories.loading || subcategories.error || subcategoryItems.length === 0}
-                      data-testid="select-subcategory"
-                       onChange={(event) => {
-                         const item = subcategoryItems.find((row) => `${row.parentSlug}:${row.slug}` === event.target.value);
-                         changeSelection({ category: requestedCategory, subcategory: item?.slug ?? "", parent: item?.parentSlug ?? "" });
-                       }}
-                    >
-                      <option value="">
-                         {subcategories.loading ? "Alkategóriák betöltése…" :
-                          subcategories.error ? "Nem tölthető be" :
-                          subcategoryItems.length === 0 ? "Nincs alkategória" : "Minden alkategória"}
-                      </option>
-                       {visibleSubcategories.map((item) => <option key={`${item.parentSlug}:${item.slug}`} value={`${item.parentSlug}:${item.slug}`}>{item.name}{!category ? ` — ${categories.find((c) => c.id === item.parentSlug)?.label ?? item.parentSlug}` : ""}</option>)}
-                    </select>
-                  </span>
-                   {subcategories.error && (
-                    <div className="master-search__subcategory-error" role="alert">
-                      Az alkategóriák nem tölthetők be.
-                      <button type="button" onClick={() => setRetrySubcategories((n) => n + 1)}>Újrapróbálkozás</button>
-                    </div>
-                  )}
-                </div>
-                <label className="master-search__field">
-                  <span className="master-search__label">Megye</span>
-                  <span className="master-search__control">
-                    <MapPin size={18} aria-hidden="true" />
-                    <select value={county} data-testid="select-county" onChange={(event) => setCounty(event.target.value)}>
-                      <option value="">Minden megye</option>
-                      {counties.map((name) => <option key={name} value={name}>{name}</option>)}
-                    </select>
-                  </span>
-                </label>
-                <label className="master-search__field">
-                  <span className="master-search__label">Irányítószám</span>
-                  <span className="master-search__control">
-                    <input inputMode="numeric" autoComplete="postal-code" maxLength={4} pattern="[0-9]*" placeholder="Pl. 1051" value={zipCode} data-testid="input-zip-code" onChange={(event) => setZipCode(event.target.value.replace(/\D/g, "").slice(0, 4))} />
-                  </span>
-                </label>
-              </div>
-              <div className="master-search__panel-footer">
-                <p>A szempontokat megadhatja, de a szüneteltetés ideje alatt nem jelennek meg találatok.</p>
-                <button type="button" className="master-search__reset" onClick={resetFilters} data-testid="button-reset-filters">
-                  <RotateCcw size={15} aria-hidden="true" /> Szűrők törlése
-                </button>
-              </div>
-            </>
-          )}
-        </section>
-
-        <section className="master-search__availability" aria-labelledby="master-availability-heading" role="status" data-testid="status-profiles-paused">
-          <div className="master-search__availability-icon"><Clock3 size={28} strokeWidth={1.7} aria-hidden="true" /></div>
-          <div className="master-search__availability-copy">
-            <p className="master-search__section-kicker">JELENLEGI ÁLLAPOT</p>
-            <h2 id="master-availability-heading">A mesterprofilok most nem érhetők el.</h2>
-            <p>Jelenleg <strong>0 nyilvános mesterprofil</strong> található{category ? ` a(z) ${category.label} kategóriában` : ""}{subcategory ? `, ${subcategory.name} alkategóriában` : ""}. A profilok megjelenítése átmenetileg szünetel; a szűrők csak a jóváhagyott profilok ellenőrzése és a szüneteltetés feloldása után adnak találatot.</p>
-          </div>
-          <Link href={CATEGORY_BASE_PATH} className="master-search__availability-link" data-testid="link-browse-categories">
-            Kategóriák böngészése <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </section>
         <div className="master-search__guide"><MasterRegistrationPresentation /></div>
       </div>
     </main>

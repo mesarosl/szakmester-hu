@@ -74,7 +74,7 @@ const DEFAULT_CONFIG: SiteConfig = {
       ctaSecondaryLink: "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
     },
     {
-      image: "hero-3.png",
+      image: "hero-3-1408.webp",
       title: "Legyen Ön is látható szakmesterként!",
       subtitle: "Regisztráljon mesternek és érje el a potenciális megbízókat Magyarország-szerte.",
       badge: "Prémium megjelenés",

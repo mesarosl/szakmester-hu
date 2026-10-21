@@ -20,3 +20,16 @@ látogató még a régi ablakot kapta.
 **How to apply:** Az ismételt és régi–új sorrendű betöltést is ellenőrizd.
 Éles kiadás után friss dokumentumban vizsgáld a valódi kattintást; azonos
 oldalon egy hash-navigáció nem tölti újra a korábban megnyitott kódot.
+
+Az éles PHP-kimeneti bootstrap a már frissített index asset-verzióját is
+visszaírhatja egy régi állandó értékre.
+
+**Why:** A feltöltött belépő tartalmazta az új kereső verzióját, de a
+végleges HTTP-válaszban a szerveroldali kimeneti szabály még a régi
+verziószámot kényszerítette ki. Gyorsítótár nélkül a próba működött,
+a korábban látogató böngészője viszont elavult kódot használhatott.
+
+**How to apply:** A végleges, normál éles HTTP-válaszban szereplő script
+verzióját is egyeztesd a tényleges asset tartalomhashével. A szerveroldali
+HTML-felülírás csak a saját jelölt blokkjában változzon; ne másold át
+helyette az eltérő helyi bootstrap teljes tartalmát.

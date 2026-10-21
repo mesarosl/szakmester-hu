@@ -1,5 +1,5 @@
 import { ListingAdsAfter, useListingBanners } from "@/components/ads/BannerSlot";
-import { useState, useRef, useEffect, Fragment } from "react";
+import { useState, useRef, useEffect, Fragment, useMemo } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { SzakmesterBenefits } from "@/components/szakmester/SzakmesterBenefits";
 import { useListMasters } from "@workspace/api-client-react";
@@ -83,7 +83,7 @@ function LocationPicker({ value, onChange }: {
 }
 
 /* ── Category group selector ─────────────────────────── */
-function CategorySelector({ groups, loading, error, selectedGroup, selectedCategory, onGroupChange, onCategoryChange }: {
+function CategorySelector({ groups, loading, error, selectedGroup, selectedCategory, resultCount, onGroupChange, onCategoryChange }: {
   groups: {
     id: string;
     label: string;
@@ -96,6 +96,7 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
   error: string | null;
   selectedGroup: string | null;
   selectedCategory: string | null;
+  resultCount: number;
   onGroupChange: (g: string | null) => void;
   onCategoryChange: (c: string | null) => void;
 }) {
@@ -118,6 +119,7 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
             {groups.map((g) => (
               <button
                 key={g.id}
+                data-hu-category-group={g.id}
                 onClick={() => {
                   if (selectedGroup === g.id) {
                     onGroupChange(null);
@@ -151,6 +153,12 @@ function CategorySelector({ groups, loading, error, selectedGroup, selectedCateg
               </button>
             )}
           </div>
+          {selectedGroup && (
+            <p className="m-0 text-xs font-semibold text-slate-600" aria-live="polite">
+              {selectedCategory ? "A kiválasztott kategória találatai:" : "A kiválasztott szakcsoport találatai:"}
+              <strong data-testid="master-selected-category-count" data-hu-selected-category-count className="ml-1 text-[#0f1f4a]">{resultCount.toLocaleString("hu-HU")}</strong>
+            </p>
+          )}
 
           {/* Sub-categories */}
           {activeGroup && (
@@ -218,15 +226,20 @@ export function Szakmesterek() {
   const [subcategoriesError, setSubcategoriesError] = useState<string | null>(null);
   const [subcategoryRetry, setSubcategoryRetry] = useState(0);
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
+  const [visibleCount, setVisibleCount] = useState(20);
 
   useEffect(() => {
     if (categoriesLoading) return;
     const query = new URLSearchParams(window.location.hash.split("?")[1] ?? window.location.search);
     const slug = query.get("category");
+    const groupId = query.get("categoryGroup");
     setUrlSubcategory(query.get("subcategory"));
     setCounty(canonicalCountyName(query.get("county") ?? ""));
     setSearch(query.get("search") ?? "");
+    setZipCode((query.get("postcode") ?? "").replace(/\D/g, "").slice(0, 4));
     const group = categoryGroups.find((g) => g.categories.some((c) => c.slug === slug));
+    const selectedGroup = categoryGroups.find((g) => g.id === groupId);
+    if (selectedGroup) setSelectedGroup(selectedGroup.id);
     if (group && slug) {
       setSelectedGroup(group.id);
       setSelectedCategory(slug);
@@ -342,22 +355,31 @@ export function Szakmesterek() {
     },
   });
 
-  const { data: allMasters = [], isLoading } = useListMasters({
+  const { data: mastersData, isLoading, isSuccess, isError, refetch: retryMasters } = useListMasters({
     search: search || undefined,
     city: city || undefined,
     category: selectedCategory || undefined,
   });
+  const allMasters = mastersData ?? [];
   const masters = allMasters.filter((master) => {
-    const profile = master as Master & { zipCode?: string | null; zip_code?: string | null; publicStreet?: string | null };
+    const profile = master as Master & { zipCode?: string | null; zip_code?: string | null; zip?: string | null; publicStreet?: string | null };
+    const categorySlugs = (master as Master & { categorySlugs?: string[] }).categorySlugs;
+    const groupMatches = !selectedGroup || Boolean(categoryGroups.find((group) => group.id === selectedGroup)?.categories.some((category) =>
+      (categorySlugs?.length ? categorySlugs : [master.category]).includes(category.slug)
+    ));
     if (selectedSubcategory) {
       const children = (master as Master & { subcategories?: PublicSubcategory[] }).subcategories;
       if (!Array.isArray(children) || !children.some((child) => child.parentSlug === selectedCategory && child.slug === selectedSubcategory)) return false;
     }
+    if (!groupMatches) return false;
     if (county && master.county.toLocaleLowerCase("hu") !== county.toLocaleLowerCase("hu")) return false;
-    if (zipCode && !(profile.zipCode ?? profile.zip_code ?? "").startsWith(zipCode)) return false;
+    if (zipCode && !(profile.zipCode || profile.zip_code || profile.zip || "").startsWith(zipCode)) return false;
     if (street && !(profile.publicStreet ?? "").toLocaleLowerCase("hu").includes(street.trim().toLocaleLowerCase("hu"))) return false;
     return true;
   });
+  const filterKey = JSON.stringify([search, city, county, zipCode, street, selectedGroup, selectedCategory, selectedSubcategory]);
+  useEffect(() => { setVisibleCount(20); }, [filterKey]);
+  const selectedGroupCount = useMemo(() => masters.length, [masters]);
 
   const resetFilters = () => {
     setSearch("");
@@ -405,90 +427,53 @@ export function Szakmesterek() {
             </p>
           </div>
 
-          {/* Search form */}
-          <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl p-5 flex flex-col gap-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {/* Name / keyword search */}
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-                <input
-                  type="text"
-                  placeholder="Szakma, mester neve..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-9 h-11 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/30"
-                />
-              </div>
-              {/* Location picker */}
-              <LocationPicker value="" onChange={(c) => setCity(c)} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <label className="text-xs font-semibold text-gray-700">Megye
-                <select aria-label="Megye" value={county} onChange={(e) => setCounty(e.target.value)} className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm">
-                  <option value="">Minden megye</option>
-                  {counties.map((name) => <option key={name} value={name}>{name}</option>)}
-                </select>
-              </label>
-              <label className="text-xs font-semibold text-gray-700">Irányítószám
-                <input aria-label="Irányítószám" inputMode="numeric" maxLength={4} value={zipCode} onChange={(e) => setZipCode(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="Pl. 1051" className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
-              </label>
-              <label className="text-xs font-semibold text-gray-700">Utcanév
-                <input aria-label="Utcanév" value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Csak nyilvános utcával" className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
-              </label>
-            </div>
-
-            {/* Category selector */}
-            <CategorySelector
-              groups={categoryGroups}
-              loading={categoriesLoading}
-              error={categoriesError}
-              selectedGroup={selectedGroup}
-              selectedCategory={selectedCategory}
-              onGroupChange={setSelectedGroup}
-              onCategoryChange={(category) => { setSelectedCategory(category); setSelectedSubcategory(null); setUrlSubcategory(null); }}
-            />
-            {selectedCategory && (
-              <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-                <label htmlFor="master-subcategory-filter" className="block text-xs font-bold text-[#0f1f4a] mb-2">Konkrét szakmai specialitás</label>
-                {subcategoriesLoading ? (
-                  <p role="status" className="text-sm text-gray-500">Alkategóriák betöltése...</p>
-                ) : subcategoriesError ? (
-                  <div role="alert" className="text-sm text-red-700">
-                    <p>Az alkategóriák betöltése sikertelen: {subcategoriesError}</p>
-                    <button type="button" data-testid="button-retry-public-subcategories" onClick={() => setSubcategoryRetry((value) => value + 1)} className="mt-1 font-bold underline">Újrapróbálom</button>
-                  </div>
-                ) : subcategories.length === 0 ? (
-                  <p className="text-sm text-gray-500">Ehhez a kategóriához nincs külön alkategória-szűrő.</p>
-                ) : (
-                  <select id="master-subcategory-filter" data-testid="select-master-subcategory" value={selectedSubcategory ?? ""} onChange={(event) => setSelectedSubcategory(event.target.value || null)} className="w-full h-11 rounded-xl border border-blue-200 bg-white px-3 text-sm">
-                    <option value="">Minden szakmai specialitás</option>
-                    {subcategories.map((subcategory) => <option key={subcategory.slug} value={subcategory.slug}>{subcategory.name}</option>)}
-                  </select>
-                )}
-                <p className="mt-2 text-[11px] text-gray-500">A kiválasztott alkategória csak az adott konkrét munkát vállaló mestereket mutatja.</p>
-              </div>
-            )}
-
-            {/* Search button */}
-            <button
-              className="w-full h-11 rounded-xl font-black text-sm text-white transition-all hover:brightness-110 shadow-lg flex items-center justify-center gap-2"
-              style={{ background: "linear-gradient(90deg,#f97316,#ea6c0a)" }}
-            >
-              <Search className="w-4 h-4" /> Keresés
-            </button>
-          </div>
-
         </div>
       </div>
 
-      <div className="w-full">
-        <HungaryMap masterOverview compact selectedCounty={county} onCountyChange={setCounty} />
-      </div>
+      <section data-master-search-integrated className="w-full bg-white" aria-label="Szakmesterek térképes keresője">
+        <HungaryMap
+          masterOverview
+          compact
+          selectedCounty={county}
+          onCountyChange={setCounty}
+          masterRecords={masters}
+          masterRecordsReady={isSuccess}
+          masterRecordsError={isError}
+          onMasterRecordsRetry={() => { void retryMasters(); }}
+          filterSearchText={search}
+          onFilterSearchTextChange={setSearch}
+          filterPostcode={zipCode}
+          onFilterPostcodeChange={setZipCode}
+          filterCategoryGroup={selectedGroup}
+          onFilterCategoryGroupChange={(group) => {
+            setSelectedGroup(group);
+            setSelectedCategory(null);
+            setSelectedSubcategory(null);
+            setUrlSubcategory(null);
+          }}
+          filterCategory={selectedCategory}
+          onFilterCategoryChange={(category) => {
+            setSelectedCategory(category);
+            setSelectedSubcategory(null);
+            setUrlSubcategory(null);
+          }}
+          filterSubcategory={selectedSubcategory}
+          onFilterSubcategoryChange={setSelectedSubcategory}
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-3 sm:px-5 lg:px-8 pb-4">
+          <label className="text-xs font-semibold text-gray-700">Település
+            <LocationPicker value="" onChange={(c) => setCity(c)} />
+          </label>
+          <label className="text-xs font-semibold text-gray-700">Utcanév
+            <input aria-label="Utcanév" value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Csak nyilvános utcával" className="mt-1 w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+          </label>
+        </div>
+      </section>
 
       {/* ── Main content ── */}
       <div className="container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
         {/* Results */}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0" id="master-results">
           {/* Active filters bar */}
           {hasFilter && (
             <div className="flex flex-wrap items-center gap-2 mb-5 p-3 bg-white rounded-xl border">
@@ -533,7 +518,7 @@ export function Szakmesterek() {
 
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-xl font-black text-[#0f1f4a]">
-              {isLoading ? "Betöltés..." : `${masters.length} szakembert találtunk`}
+              <span data-testid="master-filtered-count" data-hu-filtered-count aria-live="polite">{isLoading ? "Betöltés..." : `${masters.length} szakembert találtunk`}</span>
               {city && <span className="text-[#f97316]"> — {city}</span>}
             </h2>
           </div>
@@ -546,7 +531,7 @@ export function Szakmesterek() {
             </div>
           ) : masters.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {masters.map((master, index) => (
+              {masters.slice(0, visibleCount).map((master, index) => (
                 <Fragment key={master.id}>
                   <MasterCard master={master} onClick={() => setSelectedMaster(master)} />
                   <ListingAdsAfter index={index} total={masters.length} ads={listingAds} />
@@ -565,6 +550,17 @@ export function Szakmesterek() {
                 Szűrők törlése
               </button>
             </div>
+          )}
+          {!isLoading && masters.length > visibleCount && (
+            <button
+              type="button"
+              data-testid="master-load-more"
+              data-hu-load-more
+              onClick={() => setVisibleCount((count) => count + 20)}
+              className="mt-5 min-h-11 rounded-xl border border-[#1e3a8a]/20 bg-white px-5 py-3 text-sm font-bold text-[#1e3a8a] transition-colors hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f97316]"
+            >
+              Többi szakmester megjelenítése
+            </button>
           )}
         </div>
 

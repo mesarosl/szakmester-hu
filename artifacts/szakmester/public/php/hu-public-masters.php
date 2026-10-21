@@ -88,6 +88,25 @@ function huPublicPublishedRecords(): array {
     }
 }
 
+function huPublicSearchIndex(array $records, bool $includeSearchText = false): array {
+    $fields = ['id','kind','name','companyName','company','category','categorySlug','categoryId','parentSlug','aliases','subcategories','city','county','zip','zipCodes','approvedAt','firstPublishedAt','publishedAt','isTest','isFictional','isRealMember','countInRealStatistics'];
+    if ($includeSearchText) $fields[] = 'description';
+    $rows = [];
+    foreach ($records as $record) {
+        $row = [];
+        foreach ($fields as $field) $row[] = $record[$field] ?? null;
+        while ($row && end($row) === null) array_pop($row);
+        $rows[] = $row;
+    }
+    return ['fields'=>$fields, 'rows'=>$rows];
+}
+function huPublicCardIds($value): array {
+    if (!is_string($value) || strlen($value)>6000) throw new InvalidArgumentException('INVALID_CARD_IDS');
+    $ids=json_decode($value,true,8,JSON_THROW_ON_ERROR);
+    if (!is_array($ids) || !array_is_list($ids) || count($ids)<1 || count($ids)>20) throw new InvalidArgumentException('INVALID_CARD_IDS');
+    foreach ($ids as $id) if (!is_string($id) || !preg_match('/^(?:master|platform):[A-Za-z0-9_.:-]{1,170}$/D',$id)) throw new InvalidArgumentException('INVALID_CARD_ID');
+    return array_values(array_unique($ids));
+}
 if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
@@ -100,9 +119,20 @@ if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
         http_response_code(404); echo '{"ok":false,"error":"COUNTRY_SCOPE"}'; exit;
     }
     try {
+        $cardIds=null;
+        if (($_GET['view']??'')==='cards') {
+            try { $cardIds=huPublicCardIds($_GET['ids']??null); }
+            catch (Throwable $error) {http_response_code(400);echo '{"ok":false,"error":"Legfeljebb 20 érvényes hirdetés kérhető."}';exit;}
+        }
         // Reuse the current publication/privacy guards, including account snapshots and writer locks.
         $records = huPublicPublishedRecords();
         header('Cache-Control: no-store');
+        if ($cardIds!==null) {
+            $byId=array_column($records,null,'id');$selected=[];
+            foreach ($cardIds as $id) if(isset($byId[$id]))$selected[]=$byId[$id];
+            echo json_encode(['ok'=>true,'country'=>'hu','records'=>$selected],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+            exit;
+        }
         if (array_key_exists('recommendFor', $_GET)) {
             $id = $_GET['recommendFor'];
             if (!is_string($id) || strlen($id) > 180) {
@@ -137,7 +167,13 @@ if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
         }
         $postcodesFile=dirname(__DIR__).'/data/hu-public-postcodes.json';
         $postcodes=is_file($postcodesFile) ? json_decode((string)file_get_contents($postcodesFile),true,16,JSON_THROW_ON_ERROR) : [];
-        echo json_encode(['ok'=>true, 'country'=>'hu', 'records'=>$records, 'postcodes'=>$postcodes, 'total'=>count($records)],
+        $payload=['ok'=>true,'country'=>'hu','records'=>$records,'postcodes'=>$postcodes,'total'=>count($records)];
+        if (($_GET['view']??'')==='search') {
+            $payload['revision']=hash('sha256',json_encode($records,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));
+            $payload['index']=huPublicSearchIndex($records,($_GET['legacySearch']??'')==='1');
+            $payload['records']=($_GET['seed']??'20')==='0' ? [] : array_slice($records,0,20);
+        }
+        echo json_encode($payload,
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     } catch (Throwable $error) {
         if (ob_get_level()) ob_clean();

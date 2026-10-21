@@ -733,16 +733,20 @@
   window.__huPublicRepairInstalled = true;
 
   const endpoint = script?.dataset.endpoint || new URL("../../php/hu-public-masters.php", script?.src || location.href).href;
+  const categoriesEndpoint = script?.dataset.categories || new URL("../data/categories.json", script?.src || location.href).href;
   const previewBase = script?.dataset.preview === "hu" ? new URL("../",script.src).pathname.replace(/\/$/,"") : "";
   const own = "data-hu-public-repair";
   const norm = (value) => String(value ?? "").trim().toLocaleLowerCase("hu-HU")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const slug = (value) => norm(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   let records = [];
+  const cardRecords=new Map(),cardRequests=new Map();
+  let indexedSearch=false,publicationRevision="",cardRevision=0,cardFailure="",indexHasSearchText=false;
   let dataRevision = 0;
   let recordSnapshot = "";
   let handledDeepLink = "";
   let postcodes = [];
+  let categoryCatalog = [];
   let loaded = false;
   let loading = false;
   let failure = false;
@@ -913,12 +917,36 @@
     });
     return article;
   }
-  function renderCards(rows, container) {
+  function renderCards(rows, container, append = false) {
     if (!container) return;
-    container.replaceChildren();
+    if (!append) container.replaceChildren();
     rows.forEach((record) => container.append(makeCard(record)));
   }
   window.HuPublicRepair.renderCards = renderCards;
+
+  function knownRecord(id) {
+    return cardRecords.get(String(id))||records.find(item=>String(item.id)===String(id));
+  }
+  function requestCardRecords(rows) {
+    const missing=rows.filter(row=>!cardRecords.has(String(row.id)));
+    if(!indexedSearch||!missing.length)return Promise.resolve(rows.map(row=>cardRecords.get(String(row.id))||row));
+    const ids=missing.slice(0,20).map(row=>String(row.id)),epoch=publicationRevision,key=epoch+"|"+JSON.stringify(ids);
+    let pending=cardRequests.get(key);
+    if(!pending){
+      const url=new URL(endpoint,location.href);url.searchParams.set("view","cards");url.searchParams.set("ids",JSON.stringify(ids));
+      pending=fetch(url.href,{cache:"no-store",credentials:"same-origin"}).then(async response=>{
+        const payload=await response.json();
+        if(!response.ok||payload.ok!==true||!Array.isArray(payload.records))throw Error("A hirdetések nem tölthetők be.");
+        if(epoch!==publicationRevision)throw new DOMException("Elavult hirdetési kérés","AbortError");
+        const allowed=new Set(ids);
+        if(payload.records.length!==ids.length||payload.records.some(row=>!allowed.has(String(row.id))))throw Error("Egy hirdetés már nem elérhető.");
+        payload.records.forEach(row=>cardRecords.set(String(row.id),row));
+        cardRevision++;
+      }).finally(()=>cardRequests.delete(key));
+      cardRequests.set(key,pending);
+    }
+    return pending.then(()=>requestCardRecords(rows));
+  }
 
   function makeContact(label, value, protocol) {
     if (!value) return null;
@@ -953,6 +981,11 @@
   }
   function openMaster(record) {
     if (!record || record.id == null) return;
+    if(record.__huIndexOnly){
+      return requestCardRecords([record]).then(rows=>openMaster(rows[0])).catch(()=>{
+        const target=searchTarget();if(target)showFailure(target);
+      });
+    }
     closeDialog();
     returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const d = document.createElement("dialog");
@@ -1080,8 +1113,13 @@
       box.className = "hu-public-results";
       box.dataset.huPublicRepair = "results";
       box.setAttribute("aria-labelledby", "hu-public-results-title");
-      const guide = main.querySelector(".master-search__guide");
-      if (guide?.parentElement) guide.before(box); else main.append(box);
+    }
+    const form=main.querySelector(".hu-map-activity--masters .nmf-form");
+    if(form){
+      if(box.previousElementSibling!==form)form.insertAdjacentElement("afterend",box);
+    }else if(!box.isConnected){
+      const guide=main.querySelector(".master-search__guide");
+      if(guide?.parentElement)guide.before(box);else main.append(box);
     }
     return box;
   }
@@ -1101,31 +1139,43 @@
     const all = [...scope.querySelectorAll("input,select")];
     const valueBy = (keys, controls) => {
       const param = keys.map((key) => params.get(key)).find(Boolean);
-      const el = all.find((input) => {
+      const matchesControl = (input) => {
         const descriptor = `${input.name || ""} ${input.id || ""} ${input.dataset.testid || ""} ${input.getAttribute("aria-label") || ""}`;
         if (input.type === "search" && /subcategory|alkategoria/i.test(descriptor)) return false;
-        if (keys[0] === "category" && /subcategory|alkategoria/i.test(descriptor)) return false;
+        if (keys[0] === "category" && /subcategory|alkategoria|category.?group|szakcsoport/i.test(descriptor)) return false;
         return controls.test(descriptor);
-      });
+      };
+      const el = all.find((input) => input.hasAttribute && input.hasAttribute("data-hu-map-filter") && matchesControl(input))
+        || all.find(matchesControl);
+      if (el && keys[0] === "postcode") {
+        el.dataset.huPostcodeFilter = "";
+        if (!el.dataset.testid) el.dataset.testid = "master-postcode-filter";
+      }
+      if (el && keys[0] === "categoryGroup") {
+        el.dataset.huCategoryGroupFilter = "";
+      }
       return el ? el.value : param || "";
     };
     return {
       category: valueBy(["category", "categoryId", "categorySlug", "profession"], /category|szakma|profession/i),
+      categoryGroup: valueBy(["categoryGroup", "category_group", "group"], /category.?group|szakcsoport/i),
       subcategory: valueBy(["subcategory", "subcategoryId", "subcategorySlug"], /subcategory|alkategoria/i),
       city: valueBy(["city", "varos", "telepules"], /city|varos|telepules/i),
       county: valueBy(["county", "megye"], /county|megye/i),
+      company: valueBy(["company", "companyName", "cegnev"], /company|cegnev|cégnév/i),
       postcode: valueBy(["postcode", "zip", "zipCode", "postalCode"], /postcode|zip-code|postal-code/i),
       search: valueBy(["q", "search", "query", "name"], /(^|[\s_-])(q|search|query|name|kereses|nev)([\s_-]|$)/i),
     };
   }
-  function matchesTerm(values, term) {
+  function matchesTerm(values, term, exactNumeric = false) {
     if (!term) return true;
     const candidates = [term, ...String(term).split(":")].map((value) => norm(value)).filter(Boolean);
     return values.some((value) => {
       const v = norm(typeof value === "object" ? value?.name || value?.label || value?.slug || value?.id : value);
-      return v && candidates.some((candidate) =>
-        v === candidate || slug(v) === slug(candidate) || v.includes(candidate) || candidate.includes(v)
-      );
+      return v && candidates.some((candidate) => {
+        if(exactNumeric&&(/^\d+$/.test(v)||/^\d+$/.test(candidate)))return v===candidate;
+        return v === candidate || slug(v) === slug(candidate) || v.includes(candidate) || candidate.includes(v);
+      });
     });
   }
   function matchesLocation(values, term) {
@@ -1137,21 +1187,49 @@
     });
   }
   function filterRecords(rows, filters) {
-    const places = filters.postcode ? postcodes.filter(place => place.zip === filters.postcode) : [];
+    const companyTerm=norm(filters.company);
+    const places = filters.postcode ? postcodes.filter(place => String(place.zip || "").startsWith(filters.postcode)) : [];
+    const groupCategoryKeys = filters.categoryGroup ? categoryCatalog.filter((item) => item.group === filters.categoryGroup)
+      .flatMap((item) => [item.id, item.slug, item.name].map(String)) : [];
+    const groupCategoryIndex=new Set(groupCategoryKeys.flatMap(key=>[norm(key),slug(key)]));
     return rows.filter((record) => {
+      if(companyTerm&&![record.companyName,record.company,record.name].some(value=>typeof value==="string"&&norm(value).includes(companyTerm)))return false;
       const aliases = Array.isArray(record.aliases) ? record.aliases : record.aliases ? [record.aliases] : [];
       const categoryValues = [record.category, record.categorySlug, record.categoryId, record.parentSlug, ...aliases];
       const subcategories = Array.isArray(record.subcategories) ? record.subcategories : [];
       const subValues = subcategories.flatMap(item => typeof item === "object" && item ? [item.id,item.slug,item.name] : [item]);
       if (record.parentSlug) subValues.push(record.categoryId,record.categorySlug,record.category,...aliases);
       const selectedSub = String(filters.subcategory || "").split(":").pop();
-      return matchesTerm(categoryValues, filters.category)
-        && (!filters.postcode || record.zip === filters.postcode || (record.zipCodes || []).includes(filters.postcode) || places.some(place => matchesLocation([record.city], place.city)))
-        && matchesTerm(subValues, selectedSub)
+      const recordCategoryKeys = [record.categoryId,record.categorySlug,record.category,record.parentSlug,...aliases].filter(Boolean).map(String);
+      const groupMatches = !filters.categoryGroup || recordCategoryKeys.some(key=>groupCategoryIndex.has(norm(key))||groupCategoryIndex.has(slug(key)))
+        || matchesTerm([record.categoryGroup,record.group],filters.categoryGroup,true);
+      const declaredZips = [record.zip, ...(Array.isArray(record.zipCodes) ? record.zipCodes : [])]
+        .map(value => String(value || "").replace(/\D/g, "")).filter(Boolean);
+      const postcodeMatches = !filters.postcode || (declaredZips.length
+        ? declaredZips.some(zip => zip.startsWith(filters.postcode))
+        : places.some(place => matchesLocation([record.city], place.city)));
+      return matchesTerm(categoryValues, filters.category,true)
+        && groupMatches
+        && postcodeMatches
+        && matchesTerm(subValues, selectedSub,true)
         && matchesLocation([record.city], filters.city)
         && matchesLocation([record.county], filters.county)
         && matchesTerm([record.name, record.category, record.city, record.county, record.description, ...subcategories], filters.search);
     });
+  }
+  function dispatchSearchSnapshot(rows, filters) {
+    const safeRows = rows.map((record) => ({
+      id: String(record.id), kind: record.kind, name: record.name, title: record.title,
+      category: record.category, categorySlug: record.categorySlug, parentSlug: record.parentSlug,
+      categoryId: record.categoryId, city: record.city, county: record.county, zip: record.zip,
+      approvedAt: record.approvedAt, firstPublishedAt: record.firstPublishedAt,
+      isTest: record.isTest === true, isFictional: record.isFictional === true,
+      isRealMember: record.isRealMember, countInRealStatistics: record.countInRealStatistics,
+      subcategories: record.subcategories,
+    }));
+    window.dispatchEvent(new CustomEvent("hu:master-search-snapshot", {
+      detail: { path: route().path, rows: safeRows, filters: { ...filters }, generatedAt: new Date().toISOString() },
+    }));
   }
   function showLoading(container) {
     container.replaceChildren();
@@ -1210,11 +1288,14 @@
     const note = text("p", "Szakemberek és külön jelölt, Szakmester saját céges hirdetések.", "hu-public-results__note");
     container.append(note);
   }
+  function searchPaintSignature(filters) {
+    return `${loaded}|${loading}|${failure}|${dataRevision}|${cardRevision}|${JSON.stringify(filters)}`;
+  }
   function paintSearch() {
     const target = searchTarget();
     if (!target) return;
     const filters = collectFilters();
-    const signature = `${loaded}|${loading}|${failure}|${dataRevision}|${JSON.stringify(filters)}`;
+    const signature = searchPaintSignature(filters);
     if (target.dataset.huPaintSignature === signature) return;
     target.dataset.huPaintSignature = signature;
     target.replaceChildren();
@@ -1234,6 +1315,13 @@
       changeLabel(item, value);
     }
     const filtered = filterRecords(records, filters);
+    const filterKey = JSON.stringify(filters);
+    if (target.dataset.huPaginationFilter !== filterKey) {
+      target.dataset.huPaginationFilter = filterKey;
+      target.dataset.huVisibleRows = "20";
+      cardFailure="";
+    }
+    dispatchSearchSnapshot(filtered, filters);
     const legacyStatus = document.querySelector("[data-testid='status-profiles-paused']");
     if (legacyStatus) {
       legacyStatus.dataset.huPublicLoadedStatus = "true";
@@ -1244,8 +1332,14 @@
         text("span", filtered.length ? "Az eredmények megfelelnek a megadott szűrőknek." : "A szűrőkkel nem található jóváhagyott hirdetés.")
       );
     }
-    const count = text("p", `${filtered.length} találat`, "hu-public-results__count");
+    const count = text("p", `Megjelenítve: ${Math.min(filtered.length,Math.max(20,Number(target.dataset.huVisibleRows)||20))} / ${filtered.length} hirdetés`, "hu-public-results__count");
+    count.dataset.testid = "master-filtered-count";
+    count.dataset.huFilteredCount = String(filtered.length);
     count.setAttribute("aria-live", "polite"); target.append(count);
+    const categoryCount = text("p", `${filtered.length} találat a kiválasztott kategóriában`, "hu-public-results__category-count");
+    categoryCount.dataset.huCategoryFilteredCount = "";
+    categoryCount.hidden = !filters.category && !filters.categoryGroup;
+    target.append(categoryCount);
     if (!filtered.length) {
       const empty = text("div", "", "hu-public-state hu-public-state--empty");
       empty.setAttribute("role", "status");
@@ -1253,7 +1347,49 @@
       target.append(empty); return;
     }
     const grid = document.createElement("div"); grid.className = "hu-master-grid";
-    renderCards(filtered, grid); target.append(grid);
+    const visibleCount = Math.max(20, Number(target.dataset.huVisibleRows) || 20);
+    const visibleRows=filtered.slice(0,visibleCount);
+    if(indexedSearch&&visibleRows.some(row=>!cardRecords.has(String(row.id)))){
+      if(cardFailure){showFailure(target);return;}
+      showLoading(target);
+      requestCardRecords(visibleRows).then(()=>schedule()).catch(error=>{
+        if(error?.name==="AbortError")return;
+        if(target.dataset.huPaginationFilter!==filterKey)return;
+        cardFailure=error.message;cardRevision++;schedule();
+      });
+      return;
+    }
+    renderCards(visibleRows.map(row=>cardRecords.get(String(row.id))||row), grid); target.append(grid);
+    if (visibleCount < filtered.length) {
+      const more = text("button", "Több szakmester", "hu-button hu-public-results__more");
+      more.type = "button";
+      more.dataset.testid = "master-load-more";
+      more.dataset.huLoadMore = "";
+      more.setAttribute("aria-label", `További ${Math.min(20, filtered.length - visibleCount)} szakmester megjelenítése`);
+      more.addEventListener("click", () => {
+        if(more.disabled)return;
+        const start = Math.max(20, Number(target.dataset.huVisibleRows) || 20);
+        const nextRows = filtered.slice(start, start + 20);
+        if (!nextRows.length) return;
+        const selectedFilter=target.dataset.huPaginationFilter;
+        more.disabled=true;more.textContent="Betöltés…";
+        return requestCardRecords(nextRows).then(rows=>{
+          if(target.dataset.huPaginationFilter!==selectedFilter||!grid.isConnected)return;
+          renderCards(rows, grid, true);
+          const nextVisible = start + nextRows.length;
+          target.dataset.huVisibleRows = String(nextVisible);
+          const counter=target.querySelector?.('[data-testid="master-filtered-count"]');
+          if(counter)counter.textContent=`Megjelenítve: ${nextVisible} / ${filtered.length} hirdetés`;
+          target.dataset.huPaintSignature=searchPaintSignature(filters);
+          if (nextVisible >= filtered.length) more.remove();
+          else more.setAttribute("aria-label", `További ${Math.min(20, filtered.length - nextVisible)} szakmester megjelenítése`);
+        }).catch(()=>{
+          const error=text("p","A következő adag nem tölthető be. A gombbal újrapróbálhatja.","hu-public-state");
+          error.setAttribute("role","alert");more.after(error);
+        }).finally(()=>{more.disabled=false;more.textContent="Több szakmester";});
+      });
+      target.append(more);
+    }
   }
   function sync() {
     pendingFrame = false;
@@ -1262,7 +1398,7 @@
     paintHome(); paintSearch();
     if (loaded) {
       const id = route().params.get("master");
-      const record = id && records.find((item) => String(item.id) === String(id));
+      const record = id && knownRecord(id);
       if (!id) handledDeepLink = "";
       if (record && handledDeepLink !== String(record.id)) { handledDeepLink = String(record.id); openMaster(record); }
     }
@@ -1274,16 +1410,40 @@
   }
   async function load(force = false) {
     if (loading || loaded && !force) return;
-    loading = true; failure = false; controller?.abort();
+    loading = true; failure = false; cardFailure="";controller?.abort();
     controller = new AbortController();
     schedule();
     try {
-      const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+      if(!window.__huMasterCategoryCatalogPromise)window.__huMasterCategoryCatalogPromise=
+        fetch(categoriesEndpoint, { cache: "no-store", credentials: "same-origin" })
+          .then((catalogResponse) => { if(!catalogResponse.ok)throw new Error(`Catalogue HTTP ${catalogResponse.status}`);return catalogResponse.json(); })
+          .catch((error) => { window.__huMasterCategoryCatalogPromise=null;throw error; });
+      const searchUrl=new URL(endpoint,location.href),searchMode=isSearch(),initialFilters=searchMode ? collectFilters() : {};
+      if(searchMode){
+        searchUrl.searchParams.set("view","search");
+        if(Object.values(initialFilters).some(Boolean))searchUrl.searchParams.set("seed","0");
+        if(initialFilters.search)searchUrl.searchParams.set("legacySearch","1");
+      }
+      const [response, catalogPayload] = await Promise.all([
+        fetch(searchUrl.href, { cache: "no-store", credentials: "same-origin", signal: controller.signal }),
+        window.__huMasterCategoryCatalogPromise.catch(() => []),
+      ]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
+      const payload=await response.json();
       if (payload?.ok !== true || !Array.isArray(payload.records)) throw new Error("Invalid public master payload");
       postcodes = Array.isArray(payload.postcodes) ? payload.postcodes : [];
-      records = payload.records.filter((row) => row && row.id != null && ["master", "platform"].includes(row.kind));
+      categoryCatalog = Array.isArray(catalogPayload) ? catalogPayload.filter((item) =>
+        item && item.isActive === true && typeof item.group === "string" && typeof item.slug === "string" && typeof item.name === "string"
+      ) : [];
+      indexedSearch=searchMode&&Array.isArray(payload.index?.fields)&&Array.isArray(payload.index?.rows);
+      const nextRevision=payload.revision||"legacy";
+      if(nextRevision==="legacy"||publicationRevision!==nextRevision){publicationRevision=nextRevision;cardRecords.clear();cardRevision++;}
+      payload.records.forEach(row=>{if(row&&row.id!=null)cardRecords.set(String(row.id),row);});
+      indexHasSearchText=!indexedSearch||payload.index.fields.includes("description");
+      const sourceRows=indexedSearch ? payload.index.rows.map(values=>{
+        const row={__huIndexOnly:true};payload.index.fields.forEach((key,index)=>{if(values[index]!=null)row[key]=values[index];});return row;
+      }) : payload.records;
+      records = sourceRows.filter((row) => row && row.id != null && ["master", "platform"].includes(row.kind));
       const snapshot = JSON.stringify(records);
       if (snapshot !== recordSnapshot) { recordSnapshot = snapshot; dataRevision++; }
       loaded = true; failure = false;
@@ -1296,8 +1456,16 @@
     return `${location.pathname}|${location.hash}|${JSON.stringify(filters)}|${isHome()}|${isSearch()}`;
   }
   function watchContext() {
+    if(indexedSearch&&collectFilters().search&&!indexHasSearchText&&!loading){load(true);return;}
     const next = contextSignature();
     if (next !== lastContext) { lastContext = next; schedule(); }
+  }
+  let pendingQuickFilter=false;
+  function queueFilterRefresh(target){
+    if(!target?.hasAttribute?.("data-hu-map-filter")){window.setTimeout(watchContext,0);return;}
+    if(pendingQuickFilter)return;
+    pendingQuickFilter=true;
+    queueMicrotask(()=>{pendingQuickFilter=false;watchContext();});
   }
   const observer = new MutationObserver((mutations) => {
     if (mutations.some((m) => [...m.addedNodes, ...m.removedNodes].some((n) =>
@@ -1305,22 +1473,58 @@
     ))) schedule();
   });
   observer.observe(document.body, { childList: true, subtree: true });
-  document.addEventListener("input", () => { window.setTimeout(watchContext, 0); }, true);
-  document.addEventListener("change", () => { window.setTimeout(watchContext, 0); }, true);
+  document.addEventListener("input", event => { queueFilterRefresh(event.target); }, true);
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement) {
+      const descriptor = `${target.name || ""} ${target.id || ""} ${target.dataset.testid || ""} ${target.getAttribute("aria-label") || ""}`;
+      if (/category.?group|szakcsoport/i.test(descriptor)) {
+        const group = target.value;
+        const scope = document.querySelector("main[data-independent-master-filter],main.master-search") || document;
+        const controls = [...scope.querySelectorAll("select,input")];
+        const categoryControl = controls.find((control) => {
+          const label = `${control.name || ""} ${control.id || ""} ${control.dataset.testid || ""} ${control.getAttribute("aria-label") || ""}`;
+          return /category|szakma/i.test(label) && !/subcategory|alkategoria|category.?group|szakcsoport/i.test(label) && control.value;
+        });
+        if (categoryControl) {
+          const selected = categoryCatalog.find((item) =>
+            String(item.id) === categoryControl.value || item.slug === categoryControl.value || norm(item.name) === norm(categoryControl.value)
+          );
+          if (!selected || selected.group !== group || !categoryCatalog.length) {
+            const setValue = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(categoryControl), "value")?.set;
+            if (setValue) setValue.call(categoryControl, "");
+            else categoryControl.value = "";
+            categoryControl.dispatchEvent(new Event("input", { bubbles: true }));
+            categoryControl.dispatchEvent(new Event("change", { bubbles: true }));
+            controls.filter((control) => {
+              const label = `${control.name || ""} ${control.id || ""} ${control.dataset.testid || ""} ${control.getAttribute("aria-label") || ""}`;
+              return /subcategory|alkategoria/i.test(label) && control.value;
+            }).forEach((control) => {
+              const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(control), "value")?.set;
+              if (setter) setter.call(control, ""); else control.value = "";
+              control.dispatchEvent(new Event("input", { bubbles: true }));
+              control.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+          }
+        }
+      }
+    }
+    queueFilterRefresh(target);
+  }, true);
   window.addEventListener("hashchange", watchContext);
   window.addEventListener("click", event => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest(".hu-master-card__open");
     if (!button) return;
     const card = button.closest(".hu-master-card");
-    const record = records.find(item => String(item.id) === card?.dataset.masterId);
+    const record = knownRecord(card?.dataset.masterId);
     if (record) { event.preventDefault(); event.stopImmediatePropagation(); openMaster(record); }
   }, true);
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element) || event.target.closest("a,button,input,select")) return;
     const card = event.target.closest("[data-platform-category-ad-id]");
     if (!card) return;
-    const record = records.find(item => item.id === `platform:${card.dataset.platformCategoryAdId}`);
+    const record = knownRecord(`platform:${card.dataset.platformCategoryAdId}`);
     if (record) { event.preventDefault(); openMaster(record); }
   }, true);
   window.addEventListener("popstate", watchContext);
