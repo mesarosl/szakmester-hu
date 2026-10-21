@@ -62,6 +62,7 @@ try {
 <meta property="og:title" content="<?= $e($title) ?>"><meta property="og:description" content="<?= $e($description) ?>">
 <meta property="og:url" content="<?= $e($canonical) ?>"><meta property="og:type" content="article">
 <style>body{font:17px/1.7 system-ui;background:#f8fafc;color:#17243b;margin:0}header,main{max-width:980px;margin:auto;padding:24px}header{border-bottom:2px solid #f97316}a{color:#234d87}h1{line-height:1.2}article{white-space:pre-wrap;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:20px}.cta{display:inline-block;background:#f97316;color:#fff;padding:10px 20px;text-decoration:none;margin-top:25px}</style>
+<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=master-stats-20261021"></script>
 </head><body><header><a href="/"><?= $e($controller->host) ?></a><nav><a href="/">← <?= $e($controller->host) ?></a><a href="/#/">≡</a></nav></header>
 <main><h1><?= $e($node['name']) ?></h1><p><?= $e($node['shortDescription']) ?></p><article><?= $e($node['longDescription']) ?></article>
 <?php if ($node['servicesOffered'] !== ''): ?><article><?= $e($node['servicesOffered']) ?></article><?php endif; ?>

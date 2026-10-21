@@ -25,6 +25,7 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=footer-final">
 <script defer src="<?= $sosEsc($sosBasePath) ?>/js/platform-shell-v1.js?v=public-frame-1360-1"></script>
 <script defer src="<?= $sosEsc($sosBasePath) ?>/js/master-finder-slider.js?v=master-finder-montage-3" data-master-finder-slider></script>
+<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=master-stats-20261021"></script>
 </head>
 <body<?= ($_GET['view'] ?? '')==='master' ? ' class="sos-master-embedded"' : '' ?>>
 <main

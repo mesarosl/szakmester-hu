@@ -1,3 +1,16 @@
+/* HU public-only new advertiser counter also covers standalone shared shells. */
+(() => {
+  const script = document.currentScript;
+  if (!script?.src || document.querySelector('script[data-master-new-advertisers]')) return;
+  const host = location.hostname.replace(/^www\./, "");
+  const base = new URL("../", script.src);
+  if (host !== "szakmester.hu" && base.pathname !== "/szakmester/") return;
+  const loader = document.createElement("script");
+  loader.src = new URL("js/master-new-advertisers.js?v=master-stats-20261021", base).href;
+  loader.defer = true;
+  loader.dataset.masterNewAdvertisers = "";
+  document.head.appendChild(loader);
+})();
 /* HU active navigation: the current page alone owns the orange menu colour. */
 (() => {
   "use strict";

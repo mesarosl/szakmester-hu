@@ -490,6 +490,12 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
 /* HU-only county overview. Existing role-specific searches remain available. */
 (function (global) {
   "use strict";
+  if (!document.querySelector("[data-hu-map-activity-style]")) {
+    var style=document.createElement("style");
+    style.dataset.huMapActivityStyle="";
+    style.textContent=".hu-map-activity--masters{width:100%;max-width:none;margin:18px 0 28px}.hu-map-activity--masters .network-map-finder{width:100%;box-sizing:border-box}.hu-map-activity--masters .hu-map-activity__overview{display:flex;flex-direction:column;align-items:stretch;gap:18px}.hu-map-activity--masters .nmf-map-area{width:100%}.hu-map-activity--masters .nmf-map{height:clamp(320px,40vw,650px);max-height:650px;aspect-ratio:auto}.hu-map-activity--masters .hu-map-activity__summary{width:100%}.hu-map-activity__master-total{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 18px;margin:0 0 8px;background:#f4f7fa;border-left:4px solid #ef7d22;color:#102b50;font-weight:750}.hu-map-activity__master-total strong{font-size:clamp(24px,3vw,38px);color:#e46f19;font-variant-numeric:tabular-nums}.hu-map-activity__disclosure{margin:8px 0 18px;color:#596b7c;font-size:13px;line-height:1.5}.hu-map-activity--masters .hu-map-activity__table{table-layout:fixed}.hu-map-activity--masters .hu-map-activity__table th,.hu-map-activity--masters .hu-map-activity__table td{padding:11px 14px}.hu-map-activity--masters .hu-map-activity__table th{width:72%;text-align:left}.hu-map-activity--masters .hu-map-activity__table td{font-size:18px}.hu-map-activity--masters .hu-map-activity__table caption{text-align:left}@media(max-width:720px){.hu-map-activity--masters{margin:10px 0 20px}.hu-map-activity--masters .network-map-finder{padding:12px}.hu-map-activity--masters .nmf-map{height:clamp(320px,88vw,460px);max-height:460px}}";
+    document.head.appendChild(style);
+  }
   var active = null, feed = null, feedTime = 0, pending = null;
   var masterPath = "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester";
   var jobPath = "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok";
@@ -540,8 +546,40 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
   function render(instance) {
     if (active !== instance) return;
     var region = lookup(instance.config, instance.region);
-    instance.caption.textContent = region ? region.name : "Magyarország összesen";
+    instance.caption.textContent = instance.isMaster
+      ? (region ? region.name + " · 5 legnépesebb települése" : "Legtöbb hirdetéssel rendelkező település megyénként")
+      : (region ? region.name : "Magyarország összesen");
     instance.clear.hidden = !region;
+    if (instance.isMaster) {
+      var stats = feed && feed.masterStats;
+      var countyStats = stats && stats.counties.find(function (r) {
+        return lookup(instance.config, r.county) && lookup(instance.config, r.county).id === (region && region.id);
+      });
+      instance.masterTotal.textContent = stats ? Number(region ? countyStats && countyStats.total || 0 : stats.total).toLocaleString("hu-HU") : instance.error ? "Nem elérhető" : "…";
+      instance.masterDisclosure.hidden = !stats || !stats.demoTotal;
+      if (stats && stats.demoTotal) instance.masterDisclosure.textContent = "Az összes hirdetésből " + Number(stats.demoTotal).toLocaleString("hu-HU") + " teszt-hirdetés; ezeket a nyilvános kínálat tartalmazza, nem valódi regisztrációk.";
+      while (instance.masterBody.firstChild) instance.masterBody.removeChild(instance.masterBody.firstChild);
+      var rows = region ? countyStats && countyStats.largestCities : stats && stats.counties.map(function (c) {
+        return c.leadingCity ? {city:c.leadingCity.city,count:c.leadingCity.count,county:c.county} : {city:"Nincs hirdetés",count:c.total,county:c.county};
+      });
+      if (rows) rows.forEach(function (r) {
+        var tr=node("tr"), th=node("th","",region ? r.city : r.county + " · " + r.city), td=node("td","",r.count == null ? "—" : Number(r.count).toLocaleString("hu-HU"));
+        th.scope="row"; tr.append(th,td); instance.masterBody.appendChild(tr);
+      });
+      instance.populationNote.hidden = !region || !stats || !stats.populationSource;
+      if (!instance.populationNote.hidden) {
+        while (instance.populationNote.firstChild) instance.populationNote.removeChild(instance.populationNote.firstChild);
+        var sourceUrl=stats.populationSource.url;
+        if (/^https?:\/\//i.test(sourceUrl || "")) {
+          var sourceLink=node("a","","Népességi adatforrás");
+          sourceLink.href=sourceUrl;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";
+          instance.populationNote.append(sourceLink,document.createTextNode(" · " + (stats.populationSource.date || "")));
+        }
+      }
+      instance.status.textContent = instance.error ? "A hirdetési összesítés nem érhető el. Próbálja újra." : !stats ? "Összesítés betöltése…" : "";
+      instance.retry.hidden = !instance.error;
+      return;
+    }
     var values = feed && (region ? feed.counties.find(function (r) { return r.county === region.name; }) : feed.totals);
     instance.status.textContent = instance.error ? "Az összesítés nem tölthető be. Próbálja újra." : !values ? "Összesítés betöltése…" : "";
     instance.retry.hidden = !instance.error;
@@ -554,12 +592,28 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
   function load(instance) {
     instance.error = false;
     render(instance);
-    if (feed && Date.now() - feedTime < 30000) return Promise.resolve(feed);
+    if (feed && Date.now() - feedTime < 30000 && (!instance.isMaster || feed.masterStats)) return Promise.resolve(feed);
     if (!pending) pending = instance.fetch(new URL("php/map-activity.php", instance.config.publicOrigin), {cache:"no-store",credentials:"same-origin"})
       .then(function (r) { if (!r.ok) throw Error("Map counts unavailable"); return r.json(); })
       .then(function (data) {
         var valid = function (r) { return r && ["masters","workers","jobs"].every(function (k) { return Number.isSafeInteger(r[k]) && r[k] >= 0; }); };
-        if (!data || !valid(data.totals) || !Array.isArray(data.counties) ||
+        var masterRoute = [masterPath,"/szakmesterek"].includes(instance.path);
+        var masterValid = !masterRoute || data && data.masterStats &&
+          Number.isSafeInteger(data.masterStats.total) && data.masterStats.total >= 0 &&
+          Number.isSafeInteger(data.masterStats.new24h) && data.masterStats.new24h >= 0 &&
+          Number.isSafeInteger(data.masterStats.demoTotal) && data.masterStats.demoTotal >= 0 &&
+          typeof data.masterStats.generatedAt === "string" &&
+          data.masterStats.populationSource && typeof data.masterStats.populationSource.url === "string" &&
+          typeof data.masterStats.populationSource.date === "string" &&
+          Array.isArray(data.masterStats.counties) &&
+          instance.config.map.regions.every(function (r) {
+            var c=data.masterStats.counties.find(function (v) { return lookup(instance.config,v.county) && lookup(instance.config,v.county).id===r.id; });
+            return c && Number.isSafeInteger(c.total) && c.total>=0 &&
+              (c.leadingCity===null || c.leadingCity && typeof c.leadingCity.city==="string" && Number.isSafeInteger(c.leadingCity.count) && c.leadingCity.count>=0) &&
+              Array.isArray(c.largestCities) && c.largestCities.length===(lookup(instance.config,c.county).name==="Budapest"?1:5) &&
+              c.largestCities.every(function (city) { return typeof city.city==="string" && Number.isSafeInteger(city.population) && city.population>=0 && Number.isSafeInteger(city.count) && city.count>=0; });
+          });
+        if (!data || !valid(data.totals) || !Array.isArray(data.counties) || !masterValid ||
             !instance.config.map.regions.every(function (r) { return data.counties.some(function (v) { return v.county === r.name && valid(v); }); }))
           throw Error("Invalid public map counts");
         feed = data; feedTime = Date.now(); return data;
@@ -686,8 +740,14 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (home && !original) return;
     var main = document.querySelector("main") || document.getElementById("root");
     if (!main) return;
-    var root = node("div", "hu-map-activity" + (home ? "" : " hu-map-activity--compact"));
+    var isMaster = [masterPath,"/szakmesterek"].includes(path);
+    var root = node("div", "hu-map-activity" + (home ? "" : " hu-map-activity--compact") + (isMaster ? " hu-map-activity--masters" : ""));
     root.dataset.huMapActivity = "";
+    if (isMaster) {
+      root.style.setProperty("width", "calc(100vw - 32px)", "important");
+      root.style.setProperty("max-width", "none", "important");
+      root.style.setProperty("margin-left", "calc(50% - 50vw + 16px)", "important");
+    }
     if (original) original.insertAdjacentElement("beforebegin", root);
     else {
       var heading = main.querySelector("h1");
@@ -697,7 +757,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       else main.insertBefore(root, main.firstChild);
     }
     var initial = params(), selected = lookup(config, initial.get("county") || initial.get("region") || "");
-    var instance = {path:path,config:config,fetch:requestFetch,root:root,original:original,region:selected && selected.id || "",
+    var instance = {path:path,config:config,fetch:requestFetch,root:root,original:original,isMaster:isMaster,region:selected && selected.id || "",
       category:initial.get("category") || "",subcategory:initial.get("subcategory") || "",cells:[],error:false,initialSync:!home&&path!==categoryPath&&(path!=="/munka-feladas.php"||!!selected)};
     if (original) {
       instance.originalHidden = original.hidden;
@@ -729,16 +789,39 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     var table=node("table","hu-map-activity__table");
     instance.caption=node("caption","","Magyarország összesen");table.appendChild(instance.caption);
     var tbody=node("tbody");
-    [["masters","Összes hirdetés",masterPath],["workers","Összes munkakereső","/munkat-keresok"],["jobs","Összes feltett munka",jobPath]].forEach(function (row) {
+    if (isMaster) {
+      var totalRow=node("div","hu-map-activity__master-total");
+      totalRow.append(node("span","","Nyilvános mesterhirdetések"),node("strong","","…"));
+      instance.masterTotal=totalRow.querySelector("strong");
+      instance.masterDisclosure=node("p","hu-map-activity__disclosure");
+      instance.masterDisclosure.hidden=true;
+      summary.append(totalRow,instance.masterDisclosure);
+      var masterTable=node("table","hu-map-activity__table"),masterCaption=node("caption","","Legtöbb hirdetéssel rendelkező település megyénként");
+      instance.caption=masterCaption;
+      masterTable.appendChild(masterCaption);
+      instance.masterBody=node("tbody");masterTable.appendChild(instance.masterBody);summary.appendChild(masterTable);
+      instance.populationNote=node("p","hu-map-activity__disclosure");
+      instance.populationNote.hidden=true;summary.appendChild(instance.populationNote);
+    } else [["masters","Összes hirdetés",masterPath],["workers","Összes munkakereső","/munkat-keresok"],["jobs","Összes feltett munka",jobPath]].forEach(function (row) {
       var tr=node("tr"),th=node("th"),a=node("a","",row[1]),td=node("td","","…");
       th.scope="row";th.appendChild(a);tr.append(th,td);tbody.appendChild(tr);
       instance.cells.push({type:row[0],path:row[2],anchor:a,value:td});
     });
-    table.appendChild(tbody);summary.appendChild(table);
+    if (!isMaster) { table.appendChild(tbody);summary.appendChild(table); }
     instance.status=node("p","hu-map-activity__status");instance.status.setAttribute("role","status");summary.appendChild(instance.status);
     instance.retry=node("button","nmf-retry","Újrapróbálom");instance.retry.type="button";instance.retry.hidden=true;instance.retry.onclick=function () { feed=null;load(instance); };summary.appendChild(instance.retry);
     instance.clear=node("button","hu-map-activity__clear","Összes megye");instance.clear.type="button";instance.clear.onclick=function () { choose(instance,""); };summary.appendChild(instance.clear);
     overview.append(map,summary);wrapper.insertBefore(overview,form);
+    if (isMaster) {
+      var fullMap = map.querySelector("svg");
+      if (fullMap) {
+        fullMap.style.setProperty("width", "100%", "important");
+        fullMap.style.setProperty("height", "auto", "important");
+        fullMap.style.setProperty("max-height", "none", "important");
+        var box = fullMap.viewBox.baseVal;
+        if (box.width > 0 && box.height > 0) fullMap.style.setProperty("aspect-ratio", box.width + " / " + box.height);
+      }
+    }
     var title=node("h3","hu-map-activity__quick-title","Gyorskereső");wrapper.insertBefore(title,form);
     map.querySelectorAll("[data-region-id]").forEach(function (p) {
       var r=lookup(config,p.getAttribute("data-region-id")),title=document.createElementNS("http://www.w3.org/2000/svg","title");

@@ -31,6 +31,7 @@ if (!function_exists('marketSiteRenderHeader')) {
     function marketSiteRenderHeader(): void
     {
         marketSiteRenderSnapshot('header');
+        echo '<script defer data-master-new-advertisers src="../js/master-new-advertisers.js?v=master-stats-20261021"></script>';
     }
 }
 

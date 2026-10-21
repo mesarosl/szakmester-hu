@@ -16,6 +16,7 @@ $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8
 <title>Munka feladása | Szakmester.hu</title><meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/css/email-registration.css"><link rel="stylesheet" href="/css/hu-job-intake.css?v=2">
 <style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}form{display:grid;gap:16px}label{display:grid;gap:6px}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:4px;font:inherit}textarea{min-height:150px}.consent{display:flex;align-items:flex-start;gap:10px}.consent input{width:20px;flex-shrink:0}footer{padding:24px;text-align:center}#job-status{white-space:pre-wrap}</style>
+<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=master-stats-20261021"></script>
 </head><body><header><a href="/">Szakmester.hu</a> · <a href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">Munkabörze</a></header>
 <main><h1>Munka meghirdetése</h1><p>Az új munkahirdetéseket fogadjuk. A beküldés után a hirdetés ellenőrzésre vár; csak adminisztrátori jóváhagyás után jelenhet meg nyilvánosan. A beküldés nem jelent fizetést vagy garantált szakembert.</p>
 <?php if (!$account): ?>

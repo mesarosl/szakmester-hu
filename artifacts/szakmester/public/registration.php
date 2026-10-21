@@ -61,7 +61,7 @@ $notOpen=[
  'sr-Cyrl'=>'Провера испоруке е-поште је у току. Нова регистрација још није отворена.',
 ][$context['locale']];
 ?><!doctype html>
-<html lang="<?= $esc($context['locale']) ?>"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $esc($copy[0].' | '.$context['brand']) ?></title><link rel="stylesheet" href="/css/email-registration.css?v=1"><link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/email-registration-form.js?v=csrf-recovery-1"></script><script defer src="/js/advertiser-details-v1.js?v=2"></script></head>
+<html lang="<?= $esc($context['locale']) ?>"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $esc($copy[0].' | '.$context['brand']) ?></title><link rel="stylesheet" href="/css/email-registration.css?v=1"><link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/email-registration-form.js?v=csrf-recovery-1"></script><script defer src="/js/advertiser-details-v1.js?v=2"></script><script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=master-stats-20261021"></script></head>
 <body><header><a href="<?= $esc($home) ?>" class="brand"><?= $esc($context['brand']) ?></a><a href="<?= $esc($home) ?>"><?= $esc($copy[12]) ?></a></header>
 <main data-email-registration data-country="<?= $esc($context['country']) ?>" data-role="<?= $esc($role) ?>" data-not-open="<?= $esc($notOpen) ?>">
 <h1><?= $esc($copy[0]) ?></h1><p><?= $esc($copy[13]) ?></p>

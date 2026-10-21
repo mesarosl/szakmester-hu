@@ -69,3 +69,13 @@ A megfigyelt DOM változatlan attribútumait se írd vissza szükségtelenül.
 **Why:** A tippek keresőjének interaktív DOM-próbája ismételt hidden/disabled beállítások mellett nem fejeződött be; csak tényleges értékváltozáskor történő írás után a keresés és törlés is stabilan lefutott.
 
 **How to apply:** A több kompatibilitási megfigyelővel rendelkező felületen a szöveg, csomópont és attribútum frissítése egyaránt legyen idempotens.
+
+A globális számláló meglévő elemét DOM-megfigyelő ne rendezze át újra a
+fejléc közvetlen szomszédjába. A már létrehozott elemet hagyja helyben.
+
+**Why:** A fejléc körüli folyamatos helyreigazítás megakasztotta az éles
+megjelenítési réteget; a már meglévő számláló változatlanul hagyásával a
+térképes összesítés és a megyeválasztás is stabilan működött.
+
+**How to apply:** Csak hiányzó saját elemet hozz létre. Ne indíts újra
+adatkérést vagy mozgatást minden olyan mutációra, amelyet maga a widget okoz.

@@ -3,7 +3,22 @@ import { COUNTY_PATHS } from "@/components/home/hungaryData";
 
 export type MapTotals = { masters: number; workers: number; jobs: number };
 export type CountyActivity = MapTotals & { county: string };
-type ActivityResponse = { totals: MapTotals; counties: CountyActivity[] };
+export type MasterCityActivity = { city: string; population: number; count: number };
+export type MasterCountyActivity = {
+  county: string;
+  total: number;
+  leadingCity: { city: string; count: number } | null;
+  largestCities: MasterCityActivity[];
+};
+export type MasterStats = {
+  total: number;
+  new24h: number;
+  demoTotal: number;
+  generatedAt: string;
+  populationSource: { url: string; date: string };
+  counties: MasterCountyActivity[];
+};
+export type ActivityResponse = { totals: MapTotals; counties: CountyActivity[]; masterStats?: MasterStats };
 
 const normalizeCounty = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("hu").replace(/[^a-z0-9]/g, "");
 export function canonicalCountyName(value: string) {
@@ -47,7 +62,24 @@ async function requestActivity(): Promise<ActivityResponse> {
   return pendingRequest;
 }
 
-export function useMapActivity() {
+function hasValidMasterStats(stats: unknown): stats is MasterStats {
+  if (!stats || typeof stats !== "object") return false;
+  const value = stats as MasterStats;
+  const count = (n: unknown) => Number.isSafeInteger(n) && Number(n) >= 0;
+  return count(value.total) && count(value.new24h) && count(value.demoTotal) &&
+    typeof value.generatedAt === "string" && Number.isFinite(Date.parse(value.generatedAt)) &&
+    Boolean(value.populationSource) && typeof value.populationSource.url === "string" &&
+    /^https?:\/\//i.test(value.populationSource.url) && typeof value.populationSource.date === "string" &&
+    Array.isArray(value.counties) && COUNTY_PATHS.every((county) => {
+      const record = value.counties.find((item) => canonicalCountyName(item.county) === canonicalCountyName(county.name));
+      return Boolean(record && count(record.total) &&
+        (record.leadingCity === null || Boolean(record.leadingCity && typeof record.leadingCity.city === "string" && count(record.leadingCity.count))) &&
+        Array.isArray(record.largestCities) && record.largestCities.length === (record.county === "Budapest" ? 1 : 5) &&
+        record.largestCities.every((city) => city && typeof city.city === "string" && count(city.population) && count(city.count)));
+    });
+}
+
+export function useMapActivity(requireMasterStats = false) {
   const [data, setData] = useState<ActivityResponse | null>(
     cachedActivity && Date.now() - cachedAt < CACHE_TTL_MS ? cachedActivity : null,
   );
@@ -58,6 +90,7 @@ export function useMapActivity() {
     setLoading(true);
     setError(null);
     requestActivity().then((result) => {
+      if (requireMasterStats && !hasValidMasterStats(result.masterStats)) throw new Error("A mesterhirdetések adatai nem érhetők el");
       if (isActive()) setData(result);
     }).catch((reason: unknown) => {
       if (isActive()) {
@@ -67,7 +100,7 @@ export function useMapActivity() {
     }).finally(() => {
       if (isActive()) setLoading(false);
     });
-  }, []);
+  }, [requireMasterStats]);
 
   useEffect(() => {
     let mounted = true;

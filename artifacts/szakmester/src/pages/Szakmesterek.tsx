@@ -481,11 +481,14 @@ export function Szakmesterek() {
         </div>
       </div>
 
+      <div className="w-full">
+        <HungaryMap masterOverview compact selectedCounty={county} onCountyChange={setCounty} />
+      </div>
+
       {/* ── Main content ── */}
       <div className="container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
         {/* Results */}
         <div className="flex-1 min-w-0">
-          <HungaryMap compact selectedCounty={county} onCountyChange={setCounty} />
           {/* Active filters bar */}
           {hasFilter && (
             <div className="flex flex-wrap items-center gap-2 mb-5 p-3 bg-white rounded-xl border">

@@ -51,9 +51,17 @@ try {
     require_once __DIR__.'/hu-public-jobs.php';
     require_once __DIR__.'/map-activity-core.php';
     require_once __DIR__.'/map-activity-demos.php';
+    require_once __DIR__.'/master-map-statistics.php';
     $directory = workerAccountStorageDirectory();
     if ($directory !== null) $slot = ProfileReadGuard::admit($directory);
     $masters = huPublicPublishedRecords();
+    $population = ProfileReadGuard::json(dirname(__DIR__).'/data/hu-largest-settlements.json', 128*1024);
+    $demos = huMapPublicDemoRows(dirname(__DIR__));
+    $masterStats = huMasterMapStatistics(array_merge($masters,$demos['masters']), publicWorkerCountyNames(), $population, time());
+    if (($_GET['view']??'') === 'master-stats') {
+        echo json_encode(['masterStats'=>$masterStats], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        return;
+    }
     $countries = publicWorkerAllowedCountries();
     if ($countries === null) throw new RuntimeException('COUNTRY_CATALOG_UNAVAILABLE');
     $workers = [];
@@ -69,6 +77,7 @@ try {
     );
     $demos=huMapPublicDemoRows(dirname(__DIR__));
     $summary = huMapActivitySummary(array_merge($masters,$demos['masters']), array_merge($workers,$demos['workers']), $jobs, publicWorkerCountyNames());
+    $summary['masterStats'] = $masterStats;
     http_response_code(200);
     header('Cache-Control: no-store, private');
     echo json_encode($summary, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
