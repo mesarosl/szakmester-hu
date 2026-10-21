@@ -32,6 +32,12 @@ Requested filename patterns, with lowercase accent-free metadata:
 
 The user's requested examples include `Szeged` → `szeged`, `München` → `munchen`, `Otwock` → `otwock`, and `Varsó` → `warso`. The last spelling is an explicit requested example, not the usual mechanical transliteration `varso`.
 
+Minden szakmester-, munkakereső-, termék-, bérlési és munkafeladási hirdetésre kiterjed a szabály: az újonnan feltöltött támogatott képek valódi WebP-ként és beszédes névvel legyenek tárolva, ne pusztán átnevezett JPG-ként.
+
+**Why:** A tulajdonos ezt az öt hirdetéstípust külön felsorolta, és a Google-képkeresőben is megtalálható saját képeket kért.
+
+**How to apply:** A tényleges szerveroldali képkódolást, MIME-típust, elnevezést, nyilvános képleírást és keresőrobot-hozzáférést együtt ellenőrizd. A piszkozat és a privát kép nem lehet indexelhető. A meglévő képek tömeges visszamenőleges cseréje külön művelet; a régi hivatkozások ne sérüljenek.
+
 
 ## Staged images and collision handling
 

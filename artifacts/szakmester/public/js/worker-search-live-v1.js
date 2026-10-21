@@ -246,12 +246,13 @@
       window.AdvertiserDetails.renderPublic(detailHost, details, "hu");
       article.append(detailHost);
     }
-    const open = document.createElement("button");
+    const open = document.createElement(worker.id != null ? "a" : "button");
+    if(worker.id != null)open.href="https://www.szakmester.hu/hirdetes.php?type=worker&id="+encodeURIComponent(worker.id);
     open.type = "button";
     open.className = "worker-live__details-button";
     open.textContent = "Teljes hirdetés";
     open.setAttribute("aria-haspopup", "dialog");
-    open.addEventListener("click", () => openWorkerDialog(worker));
+    open.addEventListener("click", (event) => {if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();openWorkerDialog(worker);});
     article.append(open);
     article.addEventListener("click", (event) => {
       if (event.target.closest("a,button,input,select,textarea,summary,[role='button']")) return;

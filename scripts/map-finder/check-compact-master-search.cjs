@@ -72,6 +72,51 @@ const assert = (condition, message) => { if (!condition) throw Error(message); }
         overflow:document.documentElement.scrollWidth>innerWidth+2};
     })()`;
     const first=await evaluate(inspect);
+    if(process.argv.includes("--independent-only")){
+      async function set(field,value){
+        await evaluate(`(()=>{const e=document.querySelector('.hu-map-activity--masters [name='+CSS.escape(${JSON.stringify(field)})+']');if(e.disabled)throw Error('Disabled standalone filter: '+${JSON.stringify(field)});e.value=${JSON.stringify(value)};if(e.value!==${JSON.stringify(value)})throw Error('Unavailable choice: '+${JSON.stringify(field)});e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));})()`);
+        await until(`(()=>{const s=window.__huSearchQA.last,cards=[...document.querySelectorAll('.hu-public-results .hu-master-card')].map(c=>c.dataset.masterId),labels=[...document.querySelectorAll('[data-hu-county-count]')];return s.filters[${JSON.stringify(field)}]===${JSON.stringify(value)}&&JSON.stringify(cards)===JSON.stringify(s.rows.slice(0,20).map(r=>String(r.id)))&&labels.length===20&&labels.reduce((n,l)=>n+Number(l.textContent.replace(/\\D/g,'')),0)===s.rows.length;})()`,"automatic independent filter "+field);
+        return evaluate("window.__huSearchQA.last.rows.length");
+      }
+      const category=await evaluate(`[...document.querySelector('.hu-map-activity--masters [name="category"]').options].find(o=>o.value&&/^villanyszerel/i.test(o.textContent)).value`);
+      const county=await evaluate(`[...document.querySelector('.hu-map-activity--masters [name="county"]').options].find(o=>o.textContent==='Budapest').value`);
+      const company=await evaluate("window.__huSearchQA.last.rows[0].name");
+      await until(`!document.querySelector('.hu-map-activity--masters [name="subcategory"]').disabled`,"standalone subcategories");
+      const child=await evaluate(`[...document.querySelector('.hu-map-activity--masters [name="subcategory"]').options].find(o=>o.value.startsWith(${JSON.stringify(category+":")})).value`);
+      for(const [field,value]of Object.entries({categoryGroup:"auto",county,category,subcategory:child,company,postcode:"1051"})){
+        const count=await set(field,value);
+        assert(count>0&&count<first.total,field+" alone narrows all advertisements");
+        assert(await evaluate(`Object.entries(window.__huSearchQA.last.filters).every(([k,v])=>k===${JSON.stringify(field)}||!v)`),"No other field is required or silently selected for "+field);
+        console.log("PASS independent "+field+": "+count+" matches; cards and map updated without clicking Search");
+        await set(field,"");
+        await until(`window.__huSearchQA.last.rows.length===${first.total}`,"standalone reset");
+      }
+      let previous=first.total;
+      for(const [field,value]of Object.entries({categoryGroup:"haz",county,category})){
+        const count=await set(field,value);
+        assert(count>0&&count<=previous,field+" refines earlier filters");
+        previous=count;
+      }
+      await until(`!document.querySelector('.hu-map-activity--masters [name="subcategory"]').disabled`,"refined subcategories");
+      const selected=child.split(":").pop();
+      previous=await set("subcategory",selected);
+      assert(previous>0,"Combined subcategory has real public matches");
+      await set("categoryGroup","");
+      await until(`window.__huSearchQA.last.filters.category===${JSON.stringify(category)}&&window.__huSearchQA.last.filters.subcategory===${JSON.stringify(selected)}`,"clearing a broader group preserves category and subcategory");
+      await set("category","");
+      await until(`window.__huSearchQA.last.filters.subcategory===${JSON.stringify(child)}`,"clearing parent preserves standalone subcategory");
+      const refined=await evaluate("window.__huSearchQA.last.rows[0]");
+      previous=await set("company",refined.name);
+      if(refined.zip){
+        const narrowed=await set("postcode",refined.zip);
+        assert(narrowed>0&&narrowed<=previous,"Last field only refines all earlier conditions");
+      }
+      assert(await evaluate("performance.getEntriesByType('navigation').length===1"),"No reload during any filter change");
+      await evaluate("document.querySelector('.hu-map-activity--masters .nmf-form').scrollIntoView({block:'start'})");
+      const capture=await call("Page.captureScreenshot",{format:"jpeg",quality:80});await fs.writeFile(dir+"/independent-filters.jpg",Buffer.from(capture.data,"base64"));
+      console.log("PASS progressive refinement, valid finer choices retained on broader reset, first-20 limit retained. Screenshot: "+dir+"/independent-filters.jpg");
+      return;
+    }
     if(process.argv.includes("--paged-only")){
       await until("window.__huPageLoads?.some(p=>p.view==='search')","paged search response");
       const initial=await evaluate("window.__huPageLoads");

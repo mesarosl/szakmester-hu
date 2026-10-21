@@ -14,3 +14,21 @@ A külön statikus belépőfájl nem bizonyít külön keresőcímet: az ország
 **Why:** Az élő holland, román és lengyel belépők külön URL-ek mellett is ugyanazt a keresőcímet használták. Egy kizárólag országnevet és címkedarabszámot ellenőrző próba ezt nem fogta meg.
 
 **How to apply:** Ellenőrizd a címek oldalcsoportonkénti egyediségét, valamint a nyers HTTP-fejlécet és a JavaScript betöltése utáni fejlécet is. A helyi útvonalat ne a belső oldalcsoport nevéből találd ki.
+
+Minden nyilvános szakmester-, munkakereső-, webtermék-, bérlési és munkafeladási hirdetés kapjon saját SEO- és metainformációt.
+
+**Why:** A tulajdonos kifejezetten mind az öt hirdetéstípusra kérte; nem csak az összesítő oldalakra.
+
+**How to apply:** Egyedi, szerveroldalon olvasható cím, leírás, kanonikus URL, megosztási metaadatok és a valós hirdetéstípusnak megfelelő strukturált adat kell. Csak az aktuálisan anonim módon is nyilvános, jóváhagyott vetület kerülhet a keresőnek szánt adatlapra és képtérképbe. A nyilvános tulajdonosi bemutatóhirdetéseket ne zárd ki: ezek is indexelhetők és kerüljenek a képtérképbe; kiadójuk a szakmester.hu, nem igazolt, valódi szakember.
+
+A magyar piacra keresési szándékokat és rokon kifejezéseket kezelő, bővíthető csomag kell: a tulajdonos példái között munkakereső, álláskereső, munkalehetőség, asztalos, mester, autójavítás, autószerviz és autóvillamosság szerepel. A cél Google- és AI-kereshetőség.
+
+**Why:** A tulajdonos közös magyar keresési motort kért, nem csak egyedi metaadatok kézi javítását.
+
+**How to apply:** A szókészlet bővítése nem engedély a jóváhagyott kategóriák átnevezésére, új szakmai jogosultság állítására vagy hirdetések gyártására. A munkakereső személy, a szakember szolgáltatása, a megrendelő munkafeladata és a termék/bérlemény külön keresési szándék. A látogató és a robot ugyanazt a nyilvános tartalmat kapja; a magyar csomag nem jelent külföldi élesítési engedélyt.
+
+A metaadatok ellenőrzése a végső szerveroldali HTML-re és a böngésző útvonalváltásához átadott adatokra is terjedjen ki, a gyökér- és közvetlen belépő URL-en egyaránt.
+
+**Why:** A kezdeti belépőben módosított metaadatokat egy későbbi közös megjelenítési réteg felülírta; az egyedi adatlap helyes működése nem bizonyította a főoldali integrációt.
+
+**How to apply:** A végső metaadatoknak egy közös szabályból kell származniuk. Nyers HTTP-válaszban ellenőrizd a címet és leírást, valamint a böngészőnek átadott megfelelő útvonalbejegyzést. Eltérésnél ne újabb, különálló felülíró rétegeket adj hozzá.

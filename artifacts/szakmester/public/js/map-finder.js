@@ -839,14 +839,17 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
         }).catch(function (e) { instance.children = null; throw e; });
     }
     instance.view.setSubcategories([], "", true, false);
-    var category = instance.category;
+    var category = instance.category,group=instance.categoryGroup||"";
     return instance.children.then(function (rows) {
-      if (active !== instance || category !== instance.category) return;
-      var options = rows.filter(function (r) { return !category || r.parentSlug === category; })
+      if (active !== instance || category !== instance.category || group !== (instance.categoryGroup||"")) return;
+      var allowedParents=new Set(group ? huMapCategoryIds(instance,group).map(String) : []);
+      var options = rows.filter(function (r) { return category ? r.parentSlug === category : !group || allowedParents.has(String(r.parentSlug)); })
         .map(function (r) { return {id:category ? r.slug : r.parentSlug + ":" + r.slug,name:r.name,parentId:r.parentSlug}; });
       instance.childOptions = options;
       instance.subcategory = options.some(function (r) { return r.id === restore; }) ? restore : "";
       instance.view.setSubcategories(options, instance.subcategory, false, false);
+      save(instance);
+      instance.subcategorySelect?.dispatchEvent(new Event("change",{bubbles:true}));
     }).catch(function () { if (active === instance) instance.view.setSubcategories([], "", false, true); });
   }
   function loadHuCategoryCatalog(instance) {
@@ -985,7 +988,11 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
         category:"Kategória",chooseCategory:"Minden kategória",subcategory:"Alkategória",chooseParent:"Minden alkategória",
         allSubcategories:"Minden alkategória",noSubcategories:"Nincs alkategória",subcategoryError:"Az alkategóriák nem tölthetők be.",show:"Keresés",retry:"Újrapróbálom"}),
       onRegion:function (id) { choose(instance,id); },
-      onCategory:function (id) { instance.category=id;instance.subcategory="";save(instance);children(instance,""); },
+      onCategory:function (id) {
+        var previous=(instance.childOptions||[]).find(function(row){return row.id===instance.subcategory;});
+        var next=previous&&(!id||previous.parentId===id) ? (id ? previous.id.split(":").pop() : previous.parentId+":"+previous.id.split(":").pop()) : "";
+        instance.category=id;instance.subcategory=next;save(instance);children(instance,next);
+      },
       onSubcategory:function (id) { instance.subcategory=id;save(instance); },
       onSubcategoryRetry:function () { instance.children=null;children(instance,instance.subcategory); },
       onSubmit:function () {
@@ -1045,7 +1052,8 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       instance.categoryGroupSelect.addEventListener("change",function(){
         instance.categoryGroup=instance.categoryGroupSelect.value;
         var cleared=applyHuMapGroup(instance,true);
-        if(cleared){instance.category="";instance.subcategory="";children(instance,"");}
+        if(cleared){instance.category="";instance.subcategory="";}
+        children(instance,instance.subcategory);
         save(instance);
       });
       instance.postcodeInput.addEventListener("input",function(){
@@ -1059,7 +1067,8 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       loadHuCategoryCatalog(instance).then(function(){
         if(active!==instance)return;
         var cleared=applyHuMapGroup(instance,true);
-        if(cleared){instance.category="";instance.subcategory="";children(instance,"");}
+        if(cleared){instance.category="";instance.subcategory="";}
+        children(instance,instance.subcategory);
       }).catch(function(){if(active===instance)instance.categoryGroupSelect.dataset.catalogUnavailable="true";});
       applyHuMapGroup(instance,false);
     }

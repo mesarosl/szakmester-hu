@@ -5,6 +5,12 @@ description: Kompakt bal oldali térkép, jobb oldali hétnapos újdonságok, k�
 
 A Szakmesterek oldal nagyon gyors betöltése kifejezett tulajdonosi elvárás.
 
+A tulajdonos a **3.347-es** találati megjelenítőt a keresővel egy közös részben kéri, **„Találatok a keresésre”** névvel. Ne „Jóváhagyott nyilvános profilok” legyen a címe; a kereső az adott oldalnak ezt a részét szűri.
+
+**Why:** A tulajdonos külön pontosította, hogy a kereső alatti, szabály szerint legfeljebb húsz kezdeti találatról beszél, nem az egész webhelyen megjelenő hirdetésekről. Az összevonást és az új címet kifejezetten kérte.
+
+**How to apply:** A 3.347-re hivatkozó javítást ehhez a találati blokkhoz kösd. A meglévő közös szűrés és húszas további betöltés maradjon; a teljes oldaltérképet vagy a külön hirdetési adatlapokat ne téveszd össze ezzel a megjelenítővel.
+
 **Why:** A tulajdonos a térkép áthelyezése után lassulást jelzett: „ennek az oldalnak nagyon gyorsnak kell lenni”.
 
 **How to apply:** A térképes kereső változtatásakor az éles, teljes oldal betöltését és a böngésző megakadásait is mérd; egy gyors izolált részteszt nem elég.
@@ -80,6 +86,12 @@ A szűrt szakmesterhirdetések közvetlenül az interaktív térkép gyorskeres�
 **Why:** A tulajdonos külön kérte, hogy az alatta látható hirdetések is folyamatosan a beírt keresési paramétereket kövessék.
 
 **How to apply:** Ne kelljen Keresés gomb vagy oldal-újratöltés. A látható kártyák és a térképi számok egyszerre ugyanarra a szűrésre álljanak; a promóciós reklámblokkot ne téveszd össze a szakmester-találatokkal.
+
+Mind a hat szűrő önmagában is működjön, már az első választástól automatikusan. A további mezők csak finomítanak; nem kötelező sorrendben vagy mindet kitölteni.
+
+**Why:** A tulajdonos ismét hangsúlyozta: „elég egy kategória is a szűrésre”; ezt már korábban is kérte.
+
+**How to apply:** A főkategória, megye, kategória, alkategória, cégnév és irányítószám külön-külön is szűrje a listát és a térképet, gombnyomás nélkül. A tágabb mező törlése ne törölje az érvényes önálló szűkebb választást; az alkategória saját szülőkategóriáját is azonosítsd.
 
 A kategóriaazonosítók egyezése pontos legyen, soha ne numerikus részegyezés. A csoporttagság ellenőrzése előre indexelt törzsadatokon történjen.
 

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "language": "hu-HU",
+  "market": "HU",
+  "roles": {
+    "master": {
+      "label": "Szakember, mester",
+      "terms": ["szakember keresés", "mesterember", "szaki", "szakmai szolgáltatás"],
+      "answer": "Szakembert, mestert vagy szakit keres? Az adatlapon a hirdető által nyilvánosan megadott szakmát, települést és bemutatkozást találja.",
+      "path": "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"
+    },
+    "worker": {
+      "label": "Munkakereső, álláskereső",
+      "terms": ["munkakereső", "álláskereső", "munkát keresek", "munkaerő keresése"],
+      "match": ["munka kereso", "allas kereso", "elhelyezkedes"],
+      "answer": "Munkakeresőt vagy álláskeresőt keres? Ez a munkát kereső személy bemutatkozása, nem egy munkáltató által meghirdetett állás. A feladó nyilvános adatai alapján tájékozódhat.",
+      "path": "/munkat-keresok"
+    },
+    "job": {
+      "label": "Munkafeladat, szakmai megbízás",
+      "terms": ["munkalehetőség mestereknek", "szakmai megbízás", "alkalmi munka", "munkafeladat"],
+      "match": ["allaskereses lehetosege", "allaskeresesi lehetoseg", "munkaborze"],
+      "answer": "Szakmai munkalehetőséget keres? A munkabörzén a megrendelők elvégzendő feladatokat hirdetnek meg. Egy ilyen megbízás nem jelent automatikusan munkaviszonyt vagy garantált állásajánlatot.",
+      "path": "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"
+    },
+    "sale": {
+      "label": "Eladó termék, szerszám",
+      "terms": ["eladó termék", "eladó szerszám", "szakmai eszköz", "webshop"],
+      "answer": "Eladó terméket vagy szakmai eszközt keres? A termékadatlapon a feladó által megadott leírás, ár és képek alapján tájékozódhat. A konkrét feltételeket az eladóval kell egyeztetni.",
+      "path": "/premium-shop/index.php"
+    },
+    "rental": {
+      "label": "Gép- és eszközbérlés",
+      "terms": ["gépbérlés", "szerszámbérlés", "eszközkölcsönzés", "bérelhető gép"],
+      "answer": "Gépet vagy szerszámot bérelne? A bérleti hirdetés az eszközt és a feladó által megadott díjazást mutatja be. Az elérhetőséget, a bérlés időtartamát és a feltételeket a hirdetővel kell egyeztetni.",
+      "path": "/premium-shop/index.php"
+    }
+  },
+  "families": [
+    {"id":"asztalos","label":"Asztalosmunka","match":["asztalos","butorasztalos","asztalo","egyedi butor","konyhabutor"],"terms":["asztalos","bútorasztalos","egyedi bútor","asztalosmunka"],"answer":"Az asztalosmunka és a bútorasztalos munka a fa- és bútoripari feladatok keresési témaköre. A konkrét vállalási kör mindig az adott hirdetés nyilvános leírásából derül ki."},
+    {"id":"autoszereles","label":"Autójavítás és autószerviz","match":["autoszerel","autojavit","autoszerviz","auto szerviz","auto javito","gepjarmu szerviz"],"terms":["autójavítás","autószerviz","autószerelő","gépjárműjavítás"],"answer":"Az autójavítás, autószerelés és autószerviz rokon keresési kifejezések. A hirdetésből ellenőrizhető, milyen járműre és milyen javítási feladatra vonatkozik a megjelenés."},
+    {"id":"autovillamossag","label":"Autóvillamosság és autóelektronika","match":["autovillam","autoelektr","auto elektr","auto elktr","auto elktromos","auto elektromos","jarmuelektr"],"terms":["autóvillamosság","autóvillamossági szerelő","autóelektronika","járműelektronika"],"answer":"Az autóvillamosság és autóelektronika a járművek elektromos és elektronikus rendszereinek témaköre. Nem minden általános autószerviz-hirdetés jelent autóvillamossági szolgáltatást is."},
+    {"id":"villanyszereles","label":"Villanyszerelés","match":["villanyszerel","villany szerel","elektromos halozat","elektromos szereles"],"terms":["villanyszerelő","villanyszerelés","elektromos hálózat szerelése"],"answer":"A villanyszerelés az épületek elektromos hálózatával kapcsolatos munkák témaköre. A szükséges jogosultságot és a vállalt feladatot külön kell egyeztetni; a hirdetés önmagában nem képesítési igazolás."},
+    {"id":"vizszereles","label":"Víz- és csatornaszerelés","match":["vizszerel","viz szerel","csapszerel","csapjav","csotores","csatornaszerel"],"terms":["vízszerelő","vízszerelés","csapjavítás","vízvezeték-szerelés"],"answer":"A vízszerelés, vízvezeték-szerelés és csapjavítás összefüggő keresési témák. A sürgősség és az elvállalható munka a konkrét hirdetővel egyeztetendő."},
+    {"id":"futes-gaz","label":"Fűtés- és gázszerelés","match":["futesszerel","gazszerel","kazanszerel","kazan javit","kazan karbantart"],"terms":["fűtésszerelő","gázszerelő","kazánjavítás","fűtéskarbantartás"],"answer":"A fűtés-, gáz- és kazánszerelés kapcsolódó, de nem felcserélhető szakterületek. Az adott berendezéshez és munkához szükséges jogosultságot külön kell ellenőrizni."},
+    {"id":"festes","label":"Festés és mázolás","match":["festo","festes","mazol","tapetaz"],"terms":["szobafestő","festő-mázoló","szobafestés","tapétázás"],"answer":"A szobafestés, mázolás és tapétázás a felületképzési munkákhoz kapcsolódó keresések. A felületet, anyagot és a vállalás terjedelmét az adott hirdetés alapján kell egyeztetni."},
+    {"id":"burkolas","label":"Burkolás","match":["burkol","csempez","jarolap","hidegburkol","melegburkol"],"terms":["burkoló","csempézés","hidegburkolás","melegburkolás"],"answer":"A burkoló kereséséhez a csempézés, hidegburkolás és melegburkolás fogalmai is kapcsolódnak. Az egyes munkatípusokat nem minden hirdető vállalja; a részleteket a leírás tartalmazza."},
+    {"id":"komuves","label":"Kőművesmunka","match":["komuves","falaz","vakolas","betonoz"],"terms":["kőműves","falazás","vakolás","kőművesmunka"],"answer":"A kőművesmunka témakörében falazási, vakolási és kapcsolódó építési munkákra keresnek. Az adatlapon megadott konkrét szakmai terület az irányadó."},
+    {"id":"acs-teto","label":"Ácsmunka és tetőfedés","match":["acs","acsmunka","tetofed","tetoszerkezet","badogos"],"terms":["ács","ácsmunka","tetőfedő","tetőjavítás"],"answer":"Az ácsmunka és tetőfedés kapcsolódó építőipari szakterületek. A tetőszerkezet, héjazat és bádogosmunka eltérő feladat lehet, ezért a vállalási kört ellenőrizni kell."},
+    {"id":"klima","label":"Klímaszerelés","match":["klima","legkondicional","hoszivattyu"],"terms":["klímaszerelő","klímatelepítés","klímakarbantartás","légkondicionáló"],"answer":"A klímaszereléshez a telepítés, tisztítás és karbantartás keresései is kapcsolódnak. A berendezéshez és a munkához szükséges képesítés nem következik pusztán a hirdetés megjelenéséből."},
+    {"id":"nyilaszaro","label":"Nyílászárók és árnyékolás","match":["nyilaszaro","ablakcsere","ajtobeepit","redony","arnyekolas"],"terms":["ablakcsere","nyílászáró-beépítés","ajtóbeépítés","redőnyszerelés"],"answer":"A nyílászáró-beépítés, ablakcsere és árnyékolás egymáshoz kapcsolódó témák. A felhasznált termékről és az elvégezhető munkáról a konkrét hirdetés alapján lehet tájékozódni."},
+    {"id":"kert","label":"Kertépítés és kertgondozás","match":["kertesz","kertep","kertgond","funyir","fakivag"],"terms":["kertész","kertépítés","kertgondozás","fűnyírás"],"answer":"A kertészeti keresések között kertépítés, kertgondozás és fűnyírás is szerepel. A vállalható területet és feladatot az adott hirdető adatai határozzák meg."},
+    {"id":"takaritas","label":"Takarítás","match":["takarit","ablaktiszt","karpittiszt"],"terms":["takarító","lakástakarítás","irodatakarítás","takarítás"],"answer":"A takarítási hirdetéseknél a lakás, iroda vagy más terület takarítása eltérő vállalás lehet. A szolgáltatás körét a hirdető leírásából kell ellenőrizni."},
+    {"id":"koltoztetes","label":"Költöztetés és fuvarozás","match":["koltozt","fuvaroz","butorszallit"],"terms":["költöztetés","bútorszállítás","fuvarozás"],"answer":"A költöztetés, bútorszállítás és fuvarozás rokon keresési témák, eltérő feltételekkel. A szállítandó tárgyakról, útvonalról és kapacitásról külön egyeztetés szükséges."},
+    {"id":"lakatos","label":"Lakatos- és hegesztőmunka","match":["lakatos","hegeszt","femszerkezet"],"terms":["lakatos","hegesztő","fémszerkezet","lakatosmunka"],"answer":"A lakatos- és hegesztőmunkák a fémipari feladatok köréhez tartoznak. Az anyag, a technológia és az esetleges képesítési követelmény a konkrét munkától függ."},
+    {"id":"dugulas","label":"Duguláselhárítás","match":["dugulas","lefolyotiszt","csatornatiszt"],"terms":["duguláselhárítás","lefolyótisztítás","csatornatisztítás"],"answer":"A duguláselhárítás, lefolyótisztítás és csatornatisztítás kapcsolódó keresési fogalmak. Az alkalmazható megoldás és a kiérkezés az adott hirdetővel egyeztetendő."},
+    {"id":"gumiszerviz","label":"Gumiszerelés","match":["gumiszerviz","gumiszerel","gumicsere","abroncs"],"terms":["gumiszerviz","gumiszerelés","gumicsere","abroncsjavítás"],"answer":"A gumiszerviz és gumiszerelés témakörében abroncscsere és kapcsolódó munkák kereshetők. A járműtípus és az elérhető szolgáltatás a hirdetésből ellenőrizhető."}
+  ]
+}

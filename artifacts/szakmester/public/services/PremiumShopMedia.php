@@ -27,7 +27,10 @@ final class PremiumShopMedia
         if (!in_array($type,['SALE','RENTAL'],true)) throw new InvalidArgumentException('Hibás tranzakciótípus.');
         $category=self::slug($category);$title=self::slug($title);
         if ($category==='' || $title==='') throw new InvalidArgumentException('A kategória és a terméknév szükséges.');
-        return ($type==='RENTAL'?'berles_':'webshop_elado_').$category.'_'.$title.'_'.bin2hex(random_bytes(12)).'.webp';
+        require_once is_file(__DIR__.'/SloganEngine.php')?__DIR__.'/SloganEngine.php':__DIR__.'/../slogan-engine/SloganEngine.php';
+        $site=SloganEngine::forHost((string)($_SERVER['HTTP_HOST']??''));
+        $brand=self::slug((string)preg_replace('/^www\./','',$site['host']));
+        return ($type==='RENTAL'?'berles_':'webshop_elado_').$brand.'_'.$category.'_'.$title.'_'.bin2hex(random_bytes(12)).'.webp';
     }
 
     /** Decode real bytes, never trust the extension. Originals and EXIF are not retained. */
@@ -39,10 +42,10 @@ final class PremiumShopMedia
         }
         $mime=(new finfo(FILEINFO_MIME_TYPE))->file($source);
         $size=@getimagesize($source);
-        if (!in_array($mime,['image/jpeg','image/png'],true) || !$size
+        if (!in_array($mime,['image/jpeg','image/png','image/webp'],true) || !$size
             || $size[0]<1 || $size[1]<1 || $size[0]*$size[1]>self::MAX_PIXELS
-            || max($size[0],$size[1])>12000) throw new InvalidArgumentException('Érvényes JPG vagy PNG képet válasszon.');
-        $image=$mime==='image/jpeg'?@imagecreatefromjpeg($source):@imagecreatefrompng($source);
+            || max($size[0],$size[1])>12000) throw new InvalidArgumentException('Érvényes JPG, PNG vagy WebP képet válasszon.');
+        $image=@imagecreatefromstring((string)file_get_contents($source));
         if (!$image) throw new InvalidArgumentException('A képfájl nem olvasható.');
         $resized=null;
         try {

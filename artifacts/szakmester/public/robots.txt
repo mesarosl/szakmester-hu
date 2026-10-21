@@ -4,6 +4,9 @@ Disallow: /admin
 Disallow: /moderator
 Disallow: /api
 Disallow: /php
+Allow: /php/hu-master-media.php
+Allow: /php/worker-photo.php?id=
+Allow: /php/hu-job-media.php?token=
 Disallow: /data
 Disallow: /private-data
 Disallow: /account
@@ -13,3 +16,4 @@ Disallow: /*/admin
 Disallow: /*/moderator
 Disallow: /*/account
 Sitemap: https://www.szakmester.hu/sitemap.xml
+Sitemap: https://www.szakmester.hu/hirdetes-sitemap.php

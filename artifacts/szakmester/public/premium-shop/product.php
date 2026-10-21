@@ -57,6 +57,7 @@ if(parse_url($videoUrl,PHP_URL_SCHEME)!=='https'||!preg_match('/(^|\.)((youtube\
 <h1><?= $esc(mb_strtoupper($product['title'],'UTF-8')) ?></h1>
 <div class="sm-product-grid"><?php foreach($product['images'] as $image): ?><img src="<?= $esc($image['url']) ?>" width="<?= (int)$image['width'] ?>" height="<?= (int)$image['height'] ?>" alt="<?= $esc($product['title']) ?>" style="width:100%;height:auto" loading="lazy"><?php endforeach ?></div>
 <p style="white-space:pre-wrap"><?= $esc($product['description']) ?></p>
+<?= PremiumShopSeo::contextHtml($product,(string)$_SERVER['HTTP_HOST']) ?>
 <p class="sm-price"><?= $esc(number_format((float)$product['price'],0,',',' ')) ?> Ft<?= $product['trade_type']==='rental'?' / '.(($product['rentalUnit']??'day')==='hour'?'óra':'nap'):'' ?></p>
 <?php if((int)($product['commerceVersion']??0)===1): ?>
 <section class="sm-commerce-detail" aria-label="Részletes termékadatok">

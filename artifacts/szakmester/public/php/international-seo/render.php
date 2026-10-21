@@ -121,6 +121,13 @@ function render(string $html, ?array $config = null, ?string $uri = null): strin
     $head .= '<script type="application/json" id="international-seo-config">'.json_encode($runtime, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>';
     $head .= '<script defer data-international-seo="true" src="'.escape($config['script']).'"></script>';
     $result = $head.$tail;
+    /* HU_SEARCH_INTENT_FINAL_AUTHORITY */
+    if(($config['site']??'')==='szakmester'){
+        require_once dirname(__DIR__,2).'/services/HuSearchIntent.php';
+        $result=\HuSearchIntent::document($result,$c['path'],$queryForHu??[],$c['canonical'],
+            $c['private']?'noindex, follow':'index, follow',http_response_code()?:200);
+    }
+    /* END_HU_SEARCH_INTENT_FINAL_AUTHORITY */
     if (($config['site'] ?? '') === 'szakmester') {
         if ($huCategory && !str_contains($result, 'data-hu-crawl-fallback')) $result = str_replace('</body>', '<div data-hu-crawl-fallback>'.$huCategory['noscript'].'</div></body>', $result);
         if (!str_contains($result, 'hu-function-repairs-v2.js')) $result = str_replace('</body>', '<script defer src="/js/hu-function-repairs-v2.js?v=hu-no-home-registration-caption-v2-20261018"></script></body>', $result);

@@ -5,6 +5,11 @@ require_once is_file(__DIR__.'/SloganEngine.php')?__DIR__.'/SloganEngine.php':__
 
 final class PremiumShopSeo
 {
+    public static function contextHtml(array $product,string $host): string {
+        if(SloganEngine::forHost($host)['language']!=='hu')return '';
+        require_once __DIR__.'/HuSearchIntent.php';
+        return HuSearchIntent::visibleHtml(($product['trade_type']??'sale')==='rental'?'rental':'sale',$product);
+    }
     public static function text(string $value): string
     {
         $value=(string)preg_replace('~<(script|style)\b[^>]*>.*?</\1>~is','',$value);
@@ -14,6 +19,7 @@ final class PremiumShopSeo
     public static function tags(array $product,string $host): string
     {
         $context=SloganEngine::forHost($host);
+        $huIntent=$context['language']==='hu';
         $title=mb_strtoupper(self::text((string)$product['title']),'UTF-8');
         $category=mb_strtoupper(self::text((string)($product['categoryName'] ?? '')),'UTF-8');
         if ($title==='' || $category==='') throw new InvalidArgumentException('Valódi terméknév és kategória szükséges.');
@@ -32,6 +38,10 @@ final class PremiumShopSeo
         ];
         if (!isset($endings[$language])) throw new RuntimeException('A helyi SEO-szöveg még nem érhető el.');
         $description=mb_substr(self::text((string)$product['description']),0,150,'UTF-8').'.. '.$endings[$language];
+        if($huIntent){
+            require_once __DIR__.'/HuSearchIntent.php';
+            $description=HuSearchIntent::description(($product['trade_type']??'sale')==='rental'?'rental':'sale',$product,$description);
+        }
         $id=(string)$product['id'];
         if (!preg_match('/^[a-f0-9]{32}$/D',$id)) throw new InvalidArgumentException('Hibás termékazonosító.');
         $origin='https://'.$context['host'];
@@ -50,7 +60,7 @@ final class PremiumShopSeo
         }
         if (!empty($product['images'][0])) {
             $image=$product['images'][0];
-            $imageUrl=$origin.'/premium-shop/image.php?id='.$id.'&n=0';
+            $imageUrl=$origin.'/premium-shop/image.php?id='.$id.'&n=0&name='.rawurlencode((string)($image['name']??''));
             foreach (['og:image'=>$imageUrl,'og:image:secure_url'=>$imageUrl,
                 'og:image:type'=>'image/webp','og:image:width'=>(int)$image['width'],
                 'og:image:height'=>(int)$image['height'],'og:image:alt'=>$title] as $key=>$value) {
@@ -58,6 +68,13 @@ final class PremiumShopSeo
             }
             $html.='<meta name="twitter:card" content="summary_large_image">'."\n";
             $html.='<meta name="twitter:image" content="'.$escape($imageUrl).'">'."\n";
+        }
+        $html.='<meta name="twitter:title" content="'.$escape($pageTitle).'"><meta name="twitter:description" content="'.$escape($description).'">';
+        $html.='<meta name="robots" content="index, follow, max-image-preview:large">';
+        if($language==='hu'){
+            require_once __DIR__.'/../php/listing-seo-core.php';
+            $meta=huListingMetadata(($product['trade_type']??'sale')==='rental'?'rental':'sale',$product);
+            $html.='<script type="application/ld+json">'.json_encode($meta['schema'],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR).'</script>';
         }
         return $html;
     }

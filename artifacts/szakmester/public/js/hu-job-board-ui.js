@@ -42,7 +42,7 @@
   const formatMoney = (amount) => new Intl.NumberFormat("hu-HU").format(Number(amount)) + " Ft";
   const safeText = (value) => typeof value === "string" ? value.trim() : "";
   const postingBase=publicBase==="/"?`${location.origin}${siteBase}`:"https://www.szakmester.hu/";
-  const jobShareUrl = (id) => `${location.origin}${siteBase}#${route}?job=${encodeURIComponent(id)}`;
+  const jobShareUrl = (id) => `https://www.szakmester.hu/hirdetes.php?type=job&id=${encodeURIComponent(id)}`;
 
   function getFilters() {
     const fields = nativeFields();
@@ -188,7 +188,7 @@
       const posted = formatDate(job.createdAt);
       card.innerHTML = `
         <div class="hu-job-board__card-top"><span>${esc(category || "Munkafeladat")}</span>${job.isCompleted ? '<span class="hu-job-board__completed">Lezárva</span>' : ""}</div>
-        <h3>${esc(safeText(job.title) || "Munkafeladat")}</h3>
+        <h3>${job.restricted||job.isCompleted?esc(safeText(job.title)||"Munkafeladat"):`<a target="_blank" rel="noopener" href="https://www.szakmester.hu/hirdetes.php?type=job&amp;id=${encodeURIComponent(job.id)}">${esc(safeText(job.title)||"Munkafeladat")}</a>`}</h3>
         <p class="hu-job-board__card-meta">${locationText ? `<span>${esc(locationText)}</span>` : ""}${posted ? `<span>Feladva: ${esc(posted)}</span>` : ""}</p>
         <p class="hu-job-board__excerpt">${esc(safeText(job.description).slice(0, 190))}${safeText(job.description).length > 190 ? "…" : ""}</p>
         ${job.restricted ? `<p class="hu-job-board__restricted">A feladó ${job.priorityHours === 48 ? 48 : 24} órás szakmesteri elsőbbséget választott. Kontaktadatok csak jogosultsággal láthatók.</p>` : ""}

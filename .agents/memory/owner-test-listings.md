@@ -32,3 +32,9 @@ Minden településen legyen legalább egy próba-szakemberhirdetés, és legyene
 **Why:** A tulajdonos ismételten jelezte, hogy ezt már kérte; az országonkénti külön bemutatókártya nem teljesíti a településenként kereshető szakemberhirdetés követelményét.
 
 **How to apply:** A próbahirdetések a normál szakemberkeresőben, település-, megye- és irányítószám-szűréssel is jelenjenek meg. A külföldi eredet és a magyar megjelenési település külön adat; a külföldi példákat ne rejtse el a rendezés vagy a lapozás. A valódi fiókoktól és jóváhagyott adatoktól elkülönített, egyértelműen fiktív megjelenés maradjon. A magyar pótlás nem engedély más ország vagy parkoló domain indítására.
+
+A tulajdonos pontosítása: „a proba hirdetesek egy marketing fogas a mi lapunkon”, céljuk, hogy a Google beolvassa és megtalálhatóvá tegye a szakmester.hu oldalt; normál hirdetésként jelenjenek meg, ne külön lebutított próbanézetként.
+
+**Why:** A tulajdonos kifogásolta az engedély nélkül bevezetett indexelési kizárást és az eltérő megjelenítést.
+
+**How to apply:** A nyilvános bemutatókat ne kezeld noindex tartalomként és ne hagyd ki a hirdetés- vagy képtérképből. Ugyanazt a kártya- és adatlapelrendezést használd, visszafogott saját bemutatóhirdetés-jelöléssel. A hiányzó adatokat ne találd ki, a saját marketingtartalmat ne állítsd valódi regisztrált vagy igazolt szakembernek; a valós fiókok és tranzakciók elkülönítése változatlan.

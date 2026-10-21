@@ -1,4 +1,12 @@
 /* Szakmester HU-only public profile repair. Deliberately scoped to injected nodes. */
+/* One native section owns the quick search and its matching results. */
+.hu-map-activity--masters .network-map-finder[data-hu-unified-master-search="true"] > .nmf-title {
+  display:block!important;
+}
+.hu-map-activity--masters .network-map-finder[data-hu-unified-master-search="true"] > .hu-public-results {
+  width:100%;max-width:none;margin:18px 0 0;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;
+}
 :root {
   --hu-ink: #203638;
   --hu-muted: #617575;

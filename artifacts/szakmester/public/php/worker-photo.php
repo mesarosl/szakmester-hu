@@ -57,6 +57,7 @@ function workerPhotoServe(string $photoId, bool $preview): never
     header('Content-Type: image/webp');
     header('Content-Length: ' . strlen($contents));
     header('X-Content-Type-Options: nosniff');
+    header('X-Robots-Tag: '.($preview?'noindex, nofollow':'index, follow, max-image-preview:large'));
     header('Content-Disposition: inline; filename="' . basename($row['file']) . '"');
     header('Cache-Control: ' . ($preview ? 'private, no-store' : 'public, max-age=60, must-revalidate'));
     echo $contents;

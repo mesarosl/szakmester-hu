@@ -37,7 +37,7 @@ function huPublicMasterRows(array $masters, array $promotions): array {
                 'website' => $kind === 'platform' ? 'https://www.szakmester.hu/' : $text($row['website'] ?? ''),
                 'approvedAt' => $text($row['approvedAt'] ?? $row['publishedAt'] ?? ''),
                 'firstPublishedAt' => $text($row['firstPublishedAt'] ?? $row['publishedAt'] ?? $row['approvedAt'] ?? ''),
-                'publicUrl' => 'https://www.szakmester.hu/?master='.rawurlencode($id),
+                'publicUrl' => 'https://www.szakmester.hu/hirdetes.php?type=master&id='.rawurlencode($id),
                 'aliases' => array_values(array_filter($row['aliases'] ?? [], 'is_string')),
                 'subcategories' => $row['subcategories'] ?? $row['subcategoryIds'] ?? [],
             ];

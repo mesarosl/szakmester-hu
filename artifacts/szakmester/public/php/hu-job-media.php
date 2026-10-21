@@ -49,6 +49,11 @@ try{
     $row=huJobState(static fn(array &$s):array=>[$s['media'][$token]??null,false]);
     if(!is_array($row))huJobMediaFail('Nem található.',404);
     $allow=$account&&($row['ownerId']??'')===$account['id'];
+    require_once __DIR__.'/hu-public-jobs.php';
+    $publicImage=false;
+    foreach(huPublicJobProjection(huJobRows(),time(),false,null) as $job)
+        if(empty($job['isCompleted'])&&in_array('/php/hu-job-media.php?token='.$token,$job['images']??[],true)){$publicImage=true;break;}
+    $allow=$allow||$publicImage;
     if(!$allow){
         require_once __DIR__.'/hu-public-jobs.php';
         foreach(huPublicJobProjection(huJobRows(),time(),($account['role']??'')==='master',$account['id']??null) as $job){
@@ -58,5 +63,6 @@ try{
     if(!$allow)huJobMediaFail('Nem található.',404);
     $path=huJobMediaDirectory().'/'.basename((string)$row['file']);
     if(!is_file($path)||is_link($path))huJobMediaFail('Nem található.',404);
+    header('X-Robots-Tag: '.($publicImage?'index, follow, max-image-preview:large':'noindex, nofollow'));
     header('Content-Type: image/webp');header('Content-Disposition: inline; filename="'.basename($path).'"');header('Content-Length: '.filesize($path));readfile($path);
 }catch(Throwable $e){huJobMediaFail('A képszolgáltatás átmenetileg nem érhető el.',503);}

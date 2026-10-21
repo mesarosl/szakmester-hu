@@ -561,7 +561,12 @@
         if (!signal.aborted) submit.disabled = false;
       }
     }, { signal });
-    inquiry.append(form);
+    if(record.isTest===true){
+      inquiry.querySelector(".hu-ad-detail__section-title").textContent="Kapcsolat a Szakmesterrel";
+      const contact=make("a","hu-ad-detail__contact-link","Kapcsolatfelvétel");
+      contact.href=new URL("/kapcsolat",options.canonicalUrl||window.location.href).href;
+      inquiry.append(contact);
+    }else inquiry.append(form);
     content.append(inquiry);
     shell.append(content);
 
@@ -868,6 +873,9 @@
     trigger.className = "hu-master-card__open sm-card-btn btn-gold";
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.textContent = "Adatlap megnyitása";
+    const publicLink = text("a", "Megosztható hirdetési adatlap", "hu-public-results__note");
+    publicLink.href="https://www.szakmester.hu/hirdetes.php?type=master&id="+encodeURIComponent(record.id);
+    publicLink.target="_blank";publicLink.rel="noopener";
     const header = text("div", "", "sm-card-header");
     const imageUrl = safeUrl(record.imageUrl);
     if (imageUrl) {
@@ -887,7 +895,7 @@
     header.append(identity);
     if (window.SMMasterFavorites) header.append(window.SMMasterFavorites.createButton(record.id));
     const body = text("div", "", "hu-master-card__copy sm-card-meta");
-    const badge = text("span", record.isTest === true ? "Próba — nem valódi szakember" : record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
+    const badge = text("span", record.isTest === true ? "Szakmester saját bemutatóhirdetése" : record.kind === "platform" ? "Szakmester saját céges hirdetése" : record.kind === "worker" ? "Jóváhagyott munkakereső" : "Jóváhagyott szakember", "hu-master-card__badge");
     const meta = text("span", [...new Set([record.city, record.county].filter(Boolean))].join(" · "), "hu-master-card__meta");
     const summary = text("span", record.description || "", "hu-master-card__summary");
     body.append(badge, meta);
@@ -915,6 +923,7 @@
     article.addEventListener("click", event => {
       if (!event.target.closest("a,button,input,select,textarea")) window.HuPublicRepair.openMaster(record);
     });
+    article.append(publicLink);
     return article;
   }
   function renderCards(rows, container, append = false) {
@@ -986,6 +995,7 @@
         const target=searchTarget();if(target)showFailure(target);
       });
     }
+    if(record.isTest===true)record={...record,kind:"platform",inquiryAvailable:false};
     closeDialog();
     returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const d = document.createElement("dialog");
@@ -993,23 +1003,6 @@
     const logo = record.kind === "platform" || record.imageType === "logo";
     if (logo) d.classList.add("hu-master-dialog--logo");
     d.setAttribute("aria-labelledby", "hu-master-dialog-title");
-    if (record.isTest === true) {
-      d.dataset.masterId = String(record.id);
-      const shell = text("div", "", "hu-master-dialog__shell");
-      const close = text("button", "Bezárás", "hu-master-dialog__close");
-      close.type = "button"; close.addEventListener("click", closeDialog);
-      const title = text("h2", record.name, "hu-master-dialog__title");
-      title.id = "hu-master-dialog-title";
-      shell.append(close, text("p", "Próba — nem valódi szakember vagy vállalkozás", "hu-master-dialog__eyebrow"), title,
-        text("p", record.category), text("p", `Megjelenési település: ${record.city} · ${record.county}`),
-        text("p", `Hirdető országa: ${record.originCountryName} · származási település: ${record.originCity}`),
-        text("p", record.description),
-        text("p", "Ez tulajdonosi tesztmegjelenés. Nem hoz létre valódi regisztrációt; üzenetküldés, megrendelés és fizetés nem indítható."));
-      d.append(shell);
-      d.addEventListener("cancel", event => { event.preventDefault(); closeDialog(); });
-      d.addEventListener("click", event => { if (event.target === d) closeDialog(); });
-      document.body.append(d); dialog = d; d.showModal(); close.focus(); return;
-    }
     if (window.HuAdDetail?.mount) {
       d.dataset.masterId=String(record.id);
       const endpoint=new URL("../php/hu-master-inquiry.php",script?.src||location.href).href;
@@ -1109,13 +1102,23 @@
     if (!main) return null;
     let box = main.querySelector(`[${own}="results"]`);
     if (!box) {
-      box = document.createElement("section");
+      box = document.createElement("div");
       box.className = "hu-public-results";
       box.dataset.huPublicRepair = "results";
       box.setAttribute("aria-labelledby", "hu-public-results-title");
     }
     const form=main.querySelector(".hu-map-activity--masters .nmf-form");
     if(form){
+      const group=form.closest(".network-map-finder");
+      if(group){
+        const label="Találatok a keresésre",heading=group.querySelector(".nmf-title");
+        if(group.dataset.huUnifiedMasterSearch!=="true")group.dataset.huUnifiedMasterSearch="true";
+        if(group.getAttribute("aria-label")!==label)group.setAttribute("aria-label",label);
+        if(heading){
+          if(heading.id!=="hu-public-results-title")heading.id="hu-public-results-title";
+          if(heading.textContent!==label)heading.textContent=label;
+        }
+      }
       if(box.previousElementSibling!==form)form.insertAdjacentElement("afterend",box);
     }else if(!box.isConnected){
       const guide=main.querySelector(".master-search__guide");
@@ -1199,7 +1202,9 @@
       const subcategories = Array.isArray(record.subcategories) ? record.subcategories : [];
       const subValues = subcategories.flatMap(item => typeof item === "object" && item ? [item.id,item.slug,item.name] : [item]);
       if (record.parentSlug) subValues.push(record.categoryId,record.categorySlug,record.category,...aliases);
-      const selectedSub = String(filters.subcategory || "").split(":").pop();
+      const subParts = String(filters.subcategory || "").split(":");
+      const selectedSub = subParts.pop();
+      const subParent = subParts.join(":");
       const recordCategoryKeys = [record.categoryId,record.categorySlug,record.category,record.parentSlug,...aliases].filter(Boolean).map(String);
       const groupMatches = !filters.categoryGroup || recordCategoryKeys.some(key=>groupCategoryIndex.has(norm(key))||groupCategoryIndex.has(slug(key)))
         || matchesTerm([record.categoryGroup,record.group],filters.categoryGroup,true);
@@ -1211,6 +1216,7 @@
       return matchesTerm(categoryValues, filters.category,true)
         && groupMatches
         && postcodeMatches
+        && matchesTerm(categoryValues, subParent,true)
         && matchesTerm(subValues, selectedSub,true)
         && matchesLocation([record.city], filters.city)
         && matchesLocation([record.county], filters.county)
@@ -1299,7 +1305,10 @@
     if (target.dataset.huPaintSignature === signature) return;
     target.dataset.huPaintSignature = signature;
     target.replaceChildren();
-    target.append(text("h2", "Jóváhagyott nyilvános profilok", "hu-public-results__title"));
+    if(!target.closest('[data-hu-unified-master-search="true"]')){
+      const heading=text("h2", "Találatok a keresésre", "hu-public-results__title");
+      heading.id="hu-public-results-title";target.append(heading);
+    }
     if (!loaded) {
       if (loading) showLoading(target); else if (failure) showFailure(target);
       return;
@@ -1481,7 +1490,7 @@
       if (/category.?group|szakcsoport/i.test(descriptor)) {
         const group = target.value;
         const scope = document.querySelector("main[data-independent-master-filter],main.master-search") || document;
-        const controls = [...scope.querySelectorAll("select,input")];
+        const controls = [...scope.querySelectorAll(target.hasAttribute("data-hu-map-filter") ? "[data-hu-map-filter]" : "select,input")];
         const categoryControl = controls.find((control) => {
           const label = `${control.name || ""} ${control.id || ""} ${control.dataset.testid || ""} ${control.getAttribute("aria-label") || ""}`;
           return /category|szakma/i.test(label) && !/subcategory|alkategoria|category.?group|szakcsoport/i.test(label) && control.value;
@@ -1490,7 +1499,7 @@
           const selected = categoryCatalog.find((item) =>
             String(item.id) === categoryControl.value || item.slug === categoryControl.value || norm(item.name) === norm(categoryControl.value)
           );
-          if (!selected || selected.group !== group || !categoryCatalog.length) {
+          if (group && (!selected || selected.group !== group || !categoryCatalog.length)) {
             const setValue = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(categoryControl), "value")?.set;
             if (setValue) setValue.call(categoryControl, "");
             else categoryControl.value = "";

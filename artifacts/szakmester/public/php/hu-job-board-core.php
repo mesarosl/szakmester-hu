@@ -88,16 +88,31 @@ function huJobExtendedInput(array $input,array $data,array $account): array {
     $urls=$input['images']??[];
     if(!is_array($urls)||count($urls)>5||count(array_unique($urls,SORT_REGULAR))!==count($urls))
         throw new InvalidArgumentException('Legfeljebb öt különböző munkaképet adhat meg.');
-    $data['images']=huJobState(static function(array &$state)use($urls,$account):array {
+    if($urls)require_once __DIR__.'/services/ImageOptimizer.php';
+    $staleMedia=[];
+    $data['images']=huJobState(static function(array &$state)use($urls,$account,$data,&$staleMedia):array {
+        $selected=[];
         foreach($urls as $url){
             if(!is_string($url)||!preg_match('~^/php/hu-job-media\.php\?token=([a-f0-9]{32})$~D',$url,$match))
                 throw new InvalidArgumentException('Érvénytelen munkakép.');
             $row=$state['media'][$match[1]]??null;
             if(!is_array($row)||($row['ownerId']??'')!==$account['id']||!is_file(huJobMediaDirectory().'/'.$row['file']))
                 throw new InvalidArgumentException('Csak a saját, sikeresen feltöltött képei választhatók.');
+            $selected[$match[1]]=$row;
         }
-        return [array_values($urls),false];
+        foreach($selected as $token=>$row){
+            $parts=array_map(static fn($v)=>substr(ImageOptimizer::slug((string)$v),0,48),[$data['county']??'',$data['city']??'',$data['categoryLabel']??$data['category']??'']);
+            if(in_array('',$parts,true))continue; // Keep the private staged name until validated metadata is complete.
+            $name='mestert_keresek_erre_a_munkara_'.implode('_',$parts).'_'.$token.'.webp';
+            if($row['file']===$name)continue;
+            $old=huJobMediaDirectory().'/'.basename($row['file']);$next=huJobMediaDirectory().'/'.$name;
+            if(is_link($old)||is_link($next)||!copy($old,$next))throw new RuntimeException('A munkakép elnevezése nem sikerült.');
+            chmod($next,0600);$state['media'][$token]['file']=$name;$staleMedia[]=$old;
+        }
+        return [array_values($urls),count($staleMedia)>0];
     });
+    // URLs retain their opaque token; delete superseded bytes only after the manifest commit.
+    foreach($staleMedia as $old)if(is_file($old))unlink($old);
     $data['locationArea']=$place;
     $data['schemaVersion']=2;
     return $data;

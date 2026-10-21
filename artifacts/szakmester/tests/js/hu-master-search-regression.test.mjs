@@ -69,6 +69,70 @@ test("all six quick-search conditions are combined rather than replacing one ano
  }
 });
 
+test("each of the six filters works alone; later fields only refine the result",()=>{
+ const functions=buildFiltersAndMatcher("",[],[
+  {id:1,slug:"villanyszerelo",name:"Villanyszerelő",group:"haz"},
+  {id:2,slug:"autoszerelo",name:"Autószerelő",group:"auto"},
+  {id:3,slug:"asztalos",name:"Asztalos",group:"haz"},
+ ]);
+ const rows=[
+  {id:1,name:"Ács Mester",county:"Pest",zip:"1151",categorySlug:"villanyszerelo",subcategories:["101"]},
+  {id:2,name:"Másik Mester",county:"Baranya",zip:"7621",categorySlug:"villanyszerelo",subcategories:["101"]},
+  {id:3,name:"Autós Mester",county:"Pest",zip:"1151",categorySlug:"autoszerelo",subcategories:["101"]},
+  {id:4,name:"Ács Cég",county:"Pest",zip:"2000",categorySlug:"asztalos",subcategories:["102"]},
+ ];
+ const values={categoryGroup:"haz",county:"Pest",category:"villanyszerelo",subcategory:"villanyszerelo:101",company:"acs",postcode:"1151"};
+ const expected={categoryGroup:[1,2,4],county:[1,3,4],category:[1,2],subcategory:[1,2],company:[1,4],postcode:[1,3]};
+ let filters={},previous=rows;
+ for(const [field,value]of Object.entries(values)){
+  assert.deepEqual(functions.filterRecords(rows,{[field]:value}).map(r=>r.id),expected[field],field+" works without any other field");
+  filters={...filters,[field]:value};
+  const result=functions.filterRecords(rows,filters);
+  assert.ok(result.length>0&&result.every(r=>previous.includes(r)),field+" only narrows earlier choices");
+  previous=result;
+ }
+ assert.deepEqual(previous.map(r=>r.id),[1]);
+});
+
+test("main-category refinement limits independent subcategory choices and publishes their selection",async()=>{
+ const rows=[
+  {parentSlug:"villanyszerelo",slug:"dugalj",name:"Dugalj"},
+  {parentSlug:"autoszerelo",slug:"fek",name:"Fék"},
+ ];
+ let options=[],changes=0,saves=0;
+ const instance={category:"",categoryGroup:"haz",children:Promise.resolve(rows),
+  view:{setSubcategories(list){options=list;}},
+  subcategorySelect:{dispatchEvent(){changes++;}}};
+ const children=new Function("active","huMapCategoryIds","save",mapSection("children","loadHuCategoryCatalog")+";return children;")(instance,()=>["villanyszerelo"],()=>saves++);
+ await children(instance,"villanyszerelo:dugalj");
+ assert.deepEqual(options.map(r=>r.id),["villanyszerelo:dugalj"]);
+ assert.equal(instance.subcategory,"villanyszerelo:dugalj");
+ instance.categoryGroup="";
+ await children(instance,instance.subcategory);
+ assert.equal(options.length,2);
+ assert.equal(instance.subcategory,"villanyszerelo:dugalj","Clearing a broader condition keeps an independent finer choice");
+ assert.equal(changes,2);assert.equal(saves,2);
+ assert.match(repair,/if \(group && \(!selected/);
+});
+
+test("clearing the category retains an independent subcategory; an incompatible category resets it",()=>{
+ const start=mapFinder.indexOf("      onCategory:function (id) {\n");
+ const end=mapFinder.indexOf("\n      onSubcategory:",start);
+ assert.ok(start>=0&&end>start);
+ const body=mapFinder.slice(start,end).replace(/^\s*onCategory:/,"").replace(/,\s*$/,"");
+ const instance={category:"villanyszerelo",subcategory:"dugalj",childOptions:[{id:"dugalj",parentId:"villanyszerelo"}]};
+ let restore;
+ const onCategory=new Function("instance","save","children","return ("+body+");")(instance,()=>{},(_,value)=>restore=value);
+ onCategory("");
+ assert.equal(instance.subcategory,"villanyszerelo:dugalj");
+ assert.equal(restore,"villanyszerelo:dugalj");
+ instance.childOptions=[{id:"villanyszerelo:dugalj",parentId:"villanyszerelo"}];
+ onCategory("villanyszerelo");
+ assert.equal(restore,"dugalj");
+ onCategory("autoszerelo");
+ assert.equal(instance.subcategory,"");
+});
+
 test("numeric category and subcategory IDs must not match prefixes of other IDs",()=>{
  const functions=buildFiltersAndMatcher("",[],[{id:101,slug:"autoszerelo",name:"Autószerelő",group:"auto",isActive:true}]);
  const row={id:1,name:"Mester",categoryId:1,categorySlug:"villanyszerelo",category:"Villanyszerelő",subcategories:[{id:10,name:"Dugaljak"}]};
@@ -86,12 +150,15 @@ test("group lookup normalizes a catalogue index once, never every catalogue-row 
 
 test("only the owned results move directly after the quick-search form, without an observer loop",()=>{
  let box=null,moves=0,created=0;
- const form={insertAdjacentElement:(position,node)=>{
+ const heading={id:"",textContent:"Régi keresőcím"};
+ const group={dataset:{},label:"",querySelector:()=>heading,getAttribute(){return this.label;},setAttribute(key,value){this.label=value;}};
+ const form={closest:()=>group,insertAdjacentElement:(position,node)=>{
   assert.equal(position,"afterend");assert.equal(node,box);moves++;
   node.previousElementSibling=form;node.isConnected=true;
  }};
  const main={querySelector:selector=>selector.includes('"results"')?box:selector.includes(".nmf-form")?form:null};
- const document={querySelector:()=>main,createElement:()=>{
+ const document={querySelector:()=>main,createElement:(tag)=>{
+  assert.equal(tag,"div","Results belong to the existing search section, not a separate section");
   created++;box={dataset:{},setAttribute(){},isConnected:false};return box;
  }};
  const getTarget=new Function("document","own",section("searchTarget","ensureContainer")+";return searchTarget;")(document,"data-hu-public-repair");
@@ -99,6 +166,10 @@ test("only the owned results move directly after the quick-search form, without 
  assert.equal(getTarget(),box);
  assert.equal(created,1);assert.equal(moves,1);
  assert.equal(box.previousElementSibling,form);
+ assert.equal(group.dataset.huUnifiedMasterSearch,"true");
+ assert.equal(group.label,"Találatok a keresésre");
+ assert.equal(heading.textContent,"Találatok a keresésre");
+ assert.equal(heading.id,"hu-public-results-title");
 });
 
 test("group-only selection remains a group filter, not the category slug", () => {

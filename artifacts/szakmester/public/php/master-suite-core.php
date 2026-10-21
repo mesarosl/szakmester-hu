@@ -21,7 +21,7 @@ function suiteMediaRollback(): void {
 function suitePublicMedia(array $product): array {
     $base=rtrim((string)($GLOBALS['sosPreviewBase'] ?? ''),'/');
     return array_map(static fn($image,$index)=>[
-        'url'=>$base.'/premium-shop/image.php?id='.$product['id'].'&n='.$index,
+        'url'=>$base.'/premium-shop/image.php?id='.$product['id'].'&n='.$index.'&name='.rawurlencode($image['name']),
         'name'=>$image['name'],'width'=>$image['width'],'height'=>$image['height'],
     ],$product['images'] ?? [],array_keys($product['images'] ?? []));
 }

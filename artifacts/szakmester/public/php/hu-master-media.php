@@ -25,5 +25,7 @@ try{
     if(!is_string($file))throw new RuntimeException('NOT_FOUND');
     $mime=(new finfo(FILEINFO_MIME_TYPE))->file($file);
     if(!in_array($mime,['image/webp','image/png','image/jpeg'],true))throw new RuntimeException('NOT_FOUND');
+    header('X-Robots-Tag: index, follow, max-image-preview:large');
+    header('Content-Disposition: inline; filename="'.basename($file).'"');
     header('Content-Type: '.$mime);header('Content-Length: '.filesize($file));readfile($file);
 }catch(Throwable $error){http_response_code(404);header('Content-Type: text/plain; charset=utf-8');echo 'A kép nem nyilvános vagy nem található.';}

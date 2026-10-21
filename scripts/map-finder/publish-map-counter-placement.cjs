@@ -15,14 +15,15 @@ async function main(){
   const counterBefore=await read(c,root+"/js/master-new-advertisers.js");
   await add("js/master-new-advertisers.js",counter,counterBefore);
   const mapBefore=await read(c,root+"/js/map-finder.js");if(!mapBefore)throw Error("Map missing");
-  const map=Buffer.from(mergeHuMap(mapBefore.toString(),await fs.readFile(base+"js/map-finder.js","utf8")));
+   const map=Buffer.from(mergeHuMap(mapBefore.toString(),await fs.readFile(base+"js/map-finder.js","utf8")));
+   if(process.argv.includes("--automatic-filters")&&!mapBefore.equals(map)&&sha(mapBefore)!=="5ead19f70bce9bc9c8c93c377028e8279a608129a1df550e3b82e7e655181ef8")throw Error("Unexpected automatic filter map baseline");
   await add("js/map-finder.js",map,mapBefore);
   const mapVersion=sha(map).slice(0,16);
   const performanceVersions={};
-  if(process.argv.includes("--paged-masters")){
+   if(process.argv.includes("--paged-masters")||process.argv.includes("--automatic-filters")){
    for(const[file,expected]of [
     ["php/hu-public-masters.php","8fef4399a995211556d5bea67326d008436934d06393650e6b84a9750e4475bc"],
-    ["js/hu-public-repair.js","a7996df1b677b3865a40d7f05ea70f4f82ed4b0688d940743c4127f9df299eee"],
+    ["js/hu-public-repair.js",process.argv.includes("--automatic-filters")?"c4f5555f9624280321950764c3e62d349dcb771895688df31b2e34a19f38a8c8":"a7996df1b677b3865a40d7f05ea70f4f82ed4b0688d940743c4127f9df299eee"],
    ]){
     const before=await read(c,root+"/"+file),next=await fs.readFile(base+file);
     if(!before||!before.equals(next)&&sha(before)!==expected)throw Error("Unexpected paged master baseline: "+file);

@@ -13,6 +13,13 @@ ob_start(static function(string $html): string {
         $html=preg_replace('~'.preg_quote($name,'~').'\.js(?:\?[^"\'<>\s]*)?~',$name.'.js?v=hu-job-placement-'.$version,$html);
     }
     /* END_HU_JOB_AD_PLACEMENT_VERSIONS */
+    /* HU_UNIFIED_SEARCH_STYLE_VERSION */
+    $resultsStyle=dirname(__DIR__).'/css/hu-public-repair.css';
+    if(is_file($resultsStyle)){
+        $html=preg_replace('~hu-public-repair\.css(?:\?[^"\'<>\s]*)?~',
+            'hu-public-repair.css?v='.substr(hash_file('sha256',$resultsStyle),0,16),$html);
+    }
+    /* END_HU_UNIFIED_SEARCH_STYLE_VERSION */
     /* HU_MASTER_SEARCH_ASSET_VERSION */
     $searchAsset=dirname(__DIR__).'/js/hu-public-repair.js';
     if(is_file($searchAsset)){

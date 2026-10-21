@@ -26,6 +26,13 @@ try {
     $directory=suiteMediaDirectory().'/'.$image['mediaKey'];
     $path=$directory.'/'.$image['name'];
     if(is_link($directory)||is_link($path)||!is_file($path))throw new DomainException('NOT_FOUND');
+    // An owner may preview a draft, but only the current anonymous public
+    // projection may lift the default noindex header.
+    $publicImage=suiteWithStore(static function(array &$state)use($id):bool {
+        foreach(suitePublicProducts($state,suiteAccountMap(),sosLoadProfiles(),'all','') as $row)if($row['id']===$id)return true;
+        return false;
+    });
+    if($publicImage)header('X-Robots-Tag: index, follow, max-image-preview:large');
     header('Content-Type: image/webp');
     header('Content-Length: '.filesize($path));
     header('Content-Disposition: inline; filename="'.$image['name'].'"');
