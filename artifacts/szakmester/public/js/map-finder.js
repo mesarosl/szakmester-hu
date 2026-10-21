@@ -663,7 +663,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       if(r.name==="Csongrád"){r.aliases=(r.aliases||[]).concat(["Csongrád","Csongrád-Csanád"]);r.name="Csongrád-Csanád";}
     });
     var path = route(), home = path === "/";
-    var supported = home || [masterPath,jobPath,categoryPath,"/munkat-keresok","/szakmesterek","/munkaborze","/mesterségek","/munka-feladas.php"].includes(path);
+    var supported = home || [masterPath,jobPath,"/munkat-keresok","/szakmesterek","/munkaborze","/munka-feladas.php"].includes(path);
     if (!supported) { cleanup(); return; }
     if (document.querySelector("[data-hu-map-react]")) { cleanup(); return; }
     if (active && (active.path !== path || !active.root.isConnected)) cleanup();

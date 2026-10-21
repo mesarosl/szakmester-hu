@@ -43,7 +43,7 @@
 - [PL/RO teljes nyilvános másolat](masterbun-prelaunch.md) — a magyar mintájú lengyel/román publikáció engedélyezett; olasz bemutató-korlát és beküldési szünet megmarad.
 - [Megvett olasz domain](italian-domain.md) — a tulajdonos az olasz testvéroldalhoz a mastrolavoro.it domaint vette meg.
 - [Élő adminhéj ellenőrzése](live-admin-shell.md) — az izolált szerkesztőteszt nem bizonyítja a valódi mobilos szülőelrendezést vagy a PHP-munkamenet működését.
-- [Országos térképes keresési egyezés](national-map-parity.md) — főoldalon magyar mintájú térkép és kompakt szakmaválasztó; leírások csak a második, Kategóriák menüpont alatt.
+- [Országos térképes keresési egyezés](national-map-parity.md) — főoldali térkép és kompakt szakmaválasztó; HU szakmaleírások csak a lábléc menüjében, térkép nélkül.
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Napi új tippek készítése](daily-tips-schedule.md) — első három nap napi 3 új tipp, utána automatikusan napi 1 új tipp minden működő oldalra.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.

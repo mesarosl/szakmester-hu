@@ -15,7 +15,6 @@ import { MasterRegistrationPresentation } from "@/components/MasterRegistrationP
 
 const navigation = [
   { href: "/", label: "Főoldal" },
-  { href: CATEGORY_BASE_PATH, label: "Kategóriák" },
   { href: MASTER_BASE_PATH, label: "Szakmesterek" },
   { href: JOB_BASE_PATH, label: "Munkabörze" },
   { href: "/munkat-keresok", label: "Munkát keresők" },

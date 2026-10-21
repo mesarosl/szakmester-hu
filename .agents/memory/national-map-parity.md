@@ -21,7 +21,13 @@ A geoBoundaries adminisztratív szintneve önmagában nem garantálja a kívánt
 
 **How to apply:** Új országnál a régiószámot és neveket ellenőrizd a letöltött készletben, és őrizd meg a készlet saját licencét. Ne válassz egységes adminisztratív szintet pusztán a neve alapján.
 
-A testvéroldalak főoldali interaktív térképes keresőjének tartalma és működése is a szakmester.hu mintáját kövesse. A részletes kategórialeírások kizárólag a második, „Kategóriák” főmenüpont alatt legyenek; a főoldalon külön leírási vagy olvasási blokk sem lehet.
+A magyar oldalon a szakmaleírások menüpontja csak a láblécben maradjon; ne legyen második főmenüpont. A leírások oldalán ne legyen térképes megjelenítés. A főoldali és a szakemberkereső térkép maradjon.
+
+**Why:** A tulajdonos 2026-10-21-én a leírásokra szolgáló oldalhoz feleslegesnek nevezte a főmenüpontot és a térképet; a láblécből történő elérést elegendőnek tartja.
+
+**How to apply:** Ez felülírja a korábbi magyar második „Kategóriák” menüpont előírását. A leírásokat, közvetlen URL-eket és lábléclinket meg kell őrizni. A magyar oldalkeretet használó önálló piactéri oldalakon se jelenjen meg újra a felső menüpont. Külföldi oldalakhoz külön utasítás kell.
+
+A testvéroldalak főoldali interaktív térképes keresőjének tartalma és működése is a szakmester.hu mintáját kövesse. A korábbi országos irány szerint a részletes kategórialeírások a második, „Kategóriák” főmenüpont alatt vannak; a magyar oldalon ezt a fenti új utasítás felülírja. A főoldalon külön leírási vagy olvasási blokk sem lehet.
 
 **Why:** A tulajdonos ismételten javította a félreértést: „a kategória leírásokat ne tedd egy oldalra annak a kategória van a helye a második menü pont”, és „tartalomnak és a működésnek is teljesen ugyanaznak kell lenni”.
 

@@ -7,8 +7,6 @@ import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
 import { CategoryGlyph, CategoryGroupGlyph } from "@/components/categories/CategoryGlyph";
 import { ContextualRoutes } from "@/components/categories/ContextualRoutes";
 import { CategoryScenesSlider } from "@/components/categories/CategoryScenesSlider";
-import { HungaryMap } from "@/components/home/HungaryMap";
-import { canonicalCountyName } from "@/hooks/useMapActivity";
 
 interface CategoryPage {
   id: number;
@@ -27,7 +25,6 @@ interface CategoryPage {
 
 export function MesterségekLeirasa() {
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
-  const [mapCounty, setMapCounty] = useState(() => canonicalCountyName(new URLSearchParams(window.location.search).get("county") ?? ""));
 
   useSeo({
     title: "Mesterségek leírása – Szakmák részletes bemutatása | szakmester.hu",
@@ -108,17 +105,6 @@ export function MesterségekLeirasa() {
             />
           </div>
         </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4">
-        <HungaryMap compact selectedCounty={mapCounty} onCountyChange={(county) => {
-          setMapCounty(county);
-          const params = new URLSearchParams(window.location.search);
-          if (county) params.set("county", county);
-          else params.delete("county");
-          const query = params.toString();
-          window.history.replaceState({}, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
-        }} />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-10">

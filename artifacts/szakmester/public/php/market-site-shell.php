@@ -14,6 +14,12 @@ if (!function_exists('marketSiteRenderSnapshot')) {
         }
         $markup = file_get_contents($allowed[$name]);
         if (is_string($markup)) {
+            if ($name === 'header') {
+                $markup = preg_replace('~<a\b[^>]*href="/(?:\#/)?szakember-kategoria-mester-kategoriak-mestersegek-leirasai/?\"[^>]*>Kategóriák</a>~u', '', $markup);
+                if (!is_string($markup)) {
+                    throw new RuntimeException('A főmenü nem olvasható.');
+                }
+            }
             echo $markup;
         } else {
             throw new RuntimeException('A közös oldalkeret nem olvasható.');
