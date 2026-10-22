@@ -1,0 +1,11 @@
+{
+  "index.static.html": {
+    "file": "assets/index.static-B-Idh_Qv.js",
+    "name": "index.static",
+    "src": "index.static.html",
+    "isEntry": true,
+    "css": [
+      "assets/index-Do-KgY-O.css"
+    ]
+  }
+}

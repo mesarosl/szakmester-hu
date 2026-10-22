@@ -14,6 +14,7 @@ import { useCountryPublicFeed } from "@/hooks/useCountryPublicFeed";
 import { parentPathSlug, childPathSlug } from "@/pages/CountryPublicPages";
 import { FachHomeCategoryBrowser } from "@/pages/FachHomeCategoryBrowser";
 import { CountryInsuranceInquiry } from "@/components/home/CountryInsuranceInquiry";
+import { AustriaHomeHero } from "@/pages/AustriaHomeHero";
 
 type MarketCopy = {
   name: string;
@@ -221,13 +222,13 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     onRegionSelect={onRegionSelect}
     compact
   />;
-  return <CountryHome
+  const countryHome = <CountryHome
     brand="Fachmeister"
     countryName={text.name}
     copy={{ ...text.hero, workflowTitle: "So funktioniert die Jobbörse", workflowSteps: jobGuideSteps }}
     showInfoStrip={false}
     workflowLabels={{ previous: "Vorheriger Schritt", next: "Nächster Schritt", illustration: "Illustration – kein öffentliches Profil" }}
-    directions={directions}
+    directions={country === "at" ? directions.slice(0, 1) : directions}
     introImage="country-hero-masters.jpg"
     profileImage="country-hero-masters.jpg"
     jobsHref={countryPath(market, "/jobs")}
@@ -274,6 +275,12 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     { title: "Privat bis zur Freigabe", description: "Profile und Anzeigen bleiben privat, bis die Prüfung abgeschlossen ist." },
     ]}
   />;
+  return country === "at"
+    ? <div className="at-home-parity">
+        <AustriaHomeHero heading={text.hero.heading} />
+        {countryHome}
+      </div>
+    : countryHome;
 }
 
 function InsuranceContact({ country, countryName }: { country: PublicCountry; countryName: string }) {

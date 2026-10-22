@@ -9,12 +9,14 @@ import { getCountryInfoPage, type CountryInfoPageContent, type CountryInfoSectio
 import { CategoryIcon } from "@/lib/categoryIcons";
 import { useCountryPublicFeed, type CountryFeedType, type SafeCountryListing } from "@/hooks/useCountryPublicFeed";
 import { mergeCountryQueries } from "@/lib/country-public-query";
+import { AT_BUNDESLAENDER, DE_AT_SETTLEMENTS } from "@/lib/de-at-settlements";
 import "@/country-parity.css";
 
 type Country = PublicCountry;
 type ListingOrder = "newest" | "oldest";
 type CountryListingFilters = {
   category: string;
+  categoryGroup: string;
   subcategory: string;
   county: string;
   postcode: string;
@@ -65,6 +67,7 @@ const workTypeOptions = Object.entries(WORK_TYPE_LABELS);
 const workerStatusOptions = Object.entries(WORKER_STATUS_LABELS);
 const EMPTY_LISTING_FILTERS: CountryListingFilters = {
   category: "",
+  categoryGroup: "",
   subcategory: "",
   county: "",
   postcode: "",
@@ -76,12 +79,14 @@ const EMPTY_LISTING_FILTERS: CountryListingFilters = {
   workerStatus: "",
 };
 
-function readCountryListingFilters(search: URLSearchParams): CountryListingFilters {
+function readCountryListingFilters(search: URLSearchParams, country: Country): CountryListingFilters {
   const category = search.get("category") ?? "";
   const subcategory = search.get("subcategory") ?? "";
   const selectedParent = parents.find((item) => String(item.id) === category);
   return {
     category: selectedParent ? category : "",
+    categoryGroup: country === "at" && ["haz", "auto", "egyeb"].includes(search.get("categoryGroup") ?? "")
+      ? search.get("categoryGroup")! : "",
     subcategory: selectedParent && children.some((item) =>
       String(item.id) === subcategory && item.parentId === selectedParent.id,
     ) ? subcategory : "",
@@ -284,9 +289,9 @@ export function CountryPublicPages() {
       : "";
     setQuery(routeSearch.get("q") ?? legacySearch);
     setRegion(routeSearch.get("region") ?? "");
-    setListingFilters(isListingsSection ? readCountryListingFilters(routeSearch) : EMPTY_LISTING_FILTERS);
+    setListingFilters(isListingsSection ? readCountryListingFilters(routeSearch, country) : EMPTY_LISTING_FILTERS);
     setWorkerProfessionMode(routeSearch.get("professionMode") === "experience" ? "experience" : "desired");
-  }, [routeSearch, section, isListingsSection]);
+  }, [routeSearch, section, isListingsSection, country]);
   useEffect(() => {
     const workerWindow = window as Window & { PublicWorkerSearchModeEvent?: (mode: string) => void };
     workerWindow.PublicWorkerSearchModeEvent = (mode) => setWorkerProfessionMode(mode === "experience" ? "experience" : "desired");
@@ -322,8 +327,14 @@ export function CountryPublicPages() {
        const professionText = workerProfessionMode === "experience"
          ? normalizedSearchText([item.skills.join(" "), item.summary ?? "", item.title].join(" "))
          : normalizedSearchText([item.category ?? "", item.subcategory ?? "", item.title, item.summary ?? ""].join(" "));
+        const groupLabels = country === "at" && listingFilters.categoryGroup
+          ? parents
+            .filter((parent) => getCountryParentGroupId(parent.id) === listingFilters.categoryGroup)
+            .map((parent) => normalizedSearchText(parent[country]))
+          : [];
        return (!queryNeedle || textContent.includes(queryNeedle)) &&
         (!regionNeedle || locationContent.includes(regionNeedle)) &&
+         (country !== "at" || !listingFilters.categoryGroup || groupLabels.some(label => professionText.includes(label))) &&
          (!categoryNeedle || professionText.includes(categoryNeedle)) &&
          (!subcategoryNeedle || professionText.includes(subcategoryNeedle)) &&
         (!listingFilters.county || normalizedSearchText(item.county ?? "") === normalizedSearchText(listingFilters.county)) &&
@@ -407,6 +418,7 @@ export function CountryPublicPages() {
 
   const appendFilterState = (params: URLSearchParams, destinationCountry: Country = country) => {
     if (listingFilters.category) params.set("category", listingFilters.category);
+    if (country === "at" && listingFilters.categoryGroup) params.set("categoryGroup", listingFilters.categoryGroup);
     if (listingFilters.subcategory) params.set("subcategory", listingFilters.subcategory);
     if (listingFilters.county) params.set("county", listingFilters.county);
     if (listingFilters.postcode) params.set("postcode", listingFilters.postcode);
@@ -448,7 +460,8 @@ export function CountryPublicPages() {
   };
   const updateListingFilter = (key: keyof CountryListingFilters, value: string) => {
     setListingFilters((current) => {
-      if (key === "category") return { ...current, category: value, subcategory: "" };
+      if (key === "category") return { ...current, category: value, categoryGroup: "", subcategory: "" };
+      if (key === "categoryGroup") return { ...current, category: "", categoryGroup: value, subcategory: "" };
       if (key === "subcategory") return { ...current, subcategory: value };
       if (key === "county") return { ...current, county: value };
       if (key === "postcode") return { ...current, postcode: value };
@@ -466,13 +479,14 @@ export function CountryPublicPages() {
     for (const key of ["q", "category", "subcategory", "region", "county", "postcode", "street", "city", "order", "country", "workType", "workerStatus", "id"]) {
       params.delete(key);
     }
+    if (country === "at") params.delete("categoryGroup");
     appendCurrentSearch(params);
     if (id) params.set("id", id);
     const search = params.toString();
     return scoped(country, `/${section}${search ? `?${search}` : ""}`);
   };
   const hasActiveListingFilters = Boolean(
-    query.trim() || region.trim() || listingFilters.category || listingFilters.subcategory ||
+    query.trim() || region.trim() || listingFilters.category || listingFilters.categoryGroup || listingFilters.subcategory ||
     listingFilters.county || listingFilters.city ||
     listingFilters.country || listingFilters.workType || listingFilters.workerStatus ||
     (section === "jobs" && listingFilters.order !== "newest"),
@@ -507,7 +521,7 @@ export function CountryPublicPages() {
     : "Zur Startseite";
 
   return (
-    <main className={`country-public-main min-h-[70vh] bg-[#f8fafc] text-[#0f1f4a]${section === "worker-search" ? " worker-search" : ""}`}>
+    <main className={`country-public-main min-h-[70vh] bg-[#f8fafc] text-[#0f1f4a]${section === "worker-search" ? " worker-search" : ""}${country === "at" ? " country-public-main--at" : ""}`}>
       {section !== "worker-search" && <section className={`country-public-hero country-public-hero--${section}${section === "jobs" ? " job-live__hero" : ""} relative overflow-hidden bg-[#0f1f4a] text-white`}>
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_.8fr] md:items-center md:py-20">
           <div className="min-w-0">
@@ -859,11 +873,19 @@ function CountryListingsPage({
       .sort((a, b) => a.label.localeCompare(b.label, country === "at" ? "de-AT" : "de-DE", { sensitivity: "base" }))
     : [];
   const locale = country === "at" ? "de-AT" : "de-DE";
-  const countyOptions = [...new Set(feedItems.flatMap((item) => item.county ? [item.county] : []))]
+  const countyOptions = [...new Set([
+    ...feedItems.flatMap((item) => item.county ? [item.county] : []),
+    ...(country === "at" ? AT_BUNDESLAENDER.map((item) => item.bundesland) : []),
+  ])]
     .sort((a, b) => a.localeCompare(b, locale, { sensitivity: "base" }));
-  const cityOptions = [...new Set(feedItems.flatMap((item) => item.city ? [item.city] : []))]
+  const cityOptions = [...new Set([
+    ...feedItems.flatMap((item) => item.city ? [item.city] : []),
+    ...(country === "at" ? DE_AT_SETTLEMENTS.filter(item => item.country === "AT").map(item => item.label) : []),
+  ])]
     .sort((a, b) => a.localeCompare(b, locale, { sensitivity: "base" }));
   const displayedItems = type === "jobs" && filters.order === "oldest" ? [...items].reverse() : items;
+  const selectedGroupId = filters.categoryGroup || (categoryFilter ? getCountryParentGroupId(categoryFilter.id) : "");
+  const selectedCategoryGroup = categories.find(group => group.id === selectedGroupId);
   if (detailId !== undefined) {
     return <CountryListingDetailPage
       type={type}
@@ -876,7 +898,7 @@ function CountryListingsPage({
       text={text}
     />;
   }
-  return <section className="country-listing-page" aria-labelledby="country-listing-title">
+  return <section className={`country-listing-page${country === "at" ? " country-listing-page--at" : ""}`} aria-labelledby="country-listing-title">
     {type === "workers" ? <div className="mb-5">
       <p className="text-xs font-bold uppercase tracking-[.16em] text-[#e87929]">Arbeitssuchende · {text.country}</p>
       <h2 id="country-listing-title" className="mt-2 text-3xl font-semibold">Wer sucht wen?</h2>
@@ -906,12 +928,46 @@ function CountryListingsPage({
         <label className="flex min-h-12 items-center gap-3 rounded-lg border border-[#dbe3ea] px-3">
           <MapPin className="h-4 w-4 shrink-0 text-[#1e3a8a]" aria-hidden="true" />
           <span className="sr-only">In {kind} nach Region oder Ort suchen</span>
-          <input value={region} onChange={event => onRegionChange(event.target.value)} placeholder={type === "jobs" ? "Region oder Stadt" : text.regional} className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#94a3b8]" data-testid={`input-region-${type}`} />
+        <input value={region} onChange={event => onRegionChange(event.target.value)} placeholder={type === "jobs" ? "Bundesland, Bezirk oder Ort" : text.regional} list={country === "at" ? "at-settlement-options" : undefined} className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-[#94a3b8]" data-testid={`input-region-${type}`} />
+        {country === "at" && <datalist id="at-settlement-options">{DE_AT_SETTLEMENTS.filter(item => item.country === "AT").map(item => <option key={item.label} value={item.label} />)}</datalist>}
         </label>
         <p className="flex min-h-11 items-center px-3 text-sm font-semibold text-[#475569]" role="status" aria-live="polite">
           {isLoading ? "Feed wird geladen …" : error ? "Feed nicht verfügbar" : `${items.length} von ${total} Einträgen`}
         </p>
       </div>
+
+      {country === "at" && <fieldset className="country-at-category-facets mt-5 border-t border-[#e2e8f0] pt-4">
+        <legend className="px-1 text-sm font-bold text-[#0f1f4a]">Nach Gewerkegruppe stöbern</legend>
+        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Gewerkegruppe auswählen">
+          {categories.map(group => (
+            <button
+              key={group.id}
+              type="button"
+              aria-pressed={selectedGroupId === group.id}
+              onClick={() => onFilterChange("categoryGroup", filters.categoryGroup === group.id ? "" : group.id)}
+              className={`country-at-category-facet${selectedGroupId === group.id ? " is-selected" : ""}`}
+              data-testid={`filter-category-group-${type}-${group.id}`}
+            >
+              {group.label}
+            </button>
+          ))}
+        </div>
+        {selectedCategoryGroup && <div className="country-at-category-facets__children" aria-label={`${selectedCategoryGroup.label}: Gewerke`}>
+          {selectedCategoryGroup.items.map(parent => (
+            <button
+              key={parent.id}
+              type="button"
+              aria-pressed={filters.category === String(parent.id)}
+              onClick={() => onFilterChange("category", filters.category === String(parent.id) ? "" : String(parent.id))}
+              className={filters.category === String(parent.id) ? "is-selected" : ""}
+              data-testid={`filter-parent-category-${type}-${parent.id}`}
+            >
+              {parent.label}
+            </button>
+          ))}
+        </div>}
+        <p className="mt-2 text-xs leading-5 text-[#64748b]">Die Gruppe und das Gewerk filtern den bestehenden, freigegebenen Feed. Unterkategorien können Sie darunter weiter eingrenzen.</p>
+      </fieldset>}
 
       <div className="mt-5 border-t border-[#e2e8f0] pt-4">
         <h3 className="flex items-center gap-2 font-semibold text-[#0f1f4a]">
@@ -949,7 +1005,7 @@ function CountryListingsPage({
             </select>
           </label>
 
-          {(type === "masters" || type === "jobs") && <label className="flex flex-col gap-1.5 text-sm font-medium">
+          {(type === "masters" || type === "jobs" || (type === "workers" && country === "at")) && <label className="flex flex-col gap-1.5 text-sm font-medium">
             <span>{country === "at" ? "Bundesland" : "Bundesland / Region"}</span>
             <select
               value={filters.county}
@@ -1011,7 +1067,7 @@ function CountryListingsPage({
                 data-testid="filter-city-jobs"
               />
               <datalist id={`country-public-cities-${country}`}>
-                {cityOptions.map((city) => <option key={city} value={city} />)}
+              {cityOptions.map((city) => <option key={city} value={city} />)}
               </datalist>
             </label>
             <label className="flex flex-col gap-1.5 text-sm font-medium">
@@ -1040,7 +1096,7 @@ function CountryListingsPage({
               >
                 <option value="">Alle Länder-Feeds</option>
                 <option value="AT">Österreich</option>
-                <option value="DE">Deutschland</option>
+                {country === "de" && <option value="DE">Deutschland</option>}
               </select>
               <span className="text-xs font-normal leading-5 text-[#64748b]">Durchsucht ausschließlich den bereits geladenen Feed für {text.country}.</span>
             </label>

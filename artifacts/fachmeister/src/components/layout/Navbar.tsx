@@ -34,11 +34,25 @@ export function Navbar() {
   const country = location.startsWith("/at") ? "at" : location.startsWith("/de") ? "de" : null;
   const marketHref = (destination: PublicCountry) => countryMenuHref(location, browserSearch, country, destination);
   const countryHome = country ? countryPath(country, "/") : "/";
-  const navItems = country
+  const navItems = country === "at"
     ? [
       { label: "Startseite", path: countryHome },
       { label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") },
-      { label: country === "at" ? "Aufträge & Jobs" : "Aufträge & Stellen", path: countryPath(country, "/jobs") },
+      { label: "Aufträge & Jobs", path: countryPath(country, "/jobs") },
+      { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
+      { label: "Tipps & Tricks", path: countryPath(country, "/tips") },
+      { label: "Über uns", path: countryPath(country, "/about") },
+      { label: "Kontakt", path: countryPath(country, "/contact") },
+      { label: "Meisteranzeigen", path: `/${country}/meisteranzeigen` },
+      { label: "Markt & Vermietung", path: `/${country}/webshop` },
+      { label: "SOS 0–24", path: `${import.meta.env.BASE_URL}sos-notdienst.php?country=AT`, external: true },
+      { label: "Gewerke", path: countryPath(country, "/categories") },
+    ]
+    : country
+    ? [
+      { label: "Startseite", path: countryHome },
+      { label: "Fachbetriebssuche", path: countryPath(country, "/masters-search") },
+      { label: "Aufträge & Stellen", path: countryPath(country, "/jobs") },
       { label: "Arbeitssuchende", path: countryPath(country, "/worker-search") },
       { label: "Tipps & Tricks", path: countryPath(country, "/tips") },
       { label: "Kontakt", path: countryPath(country, "/contact") },
@@ -233,7 +247,13 @@ export function Navbar() {
               const active = location === item.path || (!isCountrySwitcher && item.path !== "/" && location.startsWith(item.path));
               return (
                 <li key={`${item.path}-${index}`} className="shrink-0">
-                  <Link
+                  {"external" in item && item.external ? <a
+                    href={item.path}
+                    data-master-suite="sos-link"
+                    className="master-suite-sos-link flex min-h-11 items-center rounded-lg border border-[#f97316]/40 bg-[#f97316]/10 px-3 py-3 text-xs font-extrabold text-[#fbbf24] whitespace-nowrap xl:text-sm"
+                  >
+                    {item.label}
+                  </a> : <Link
                     href={item.path}
                     className={`flex min-h-11 items-center px-3 xl:px-4 py-3 text-xs xl:text-sm font-semibold transition-all whitespace-nowrap hover:bg-white/10 hover:text-[#fbbf24] ${
                       `${country ? "text-[12px] font-semibold" : "text-xs xl:text-sm font-semibold"} ${active ? "bg-white/15 text-[#fbbf24] border-b-2 border-[#f97316]" : "text-white/85"}`
@@ -242,7 +262,7 @@ export function Navbar() {
                     {!country && item.path === "/at" && <img src={`${import.meta.env.BASE_URL}flags/at.svg`} alt="" aria-hidden="true" width="18" height="12" className="mr-1.5 inline-block" />}
                     {!country && item.path === "/de" && <img src={`${import.meta.env.BASE_URL}flags/de.svg`} alt="" aria-hidden="true" width="18" height="12" className="mr-1.5 inline-block" />}
                     {item.label}
-                  </Link>
+                  </Link>}
                 </li>
               );
             })}
@@ -280,7 +300,15 @@ export function Navbar() {
             </div>
             <nav className="flex flex-col gap-1">
             {navItems.map((item, index) => (
-                <Link
+                "external" in item && item.external ? <a
+                  key={`${item.path}-${index}`}
+                  href={item.path}
+                  onClick={() => setMobileOpen(false)}
+                  data-master-suite="sos-link"
+                  className="master-suite-sos-link flex min-h-11 items-center rounded-lg border border-[#f97316]/40 bg-[#f97316]/10 px-4 py-3 font-extrabold text-[#fbbf24]"
+                >
+                  {item.label}
+                </a> : <Link
                 key={`${item.path}-${index}`}
                   href={item.path}
                   onClick={() => setMobileOpen(false)}

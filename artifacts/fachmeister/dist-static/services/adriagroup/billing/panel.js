@@ -54,7 +54,7 @@
       if (current !== sequence || country() !== code) return;
       const profiles = Array.isArray(data.profiles) ? data.profiles : [];
       notice.textContent = profiles.length ? `${code.toUpperCase()}: ${profiles.length} fizetős mester-adatlap.`
-        : "Ebben az országban nincs számlázható fizetős mester-adatlap.";
+        : "A számlázási nyilvántartásban ehhez az országhoz még nincs rögzített fizetős mester-adatlap.";
       if (!data.smtp_ready) notice.textContent += " Az ország Loopia SMTP-beállítása még hiányos.";
       for (const profile of profiles) {
         const row = element("article", "", "data-panel");

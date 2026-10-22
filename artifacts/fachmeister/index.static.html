@@ -78,7 +78,7 @@
         } else if (hash === '#/fachleute' || hash.indexOf('#/fachleute?') === 0) {
           window.location.replace('/' + (window.location.search || hash.slice('#/fachleute'.length)) + '#/meister');
         } else if (path && path !== '/' && !hash) {
-          window.location.replace('/' + window.location.search + '#' + path);
+          window.location.replace((/^\/at(?:\/|$)/.test(path) ? '/at/' : '/') + window.location.search + '#' + path);
         }
       })();
     </script>

@@ -5,11 +5,19 @@ description: Várakozó testvéroldalak korábbi tervei; végrehajtás csak kül
 
 ## Aktuális munkavégzési korlát
 
-Csak a szakmester.hu javítása aktív. Minden testvéroldal várakozó üzemmódban van; kizárólag a tulajdonos külön, az adott oldalt és módosítást megnevező parancsára szabad hozzányúlni. Az alábbiak korábbi tervek, nem önálló végrehajtási utasítások.
+Alapértelmezésben a szakmester.hu javítása aktív. A testvéroldalakhoz kizárólag a tulajdonos külön, az adott oldalt és módosítást megnevező parancsára szabad hozzányúlni. Az alábbi régebbi hálózati tervek nem önálló végrehajtási utasítások.
 
 **Why:** A tulajdonos kifejezetten visszavonta az automatikus országos átvezetési munkarendet, és megtiltotta az önállóan kitalált munkákat.
 
 **How to apply:** A magyar javításokat ne másold át magadtól másik oldalra. Előbb várd meg az adott oldalra szóló kifejezett utasítást.
+
+## Külön jóváhagyott osztrák másolat
+
+A tulajdonos kizárólag a fachmeister.eu osztrák `/at` felületére kérte „A teljes szakmester.hu megjelenését és minden funkcióját”; minden oldal németül, a projektben már megbeszélt osztrák kifejezésekkel készüljön. Ez nem engedély a német `/de` rész, a közös országválasztó vagy más ország módosítására.
+
+**Why:** A tulajdonos külön megerősítette a teljes, aktuális magyar oldal másolatát és az osztrák nyelvhasználatot; nem csupán a főoldal látványát kérte.
+
+**How to apply:** A jelenlegi éles magyar oldal legyen a referencia. Az osztrák átvezetést külön kezeld; az alábbi régebbi, egyszerre több országot említő munkarendek nem bővítik ezt a hatókört. A nyilvános látvány javítása nem bizonyítja az összes fiók-, admin- és közzétételi funkció egyezőségét.
 
 ## Osztrák és német funkcionális egyezőség
 

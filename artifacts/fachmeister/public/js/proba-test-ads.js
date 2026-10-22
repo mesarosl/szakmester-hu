@@ -79,13 +79,32 @@
   const query=document.querySelector("#market-search input[name='q'],.worker-live input[type='search'],.worker-search__panel input[type='search']")?.value||ctx.r.params.get("q")||"";
   if(query&&kind!=="home")items=items.filter(i=>normalize(i.title+" "+i.company+" "+ctx.copy[i.role]+" "+(i.id==="flower"?ctx.copy.flower:i.id==="mixer"?ctx.copy.mixer:"")).includes(normalize(query).trim()));
   const revision=[ctx.country,ctx.locale,kind,type,query,items.map(i=>i.id).join(",")].join("|");
-  if(existing?.dataset.revision===revision&&existing.closest("main,[role='main'],#root,body")===host)return;
+   if(existing?.dataset.revision===revision&&existing.closest("main,[role='main'],#root,body")===host){
+    if(kind==="home"&&ctx.country==="at"){
+     existing.dataset.probaAtHomeTail="1";
+     if(host.lastElementChild!==existing)host.append(existing);
+    }
+    else if(kind==="home"&&existing.dataset.probaAtHomeTail==="1"){
+     delete existing.dataset.probaAtHomeTail;
+     host.prepend(existing);
+    }
+    return;
+   }
   const section=existing||document.createElement("section");
   section.className="proba-test-ads";section.dataset.probaTestAds="1";section.dataset.revision=revision;section.lang=ctx.locale;
   section.innerHTML=`<header class="proba-section-head"><div><span class="proba-badge">${escape(ctx.copy.badge)}</span><h2>${escape(ctx.copy.heading)}</h2></div><p>${escape(ctx.copy.note)}</p></header><div class="proba-grid">${items.map(i=>card(i,ctx)).join("")}</div>`;
   {
    const result=kind==="shop"?document.getElementById("market-results"):kind==="worker"?host.querySelector(".worker-live__results,.worker-search__results"):kind==="master"?host.querySelector(".flex-1.min-w-0"):null;
-   if(result){if(section.parentElement!==result)result.prepend(section);}
+   if(kind==="home"&&ctx.country==="at"){
+    /* Keep the native AT demo after the React-rendered hero and homepage sections. */
+    section.dataset.probaAtHomeTail="1";
+    if(section.parentElement!==host||host.lastElementChild!==section)host.append(section);
+   }
+   else if(kind==="home"&&section.dataset.probaAtHomeTail==="1"){
+    delete section.dataset.probaAtHomeTail;
+    host.prepend(section);
+   }
+   else if(result){if(section.parentElement!==result)result.prepend(section);}
    else if(!existing&&kind==="home"&&host.tagName==="MAIN")host.prepend(section);
    else if(!existing){const footer=host.querySelector("footer");footer?footer.before(section):host.append(section);}
   }

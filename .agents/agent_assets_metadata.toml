@@ -2743,3 +2743,31 @@ mtime_ms = 1792403061135
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e94345c1-e07b-4fb1-a048-e6a29a43793d/ca9eee30-a309-4465-b0bc-694917f936aa"
 storage_version_token = "1792403093633403"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "sGpYRWvbcYcgkm4wXevXF"
+uri = "file://generated-artifacts/fachmeister-section-audit/szamozas-es-sorrend-ellenorzese.html"
+type = "html"
+title = "Éles HU–AT számozás és sorrend ellenőrzése"
+description = "11 nyilvános oldalpár tételes vizsgálata. A számozás és a sorrend jelenleg nem egyezik; a nem igazolt funkciókat a jelentés külön jelöli."
+logical_id = "7809339d-d4f4-4076-b269-0a645b85f640"
+content_hash = "sha256:3b881c753e6b7e50d35ff3b91951fb87b9a2eafa60c57b78efc5a065d893db44"
+size = 211452
+mtime_ms = 1792677137047
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7809339d-d4f4-4076-b269-0a645b85f640/f1222a65-4d41-4c8b-abfa-d48ff46ddc98"
+storage_version_token = "1792677139494664"
+content_type = "text/html"
+
+[[outputs]]
+id = "GjALk88-6BwDpKA1zLQES"
+uri = "file://generated-artifacts/fachmeister-section-audit/szamozott-blokkok-ellenorzese.csv"
+type = "table"
+title = "Számozott blokkok – Excelben megnyitható lista"
+description = "A magyar referencia 1116 látható, számozott elemének listája, az osztrák párosításokkal és az eltérésekkel."
+logical_id = "6a0a00f8-a7e1-48fb-9b04-db319c1c63f6"
+content_hash = "sha256:7f05f25bbe5129becd680ce821db6a08eca35abe72842bc71cf932402130288c"
+size = 236437
+mtime_ms = 1792677137011
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6a0a00f8-a7e1-48fb-9b04-db319c1c63f6/2667c87c-6b4f-420d-b7da-cb0e08b24de7"
+storage_version_token = "1792677140720972"
+content_type = "text/csv"

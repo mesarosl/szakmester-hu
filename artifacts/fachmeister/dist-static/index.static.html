@@ -66,8 +66,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script defer src="./js/tips-paper-theme-loader.js"></script>
-    <script type="module" crossorigin src="/assets/index.static-fhLGd2A7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DJKL5ehh.css">
+    <script type="module" crossorigin src="/assets/index.static-B-Idh_Qv.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Do-KgY-O.css">
   </head>
   <body>
     <div id="root"></div>
@@ -80,7 +80,7 @@
         } else if (hash === '#/fachleute' || hash.indexOf('#/fachleute?') === 0) {
           window.location.replace('/' + (window.location.search || hash.slice('#/fachleute'.length)) + '#/meister');
         } else if (path && path !== '/' && !hash) {
-          window.location.replace('/' + window.location.search + '#' + path);
+          window.location.replace((/^\/at(?:\/|$)/.test(path) ? '/at/' : '/') + window.location.search + '#' + path);
         }
       })();
     </script>

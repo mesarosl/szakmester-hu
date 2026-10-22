@@ -33,3 +33,9 @@ a korábban látogató böngészője viszont elavult kódot használhatott.
 verzióját is egyeztesd a tényleges asset tartalomhashével. A szerveroldali
 HTML-felülírás csak a saját jelölt blokkjában változzon; ne másold át
 helyette az eltérő helyi bootstrap teljes tartalmát.
+
+Országonként elkülönített asset-kiadásnál a régi hash-átirányítás a böngészőt visszaviheti a közös gyökérre, ahol másik bundle indul. A nyers országos HTTP-válasz helyes assetje önmagában nem bizonyít aktív kiadást.
+
+**Why:** Az osztrák válasz az új fájlokra mutatott, de a böngésző a régi gyökérre irányítás után ismét a régi felületet futtatta. További DOM-javítók feltöltése ezt nem oldotta meg, mert azok sem töltődtek be.
+
+**How to apply:** A teljes betöltés utáni böngészőcímet, tényleges modulszkriptet és aktív megjelenítőt ellenőrizd. Az izolált ország útvonalát az örökölt hash-átirányítás során is meg kell őrizni; ne a közös régi assetet írd felül.
