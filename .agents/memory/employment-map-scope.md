@@ -11,9 +11,13 @@ Balra kék „Álláskeresők”, jobbra narancssárga „Állásajánlatok” v
 
 **Why:** A tulajdonos képes, nem unalmas választót kért, meghatározott közönségekkel és színekkel.
 
-A tulajdonos később egységes méretű és kivágású képeket kért közvetlenül a kereső fölé, látható felirat és köztes szöveg nélkül. A képek maguk maradjanak kattintható módválasztók; a szerepük akadálymentes nevükből ismerhető legyen.
+A tulajdonos egységes méretű és kivágású, kattintható képes módválasztót kér. A legújabb utasítás szerint a nagy képeken „Álláskeresők” és „Álláshirdetők” felirat legyen; ez felülírja a korábbi, felirat nélküli változatot.
 
-**Why:** Az eltérő képarányból eredő, különböző nagyságú képtartalmat és a kereső előtti szöveges bevezetőt nem találta megfelelőnek.
+**Why:** A képek menüként megfelelőek, de a tulajdonos kérte a két szerep látható megnevezését.
+
+A sorrend: képes módválasztó, térkép és összesítés, egyetlen közös szűrőpanel, találatok. Minden jelenlegi szűrési feltétel megmarad a közös panelen; a szűrés automatikus.
+
+**Why:** A tulajdonos külön választással megerősítette: „Minden jelenlegi feltétel, egyetlen közös szűrőpanelen”.
 
 Az „Állásajánlatok” külön munkáltatói álláshirdetéseket jelent, nem a Munkabörze elvégzendő megbízásait. A tulajdonos ezt külön választással megerősítette.
 

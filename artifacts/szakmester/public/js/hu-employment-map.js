@@ -58,7 +58,7 @@
     people.type = "button"; people.dataset.mode = "seekers";
     people.setAttribute("aria-label", "Álláskeresők");
     employers.type = "button"; employers.dataset.mode = "offers";
-    employers.setAttribute("aria-label", "Állásajánlatok");
+    employers.setAttribute("aria-label", "Álláshirdetők");
     const peopleImg = document.createElement("img");
     peopleImg.src = image("szakmester-magyarorszag-allaskeresok-nyugdijas-fiatalok-munkasok-800.webp");
     peopleImg.srcset = `${image("szakmester-magyarorszag-allaskeresok-nyugdijas-fiatalok-munkasok-800.webp")} 800w, ${image("szakmester-magyarorszag-allaskeresok-nyugdijas-fiatalok-munkasok-1600.webp")} 1600w`;
@@ -69,11 +69,13 @@
     employerImg.srcset = `${image("szakmester-magyarorszag-munkaltatok-sikeres-vallalkozok-800.webp")} 800w, ${image("szakmester-magyarorszag-munkaltatok-sikeres-vallalkozok-1600.webp")} 1600w`;
     employerImg.alt = "Női és férfi vállalkozók közös illusztrációja";
     employerImg.sizes = "50vw";
-    people.append(peopleImg); employers.append(employerImg);
+    people.append(peopleImg, text("span", "Álláskeresők", "hem__mode-label"));
+    employers.append(employerImg, text("span", "Álláshirdetők", "hem__mode-label"));
 
     banner.append(people, employers);
 
     const filterPanel = text("div", undefined, "hem__filters");
+    filterPanel.setAttribute("role", "group");
     filterPanel.setAttribute("aria-label", "Keresési szűrők");
     const county = makeSelect("county", "Megye", "Bármelyik megye");
     const city = makeSelect("city", "Város", "Bármelyik város");
@@ -85,8 +87,6 @@
     filterPanel.append(county.wrap, city.wrap, category.wrap, subcategory.wrap, workType.wrap);
     const reset = text("button", "Szűrők törlése", "hem__reset");
     reset.type = "button"; reset.dataset.action = "reset";
-    filterPanel.append(reset);
-    const additional = text("div", undefined, "hem__filters hem__filters--additional");
     const professionMode = makeSelect("professionMode", "A kiválasztott szakma típusa", "Keresett szakma");
     const workerStatus = makeSelect("workerStatus", "Munkakereső státusza", "Mindegy");
     const country = makeSelect("country", "Vállal munkát ebben az országban", "Bármely ország");
@@ -97,7 +97,7 @@
     searchInput.type = "search"; searchInput.name = "search"; searchInput.dataset.filter = "search";
     searchInput.maxLength = 200; searchInput.placeholder = "Szakma, bemutatkozás vagy tapasztalat";
     searchInput.setAttribute("aria-label", "Szöveges keresés");searchWrap.append(searchInput);
-    additional.append(professionMode.wrap, workerStatus.wrap, country.wrap, workCounty.wrap, searchWrap);
+    filterPanel.append(professionMode.wrap, workerStatus.wrap, country.wrap, workCounty.wrap, searchWrap, reset);
 
     const overview = text("div", undefined, "hem__overview");
     const mapPane = text("div", undefined, "hem__map-pane");
@@ -132,7 +132,7 @@
     ownOffers.hidden = true;
     ownOffers.append(text("h3", "Saját hirdetéseim", "hem__subheading"), text("div", undefined, "hem__own-list"));
 
-    host.append(banner, filterPanel, additional, overview, results, ownOffers);
+    host.append(banner, overview, filterPanel, results, ownOffers);
     const referenceMap = main.querySelector(".hu-map-activity--compact");
     const anchor = main.querySelector(".worker-search__panel") || referenceMap || main.firstElementChild;
     if (anchor?.parentNode) anchor.parentNode.insertBefore(host, anchor);
