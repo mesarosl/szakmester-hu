@@ -19,6 +19,12 @@ A tulajdonos kizárólag a fachmeister.eu osztrák `/at` felületére kérte „
 
 **How to apply:** A jelenlegi éles magyar oldal legyen a referencia. Az osztrák átvezetést külön kezeld; az alábbi régebbi, egyszerre több országot említő munkarendek nem bővítik ezt a hatókört. A nyilvános látvány javítása nem bizonyítja az összes fiók-, admin- és közzétételi funkció egyezőségét.
 
+A tulajdonos újra kifogásolta, hogy a magyar oldal helyett a korábbi osztrák oldal néhány átrendezett része került ki élesbe; a Próba-hirdetések nem a magyar megfelelőjük helyén vannak, és a funkciók eltérnek. A teljes osztrák másolat nem épülhet erre a külön elrendezésű osztrák oldalra toldozással.
+
+**Why:** A magyar blokkszámok éles összehasonlításán az osztrák oldalon más oldalszámok, más blokksorrend és sok párosíthatatlan funkció jelent meg. A tulajdonos ezt kifejezetten az eredeti, teljes másolási parancs megszegéseként jelezte.
+
+**How to apply:** A mostani élő szakmester.hu eredeti felépítéséből és működő forrásából indulj ki. Az osztrák fordítás és földrajz változhat, a funkciók és a blokkok helye nem; a hiányzó háttérszolgáltatást ne pótold látványelemmel. Részleges, csak a főoldalt vagy számozást javító kiadást ne nevezz teljes másolatnak, és ne tedd újra élesbe ellenőrzés nélkül.
+
 ## Osztrák és német funkcionális egyezőség
 
 A tulajdonos mindkét Fachmeister-felületre a jelenlegi éles szakmester.hu megjelenését, funkcióit, tudását és működési szabályait kérte, természetes német nyelven és országos alkalmazással.
