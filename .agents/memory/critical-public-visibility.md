@@ -8,3 +8,9 @@ A kezdettől érvényes láthatósági szabályt a kezdeti HTML-ben vagy célzot
 **Why:** Az éles oldalon egy javítószkript URL-je már jelen volt a dokumentumban, miközben a javítás még nem futott. A helyes feltöltés és az izolált teszt ezért nem bizonyította az első megjelenés helyességét.
 
 **How to apply:** Beavatkozás nélküli, friss oldalbetöltést ellenőrizz. Ne csak navigáció után tesztelj: az esemény és az eltelt idő közben aktiválhatja a későbbi javítást. Régi React-felületnél őrizd meg a React által kezelt elemeket; a célzott megjelenítési szabály az új, már javított forrás tartalmát ne rejtse el.
+
+Blokkhatáron látható hibánál a szomszédos elemek pszeudoelemeit is ellenőrizd a renderelt oldalon, ne csak a hibának látszó blokk forrását.
+
+**Why:** Az infócsík alján megjelenő fél sáv valójában a következő blokk felső díszítése volt; a forrás alapján az infócsíkban keresni félrevezető.
+
+**How to apply:** A látható határhoz viszonyított tényleges pozíciót és a `::before` / `::after` számított méretét hasonlítsd össze.

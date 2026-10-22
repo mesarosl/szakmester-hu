@@ -12,6 +12,12 @@
   font-family: inherit;
 }
 [data-hu-employment-search] * { box-sizing: border-box; }
+/* The next section's top accent must not look like a half-finished info strip. */
+body:has(main.worker-search[data-hem-active]) .jst-career-hub.jst-career-slider::before {
+  left: 0;
+  right: 0;
+  width: 100%;
+}
 [data-hu-employment-search] [hidden] { display: none !important; }
 .hem__banner {
   display: grid;
