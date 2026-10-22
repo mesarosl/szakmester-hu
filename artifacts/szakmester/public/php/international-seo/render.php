@@ -128,6 +128,12 @@ function render(string $html, ?array $config = null, ?string $uri = null): strin
             $c['private']?'noindex, follow':'index, follow',http_response_code()?:200);
         require_once dirname(__DIR__,2).'/services/HuSliderSeo.php';
         $result=\HuSliderSeo::document($result,$c['path'],$c['canonical'],$c['private']||!empty($queryForHu));
+        /* BEGIN_HU_EMPLOYMENT_MAP */
+        $employmentRoot=dirname(__DIR__,2);
+        $employmentAssets='<link rel="stylesheet" data-hu-employment-style href="/css/hu-employment-map.css?v='.substr(hash_file('sha256',$employmentRoot.'/css/hu-employment-map.css'),0,12).'">'
+            .'<script defer data-hu-employment-map src="/js/hu-employment-map.js?v='.substr(hash_file('sha256',$employmentRoot.'/js/hu-employment-map.js'),0,12).'"></script>';
+        $result=str_ireplace('</head>',$employmentAssets.'</head>',$result);
+        /* END_HU_EMPLOYMENT_MAP */
     }
     /* END_HU_SEARCH_INTENT_FINAL_AUTHORITY */
     if (($config['site'] ?? '') === 'szakmester') {

@@ -18,7 +18,7 @@ import { KategoriaLeiras } from "@/pages/KategoriaLeiras";
 import { SubcategoryDetail } from "@/components/categories/Subcategories";
 import { HirdetesFeladasa } from "@/pages/HirdetesFeladasa";
 import { MesterekHirdetesei, Webshop } from "@/pages/NewSections";
-import { MunkatKeresok } from "@/pages/MunkatKeresok";
+import { PausedWorkerSearch } from "@/pages/PausedWorkerSearch";
 import { Aszf } from "@/pages/Aszf";
 import { Adatvedelem } from "@/pages/Adatvedelem";
 import { CookieKezeles } from "@/pages/CookieKezeles";
@@ -75,7 +75,7 @@ function Router() {
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
-        <Route path="/munkat-keresok" component={MunkatKeresok} />
+        <Route path="/munkat-keresok" component={PausedWorkerSearch} />
         <Route path="/aszf" component={Aszf} />
         <Route path="/adatvedelem" component={Adatvedelem} />
         <Route path="/cookie-kezeles" component={CookieKezeles} />

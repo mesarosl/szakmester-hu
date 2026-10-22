@@ -78,6 +78,11 @@ final class HuSliderSeo {
         }
         if($path==='/munkat-keresok'){
             foreach([
+                'allaskeresok-nyugdijas-fiatalok-munkasok'=>'Álláskeresők: nyugdíjas, fiatal felnőtt tanulók és munkások – MI-illusztráció, nem valós tagok.',
+                'munkaltatok-sikeres-vallalkozok'=>'Női és férfi munkáltatók, vállalkozók – MI-illusztráció, nem valós hirdetők.',
+            ] as $name=>$caption)foreach([800,1600] as $size)
+                self::add($out,'images/szakmester-magyarorszag-'.$name.'-'.$size.'.webp',$caption,$path);
+            foreach([
                 ['career-slide-1.jpg','Toborzás és ingyenes hirdetés – illusztratív fénykép, nem valós tag.'],
                 ['career-jobseekers-group-20261008.jpg','Álláskeresők közös képen – MI-val készített illusztráció, nem valós tagok.'],
                 ['career-slide-3.jpg','Önéletrajz-segítség – üzletasszony dossziéval, illusztratív fénykép.'],
@@ -114,7 +119,7 @@ final class HuSliderSeo {
                 'name'=>$image['caption'],'caption'=>$image['caption'],'inLanguage'=>'hu-HU','keywords'=>array_values(array_unique($keywords)),
                 'isPartOf'=>['@type'=>'WebPage','@id'=>$canonical]];
             // One fallback per original photo, not every responsive-size duplicate.
-            $key=preg_replace('~-(?:320|640|1024|1408|1536)(?=\.)~','',$image['url']);
+            $key=preg_replace('~-(?:320|640|800|1024|1408|1536|1600)(?=\.)~','',$image['url']);
             if(isset($seen[$key]))continue;$seen[$key]=true;
             $tag='<img src="'.$e($image['url']).'" alt="'.$e($image['caption']).'" loading="lazy" style="max-width:100%;height:auto">';
             $fallback.='<figure>'.($image['href']!==''?'<a href="'.$e($image['href']).'">'.$tag.'</a>':$tag).'<figcaption>'.$e($image['caption']).'</figcaption></figure>';

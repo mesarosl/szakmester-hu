@@ -3593,6 +3593,7 @@ if ($action==='edit'||$action==='add'): ?>
 // MUNKÁSOK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'workers'):
+  require __DIR__.'/hu-employment-admin.php';
   $editW = ($action==='edit') ? ($id ? current(array_filter($workers, fn($w) => $w['id']===$id)) ?: null : null) : null;
 ?>
 <div class="topbar">

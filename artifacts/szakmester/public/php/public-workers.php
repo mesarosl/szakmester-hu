@@ -92,6 +92,11 @@ function publicWorkerCanPublish(array $worker): bool {
 }
 
 function publicWorkerPublicationMetadata(array $public, array $worker): array {
+    // Location comes only from the approved, consented profile snapshot, never a private account join.
+    $city=$worker['publicCity']??$worker['city']??'';
+    if (is_string($city)&&trim($city)!==''&&mb_strlen($city)<=100&&strip_tags($city)===$city) {
+        $public['city']=trim($city);
+    }
     $public['desiredCategorySlugs'] = $public['categorySlugs'] ?? [];
     if (!isset($public['experienceCategorySlugs'])) {
         $public['experienceCategorySlugs'] = publicWorkerStringList($worker['experienceCategorySlugs'] ?? [], 25, 100);

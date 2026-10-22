@@ -11,6 +11,15 @@ export function sosPreviewBridge() {
     async configureServer(server) {
       const root=await fs.mkdtemp(path.join(os.tmpdir(),'szakmester-sos-'));
       await fs.mkdir(path.join(root,'worker-account-data'),{mode:0o700});
+      // Public vocabulary only; employer drafts stay in the disposable preview, never in production.
+      try {
+        const response=await fetch('https://www.szakmester.hu/php/hu-employment-search.php?mode=offers',{signal:AbortSignal.timeout(8000)});
+        if(!response.ok)throw Error('Catalogue not ready');
+        const data=await response.json();
+        if(!Array.isArray(data.options?.categories)||!Array.isArray(data.options?.subcategories))throw Error('Invalid catalogue');
+        await fs.writeFile(path.join(root,'employment-catalog.json'),JSON.stringify({
+          categories:data.options.categories,subcategories:data.options.subcategories}),{mode:0o600});
+      }catch{server.config.logger.warn('Employment preview catalogue unavailable; no replacement vocabulary was invented.');}
       // Explicit dummy accounts, isolated from all real registrations.
        const accounts=['a','b','c','d'].map(c=>({id:c.repeat(32),role:'master',verified:true,
         sessionVersion:1,email:`sos-${c}@example.invalid`,firstName:'SOS teszt',lastName:c,
@@ -40,7 +49,9 @@ export function sosPreviewBridge() {
         const target=(req.url||'').slice(base.length);
          if (/^\/php\/master-ads\.php(?:\?|$)/.test(target) && req.method === 'GET'
            && !['categories','context'].includes(new URL(target,'http://preview').searchParams.get('action'))) return next();
-         if (!/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|master-ads)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
+          if (/^\/php\/hu-employment-search\.php(?:\?|$)/.test(target)
+            && new URL(target,'http://preview').searchParams.get('mode') !== 'offers') return next();
+          if (!/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|master-ads|hu-employment-search|hu-employment-offers)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
         // Preserve origin validation at the public proxy boundary.
         if (req.method==='POST' && req.headers.origin) {
           const originHost=new URL(req.headers.origin).hostname;
