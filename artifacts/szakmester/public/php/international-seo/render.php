@@ -126,6 +126,8 @@ function render(string $html, ?array $config = null, ?string $uri = null): strin
         require_once dirname(__DIR__,2).'/services/HuSearchIntent.php';
         $result=\HuSearchIntent::document($result,$c['path'],$queryForHu??[],$c['canonical'],
             $c['private']?'noindex, follow':'index, follow',http_response_code()?:200);
+        require_once dirname(__DIR__,2).'/services/HuSliderSeo.php';
+        $result=\HuSliderSeo::document($result,$c['path'],$c['canonical'],$c['private']||!empty($queryForHu));
     }
     /* END_HU_SEARCH_INTENT_FINAL_AUTHORITY */
     if (($config['site'] ?? '') === 'szakmester') {

@@ -32,3 +32,9 @@ A metaadatok ellenőrzése a végső szerveroldali HTML-re és a böngésző út
 **Why:** A kezdeti belépőben módosított metaadatokat egy későbbi közös megjelenítési réteg felülírta; az egyedi adatlap helyes működése nem bizonyította a főoldali integrációt.
 
 **How to apply:** A végső metaadatoknak egy közös szabályból kell származniuk. Nyers HTTP-válaszban ellenőrizd a címet és leírást, valamint a böngészőnek átadott megfelelő útvonalbejegyzést. Eltérésnél ne újabb, különálló felülíró rétegeket adj hozzá.
+
+A tulajdonos az összes slider és képeik kulcsszavas, meta-, SEO- és robotbarát kiegészítését kérte, majd a hatókört kifejezetten **a szakmester.hu minden aloldalára** korlátozta.
+
+**Why:** A magyar összes aloldalt választotta, nem az országos testvéroldalakat.
+
+**How to apply:** A megjelenés és lejátszás maradjon meg; a meglévő képekhez valós képleírás, témakör és feltérképezhető forrás tartozzon. A reklámok SEO-változata ugyanazt a nyilvános, időzített vetületet használja, mint a megjelenítő, ne külön olvassa a nyers adminrekordokat.

@@ -2,25 +2,18 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../php/article-media.php';
 
-header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-header('Pragma: no-cache');
-header('Expires: 0');
-
+/** Shared public projection: SEO must use the same schedule and page rules as the UI. */
+function huPublicBannerRecords(?array $input=null): array {
 $bannerFile = __DIR__ . '/../admin-data/banners.json';
-$records = [];
-if (is_file($bannerFile)) {
+$records = $input??[];
+if ($input===null&&is_file($bannerFile)) {
     if (!is_readable($bannerFile)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Banner data is temporarily unavailable.'], JSON_UNESCAPED_UNICODE);
-        exit;
+        throw new RuntimeException('Banner data is temporarily unavailable.');
     }
     $contents = @file_get_contents($bannerFile);
     $decoded = $contents === false ? null : json_decode($contents, true);
     if ($contents === false || json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Banner data is invalid or unreadable.'], JSON_UNESCAPED_UNICODE);
-        exit;
+        throw new RuntimeException('Banner data is invalid or unreadable.');
     }
     $records = $decoded;
 }
@@ -176,4 +169,12 @@ foreach ($records as $record) {
     ];
 }
 
-echo json_encode($publicBanners, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+return $publicBanners;
+}
+if(realpath((string)($_SERVER['SCRIPT_FILENAME']??''))===__FILE__){
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');header('Expires: 0');
+    try{echo json_encode(huPublicBannerRecords(),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);}
+    catch(Throwable $error){http_response_code(500);echo '{"error":"Banner data is temporarily unavailable."}';}
+}

@@ -17,3 +17,4 @@ Disallow: /*/moderator
 Disallow: /*/account
 Sitemap: https://www.szakmester.hu/sitemap.xml
 Sitemap: https://www.szakmester.hu/hirdetes-sitemap.php
+Sitemap: https://www.szakmester.hu/slider-kepek-sitemap.php
