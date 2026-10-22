@@ -19,6 +19,10 @@ A sorrend: képes módválasztó, térkép és összesítés, egyetlen közös s
 
 **Why:** A tulajdonos külön választással megerősítette: „Minden jelenlegi feltétel, egyetlen közös szűrőpanelen”.
 
+Az álláskeresői térkép sötétkék, megyénként a munkakeresők látható darabszámával. Az álláshirdetői térkép megtartja a korábbi színét, és a meghirdetett állásokat számlálja; a két mód adatai nem keverhetők.
+
+**Why:** A tulajdonos külön kérte a szín szerinti megkülönböztetést és a számok megjelenítését a térképen.
+
 Az „Állásajánlatok” külön munkáltatói álláshirdetéseket jelent, nem a Munkabörze elvégzendő megbízásait. A tulajdonos ezt külön választással megerősítette.
 
 **Why:** A munkáltatói foglalkoztatást nem szabad összekeverni a javítási és kivitelezési feladatokkal.

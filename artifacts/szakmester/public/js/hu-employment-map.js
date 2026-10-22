@@ -199,6 +199,7 @@
       button.setAttribute("aria-pressed", String(selected));
     });
     const isOffers = state.mode === "offers";
+    drawMap();
     ["professionMode", "workerStatus", "country", "workCounty"].forEach(key => { state.controls[key].wrap.hidden = isOffers; });
     state.root.setAttribute("aria-label", isOffers ? "Állásajánlatok keresése" : "Álláskeresők keresése");
     const employerCta = state.root.querySelector(".hem__employer-cta");
@@ -222,6 +223,7 @@
         state.csrf = "";
         state.loginUrl = "";
         state.ownOffers = [];
+        state.stats = null;
         state.contextSequence += 1;
         state.filters = emptyFilters();
         syncFilters();
@@ -331,41 +333,70 @@
     }
   }
 
+  function countyCountPoint(region) {
+    const coordinates = (region.d.match(/-?(?:\d*\.)?\d+/g) || []).map(Number);
+    const xs = [], ys = [];
+    for (let i = 0; i + 1 < coordinates.length; i += 2) {
+      xs.push(coordinates[i]); ys.push(coordinates[i + 1]);
+    }
+    if (!xs.length) return null;
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const top = Math.min(...ys), bottom = Math.max(...ys);
+    // Pest surrounds Budapest; keep its count below the capital's own label.
+    return { x: (left + right) / 2, y: (top + bottom) / 2 + (region.name === "Pest" ? (bottom - top) * .22 : 0) };
+  }
+
   function drawMap() {
     const config = state.catalog;
     if (!config || !state.controls?.mapWrap) return;
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", config.viewBox || "0 0 900 500");
     svg.setAttribute("role", "group");
-    svg.setAttribute("aria-label", "Magyarország megyéi, szűréshez válasszon megyét");
+    const subject = state.mode === "offers" ? "meghirdetett állás" : "munkakereső";
+    svg.setAttribute("aria-label", `Magyarország megyéi: ${state.mode === "offers" ? "meghirdetett állások" : "munkakeresők"} száma. Szűréshez válasszon megyét.`);
     svg.classList.add("hem__map");
     const countyCounts = state.stats?.countyCounts || {};
     const maxCount = Math.max(0, ...Object.values(countyCounts).map(value => Number(value) || 0));
+    const labels = [];
     config.regions.forEach(region => {
+      const county = region.name === "Csongrád" ? "Csongrád-Csanád" : region.name;
       const path = document.createElementNS(svg.namespaceURI, "path");
       path.setAttribute("d", region.d);
       path.setAttribute("tabindex", "0");
       path.setAttribute("role", "button");
-      path.dataset.county = region.name;
-      const count = countyCounts[region.name];
-      path.setAttribute("aria-label", `${region.name}: ${count === undefined ? "nincs adat" : `${number(count)} találat`}`);
+      path.dataset.county = county;
+      const rawCount = countyCounts[county] ?? countyCounts[region.name];
+      const count = typeof rawCount === "number" && Number.isFinite(rawCount) && rawCount >= 0 ? rawCount : undefined;
+      const description = `${county}: ${count === undefined ? "nincs adat" : `${number(count)} ${subject}`}`;
+      path.setAttribute("aria-label", description);
       if (count !== undefined && maxCount > 0) {
         const ratio = Number(count) / maxCount;
         path.dataset.countLevel = ratio === 0 ? "0" : ratio < .25 ? "1" : ratio < .5 ? "2" : ratio < .75 ? "3" : "4";
       }
-      if (state.filters.county === region.name) path.classList.add("is-selected");
+      if (state.filters.county === county) path.classList.add("is-selected");
       const title = document.createElementNS(svg.namespaceURI, "title");
-      title.textContent = `${region.name}${count === undefined ? "" : ` · ${number(count)}`}`;
+      title.textContent = description;
       path.append(title);
-      path.addEventListener("click", () => chooseMapCounty(region.name));
+      path.addEventListener("click", () => chooseMapCounty(county));
       path.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          chooseMapCounty(region.name);
+          chooseMapCounty(county);
         }
       });
       svg.append(path);
+      const point = countyCountPoint(region);
+      if (point) {
+        const label = document.createElementNS(svg.namespaceURI, "text");
+        label.setAttribute("x", String(point.x));
+        label.setAttribute("y", String(point.y));
+        label.setAttribute("aria-hidden", "true");
+        label.classList.add("hem__map-count");
+        label.textContent = count === undefined ? "–" : number(count);
+        labels.push(label);
+      }
     });
+    svg.append(...labels);
     state.controls.mapWrap.replaceChildren(svg);
     state.controls.mapStatus.textContent = state.loading ? "A szűrt megyei adatok frissülnek." : "Válasszon megyét a térképen vagy a szűrőlistában.";
   }

@@ -128,6 +128,21 @@
 .hem__map path:hover, .hem__map path:focus { fill: #e1a76b; outline: none; }
 .hem__map path.is-selected { fill: #d9682d; }
 .hem__map path:focus-visible { stroke: #253c53; stroke-width: 4; }
+.hem[data-mode="seekers"] .hem__map path { fill: #142b50; }
+.hem[data-mode="seekers"] .hem__map path:hover,
+.hem[data-mode="seekers"] .hem__map path:focus { fill: #294f7d; }
+.hem[data-mode="seekers"] .hem__map path.is-selected { fill: #294f7d; stroke: #e9a366; stroke-width: 3; }
+.hem__map-count {
+  fill: #14243b;
+  stroke: #fffefa;
+  stroke-width: 3;
+  paint-order: stroke fill;
+  font: 850 18px / 1 sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.hem[data-mode="seekers"] .hem__map-count { fill: #fff; stroke: #142b50; }
 .hem__map-status { min-height: 1.4em; margin: 3px 0 0; color: var(--hem-muted); font-size: 12px; }
 .hem__stats { padding: 22px; background: #e8efed; align-self: stretch; }
 .hem__stats-list { margin: 12px 0 0; }
