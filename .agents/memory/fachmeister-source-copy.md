@@ -19,4 +19,6 @@ A tulajdonos ismételt pontosítása: a másoláshoz használt Szakmester-válto
 
 **Why:** A tulajdonos a kis hasonlóságú országos másolatok okaként kifejezetten a rossz forrásválasztást jelölte meg, nem további újratervezést kért.
 
-**How to apply:** Újabb átvétel előtt azonosítsd az éles HTTP-kéréseket ténylegesen kiszolgáló fájlokat és a látható felületet összeállító modulokat. A böngészőben megjelenő teljes eredményt hasonlítsd össze; puszta helyi fájlnév vagy egy belépő HTML letöltése nem hiteles forrásazonosítás.
+**How to apply:** Újabb átvétel előtt azonosítsd az éles HTTP-kéréseket ténylegesen kiszolgáló fájlokat és a látható felületet összeállító modulokat. A böngészőben megjelenő teljes eredményt hasonlítsd össze; puszta helyi fájlnév vagy egy belépő HTML letöltése nem hiteles forrásazonosítás. Az átvétel elfogadásához a párhuzamos, lecserélt megvalósítások megszüntetését is igazolni kell, nem elég az új változatot föléjük tenni.
+
+**Why:** A tulajdonos külön hangsúlyozta, hogy a már másként működő vagy kinéző, régi részek ne maradjanak „gócpontok”, és ne vigyék rossz irányba az oldalt. Egy régi helyi sablon vagy még betöltődő éles kiegészítés nem maradhat másolási forrás vagy második felülettulajdonos.
