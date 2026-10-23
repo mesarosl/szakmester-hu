@@ -14,3 +14,9 @@ A „source” nevű új komponens sem bizonyít eredeti forrásátvételt. Az e
 **Why:** Az újabb átvételi kísérlet is rövidített tájékoztatókat és a teljes kapcsolat-/hirdetési funkció helyett részleges nézeteket eredményezett; a sikeres típusellenőrzés ezt nem jelezte.
 
 **How to apply:** Követeld meg az átvett részek tényleges forrásának és funkciójának azonosítását. Az eredetihez mérd a tartalmat, mezőket és műveleteket; ne fogadd el a „source-structured” elnevezést bizonyítékként.
+
+A tulajdonos ismételt pontosítása: a másoláshoz használt Szakmester-változat nem az, ami az éles weboldalon látszik. Ne kezeld a helyi projektet vagy régi országos sablont az éles magyar oldal hiteles másolataként.
+
+**Why:** A tulajdonos a kis hasonlóságú országos másolatok okaként kifejezetten a rossz forrásválasztást jelölte meg, nem további újratervezést kért.
+
+**How to apply:** Újabb átvétel előtt azonosítsd az éles HTTP-kéréseket ténylegesen kiszolgáló fájlokat és a látható felületet összeállító modulokat. A böngészőben megjelenő teljes eredményt hasonlítsd össze; puszta helyi fájlnév vagy egy belépő HTML letöltése nem hiteles forrásazonosítás.
