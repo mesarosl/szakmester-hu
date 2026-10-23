@@ -25,6 +25,12 @@ A tulajdonos újra kifogásolta, hogy a magyar oldal helyett a korábbi osztrák
 
 **How to apply:** A mostani élő szakmester.hu eredeti felépítéséből és működő forrásából indulj ki. Az osztrák fordítás és földrajz változhat, a funkciók és a blokkok helye nem; a hiányzó háttérszolgáltatást ne pótold látványelemmel. Részleges, csak a főoldalt vagy számozást javító kiadást ne nevezz teljes másolatnak, és ne tedd újra élesbe ellenőrzés nélkül.
 
+A tulajdonos ismételt követelménye: „ne hiányozzon semmi”, mindig ellenőrizd a magyar és az adott országos oldalon elhelyezkedő szakaszokat és sávokat; a javítás után megjelenésben és funkciókban is legyenek azonosak.
+
+**Why:** A tulajdonos nem fogadja el a hiányos másolatot vagy az elemek puszta jelenlétének ellenőrzését az eredeti elhelyezkedés és működés összehasonlítása nélkül.
+
+**How to apply:** Minden érintett fő- és aloldalt az élő magyar megfelelőjével párban ellenőrizz, asztali és mobilnézetben. A szakaszok és sávok teljessége, sorrendje, elhelyezése, mérete és tartalma mellett a hozzájuk tartozó interakciók, mentések és adminos adatkapcsolatok is ellenőrzendők. A főoldal hasonlósága vagy egy részteszt nem igazolja a teljes országos egyezőséget.
+
 ## Osztrák és német funkcionális egyezőség
 
 A tulajdonos mindkét Fachmeister-felületre a jelenlegi éles szakmester.hu megjelenését, funkcióit, tudását és működési szabályait kérte, természetes német nyelven és országos alkalmazással.

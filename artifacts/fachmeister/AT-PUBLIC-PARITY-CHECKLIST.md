@@ -60,3 +60,18 @@ Die AT-Navigation übernimmt die HU-Reihenfolge; der bestehende Gewerke-Einstieg
 - Die PHP-Prüfungen decken Länder-/Kontogrenzen, Herkunftsprüfung, Validierung, Freigabe, Ablauf, Rücknahme, private Felder, kombinierte Filter, Kartenstatistik, 20er-Seiten und isoliertes atomisches Speichern ab.
 - Offene Freigabegrenzen: vollständige Übernahme aller übrigen öffentlichen HU-Seiten und ihrer nativen Ergänzungen; Hero-Verwaltung und Nachrichtenverwaltung mit AT-Speicherung; genehmigte AT-Paketdaten; komplette Routeneinbindung und authentifizierte Browserprüfung; Vergleich mit dem tatsächlich gerenderten aktuellen HU-Aufbau; gezielte Loopia-Veröffentlichung mit Rücklesekontrolle.
 - Es wurde keine neue Teilversion auf Loopia veröffentlicht. Diese Quellübernahme ist ausdrücklich **keine fertige AT-Funktionsparität**. DE und der gemeinsame Länderwähler bleiben unverändert, bis die vollständige AT-Korrektur geprüft ist.
+
+## Verbindliche paarweise Abnahme
+
+Jede österreichische Haupt- und Unterseite wird mit ihrer aktuell gerenderten HU-Referenz verglichen. Eine reine Asset-, Quelltext- oder Seitennummernprüfung ersetzt diesen Vergleich nicht.
+
+Für jedes entsprechende Seitenpaar müssen folgende Punkte einzeln belegt sein:
+
+- Alle Abschnitte und Bänder sind vorhanden; Reihenfolge, Position, Breite, Höhe und Inhalt entsprechen der HU-Vorlage. Desktop und Mobilansicht sind getrennt zu prüfen.
+- Auch Inhalte unterhalb des ersten Bildschirms, Footer, Dialoge und nach Interaktionen sichtbare Bereiche gehören zum Vergleich.
+- Navigation, Schaltflächen, Karten, kombinierte Filter, Detailansichten und Fortsetzung der Trefferliste führen dieselben Aktionen aus.
+- Formulare decken gültige und ungültige Eingaben, erfolgreiche und fehlgeschlagene Speicherung sowie vorhandene Bearbeitungs-/Rücknahme-/Löschaktionen ab. Ein Erfolgshinweis allein belegt keine gespeicherten Daten.
+- Anmeldung, Rollen, Freigaben und Administratoraktionen greifen auf die richtigen österreichischen Datensätze zu; geschützte oder fremde Länder-/Kontodaten bleiben getrennt.
+- Änderungen müssen nach Neuladen und beim zuständigen Admin sichtbar sein. Netzwerkfehler dürfen nicht als erfolgreicher Leerzustand gelten.
+
+Offene oder nicht geprüfte Punkte bleiben ausdrücklich offen; sie dürfen nicht durch eine ähnliche Informationsfläche oder einen Platzhalter als erledigt markiert werden. Die deutsche Übernahme beginnt erst nach vollständiger österreichischer Abnahme und wird dann ebenso mit HU verglichen.
