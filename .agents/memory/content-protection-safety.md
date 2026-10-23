@@ -33,3 +33,9 @@ mesterek és a megrendelők közötti kapcsolatfelvételt.
 kijelölést és másolást, ideértve a kijelölésből, body célpontú eseménnyel
 történő másolást is. Ez nem engedély a rejtett, jóváhagyásra vagy feloldásra
 váró elérhetőségek megjelenítésére, és nem indítási engedély további domainekhez.
+
+A tulajdonos az oldalak befejezése után több országban videókat, tartalmakat és hirdetéseket tervez, és ettől jelentős forgalomnövekedést vár.
+
+**Why:** A tulajdonos ezt az IP-szűrés és az automatikus riasztás tervezésekor külön jelezte; a kampányforgalom nem önmagában támadásjel.
+
+**How to apply:** A normál böngészést különítsd el a sikertelen belépésektől és a visszaélésre utaló műveletektől. Ne állíts be a mostani alacsony forgalomra méretezett általános látogatási vagy országos IP-tiltást.
