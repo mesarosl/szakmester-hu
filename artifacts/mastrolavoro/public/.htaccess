@@ -1,3 +1,16 @@
+# BEGIN MANAGED SECURITY BASELINE
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule "(^|/)(?:\.git|\.svn|\.hg)(?:/|$)" - [F,L,NC]
+RewriteRule "(^|/)(?:\.env(?:\.[^/]*)?|\.user\.ini|\.htaccess|\.htpasswd|composer\.(?:json|lock)|package(?:-lock)?\.json|pnpm-lock\.yaml|yarn\.lock)$" - [F,L,NC]
+RewriteRule "(^|/)[^/]+\.(?:sql|sqlite3?|bak|orig|save|log)$" - [F,L,NC]
+RewriteRule "^(?:uploads|media)/.*\.(?:php[0-9]*|phtml|phar|cgi|pl|py|sh)(?:[./]|$)" - [F,L,NC]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# END MANAGED SECURITY BASELINE
 # BEGIN approved additive category lookup
 RewriteEngine On
 RewriteRule ^(?:categorie/domotica-smart-home|categorie/intelligens-otthon-smart-home|categorie/installazione-pompa-di-calore|categorie/hoszivattyu-telepites|categorie/assistenza-fotovoltaico-inverter|categorie/napelem-es-inverter-szerviz|categorie/installazione-wallbox-auto-elettrica|categorie/elektromos-auto-tolto-wallbox-kiepites|categorie/disotturazione-ispezione-tubazioni-videocamera|categorie/dugulaselharitas-es-kameras-csatornavizsgalat|categorie/isolamento-muri-esistenti|categorie/utolagos-falszigeteles|categorie/carotaggio-calcestruzzo|categorie/betonfuras|categorie/lavori-su-fune|categorie/ipari-alpinizmus|categorie/montaggio-messa-a-riposo-impianto-irrigazione|categorie/ontozorendszer-szereles-teliesites|categorie/tappeto-erboso-rete-antitopo|categorie/gyepszonyeg-es-vakondhalo)/?$ php/category-extension/page.php [L]

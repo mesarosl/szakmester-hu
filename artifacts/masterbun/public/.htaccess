@@ -1,3 +1,16 @@
+# BEGIN MANAGED SECURITY BASELINE
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule "(^|/)(?:\.git|\.svn|\.hg)(?:/|$)" - [F,L,NC]
+RewriteRule "(^|/)(?:\.env(?:\.[^/]*)?|\.user\.ini|\.htaccess|\.htpasswd|composer\.(?:json|lock)|package(?:-lock)?\.json|pnpm-lock\.yaml|yarn\.lock)$" - [F,L,NC]
+RewriteRule "(^|/)[^/]+\.(?:sql|sqlite3?|bak|orig|save|log)$" - [F,L,NC]
+RewriteRule "^(?:uploads|media)/.*\.(?:php[0-9]*|phtml|phar|cgi|pl|py|sh)(?:[./]|$)" - [F,L,NC]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# END MANAGED SECURITY BASELINE
 # BEGIN approved additive category lookup
 RewriteEngine On
 RewriteRule ^(?:categorii/casa-inteligenta-smart-home|categorii/intelligens-otthon-smart-home|categorii/instalare-pompa-de-caldura|categorii/hoszivattyu-telepites|categorii/service-panouri-solare-si-invertor|categorii/napelem-es-inverter-szerviz|categorii/montaj-wallbox-incarcare-auto-electrica|categorii/elektromos-auto-tolto-wallbox-kiepites|categorii/desfundare-tevi-inspectie-video-canalizare|categorii/dugulaselharitas-es-kameras-csatornavizsgalat|categorii/izolare-ulterioara-a-peretilor|categorii/utolagos-falszigeteles|categorii/gaurire-in-beton|categorii/betonfuras|categorii/alpinisti-industriali|categorii/ipari-alpinizmus|categorii/montaj-ierniizare-sistem-irigatii|categorii/ontozorendszer-szereles-teliesites|categorii/gazon-rulou-si-plasa-anti-cartita|categorii/gyepszonyeg-es-vakondhalo)/?$ php/category-extension/page.php [L]

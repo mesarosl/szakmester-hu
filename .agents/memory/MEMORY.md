@@ -1,3 +1,4 @@
+- [Loopia fertőzésgyanú](hosting-incident-scope.md) — Frisspiac e-mailes támadás jelentve; a webes alapvédelem nem igazolja a postafiók vagy teljes tárhely megtisztítását.
 - [Munkabörze reklámhelye](job-board-ad-placement.md) — a meglévő 4.4-es reklám közvetlenül a 4.27-es rész fölé tartozik, nem az oldal elejére.
 - [Munkabörze keresése](job-board-search-behavior.md) — megye, kategória, alkategória, település; azonnali találatok, 20-as oldalak és Tovább gomb.
 - [Loopia SMTP futtatókörnyezet](loopia-smtp-runtime.md) — Node 465 működhet, miközben az éles PHP nem éri el; PHP-ban 587/STARTTLS és külön kézbesítési bizonyíték kell.
