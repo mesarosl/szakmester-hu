@@ -13,11 +13,11 @@ Alapértelmezésben a szakmester.hu javítása aktív. A testvéroldalakhoz kiz�
 
 ## Külön jóváhagyott osztrák másolat
 
-A tulajdonos kizárólag a fachmeister.eu osztrák `/at` felületére kérte „A teljes szakmester.hu megjelenését és minden funkcióját”; minden oldal németül, a projektben már megbeszélt osztrák kifejezésekkel készüljön. Ez nem engedély a német `/de` rész, a közös országválasztó vagy más ország módosítására.
+A tulajdonos először a fachmeister.eu osztrák `/at` felületére kéri „A teljes szakmester.hu megjelenését és minden funkcióját”, működő, összekapcsolt adatrendszerrel és osztrák német kifejezésekkel. Sem ideiglenes tájékoztatót, sem funkcióelrejtést nem kér. Az osztrák javítás után következzen a német `/de` rész teljes magyar mintájú másolata, a Németországban beszélt természetes német kifejezésekkel. A közös országválasztó és más országok nem részei ennek az utasításnak.
 
 **Why:** A tulajdonos külön megerősítette a teljes, aktuális magyar oldal másolatát és az osztrák nyelvhasználatot; nem csupán a főoldal látványát kérte.
 
-**How to apply:** A jelenlegi éles magyar oldal legyen a referencia. Az osztrák átvezetést külön kezeld; az alábbi régebbi, egyszerre több országot említő munkarendek nem bővítik ezt a hatókört. A nyilvános látvány javítása nem bizonyítja az összes fiók-, admin- és közzétételi funkció egyezőségét.
+**How to apply:** A jelenlegi éles magyar oldal legyen a referencia. Előbb Ausztria teljes javítása és ellenőrzése, utána Németország; nem párhuzamos, részleges országos kiadás. Az alábbi régebbi, egyszerre több országot említő munkarendek nem bővítik ezt a hatókört. A nyilvános látvány javítása nem bizonyítja az összes fiók-, admin- és közzétételi funkció egyezőségét.
 
 A tulajdonos újra kifogásolta, hogy a magyar oldal helyett a korábbi osztrák oldal néhány átrendezett része került ki élesbe; a Próba-hirdetések nem a magyar megfelelőjük helyén vannak, és a funkciók eltérnek. A teljes osztrák másolat nem épülhet erre a külön elrendezésű osztrák oldalra toldozással.
 

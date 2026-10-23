@@ -2527,6 +2527,7 @@ elseif ($tab === 'workers'):
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔧 Munkások (<?= count($workers) ?>)</h5>
 </div>
+<?php if (COUNTRY === 'at') require __DIR__ . '/at-employment-admin.php'; ?>
 <?php if ($action==='edit' && $editW): ?>
 <div class="form-card mb-4">
   <h5 class="fw-black mb-4" style="color:var(--navy)">✏️ Munkás szerkesztése</h5>

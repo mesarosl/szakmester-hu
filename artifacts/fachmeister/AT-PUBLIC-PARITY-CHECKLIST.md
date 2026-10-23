@@ -51,3 +51,12 @@ Reproduzierbare Erfassung: `scripts/network-platforms/at-section-order-audit.cjs
 ## Abgrenzung
 
 Die AT-Navigation übernimmt die HU-Reihenfolge; der bestehende Gewerke-Einstieg bleibt zusätzlich erhalten. SOS nutzt `sos-notdienst.php?country=AT`. Die Ungarn-Seite, DE-Ausgabe, Länderfeeds, Konten und geschützten Daten wurden nicht verändert. Der gemeinsame PHP-Einstieg wurde ausschließlich um die AT-begrenzte Asset-Auswahl ergänzt.
+
+## Noch nicht veröffentlichte Originalquell-Übernahme
+
+- Die Komponenten unter `src/components/austria-source-home/` stammen aus dem ursprünglichen HU-Home-, HeroSlider- und HowItWorks-Aufbau. Sie ersetzen noch keine öffentliche Route.
+- `src/components/austria-employment/` übernimmt die Zwei-Modus-Arbeitssuche aus der HU-Vorlage und ist an die neuen AT-Such-/Inseratverträge gebunden. Auch diese Komponenten sind noch nicht in den öffentlichen Router eingebunden.
+- `php/at-employment-*.php` trennt österreichische Konten, Bundesländer, Arbeitgeberinserate und Zustimmung zur Veröffentlichung von HU/DE. Der bestehende Workers-Admin erhält die Moderation nur unter `COUNTRY === 'at'`.
+- Die PHP-Prüfungen decken Länder-/Kontogrenzen, Herkunftsprüfung, Validierung, Freigabe, Ablauf, Rücknahme, private Felder, kombinierte Filter, Kartenstatistik, 20er-Seiten und isoliertes atomisches Speichern ab.
+- Offene Freigabegrenzen: vollständige Übernahme aller übrigen öffentlichen HU-Seiten und ihrer nativen Ergänzungen; Hero-Verwaltung und Nachrichtenverwaltung mit AT-Speicherung; genehmigte AT-Paketdaten; komplette Routeneinbindung und authentifizierte Browserprüfung; Vergleich mit dem tatsächlich gerenderten aktuellen HU-Aufbau; gezielte Loopia-Veröffentlichung mit Rücklesekontrolle.
+- Es wurde keine neue Teilversion auf Loopia veröffentlicht. Diese Quellübernahme ist ausdrücklich **keine fertige AT-Funktionsparität**. DE und der gemeinsame Länderwähler bleiben unverändert, bis die vollständige AT-Korrektur geprüft ist.
