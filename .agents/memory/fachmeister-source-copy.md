@@ -11,6 +11,12 @@ Az első megtekintési átvételnél a tulajdonos az „Először a változatlan
 
 **How to apply:** Ebben az első megtekintési változatban a magyar feliratok és magyar térkép nem lokalizációs hibák. Németesítés és osztrák adatokra átállítás csak a következő, külön megnevezett lépésben történjen; a `/de/` rész ne változzon ezzel együtt.
 
+A „változatlan magyar másolat” választást ne szűkítsd önkényesen magyar megtekintési nézetre. A belépés, regisztráció és beküldés magyar oldalra visszairányítása lényeges működési eltérés a teljes átvitelhez képest; ennek közlése nem helyettesíti az előzetes tulajdonosi jóváhagyást.
+
+**Why:** A teljes átvitel helyett ilyen korlátozott nézetet adtunk át, majd a tulajdonos ismét jelezte, hogy nem követjük az utasításait. A nyelvre adott választ nem lehet működési korlátozás engedélyeként kezelni.
+
+**How to apply:** A teljes eredeti tartalmat és működést tekintsd a követelménynek. Részleges vagy más domainen folytatódó folyamatot ne nevezz kész másolatnak, és újabb éles megoldást ne alapozz a korábbi, nem jóváhagyott korlátozásra.
+
 **Why:** A részleges slider–reklám–kereső javítás után is elutasította az egész weboldalt. Az oldalanként sikeres működési próba nem bizonyította az eredeti tartalom és funkciók átvételét.
 
 **How to apply:** A tényleges magyar éles szerkezet, tartalom, menük, aloldalak és működés legyen a referencia. Először az osztrák változat teljes ellenőrzése szükséges, utána következhet a német. Ne publikálj újabb hiányos „source-first” alapot teljes másolatként; a működő országos fiókokat és jóváhagyott adatokat ne írd felül magyar adatokkal.
