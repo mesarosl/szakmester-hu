@@ -3,6 +3,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
 const { routing } = require("./publish-at-unchanged-copy.cjs");
 const { rewrite } = require("./compile-at-copy.cjs");
 test("scope-aware source mapping preserves local variables, property names and strings", () => {
@@ -70,6 +73,37 @@ test("public SPA navigation stays in AT but account entry stays on the original 
   assert.equal(b.historyCalls[0][2], "https://www.fachmeister.eu/at/arjegyzek");
   b.window.__HU_COPY_LOCATION__.assign("/registration.php?role=master");
   assert.equal(b.navigation[0], "https://www.szakmester.hu/registration.php?role=master");
+});
+test("all public content routes including contact, shop, SOS and listing pages remain in AT", () => {
+  for (const route of ["/kontakt", "/premium-shop/index.php", "/sos-mentoszolgalat.php",
+    "/mester-adatlap.php?id=12", "/munka-feladas.php"]) {
+    const b = browser();
+    b.window.__HU_COPY_LOCATION__.assign(route);
+    assert.equal(b.navigation[0], "https://www.fachmeister.eu/at" + route);
+  }
+});
+test("only the cloned asset cache key is removed from the source request", async () => {
+  const b = browser();
+  await b.window.fetch("https://www.fachmeister.eu/at/_hu-copy/asset/data/map-finder-config.json?v=original&__hu_copy=old");
+  assert.equal(new URL(b.requests[0][0]).searchParams.get("__hu_fetch"), "/data/map-finder-config.json?v=original");
+});
+test("HTML retains complete text, source-relative resources and versioned viewer URLs", () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "at-copy-html-"));
+  const moduleDir = path.join(fixture, "domain/public_html/at/_hu-copy");
+  fs.mkdirSync(moduleDir, { recursive: true });
+  fs.copyFileSync("scripts/hu-cleanup/at-copy-support.php", moduleDir + "/support.php");
+  fs.copyFileSync("scripts/hu-cleanup/at-copy-runtime.js", moduleDir + "/runtime.js");
+  try {
+    const source = '<html><head><link rel="stylesheet" href="css/shop.css"><script src="js/shop.js"></script><style>@font-face{font-family:Reference;src:url("https://www.szakmester.hu/fonts/DancingScript-Bold.ttf")}</style></head><body><h1>Eredeti magyar cím</h1><p>Az eredeti teljes magyar szöveg.</p></body></html>';
+    const result = spawnSync("php", ["-r", "require $argv[1]; echo hc_html(stream_get_contents(STDIN),'/premium-shop/index.php');", moduleDir + "/support.php"], { input: source, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(result.stdout.includes('<base href="https://www.szakmester.hu/premium-shop/index.php">'));
+    assert.ok(result.stdout.includes("/asset/premium-shop/js/shop.js?__hu_copy="));
+    assert.ok(result.stdout.includes("/asset/premium-shop/css/shop.css?__hu_copy="));
+    assert.ok(result.stdout.includes("runtime.js?__hu_copy="));
+    assert.ok(result.stdout.includes("/asset/fonts/DancingScript-Bold.ttf?__hu_copy="));
+    assert.ok(result.stdout.includes("<h1>Eredeti magyar cím</h1><p>Az eredeti teljes magyar szöveg.</p>"));
+  } finally { fs.rmSync(fixture, { recursive: true, force: true }); }
 });
 test("copied browser state cannot read, overwrite or clear the original country account state", () => {
   const b = browser(), store = b.window.localStorage;

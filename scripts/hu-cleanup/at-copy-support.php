@@ -22,10 +22,19 @@ function hc_path(string $value): string {
     }
     return '/'.implode('/', $parts);
 }
+function hc_revision(): string {
+    static $revision;
+    if ($revision !== null) return $revision;
+    $active = hc_private_root().'/compiled-active.json';
+    $compiled = is_file($active) ? json_decode(file_get_contents($active),true) : [];
+    $code = hash_file('sha256',__DIR__.'/runtime.js').hash_file('sha256',__FILE__);
+    if (is_file(__DIR__.'/front.php')) $code .= hash_file('sha256',__DIR__.'/front.php');
+    return $revision = substr(hash('sha256',$code),0,12).'-'.substr($compiled['archive'] ?? 'source',0,12);
+}
 function hc_asset_url(string $path): string {
     $parts = parse_url($path);
     $p = hc_path($parts['path'] ?? '/');
-    return 'https://www.fachmeister.eu/at/_hu-copy/asset'.$p.(isset($parts['query']) ? '?'.$parts['query'] : '');
+    return 'https://www.fachmeister.eu/at/_hu-copy/asset'.$p.(isset($parts['query']) ? '?'.$parts['query'].'&' : '?').'__hu_copy='.hc_revision();
 }
 function hc_js(string $source): string {
     $source = preg_replace('/\b(window|document|self|globalThis)\s*\.\s*location(\s*=(?!=))/',
@@ -42,7 +51,11 @@ function hc_js(string $source): string {
 function hc_css(string $source, string $file): string {
     return preg_replace_callback('/url\(\s*(["\']?)([^)"\']+)\1\s*\)/i', static function(array $m) use ($file): string {
         $url = trim($m[2]);
-        if (preg_match('~^(?:data:|https?:|//|#)~i', $url)) return $m[0];
+        if (preg_match('~^(?:data:|#)~i', $url)) return $m[0];
+        if (preg_match('~^(?:https?:)?//~i',$url)) {
+            if (!preg_match('~^(?:https?:)?//(?:www\.)?szakmester\.hu/~i',$url)) return $m[0];
+            $url = preg_replace('~^(?:https?:)?//(?:www\.)?szakmester\.hu~i','',$url);
+        }
         $path = str_starts_with($url, '/') ? $url : dirname($file).'/'.$url;
         return 'url("'.hc_asset_url($path).'")';
     }, $source);
@@ -163,29 +176,42 @@ function hc_install_compiled(array $manifest): void {
         hc_save($private.'/compiled-active.json',json_encode(['scripts'=>count($rows),'archive'=>hash_file('sha256',$private.'/compiled-js.json.gz')],JSON_THROW_ON_ERROR));
     } finally { flock($lock,LOCK_UN); fclose($lock); }
 }
-function hc_html(string $html): string {
+function hc_html(string $html, string $documentPath = '/'): string {
+    $baseHref = HC_SOURCE.$documentPath;
+    $resourcePath = parse_url($documentPath,PHP_URL_PATH) ?: '/';
+    $basePath = str_ends_with($resourcePath,'/') ? $resourcePath : dirname($resourcePath).'/';
+    $basePath = hc_path($basePath).'/';
+    if ($basePath === '//') $basePath = '/';
+    if (preg_match('~<base\b[^>]*href=["\']([^"\']+)["\']~i',$html,$base)) {
+        $originalBase = parse_url(html_entity_decode($base[1],ENT_QUOTES),PHP_URL_PATH);
+        if (is_string($originalBase) && str_starts_with($originalBase,'/')) {
+            $basePath = rtrim(hc_path($originalBase),'/').'/';
+            $baseHref = HC_SOURCE.$originalBase;
+        }
+    }
     $html = preg_replace('~<base\b[^>]*>~i','',$html);
-    $html = preg_replace_callback('~<script\b([^>]*)>([\s\S]*?)</script>~i', static function(array $m): string {
+    $html = preg_replace_callback('~<script\b([^>]*)>([\s\S]*?)</script>~i', static function(array $m) use ($basePath): string {
         $attrs = $m[1];
-        $attrs = preg_replace_callback('~\bsrc=(["\'])([^"\']+)\1~i', static function(array $s): string {
+        $attrs = preg_replace_callback('~\bsrc=(["\'])([^"\']+)\1~i', static function(array $s) use ($basePath): string {
             $url = html_entity_decode($s[2],ENT_QUOTES);
             if (preg_match('~^https?://~i',$url) && !preg_match('~^https?://(?:www\.)?szakmester\.hu/~i',$url)) return $s[0];
             $url = preg_replace('~^https?://(?:www\.)?szakmester\.hu~i','',$url);
-            return 'src="'.htmlspecialchars(hc_asset_url('/'.ltrim($url,'./')),ENT_QUOTES).'"';
+            return 'src="'.htmlspecialchars(hc_asset_url(str_starts_with($url,'/') ? $url : $basePath.$url),ENT_QUOTES).'"';
         }, $attrs);
         return '<script'.$attrs.'>'.(preg_match('~\btype=["\']application/~i',$attrs) ? $m[2] : hc_js($m[2])).'</script>';
     }, $html);
-    $html = preg_replace_callback('~<link\b[^>]*>~i', static function(array $m): string {
+    $html = preg_replace_callback('~<link\b[^>]*>~i', static function(array $m) use ($basePath): string {
         if (!preg_match('~\brel=["\'](?:stylesheet|modulepreload|preload|icon|apple-touch-icon|manifest)["\']~i',$m[0])) return $m[0];
-        return preg_replace_callback('~\bhref=(["\'])([^"\']+)\1~i', static function(array $a): string {
+        return preg_replace_callback('~\bhref=(["\'])([^"\']+)\1~i', static function(array $a) use ($basePath): string {
             $url = html_entity_decode($a[2], ENT_QUOTES);
-            if (preg_match('~^(?:https?:|//|data:)~i',$url)) return $a[0];
-            return 'href="'.htmlspecialchars(hc_asset_url('/'.ltrim($url,'./')),ENT_QUOTES).'"';
+            if (preg_match('~^(?:https?:|//|data:)~i',$url) && !preg_match('~^https?://(?:www\.)?szakmester\.hu/~i',$url)) return $a[0];
+            $url = preg_replace('~^https?://(?:www\.)?szakmester\.hu~i','',$url);
+            return 'href="'.htmlspecialchars(hc_asset_url(str_starts_with($url,'/') ? $url : $basePath.$url),ENT_QUOTES).'"';
         },$m[0]);
     },$html);
     $html = preg_replace_callback('~<style\b([^>]*)>([\s\S]*?)</style>~i', static fn(array $m):string =>
-        '<style'.$m[1].'>'.hc_css($m[2],'/index.html').'</style>', $html);
-    $bootstrap = '<base href="'.HC_SOURCE.'/"><meta name="robots" content="noindex,nofollow">'
-        .'<script data-hu-unchanged-copy src="https://www.fachmeister.eu/at/_hu-copy/runtime.js"></script>';
+        '<style'.$m[1].'>'.hc_css($m[2],$basePath.'index.html').'</style>', $html);
+    $bootstrap = '<base href="'.htmlspecialchars($baseHref,ENT_QUOTES).'"><meta name="robots" content="noindex,nofollow">'
+        .'<script data-hu-unchanged-copy src="https://www.fachmeister.eu/at/_hu-copy/runtime.js?__hu_copy='.hc_revision().'"></script>';
     return preg_replace('~<head\b[^>]*>~i','$0'.$bootstrap,$html,1);
 }

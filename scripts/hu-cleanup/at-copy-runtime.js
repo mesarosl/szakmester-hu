@@ -3,6 +3,8 @@
   "use strict";
   var SOURCE = "https://www.szakmester.hu", PREFIX = "/at", ASSET = "/at/_hu-copy/asset";
   var nativeLocation = window.location;
+  var revision = document.currentScript && document.currentScript.src ?
+    new URL(document.currentScript.src).searchParams.get("__hu_copy") : "";
   // This is not a second view of Austrian/German browser account state.
   function isolatedStorage(storage) {
     var prefix = "hu-copy-preview:";
@@ -73,8 +75,10 @@
     var url = new URL(String(value || "/"), SOURCE + virtualPath() + nativeLocation.search);
     if (url.origin === nativeLocation.origin && /^\/at(?:\/|$)/.test(url.pathname)) {
       var path = url.pathname.replace(/^\/at(?=\/|$)/, "");
+      var copiedAsset = /^\/_hu-copy\/asset(?:\/|$)/.test(path);
       path = path.replace(/^\/_hu-copy\/asset(?=\/|$)/, "");
       url = new URL((path || "/") + url.search + url.hash, SOURCE);
+      if (copiedAsset) url.searchParams.delete("__hu_copy");
     }
     return url;
   }
@@ -83,8 +87,7 @@
     return p.indexOf("/_hu-copy/") === 0 ? "/" : p;
   }
   function nativePage(url) {
-    return /\.php(?:\/|$)/i.test(url.pathname) ||
-      /^\/(?:auth|admin|moderator|master|login|logout|registration|register|regisztracio|belepes|fiok|account|kontakt)(?:[/.-]|$)/i.test(url.pathname);
+    return /^\/(?:auth|admin|moderator|master|login|logout|registration|register|regisztracio|belepes|fiok|account)(?:[/.-]|$)/i.test(url.pathname);
   }
   function target(value) {
     var u = sourceUrl(value);
@@ -127,7 +130,9 @@
     var u = sourceUrl(value);
     if (u.hostname !== "www.szakmester.hu" && u.hostname !== "szakmester.hu") return value;
     if (u.pathname.indexOf("/_hu-copy/") === 0) return value;
-    return nativeLocation.origin + ASSET + u.pathname + u.search;
+    var result = new URL(nativeLocation.origin + ASSET + u.pathname + u.search);
+    if (revision) result.searchParams.set("__hu_copy", revision);
+    return result.href;
   }
   function cssText(value) {
     return String(value).replace(/url\(\s*(["']?)([^)"']+)\1\s*\)/gi, function (all, quote, url) {

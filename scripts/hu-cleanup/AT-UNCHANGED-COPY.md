@@ -2,6 +2,8 @@
 
 A tulajdonos kifejezetten az **először változatlan magyar másolatot** választotta.
 A cél `/at/`, nem `/de/`, és ez nem a németesített osztrák termék kiadása.
+A legutóbbi tulajdonosi utasítás szerint most kizárólag a teljes magyar nyilvános
+tartalom és kinézet az átvétel tárgya; a regisztrációk és fiókok nem részei.
 
 ## Hiteles forrás
 
@@ -12,8 +14,11 @@ A cél `/at/`, nem `/de/`, és ez nem a németesített osztrák termék kiadása
   forrásból olvashatók, privát könyvtárak elérése nélkül.
 - A magyar nyilvános GET-adatok eredeti szolgáltatása marad a forrás.
   A másolat nem kap magyar adatbázis-, fiók- vagy adminexportot.
-- A fiókos, natív PHP-s és beküldési oldalak az eredeti magyar domainen
-  folytatódnak. Ez nem önálló osztrák belépési vagy megrendelési rendszer.
+- A nyilvános natív PHP-oldalak (például Online piac és SOS), a Kapcsolat és
+  a nyilvános adatlapok is az AT másolatban jelennek meg. A fiókos/regisztrációs
+  oldalak az eredeti magyar domainen folytatódnak, működésük most nem módosul.
+- A HTML megőrzi az eredeti aloldal erőforrás-bázisát. A másolt kódok és stílusok
+  a kiadás azonosítóját kapják, hogy a böngésző ne használja a korábbi javítókat.
 
 ## Elkülönítés
 

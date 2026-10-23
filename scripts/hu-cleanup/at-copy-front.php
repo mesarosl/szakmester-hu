@@ -20,7 +20,7 @@ try {
     $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/at/';
     if (str_starts_with($uri,'/at/_hu-copy/asset/')) {
         $file = hc_path(substr($uri,strlen('/at/_hu-copy/asset')));
-        if (!preg_match('~^/(?:js|css|assets|images|fonts|icons|flags|sounds|audio|music|services/platform-category-ads/ui|php/content-protection|php/category-extension)/~',$file)
+        if (!preg_match('~^/(?:js|css|assets|images|fonts|icons|flags|sounds|audio|music|premium-shop|services/platform-category-ads/ui|php/content-protection|php/category-extension)/~',$file)
             && !preg_match('~^/(?:favicon[^/]*\.(?:svg|ico|png)|site\.webmanifest)$~i',$file)) {
             throw new RuntimeException('Unreviewed static resource');
         }
@@ -69,7 +69,7 @@ try {
     }
     $path = hc_path(preg_replace('~^/at(?=/|$)~','',$uri) ?: '/');
     if (str_starts_with($path,'/_hu-copy/')) $path = '/';
-    if (preg_match('~\.php(?:/|$)|^/(?:auth|admin|master|login|logout|registration|regisztracio|belepes|fiok|account|kontakt)(?:/|$)~i',$path)) {
+    if (preg_match('~^/(?:auth|admin|moderator|master|login|logout|registration|register|regisztracio|belepes|fiok|account)(?:[/.-]|$)~i',$path)) {
         header('Location: '.HC_SOURCE.$path.(empty($_SERVER['QUERY_STRING'])?'':'?'.$_SERVER['QUERY_STRING']),true,302); exit;
     }
     $aliases = [
@@ -85,14 +85,18 @@ try {
         header('Location: /at'.$aliases[$key].(empty($_SERVER['QUERY_STRING'])?'':'?'.$_SERVER['QUERY_STRING']),true,302);exit;
     }
     $query = empty($_SERVER['QUERY_STRING']) ? '' : '?'.$_SERVER['QUERY_STRING'];
-    if ($path === '/' && !$query) $html = file_get_contents(hc_private_root().'/source-home.html');
-    else {
+    {
         [$status,$type,$html] = hc_http($path.$query);
         http_response_code($status);
-        if (!str_contains(strtolower($type),'text/html')) throw new RuntimeException('Expected a public HU document');
+        if (!str_contains(strtolower($type),'text/html')) {
+            if ($status === 200 && preg_match('~^(?:application/pdf|image/|audio/|video/)~i',$type)) {
+                header('Content-Type: '.$type); echo $html; exit;
+            }
+            throw new RuntimeException('Expected a public HU document');
+        }
     }
     header('Content-Type: text/html; charset=utf-8');
-    echo hc_html($html);
+    echo hc_html($html,$path.$query);
 } catch (Throwable $e) {
     http_response_code(503);
     header('Content-Type: text/plain; charset=utf-8');
