@@ -3,6 +3,14 @@ name: Loopia upload baseline
 description: Compare live PHP and frontend assets to the reviewed release baseline rather than assuming the current workspace is live.
 ---
 
+## Bound long FTPS sessions
+
+For multi-file Loopia releases, prefer bounded transfer sessions while retaining the reviewed before/after hashes and publishing the dispatcher last.
+
+**Why:** A long-lived session repeatedly timed out on data transfers despite a working control connection; fresh per-file sessions completed the same reviewed files, including the large frontend bundle.
+
+**How to apply:** After a partial failure, identify already completed files by their after-hash and resume only unchanged-baseline files. Do not assume an error means nothing was published or blindly overwrite a concurrent change.
+
 ## Megszakított feltöltés nem atomi visszaállítás
 
 Egy shell-időkorlát miatt megszakadt FTPS-feltöltésnél a korábban sikeresen feltöltött fájlok fennmaradhatnak, akkor is, ha az egész parancs hibával zárul.

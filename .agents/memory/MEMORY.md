@@ -115,6 +115,7 @@
 - [Magyar térképek megyeazonossága](hu-map-county-identity.md) — a régi Csongrád név és a hivatalos Csongrád-Csanád ugyanaz; felirat helyett kanonikus azonosságot egyeztess.
 - [Szakmester-térkép és hirdetőszámok](master-map-statistics.md) — beépített, széles kereső; 24 órás számláló csak a térképen, hétnapos újdonságok és húszas betöltés.
 - [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — megőrzendő HU-blokkszámok; az osztrák másolatban a sorrend és a hozzájuk tartozó funkció is az éles HU-t kövesse.
+- [Fachmeister teljes másolata](fachmeister-source-copy.md) — az egész oldal az eredeti HU megfelelője legyen; a régi országos sablon részleges átrendezése nem elfogadott.
 - [PHP és HTML beszúrási határok](php-html-injection-boundaries.md) — a body-zárás PHP-idézetben is szerepelhet; csak a valódi kimeneti határt módosítsd, és feltöltés előtt lintelj.
 - [Főoldali képernyőfüggő panelek](home-responsive-panels.md) — tippek, képrács, próbasor; a legújabb mesterek Hírek fölötti helyét a szomszédos megjelenítők is tartsák meg.
 - [Nagy shell-kimenetek](large-shell-content.md) — a CodeExecution shellExec csonkolt fájltartalmat is adhat hamis truncated jelzéssel; teljes fájlhoz közvetlen olvasás kell.

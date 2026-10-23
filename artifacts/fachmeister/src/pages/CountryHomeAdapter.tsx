@@ -15,6 +15,8 @@ import { parentPathSlug, childPathSlug } from "@/pages/CountryPublicPages";
 import { FachHomeCategoryBrowser } from "@/pages/FachHomeCategoryBrowser";
 import { CountryInsuranceInquiry } from "@/components/home/CountryInsuranceInquiry";
 import { AustriaHomeHero } from "@/pages/AustriaHomeHero";
+import { AustriaHomeFinder } from "@/pages/AustriaHomeFinder";
+import { AT_STATE_PATHS } from "@/components/home/atData";
 
 type MarketCopy = {
   name: string;
@@ -130,7 +132,10 @@ const marketText: Record<PublicCountry, MarketCopy> = {
 export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
   const [, setHomeLocation] = useLocation();
   const homeSearch = useSearch();
-  const selectedRegion = useMemo(() => new URLSearchParams(homeSearch).get("region"), [homeSearch]);
+  const requestedRegion = useMemo(() => new URLSearchParams(homeSearch).get("region"), [homeSearch]);
+  const selectedRegion = useMemo(() => country === "at"
+    ? AT_STATE_PATHS.find((state) => state.name === requestedRegion || state.id === requestedRegion)?.name ?? null
+    : requestedRegion, [country, requestedRegion]);
   const text = marketText[country];
   const masterFeed = useCountryPublicFeed(country, "masters");
   const workerFeed = useCountryPublicFeed(country, "workers");
@@ -166,6 +171,19 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
   const onRegionSelect = (region: string) => {
     const next = selectedRegion === region ? null : region;
     const root = countryPath(country, "/");
+    if (country === "at") {
+      const current = new URLSearchParams(homeSearch);
+      const params = new URLSearchParams();
+      const category = parentCategories.find((item) => String(item.id) === current.get("category"));
+      const subcategory = category && childCategories.find((item) =>
+        item.parentId === category.id && String(item.id) === current.get("subcategory"),
+      );
+      if (next) params.set("region", next);
+      if (category) params.set("category", String(category.id));
+      if (subcategory) params.set("subcategory", String(subcategory.id));
+      setHomeLocation(`${root}${params.size ? `?${params}` : ""}`, { replace: true });
+      return;
+    }
     setHomeLocation(`${root}${next ? `?region=${encodeURIComponent(next)}` : ""}`);
   };
   const profileState = masterFeed.isLoading || workerFeed.isLoading
@@ -221,7 +239,14 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
     indexHref={countryPath(country, "/categories")}
     onRegionSelect={onRegionSelect}
     compact
+    catalogueOnly={country === "at"}
   />;
+  const homeRegionSlot = country === "at"
+    ? <>
+        <AustriaHomeFinder selectedRegion={selectedRegion} onRegionSelect={onRegionSelect} />
+        <div className="at-home-category-browser">{categoryMapAndBrowse}</div>
+      </>
+    : categoryMapAndBrowse;
   const countryHome = <CountryHome
     brand="Fachmeister"
     countryName={text.name}
@@ -256,7 +281,7 @@ export function CountryHomeAdapter({ country }: { country: PublicCountry }) {
       href: countryPath(market, "/ads"),
       action: "Aktion und Pakete ansehen",
     }}
-    regionSlot={categoryMapAndBrowse}
+    regionSlot={homeRegionSlot}
     topBanner={bannerSlot("top")}
     middleBanner={<>{bannerSlot("middle")}<CountryHomeTips country={market} countryName={text.name} />{categoryShowcase}</>}
     extraSections={<>

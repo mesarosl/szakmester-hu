@@ -8,7 +8,6 @@
   const originalOrders = new Map();
   const ownLinks = new Set();
   let queued = false;
-  let originalDemoPosition = null;
   const localPath = url => {
     const parsed = new URL(url, location.href);
     const pathname = parsed.hash.startsWith("#/")
@@ -31,27 +30,10 @@
       originalOrders.clear();
       for (const link of ownLinks) link.remove();
       ownLinks.clear();
-      if (originalDemoPosition?.node.isConnected && originalDemoPosition.parent.isConnected) {
-        const { node, parent, next } = originalDemoPosition;
-        if (next?.parentElement === parent) parent.insertBefore(node, next);
-        else parent.append(node);
-      }
-      originalDemoPosition = null;
       return;
     }
-    if (path === "/at") {
-      const home = document.querySelector(".at-home-parity");
-      const host = home?.closest("main");
-      const demo = document.querySelector("[data-proba-test-ads]");
-      if (host && demo && !demo.contains(home)) {
-        if (!originalDemoPosition) {
-          originalDemoPosition = { node: demo, parent: demo.parentElement, next: demo.nextSibling };
-        }
-        // Both the PHP shell and older installed demo controllers may own this node.
-        // Reconcile its position without moving or replacing React-managed children.
-        if (demo.parentElement !== host || host.lastElementChild !== demo) host.append(demo);
-      }
-    }
+    // Trial-card placement belongs exclusively to proba-test-ads.js.
+    // A second observer must not move its native section to the page tail.
     const header = document.querySelector("header.country-site-header");
     if (!header) return;
     for (const menu of header.querySelectorAll("nav ul, #main-mobile-navigation nav")) {

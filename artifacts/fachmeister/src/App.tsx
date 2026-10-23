@@ -28,10 +28,22 @@ import { HandwerkerRegistrierung } from "@/pages/HandwerkerRegistrierung";
 import { ArbeiterRegistrierung } from "@/pages/ArbeiterRegistrierung";
 import { AuftraggeberRegistrierung } from "@/pages/AuftraggeberRegistrierung";
 import { Anmelden } from "@/pages/Anmelden";
-import { Austria, Germany } from "@/pages/CountryHomeAdapter";
+import { Germany } from "@/pages/CountryHomeAdapter";
+import { AustriaSourceHome } from "@/components/austria-source-home/AustriaSourceHome";
 import { CountryPrelaunchPage } from "@/pages/CountryPrelaunchPage";
 import { CountryPublicPages } from "@/pages/CountryPublicPages";
 import { CountryAccountPage } from "@/pages/CountryAccountPage";
+import {
+  AtSourceAboutPage,
+  AtSourceCategoryPage,
+  AtSourceContactPage,
+  AtSourceCustomerJobsPage,
+  AtSourceMasterAdsPage,
+  AtSourceMasterSearchPage,
+  AtSourceShopPage,
+  AtSourceTipsPage,
+  AtSourceWorkerSearchPage,
+} from "@/pages/AtSourcePublicPages";
 import { FachAdmin } from "@/pages/FachAdmin";
 import { AdSenseAutoAds } from "@/components/ads/AdSenseAutoAds";
 import { useAnimatedFavicon } from "@/hooks/useAnimatedFavicon";
@@ -78,14 +90,26 @@ function Router() {
             <Route path="/registrierung/arbeiter" component={ArbeiterRegistrierung} />
             <Route path="/registrierung/auftraggeber" component={AuftraggeberRegistrierung} />
             <Route path="/anmelden" component={Anmelden} />
-            {/* Keep the existing country landing pages and expose the new read-only parity routes below them. */}
-            <Route path="/at" component={Austria} />
+            {/* Austrian public source mirror entry; other AT routes remain country-scoped. DE is unchanged. */}
+            <Route path="/at" component={AustriaSourceHome} />
             <Route path="/de" component={Germany} />
             <Route path="/at/konto"><CountryAccountPage country="at" /></Route>
             <Route path="/de/konto"><CountryAccountPage country="de" /></Route>
-            <Route path="/at/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
+            <Route path="/at/gewerke/:slug" component={AtSourceCategoryPage} />
+            <Route path="/at/gewerke" component={AtSourceCategoryPage} />
+            <Route path="/at/fachbetriebssuche" component={AtSourceMasterSearchPage} />
+            <Route path="/at/auftraege" component={AtSourceCustomerJobsPage} />
+            <Route path="/at/arbeitssuchende" component={AtSourceWorkerSearchPage} />
+            <Route path="/at/tipps-tricks" component={AtSourceTipsPage} />
+            <Route path="/at/ueber-uns" component={AtSourceAboutPage} />
+            <Route path="/at/kontakt" component={AtSourceContactPage} />
+            <Route path="/at/meisteranzeigen" component={AtSourceMasterAdsPage} />
+            <Route path="/at/webshop" component={AtSourceShopPage} />
+            <Route path="/at/impressum" component={Impressum} />
+            <Route path="/at/datenschutz" component={Datenschutz} />
+            <Route path="/at/agb" component={Agb} />
+            <Route path="/at/cookie-richtlinien" component={CookieRichtlinien} />
             <Route path="/de/meisteranzeigen"><CountryPrelaunchPage page="meisteranzeigen" /></Route>
-            <Route path="/at/webshop"><CountryPrelaunchPage page="webshop" /></Route>
             <Route path="/de/webshop"><CountryPrelaunchPage page="webshop" /></Route>
             <Route path="/at/:section/:slug/:subslug" component={CountryPublicPages} />
             <Route path="/de/:section/:slug/:subslug" component={CountryPublicPages} />

@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "wouter";
-import { countryPath } from "@/lib/country-routes";
-
 type HomeBanner = {
   id: string | number;
+  country: "AT";
   slot: string;
   page: string;
   title: string;
@@ -56,7 +54,7 @@ function parseBanners(payload: unknown): HomeBanner[] {
   return payload.flatMap((entry): HomeBanner[] => {
     if (!entry || typeof entry !== "object") return [];
     const row = entry as Record<string, unknown>;
-    if ((typeof row.id !== "string" && typeof row.id !== "number") || row.slot !== "house") return [];
+    if ((typeof row.id !== "string" && typeof row.id !== "number") || row.country !== "AT" || row.slot !== "house") return [];
     const page = text(row.page) || "*";
     if (page !== "/" && page !== "*") return [];
     const startsAt = text(row.startsAt);
@@ -65,6 +63,7 @@ function parseBanners(payload: unknown): HomeBanner[] {
     if (expiresAt && (!Number.isFinite(Date.parse(expiresAt)) || Date.parse(expiresAt) <= now)) return [];
     return [{
       id: row.id,
+      country: "AT",
       slot: "house",
       page,
       title: text(row.title),
@@ -123,9 +122,8 @@ export function HomePromotions() {
         <div className="promotions-editorial__heading">
           <div>
             <span className="editorial-kicker">Fachmeister Österreich</span>
-            <h2 id="at-home-promotions-title">Angebote und Hinweise</h2>
+            <h2 id="at-home-promotions-title">Nachrichten und Angebote</h2>
           </div>
-          <p>Hier erscheinen veröffentlichte Aktions- und Hinweisbanner aus dem bestehenden Anzeigenservice.</p>
         </div>
         {state.loading && state.banners.length === 0 && (
           <div className="promotions-skeleton" role="status" aria-label="Angebote werden geladen"><span /><span /></div>
@@ -137,21 +135,7 @@ export function HomePromotions() {
           </div>
         )}
         {!state.loading && !state.error && state.banners.length === 0 && (
-          <div className="promotions-empty" data-testid="status-at-home-promotions-empty">
-            <div className="promotions-empty__image">
-              <img src={`${import.meta.env.BASE_URL}images/country-hero-carpenter.jpg`} alt="Tischlerarbeit in einer Werkstatt – Illustration" loading="lazy" />
-            </div>
-            <div className="promotions-empty__body">
-              <span className="editorial-kicker">Gut orientiert</span>
-              <h3>Gewerke und Regionen entdecken.</h3>
-              <p>Stöbern Sie im österreichischen Gewerke-Katalog und informieren Sie sich über die Fachmeister-Plattform.</p>
-              <div className="promotions-empty__actions">
-                <Link href={countryPath("at", "/gewerke")} className="editorial-link" data-testid="link-at-promotions-categories">Gewerke ansehen <span aria-hidden="true">↗</span></Link>
-                <Link href={countryPath("at", "/ueber-uns")} className="editorial-link" data-testid="link-at-promotions-about">Über Fachmeister <span aria-hidden="true">↗</span></Link>
-              </div>
-              <span className="promotions-empty__status">Derzeit ist kein aktives Fachmeister-Angebot veröffentlicht.</span>
-            </div>
-          </div>
+          <p className="promotions-empty__status" data-testid="status-at-home-promotions-empty">Derzeit sind keine Nachrichten oder Angebote für Österreich veröffentlicht.</p>
         )}
         {state.banners.length > 0 && (
           <div className="promotions-list">

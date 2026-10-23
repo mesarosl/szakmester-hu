@@ -487,9 +487,12 @@
 .at-home-parity>.at-home-direction-hero .direction-hero__story h2{max-width:760px}
 .at-home-parity>.country-platform-home>.home-editorial{display:flex;flex-direction:column}
 .at-home-parity .home-editorial>.country-ad-slot--top{order:1}
-.at-home-parity .home-editorial>.country-pause{order:2}
-.at-home-parity .home-editorial>.country-ribbon{order:3}
-.at-home-parity .home-editorial>.fach-home-browse{order:4}
+.at-home-parity .home-editorial>.country-ad-slot--top:empty{height:0;min-height:0;margin:0 auto;padding:0;border:0;overflow:hidden}
+.at-home-parity .home-editorial>.country-ad-slot--top:empty::before{display:none}
+.at-home-parity .home-editorial>.at-home-finder{order:2}
+.at-home-parity .home-editorial>.at-home-category-browser{order:3}
+.at-home-parity .home-editorial>.country-pause{order:4}
+.at-home-parity .home-editorial>.country-ribbon{order:5}
 .at-home-parity .home-editorial>.promotions-editorial{order:5}
 .at-home-parity .home-editorial>.editorial-stats{order:6}
 .at-home-parity .home-editorial>.editorial-jobs{order:7}
@@ -509,7 +512,6 @@
 .at-home-parity .home-editorial>.country-ad-slot--footer{order:21}
 .at-home-parity .home-editorial>.country-insurance-note{order:22}
 .at-home-parity .home-editorial>.editorial-footer-strip{display:flex;order:23}
-
 /* AT public search parity: visible trade-group facets and local Austrian geography. */
 .country-public-main--at .country-public-hero{background:#0f1f4a!important}
 .country-public-main--at .country-listing-page--at{max-width:1160px;margin-inline:auto}

@@ -3,6 +3,12 @@ name: Több közös oldalkiegészítés kiadása
 description: Egymástól független kiegészítések jelölt blokkjai együtt élnek az országos bootstrapban.
 ---
 
+A PHP-héj ugyanazt a modult inline is beágyazhatja a verziózott külső fájl mellett. A `script.src`-lista önmagában nem mutatja meg az összes inicializálási tulajdonost.
+
+**Why:** A korábban lefutó inline kereső beállította a globális inicializálási őrt, ezért a bizonyítottan új külső fájl nem tudta átvenni a működést.
+
+**How to apply:** Ütközésnél az inline scriptblokkokat és az első inicializálás tényleges forrását is vizsgáld. Csak a saját, egyértelműen azonosított régi modult váltsd ki; más kiegészítések és országok maradjanak érintetlenek.
+
 A közös bootstrap célzott frissítése csak a saját jelölt blokkját cserélje, annak fájlbeli helyétől függetlenül. Más kiegészítő vagy ország saját kódját ne írja felül; a blokk ne többszöröződjön.
 
 **Why:** Ha egy másik kiegészítés a korábbi blokk után kerül, a csak fájlvégi blokkra kereső csere nem távolítja el a régi verziót. Az új kód ugyan feltölthető, de a régi példány inicializálási őre miatt rejtetten inaktív maradhat.

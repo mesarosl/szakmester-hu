@@ -22,7 +22,7 @@ type CountryFeedResponse = {
   type: CountryFeedType;
   items: Array<Record<string, unknown>>;
   total: number;
-  submissionsPaused: true;
+  submissionsPaused: boolean;
 };
 
 type FeedState = {
@@ -62,7 +62,7 @@ export function validateCountryFeedPayload(
   if (!payload || typeof payload !== "object") throw new Error("Ungültige Antwort des öffentlichen Länder-Feeds.");
   const data = payload as Record<string, unknown>;
   const responseCountry = typeof data.country === "string" ? data.country.trim().toLowerCase() : "";
-  if (responseCountry !== country || data.type !== type || data.submissionsPaused !== true) {
+  if (responseCountry !== country || data.type !== type || typeof data.submissionsPaused !== "boolean") {
     throw new Error("Der Länder-Feed hat nicht die erwarteten Markt- und Freigabedaten geliefert.");
   }
   if (!Array.isArray(data.items) || !Number.isInteger(data.total) || Number(data.total) < 0) {
@@ -93,7 +93,7 @@ function feedUrl(country: PublicCountry, type: CountryFeedType): string {
 }
 
 export function useCountryPublicFeed(country: PublicCountry, type: CountryFeedType, enabled = true) {
-  const [state, setState] = useState<FeedState>({ items: [], total: 0, submissionsPaused: true });
+  const [state, setState] = useState<FeedState>({ items: [], total: 0, submissionsPaused: false });
   const [isLoading, setIsLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -122,7 +122,7 @@ export function useCountryPublicFeed(country: PublicCountry, type: CountryFeedTy
       })
       .catch((cause: unknown) => {
         if (cancelled) return;
-        setState({ items: [], total: 0, submissionsPaused: true });
+        setState({ items: [], total: 0, submissionsPaused: false });
         setError(cause instanceof Error ? cause.message : "Der Länder-Feed konnte nicht geladen werden.");
       })
       .finally(() => { if (!cancelled) setIsLoading(false); });

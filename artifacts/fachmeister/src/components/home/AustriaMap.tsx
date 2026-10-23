@@ -25,10 +25,12 @@ export function AustriaMap({
   selectedRegion: externalSelectedRegion,
   onRegionSelect,
   mapOnly = false,
+  finderMode = false,
 }: {
   selectedRegion?: string | null;
   onRegionSelect?: (region: string) => void;
   mapOnly?: boolean;
+  finderMode?: boolean;
 } = {}) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [localSelected, setLocalSelected] = useState<string | null>(null);
@@ -233,8 +235,8 @@ export function AustriaMap({
               </div>
             </div>
 
-            {/* State info bar */}
-            <div className="mt-3 bg-gradient-to-r from-[#8b0000] to-[#c8102e] rounded-xl p-4 text-white min-h-[68px] transition-all duration-200">
+            {/* The Austria home finder provides its own linked activity summary beside the map. */}
+            {!finderMode && <div className="mt-3 bg-gradient-to-r from-[#8b0000] to-[#c8102e] rounded-xl p-4 text-white min-h-[68px] transition-all duration-200">
               {displayState ? (
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -250,10 +252,10 @@ export function AustriaMap({
                   Wählen Sie ein Bundesland, um die Region hervorzuheben.
                 </p>
               )}
-            </div>
+            </div>}
 
             {/* Country regions */}
-            <details className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            {!finderMode && <details className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
               <summary className="cursor-pointer bg-slate-50 px-4 py-3 text-sm font-bold text-[#0f1f4a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500">
                 Alle 9 Bundesländer anzeigen
               </summary>
@@ -267,7 +269,7 @@ export function AustriaMap({
                   ))}
                 </tbody>
               </table>
-            </details>
+            </details>}
           </div>
 
           {/* RIGHT: Category selector */}

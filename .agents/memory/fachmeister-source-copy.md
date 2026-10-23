@@ -1,0 +1,16 @@
+---
+name: Fachmeister teljes eredeti másolat
+description: A tulajdonos az egész Fachmeistert kifogásolta, nem csak a főoldali keresőt.
+---
+
+A Fachmeister javításának célja a szakmester.hu teljes, újratervezés nélküli megfelelője. A tulajdonos szerint „a többi tartalom is rossz”, „semmi nincs a helyén”; néhány elem átrendezése vagy a meglévő országos sablon finomítása nem teljesíti a kérést.
+
+**Why:** A részleges slider–reklám–kereső javítás után is elutasította az egész weboldalt. Az oldalanként sikeres működési próba nem bizonyította az eredeti tartalom és funkciók átvételét.
+
+**How to apply:** A tényleges magyar éles szerkezet, tartalom, menük, aloldalak és működés legyen a referencia. Először az osztrák változat teljes ellenőrzése szükséges, utána következhet a német. Ne publikálj újabb hiányos „source-first” alapot teljes másolatként; a működő országos fiókokat és jóváhagyott adatokat ne írd felül magyar adatokkal.
+
+A „source” nevű új komponens sem bizonyít eredeti forrásátvételt. Az eredeti szöveg és kezelőelemek helyett írt rövid bemutatkozó vagy státusznézet nem egyenértékű másolat.
+
+**Why:** Az újabb átvételi kísérlet is rövidített tájékoztatókat és a teljes kapcsolat-/hirdetési funkció helyett részleges nézeteket eredményezett; a sikeres típusellenőrzés ezt nem jelezte.
+
+**How to apply:** Követeld meg az átvett részek tényleges forrásának és funkciójának azonosítását. Az eredetihez mérd a tartalmat, mezőket és műveleteket; ne fogadd el a „source-structured” elnevezést bizonyítékként.

@@ -32,6 +32,7 @@ export function FachHomeCategoryBrowser({
   indexHref,
   onRegionSelect,
   compact = false,
+  catalogueOnly = false,
 }: {
   country: PublicCountry;
   countryName: string;
@@ -43,6 +44,7 @@ export function FachHomeCategoryBrowser({
   indexHref: string;
   onRegionSelect: (region: string) => void;
   compact?: boolean;
+  catalogueOnly?: boolean;
 }) {
   const [activeGroup, setActiveGroup] = useState(groups[0]?.id ?? "haz");
   const [query, setQuery] = useState("");
@@ -69,13 +71,16 @@ export function FachHomeCategoryBrowser({
   };
 
   return (
-    <section className={`fach-home-browse${compact ? " fach-home-browse--compact" : ""}`} aria-label={`${countryName}: Karte und Gewerke`}>
-      <div className="fach-home-browse__map" onClickCapture={regionLink}>
+    <section
+      className={`fach-home-browse${compact ? " fach-home-browse--compact" : ""}${catalogueOnly ? " fach-home-browse--catalogue-only" : ""}`}
+      aria-label={`${countryName}: ${catalogueOnly ? "Gewerke" : "Karte und Gewerke"}`}
+    >
+      {!catalogueOnly && <div className="fach-home-browse__map" onClickCapture={regionLink}>
         <div className="fach-home-browse__map-head"><span><MapPin size={15}/>Bundesländer</span><h2>In welcher Region suchen Sie?</h2><p>Die Karte zeigt Bundesländer, keine bestätigte Verfügbarkeit.</p></div>
         {map}
         {selectedRegion && <div className="fach-home-browse__region-state" role="status"><strong>{selectedRegion}</strong><span>Ausgewählt · noch keine öffentlichen Einträge</span></div>}
         <Link className="fach-home-browse__region-link" href={mastersHref}>Fachbetriebssuche mit dieser Region öffnen <ArrowUpRight size={16}/></Link>
-      </div>
+      </div>}
       <div className="fach-home-browse__catalog" data-compact-native={compact ? "true" : undefined}>
         <header className="fach-home-browse__heading">
           <div><span className="fach-home-browse__eyebrow">{categories.length} Gewerke · {countryName}</span><h2>Gewerke entdecken.</h2>{!compact && <p>Geprüfte, lokal bezeichnete Fachbereiche für den jeweiligen Markt.</p>}</div>

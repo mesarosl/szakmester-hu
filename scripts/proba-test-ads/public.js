@@ -67,6 +67,15 @@
   const selected=document.querySelector("#master-market a.is-active[href*='type='],#master-market a[aria-current='page'][href*='type=']");
   return selected?new URL(selected.href,location.href).searchParams.get("type"):(ctx.r.params.get("type")||ctx.r.params.get("transaction_type")||"all").toLowerCase();
  }
+ function homePlacementAnchor(host){
+  return [...host.querySelectorAll("[data-home-trial-anchor],.at-source-map,.fach-home-browse,.home-category-map-browser,.country-home-map-slot")].find(el=>
+   !el.closest("[hidden],[aria-hidden='true']")&&(!el.getClientRects||el.getClientRects().length))||null;
+ }
+ function placeHome(section,anchor){
+  const order=getComputedStyle(anchor).order;
+  if(section.style.order!==order)section.style.order=order;
+  if(section.previousElementSibling!==anchor)anchor.after(section);
+ }
  function render(){
   if(!catalog?.enabled)return;
   const ctx=context(),kind=pageKind(ctx);
@@ -83,6 +92,11 @@
   const query=document.querySelector("#market-search input[name='q'],.worker-live input[type='search'],.worker-search__panel input[type='search']")?.value||ctx.r.params.get("q")||"";
   if(query&&kind!=="home")items=items.filter(i=>normalize(i.title+" "+i.company+" "+ctx.copy[i.role]+" "+(i.id==="flower"?ctx.copy.flower:i.id==="mixer"?ctx.copy.mixer:"")).includes(normalize(query).trim()));
   const revision=[ctx.country,ctx.locale,kind,type,query,items.map(i=>i.id).join(",")].join("|");
+   // Placement is checked before the content cache: maps may mount or be
+   // replaced after the native cards, without any listing revision change.
+   const homeAnchor=kind==="home"&&!huHome?homePlacementAnchor(host):null;
+   if(existing&&homeAnchor)placeHome(existing,homeAnchor);
+   else if(existing&&existing.style.order)existing.style.removeProperty("order");
   if(existing?.dataset.revision===revision&&existing.closest("main,[role='main'],#root,body")===host)return;
   const section=existing||document.createElement("section");
   section.className="proba-test-ads";section.dataset.probaTestAds="1";section.dataset.revision=revision;section.lang=ctx.locale;
@@ -91,7 +105,7 @@
    const result=kind==="shop"?document.getElementById("market-results"):kind==="worker"?host.querySelector(".worker-live__results,.worker-search__results"):kind==="master"?host.querySelector(".flex-1.min-w-0"):null;
    if(huHome){huLayout.prepare(section,huParent);if(section.parentElement!==huParent)huParent.append(section);}
    else if(result){if(section.parentElement!==result)result.prepend(section);}
-   else if(!existing&&kind==="home"&&host.tagName==="MAIN")host.prepend(section);
+    else if(homeAnchor)placeHome(section,homeAnchor);
    else if(!existing){const footer=host.querySelector("footer");footer?footer.before(section):host.append(section);}
   }
   const requested=ctx.r.params.get("proba");

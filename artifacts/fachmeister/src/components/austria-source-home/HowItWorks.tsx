@@ -55,8 +55,8 @@ export function HowItWorks() {
             {
               icon: MapPinned,
               text: "Sie möchten einen Auftrag vergeben?",
-              sub: "Entdecken Sie Aufträge und Jobangebote.",
-              cta: "Zur Jobbörse",
+              sub: "Sehen Sie veröffentlichte Kunden-Aufträge.",
+              cta: "Kunden-Aufträge",
               href: countryPath("at", "/auftraege"),
               accent: "#fbbf24",
             },
@@ -77,7 +77,7 @@ export function HowItWorks() {
         <div className="at-how__dots" aria-hidden="true" />
         <div className="editorial-shell relative z-10">
           <div className="at-how__heading">
-            <span className="at-how__heading-label"><Hammer className="h-4 w-4" aria-hidden="true" /> So funktioniert die Jobbörse</span>
+            <span className="at-how__heading-label"><Hammer className="h-4 w-4" aria-hidden="true" /> So funktioniert die Auftragsbörse</span>
             <h2 id="at-how-heading">Vom Auftrag zum passenden Gewerk.</h2>
             <p>Ein klarer Ablauf hilft bei der Vorbereitung, beim Vergleichen und bei der direkten Abstimmung mit einem Fachbetrieb.</p>
           </div>

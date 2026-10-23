@@ -3,6 +3,12 @@ name: Éles vizuális referencia
 description: Országos felületek egyezőségéhez egyetlen, böngészőben ellenőrzött referencia szükséges.
 ---
 
+Az „azonos másolat” ellenőrzése mindig közvetlen forrás–cél összehasonlítás legyen. Az önmagában sikeres céllapteszt nem igazolja a hű másolatot.
+
+**Why:** A sorrend és a szűrők átadása működött, miközben a térkép megjelenése, a betűk, a próbafejléc olvashatósága és a kiegészítő számláló eltért a magyar eredetitől.
+
+**How to apply:** Ugyanabban a nézetméretben rögzítsd és nézd meg mindkét éles oldalt. A szakaszok mellett a vezérlők, számlálók és olvashatóság eltéréseit is nevezd meg; a katalógus eltérő elemszáma egyeztetést igényel, nem automatikus kategóriamódosítást.
+
 Az elkülönített Loopia-látványtervek is örökölhetik az éles HTML-védelmi és SEO-feldolgozást; azonos feltöltött fájl mellett is módosulhat a kiszolgált fejléc.
 
 **Why:** Élő előnézetnél a szerver további fejlécadatokat és védelmi szkripteket illesztett be, miközben a bemutató törzse változatlan maradt. Ez önmagában nem hibás feltöltés.
@@ -22,6 +28,12 @@ Az országos munkakeresői oldalak egyezőségét a tulajdonos ismételten telje
 **How to apply:** A magyar képes bevezetőt, négy belépőt, keresőt, útmutatókat és funkciókat együtt hasonlítsd össze; a közös kártyák vagy a jelen lévő, de inaktív modul nem bizonyít teljes javítást. Meglévő menü, tartalom és jóváhagyási korlát maradjon meg.
 
 ## Betöltés és auditbizonyíték
+
+Egy ország tiszta URL-es és hash-es belépőjét külön ellenőrizd. A szakaszok vizuális sorrendjét a tényleges képernyőkoordinátákkal is egyeztesd; a megfelelő DOM-testvérsorrend nem elég.
+
+**Why:** Az eltérő belépők külön megjelenítési rétegeket tölthetnek be. Egy második pozicionáló megfigyelő visszamozgathatja a tartalmat, a flex/grid `order` pedig helyes DOM-sorrend mellett is más helyen jelenítheti meg.
+
+**How to apply:** Egy natív szakasz elhelyezésének egyetlen felelőse legyen. A kapcsolódó konténer tényleges rendezési szabályait is vedd figyelembe; a beállt és későn változó elrendezést, a külön belépőket és a mobilnézetet is ellenőrizd. Egyik útvonal sikerét se általánosítsd automatikusan a másikra.
 
 Régi megjelenítési rétegre illesztett tartalomnál ne feltételezz minden útvonalon azonos szemantikus oldalkonténert.
 

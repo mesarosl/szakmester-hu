@@ -1,4 +1,5 @@
 import path from 'path';
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
@@ -32,7 +33,7 @@ if (!basePath) {
 
 const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const countryFeedRoute = `^${escapeRegExp(basePath)}php/markets/(?:at|de)/listings\\.php(?:\\?.*)?$`;
+const countryFeedRoute = `^${escapeRegExp(basePath)}php/(?:markets/(?:at|de)/listings|at-map-activity)\\.php(?:\\?.*)?$`;
 const countryFeedRouteMatcher = new RegExp(countryFeedRoute);
 const stripArtifactBase = (requestPath: string) =>
   requestPath.replace(new RegExp(`^${escapeRegExp(basePath)}`), '/');
@@ -93,6 +94,20 @@ const privateFileGuard: Plugin = {
 export default defineConfig({
   base: basePath,
   plugins: [
+    {
+      name: 'fachmeister-public-worker-catalog-module',
+      enforce: 'pre',
+      resolveId(source) {
+        return source === '../../public/data/worker-professions.json'
+          ? '\0fachmeister-worker-professions' : null;
+      },
+      load(id) {
+        if (id !== '\0fachmeister-worker-professions') return null;
+        const records = JSON.parse(readFileSync(
+          path.resolve(import.meta.dirname, 'public/data/worker-professions.json'), 'utf8'));
+        return `export default ${JSON.stringify(records)};`;
+      },
+    },
     countryPreviewAssets(),
     publicLaunchPreviewBridge(),
     communityPreviewBridge(),

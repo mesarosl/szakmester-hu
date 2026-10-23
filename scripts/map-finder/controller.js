@@ -478,8 +478,15 @@
       }
     });
     if(!configs)return;
+    // The actual mounted React owner is authoritative, including legacy hash
+    // spellings and initialization before route normalization has settled.
+    if(site==="fachmeister" && document.querySelector(".at-home-finder[data-home-trial-anchor]")) {
+      cleanup();return;
+    }
     var key=locale(),config=configs.variants[key];
     if(config)window.NetworkMasterSearchEnhancer?.scan(config,requestFetch);
+    // Austria's React home owns its integrated map, activity overview and finder.
+    // Do not let the generic native-map adapter mount a second finder beside it.
     if(config && config.code==="hu" && window.HuMapActivity) {
       cleanup();
       window.HuMapActivity.scan(config,requestFetch,findNativeMap(config));

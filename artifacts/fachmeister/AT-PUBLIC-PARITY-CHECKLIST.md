@@ -59,7 +59,7 @@ Die AT-Navigation übernimmt die HU-Reihenfolge; der bestehende Gewerke-Einstieg
 - `php/at-employment-*.php` trennt österreichische Konten, Bundesländer, Arbeitgeberinserate und Zustimmung zur Veröffentlichung von HU/DE. Der bestehende Workers-Admin erhält die Moderation nur unter `COUNTRY === 'at'`.
 - Die PHP-Prüfungen decken Länder-/Kontogrenzen, Herkunftsprüfung, Validierung, Freigabe, Ablauf, Rücknahme, private Felder, kombinierte Filter, Kartenstatistik, 20er-Seiten und isoliertes atomisches Speichern ab.
 - Offene Freigabegrenzen: vollständige Übernahme aller übrigen öffentlichen HU-Seiten und ihrer nativen Ergänzungen; Hero-Verwaltung und Nachrichtenverwaltung mit AT-Speicherung; genehmigte AT-Paketdaten; komplette Routeneinbindung und authentifizierte Browserprüfung; Vergleich mit dem tatsächlich gerenderten aktuellen HU-Aufbau; gezielte Loopia-Veröffentlichung mit Rücklesekontrolle.
-- Es wurde keine neue Teilversion auf Loopia veröffentlicht. Diese Quellübernahme ist ausdrücklich **keine fertige AT-Funktionsparität**. DE und der gemeinsame Länderwähler bleiben unverändert, bis die vollständige AT-Korrektur geprüft ist.
+- Die neuen Originalquell-Komponenten sind noch nicht öffentlich eingebunden. Diese Quellübernahme ist ausdrücklich **keine fertige AT-Funktionsparität**. Eine davon unabhängige, gezielte Loopia-Korrektur platziert die bestehenden sechs Probe-Inserate unterhalb des Karten-/Suchbereichs statt vor dem Hero oder am Seitenende. Saubere und Hash-Einstiege von AT/DE sowie beide AT-Einstiege auf Mobilgeräten wurden auf diese Platzierung geprüft. Keine Profil-, Konto-, Katalog- oder Freigabedaten wurden geändert; dies bestätigt nicht die übrige Länderparität.
 
 ## Verbindliche paarweise Abnahme
 

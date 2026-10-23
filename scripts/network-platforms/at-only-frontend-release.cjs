@@ -31,11 +31,13 @@ function patchAustrianHashRedirect(html) {
   );
 }
 
-function outputFilter(tags, nativeDemo, runtime) {
+function outputFilter(tags, nativeDemo, runtime, mapFinder) {
   const module = Buffer.from(tags.module).toString("base64");
   const style = Buffer.from(tags.style).toString("base64");
   const nativePath = nativeDemo ? Buffer.from("/" + nativeDemo).toString("base64") : "";
   const runtimePath = runtime ? Buffer.from("/" + runtime).toString("base64") : "";
+  const mapPath = mapFinder ? Buffer.from("/" + mapFinder).toString("base64") : "";
+  const inlineMapPattern = Buffer.from("~(<script\\b[^>]*>)([\\s\\S]*?)</script>~i").toString("base64");
   const oldHash = Buffer.from("window.location.replace('/' + window.location.search + '#' + path);").toString("base64");
   const newHash = Buffer.from("window.location.replace('/at/' + window.location.search + '#' + path);").toString("base64");
   return `<?php
@@ -68,6 +70,17 @@ if (is_string($atPath) && preg_match('~^/at(?:/|$)~D', $atPath)) {
         if ($demoCount === 0) $next = $insertBefore((string)$next, '</head>', '<script defer src="'.$demoUrl.'"></script>');` : ""}
         ${runtimePath ? `$runtimeUrl = (string)base64_decode('${runtimePath}', true);
         $next = $insertBefore((string)$next, '</body>', '<script defer src="'.$runtimeUrl.'"></script>');` : ""}
+        ${mapPath ? `// The PHP shell also embeds its old map runtime inline. Retire
+        // only that explicitly owned standalone module, never other scripts.
+        $next = preg_replace_callback((string)base64_decode('${inlineMapPattern}', true),
+            static function(array $m): string {
+                if (str_contains($m[1], 'data-unified-map-search=')
+                    && str_contains($m[1], 'data-site="fachmeister"')
+                    && str_starts_with(ltrim($m[2]), '/* Unified map search; preserves country ownership and all existing navigation. */')
+                    && str_contains($m[2], 'NetworkMapFinderControllerActive')) return '';
+                return $m[0];
+            }, (string)$next);
+        $next = str_replace('/js/map-finder.js', (string)base64_decode('${mapPath}', true), (string)$next);` : ""}
         // Keep Austrian hash routing under /at/. A redirect to / would load
         // the intentionally unchanged country chooser and its older bundle.
         $next = str_replace((string)base64_decode('${oldHash}', true), (string)base64_decode('${newHash}', true), (string)$next);
@@ -239,4 +252,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { mainTags, updateEntry, outputFilter, patchDispatcher, patchAustrianHashRedirect };
+module.exports = { mainTags, updateEntry, outputFilter, patchDispatcher, patchAustrianHashRedirect, collectEntries, assets };

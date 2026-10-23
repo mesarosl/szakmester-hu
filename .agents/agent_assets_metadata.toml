@@ -2771,3 +2771,31 @@ mtime_ms = 1792677137011
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6a0a00f8-a7e1-48fb-9b04-db319c1c63f6/2667c87c-6b4f-420d-b7da-cb0e08b24de7"
 storage_version_token = "1792677140720972"
 content_type = "text/csv"
+
+[[outputs]]
+id = "rFFv7rPJmWowG1W6itOkd"
+uri = "file://generated-artifacts/fachmeister-at-finder/direct-review-hu.jpg"
+type = "image"
+title = "Magyar eredeti – éles keresőrész"
+description = "Azonos, 1440 pixeles nézetben rögzített referencia."
+logical_id = "7f9cb479-525b-4811-b0b9-a5676ebf437c"
+content_hash = "sha256:36650a8da606bf3152d3556047f5eff38184ba415afa96f47018842ea066f9da"
+size = 141408
+mtime_ms = 1792762771719
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7f9cb479-525b-4811-b0b9-a5676ebf437c/1a327ed3-47b4-4a80-befe-9e85ef6765e6"
+storage_version_token = "1792762879699942"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "aacABijSEQua9-RxtAfOw"
+uri = "file://generated-artifacts/fachmeister-at-finder/direct-review-at.jpg"
+type = "image"
+title = "Osztrák oldal – jelenlegi eltérések"
+description = "Ugyanabban a nézetméretben rögzítve; nem azonos megjelenés a magyar eredetivel."
+logical_id = "9acf103e-cda7-4a40-abbd-6a371ca2b49c"
+content_hash = "sha256:b87c6d0da422f4a0834010975ef9b92c40f2c2be659eb7036fd18f5faaec8405"
+size = 128060
+mtime_ms = 1792762780251
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/9acf103e-cda7-4a40-abbd-6a371ca2b49c/eacfc299-2747-431c-988e-116530cc8010"
+storage_version_token = "1792762883419543"
+content_type = "image/jpeg"
