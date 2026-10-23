@@ -280,7 +280,9 @@ if ($uri === $masterBasePath) {
 $htmlFile = __DIR__ . '/index.html';
 if (!file_exists($htmlFile)) {
   header('HTTP/1.1 503 Service Unavailable');
-  echo '<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8"><title>Hamarosan - Szakmester.hu</title></head><body><h1>Szakmester.hu - Hamarosan</h1><p>Telefon: +36 30 654 7123</p></body></html>';
+  header('Content-Type: text/html; charset=UTF-8');
+  header('Cache-Control: no-store');
+  echo '<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8"><title>Szakmester.hu – átmeneti hiba</title></head><body><h1>Az oldal átmenetileg nem érhető el.</h1><p>Kérjük, próbálja újra később.</p><p>Telefon: +36 30 654 7123</p></body></html>';
   exit;
 }
 
@@ -292,41 +294,7 @@ if ($html === false) {
 }
 
 // ─── Noscript blokk ───────────────────────────────────────
-$ns = '<noscript><div style="font-family:Arial,sans-serif;max-width:1100px;margin:0 auto;padding:20px">'
-  . '<h1 style="color:#0f1f4a">' . $title . '</h1>'
-  . '<p>' . $desc . '</p>'
-  . '<h2 style="color:#1e3a8a">Szakma kategoriak</h2>'
-  . '<ul>'
-  . '<li><a href="/szakmesterek?kategoria=villanyszerelo" style="color:#f97316">Villanyszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=vizszerelo" style="color:#f97316">Vizszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=komuves" style="color:#f97316">Komuves</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=festo" style="color:#f97316">Festo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=acs" style="color:#f97316">Acs</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=burkolo" style="color:#f97316">Burkolo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=gazszerelo" style="color:#f97316">Gazszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=tetofedo" style="color:#f97316">Tetofedo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=klimaszerelo" style="color:#f97316">Klimaszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=asztalos" style="color:#f97316">Asztalos</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=kertesz" style="color:#f97316">Kertesz</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=autoszerelo" style="color:#f97316">Autoszerelo</a></li>'
-  . '</ul>'
-  . '<h2 style="color:#1e3a8a">Szakemberek varosonkent</h2>'
-  . '<ul>'
-  . '<li><a href="/szakmesterek?varos=Budapest">Szakember Budapest</a></li>'
-  . '<li><a href="/szakmesterek?varos=Debrecen">Szakember Debrecen</a></li>'
-  . '<li><a href="/szakmesterek?varos=Pecs">Szakember Pecs</a></li>'
-  . '<li><a href="/szakmesterek?varos=Gyor">Szakember Gyor</a></li>'
-  . '<li><a href="/szakmesterek?varos=Miskolc">Szakember Miskolc</a></li>'
-  . '<li><a href="/szakmesterek?varos=Szeged">Szakember Szeged</a></li>'
-  . '<li><a href="/szakmesterek?varos=Nyiregyhaza">Szakember Nyiregyhaza</a></li>'
-  . '<li><a href="/szakmesterek?varos=Kecskemet">Szakember Kecskemet</a></li>'
-  . '</ul>'
-  . '<p><a href="/">Fooldal</a> | <a href="' . $masterBasePath . '">Osszes szakember</a> | <a href="' . $jobBasePath . '">Munkaborze</a></p>'
-  . '<p>Telefon: <a href="tel:+36306547123">+36 30 654 7123</a> | Email: <a href="mailto:info@szakmester.hu">info@szakmester.hu</a></p>'
-  . '</div></noscript>';
-
-// Public listings are paused; do not expose historical listing claims to no-JS visitors.
-$ns = '<noscript><p>A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek. '
+$ns = '<noscript><p>Novemberben kezdünk. E-mailes regisztráció már elérhető; a nyilvános profilokhoz és hirdetésekhez külön jóváhagyás szükséges. '
     . '<a href="' . $categoryBasePath . '">Kategóriák</a></p></noscript>';
 if ($categoryIndex || $categorySlug !== null || $categoryChild !== null) {
   $escapeContent = static function ($value) {

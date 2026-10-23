@@ -53,11 +53,6 @@ Az új FTP-feltöltés önmagában nem távolítja el a korábbi ujjlenyomatos J
 
 **How to apply:** Régi nyilvános tartalom felszámolásakor ellenőrizd az összes belépő HTML-t, mentsd a korábbi csomagokat privát helyre, majd csak a jelenlegi HTML által már nem hivatkozott régi asseteket távolítsd el. Az éles URL-eket valódi böngészőben is ellenőrizd. Régi böngészőcache távolról nem törölhető biztosan; szükség lehet teljes újratöltésre.
 
-## Diagnosztika
-- `test.php` echo PHP_VERSION → PHP 8.3.30 fut a Loopián
-- Server path: `/www/webvol26/o0/e4r512i707bc8hc/szakmester.hu/public_html`
-- `file_get_contents(__DIR__ . '/index.html')` → működik, ha index.html létezik
-
 ## PHP-val kiegészített belépő HTML
 A főoldalt kiszolgáló PHP a feltöltött HTML-hez további SEO- és konfigurációs elemeket adhat. Ezért az FTP-n visszaolvasott fájl és a HTTP-n kapott oldal SHA-256 értéke nem feltétlenül azonos, akkor sem, ha a feltöltés sikerült.
 

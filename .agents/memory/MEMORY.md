@@ -18,6 +18,7 @@
 - [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP inventory](loopia-ftp-inventory.md) — környezeti kulcsok meglétét is ellenőrizd; az üres LIST nem bizonyít könyvtárlétezést, ehhez CWD kell.
+- [Loopia FTPS adatátvitel](loopia-ftps-passive-mode.md) — adatcsatorna-időtúllépésnél az explicit IPv4/PASV megoldhatja az EPSV hibáját; TLS és mentésellenőrzés maradjon.
 - [Testvéroldalak favicon-elvárása](sister-site-favicons.md) — a forgó ikon mindig az adott oldal nevének betűit mutassa; soha ne jelenjen meg helyette narancssárga négyzet.
 - [Desktop navigation detection](desktop-navigation-detection.md) — a live desktop screenshot may report no fine pointer; pointer-only CSS can hide the full menu.
 - [Élő mobilmenük](mobile-native-navigation.md) — látható gomb is lefagyhat; országváltás után rejtett, másik országhoz tartozó menü is a dokumentumban maradhat.

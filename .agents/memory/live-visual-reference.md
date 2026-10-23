@@ -3,6 +3,12 @@ name: Éles vizuális referencia
 description: Országos felületek egyezőségéhez egyetlen, böngészőben ellenőrzött referencia szükséges.
 ---
 
+A szakmester.hu javításának és teljes másolásának kiindulópontja a teljes, futó éles oldal, nem a helyi React- vagy országos sablon.
+
+**Why:** A tulajdonos a korábbi másolat alapvető hibájaként azonosította, hogy a helyi sablonból készült, ezért az éles PHP- és JavaScript-kiegészítések kimaradtak.
+
+**How to apply:** Először az éles kiszolgálási láncot és a ténylegesen betöltött felületet ellenőrizd. Helyi builddel ne írd felül az éles oldalt pusztán azért, mert azonos a márkajelzés vagy a projekt neve.
+
 Az „azonos másolat” ellenőrzése mindig közvetlen forrás–cél összehasonlítás legyen. Az önmagában sikeres céllapteszt nem igazolja a hű másolatot.
 
 **Why:** A sorrend és a szűrők átadása működött, miközben a térkép megjelenése, a betűk, a próbafejléc olvashatósága és a kiegészítő számláló eltért a magyar eredetitől.

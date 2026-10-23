@@ -11,6 +11,14 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 # END MANAGED SECURITY BASELINE
+# BEGIN HU LEGACY ENTRY RETIREMENT
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^index[.]static[.]html$ https://www.szakmester.hu/ [R=301,L]
+RewriteRule ^test[.]php$ - [R=404,L]
+RewriteRule ^index[.]php[.]ad-stage-e8221c55a7cd8dad3509807a[.]php$ - [R=404,L]
+</IfModule>
+# END HU LEGACY ENTRY RETIREMENT
 # BEGIN SITE CONTENT PROTECTION
 RewriteEngine On
 # Moderated jobs: first 24h and private contacts are enforced server-side.
