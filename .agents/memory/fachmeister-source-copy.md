@@ -5,6 +5,12 @@ description: A tulajdonos az egész Fachmeistert kifogásolta, nem csak a főold
 
 A Fachmeister javításának célja a szakmester.hu teljes, újratervezés nélküli megfelelője. A tulajdonos szerint „a többi tartalom is rossz”, „semmi nincs a helyén”; néhány elem átrendezése vagy a meglévő országos sablon finomítása nem teljesíti a kérést.
 
+Az első megtekintési átvételnél a tulajdonos az „Először a változatlan magyar másolatot” lehetőséget választotta az osztrák `/at/` oldalra, nem a már németesített, osztrák adatokra átállított változatot.
+
+**Why:** A tulajdonos ezt a két lehetőség közül kifejezetten megerősítette, hogy először az eredeti másolat eredményét nézhessük meg.
+
+**How to apply:** Ebben az első megtekintési változatban a magyar feliratok és magyar térkép nem lokalizációs hibák. Németesítés és osztrák adatokra átállítás csak a következő, külön megnevezett lépésben történjen; a `/de/` rész ne változzon ezzel együtt.
+
 **Why:** A részleges slider–reklám–kereső javítás után is elutasította az egész weboldalt. Az oldalanként sikeres működési próba nem bizonyította az eredeti tartalom és funkciók átvételét.
 
 **How to apply:** A tényleges magyar éles szerkezet, tartalom, menük, aloldalak és működés legyen a referencia. Először az osztrák változat teljes ellenőrzése szükséges, utána következhet a német. Ne publikálj újabb hiányos „source-first” alapot teljes másolatként; a működő országos fiókokat és jóváhagyott adatokat ne írd felül magyar adatokkal.
@@ -22,3 +28,9 @@ A tulajdonos ismételt pontosítása: a másoláshoz használt Szakmester-válto
 **How to apply:** Újabb átvétel előtt azonosítsd az éles HTTP-kéréseket ténylegesen kiszolgáló fájlokat és a látható felületet összeállító modulokat. A böngészőben megjelenő teljes eredményt hasonlítsd össze; puszta helyi fájlnév vagy egy belépő HTML letöltése nem hiteles forrásazonosítás. Az átvétel elfogadásához a párhuzamos, lecserélt megvalósítások megszüntetését is igazolni kell, nem elég az új változatot föléjük tenni.
 
 **Why:** A tulajdonos külön hangsúlyozta, hogy a már másként működő vagy kinéző, régi részek ne maradjanak „gócpontok”, és ne vigyék rossz irányba az oldalt. Egy régi helyi sablon vagy még betöltődő éles kiegészítés nem maradhat másolási forrás vagy második felülettulajdonos.
+
+Forráshű országos átvételnél a teljes böngészőcím-objektumot átadó hívásokat is kezelni kell, és a helyi, azonos nevű változókat nem szabad globálisnak tekinteni. A címillesztés legyen JavaScript-hatókörhelyes, ne egyszerű szöveges helyettesítés.
+
+**Why:** A főoldal képe helyes volt, miközben a Szakmesterek útvonal üres lett, és a számozás más referenciaágra esett. Egy helyi változó miatt kimaradtak különálló modulok valódi globális címehivatkozásai; más modulok pedig nem tulajdonságot, hanem a teljes objektumot adták tovább.
+
+**How to apply:** Az első navigációt és a számozási referencia tényleges kiválasztását külön ellenőrizd. A PHP-könyvtárak alatt kiszolgált nyilvános JS/CSS-függőségek is a forrás betöltési láncához tartozhatnak; a fájlkiterjesztés és a konkrét nyilvános alútvonal alapján engedélyezd őket, ne a teljes PHP-könyvtárat.
