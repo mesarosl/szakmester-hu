@@ -61,7 +61,33 @@
   }
   function visible(el){return !el.closest("[hidden],[aria-hidden=true],dialog:not([open]),#section-review-layer,script,style")&&el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden";}
   var visualBlocks="aside,fieldset,details,figure,video,iframe,ins.adsbygoogle,[role=region],[role=tabpanel],[role=group],[data-review-block],.managed-banner,.banner-region,.banner-card,.listing-ad,.ad-rotator,.sza-trial__creative,.information-guide__frame,.hu-map-activity__overview,[class*='__card'],[class*='-card'],[class*='__panel'],[class*='__step'],[class*='__tile'],[class*='-tile'],[data-testid^='card-']";
+  // HU_SECTIONS_ONLY_NUMBERING: other countries keep their existing references.
+  function sectionsOnly(){
+    return host==="szakmester.hu"||base.pathname==="/szakmester/";
+  }
+  function sectionRows(){
+    if(route()==="/")document.querySelectorAll("[data-home-workflow]").forEach(function(el){
+      el.setAttribute("data-review-layout-shell","home-workflow");
+      el.removeAttribute("data-review-section");
+    });
+    var selector="header,nav,footer,section,aside,[role=banner],[role=contentinfo],[role=alert],[data-hu-map-activity],.hero,.direction-hero,.worker-promo,.worker-live,.job-live,.master-search,.site-desktop-navigation,[data-proba-test-ads]";
+    var list=Array.from(document.querySelectorAll(selector)).filter(function(el){
+      if(!visible(el)||el.closest("dialog,article,form,fieldset"))return false;
+      var parent=el.parentElement&&el.parentElement.closest(selector);
+      if(parent&&visible(parent))return false;
+      var r=el.getBoundingClientRect();return r.width>=100&&r.height>=18;
+    });
+    return list.map(function(el,index){
+      return {el:el,key:"section-only:"+index,tag:el.tagName.toLowerCase(),identity:el.id||"",
+        title:(el.querySelector("h1,h2,h3")?.textContent||el.getAttribute("aria-label")||el.tagName.toLowerCase()).replace(/\s+/g," ").trim().slice(0,120)};
+    }).sort(function(a,b){
+      if(a.tag==="footer"&&b.tag!=="footer")return 1;
+      if(b.tag==="footer"&&a.tag!=="footer")return -1;
+      return a.el.compareDocumentPosition(b.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;
+    });
+  }
   function collect(){
+    if(sectionsOnly())return sectionRows();
     var list=Array.from(document.querySelectorAll("header,nav,footer,section,form,article,[data-hu-map-activity],.hero,.direction-hero,.direction-hero__column,.worker-promo,.worker-live,.job-live,.master-search,.site-desktop-navigation,[data-proba-test-ads],[role=banner],[role=contentinfo],[role=alert],#root>div>div,"+visualBlocks));
     document.querySelectorAll("h1,h2,h3,h4").forEach(function(heading){
       var block=heading.parentElement;
@@ -175,6 +201,15 @@
     discoverMenu();
     var path=route(),prefix=String(area(path)),key=path,rows=collect(),saved=registry[key]||{page:prefix,blocks:{}};
     if(reset)saved={page:prefix,blocks:{}};
+    if(sectionsOnly()){
+      saved={page:prefix,blocks:{}};
+      rows.forEach(function(row,index){
+        row.id=prefix+"."+(index+1);
+        row.el.setAttribute("data-review-visible-section",row.id);
+        saved.blocks[row.key]={number:index+1,title:row.title,tag:row.tag,identity:row.identity};
+      });
+      registry[key]=saved;entries=rows;current=path;remember();draw();return;
+    }
     var next=Math.max(0,...Object.values(saved.blocks).map(function(v){return v.number;}))+1;
     rows.forEach(function(row){
       var pinned=row.el.getAttribute("data-review-section"),number;

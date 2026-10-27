@@ -36,7 +36,7 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  foreign.window=foreign;vm.createContext(foreign);
  vm.runInContext(fs.readFileSync(__dirname+"/public-widths.js","utf8"),foreign);
  assert(!foreignDoc.documentElement.hasAttribute("data-hu-fluid-public")&&!foreignDoc.querySelector("[data-hu-public-width-style]"),"Other countries receive no width changes");
- assert.equal(doc.querySelector("header").getAttribute("data-review-section"),"1.1");
+  assert.equal(doc.querySelector("header").getAttribute("data-review-visible-section"),"1.1");
  const heroId=doc.querySelector("#hero").getAttribute("data-review-section");
  doc.querySelector("main").appendChild(doc.querySelector("#hero"));ctx.SectionReview.snapshot();
  assert.equal(doc.querySelector("#hero").getAttribute("data-review-section"),heroId,"Moved block keeps identity");
@@ -53,8 +53,8 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  doc.querySelector("main").appendChild(adColumn);
  for(let i=0;i<20;i++)observeMutation([{target:adColumn}]);
  await new Promise(r=>setTimeout(r,20));
- for(const id of ["late-ad-column","late-ad","late-ad-picture","late-card"])assert(doc.getElementById(id).getAttribute("data-review-section"),"Late visible block gets a number: "+id);
- assert.equal(new Set(["late-ad-column","late-ad","late-ad-picture","late-card"].map(id=>doc.getElementById(id).getAttribute("data-review-section"))).size,4,"Ad column, advert and its separate visual block have distinct numbers");
+  assert(doc.getElementById("late-ad-column").getAttribute("data-review-visible-section"),"Late advertisement section gets a number");
+  for(const id of ["late-ad","late-ad-picture","late-card"])assert(!doc.getElementById(id).hasAttribute("data-review-visible-section"),"Cards and pictures are not separately numbered");
  const layoutShell=doc.createElement("section");layoutShell.setAttribute("data-home-workflow","");layoutShell.setAttribute("data-review-section","1.57");
  layoutShell.innerHTML='<div id="retained-workflow-content" data-review-section="1.58"><h2>Hogyan működik a Munkabörze?</h2><p>Megőrzendő tájékoztató.</p></div>';
  doc.querySelector("main").appendChild(layoutShell);ctx.SectionReview.snapshot();
@@ -155,9 +155,9 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  assert.equal(insurance.querySelector("input").value,"megőrzött adat");
  location.hash="#/szakember-kategoria-mester-kategoriak-mestersegek-leirasai";ctx.SectionReview.snapshot();
  assert(!countrySection.hasAttribute("data-hu-wide-sites"),"Other pages retain their existing footer width");
- assert.equal(doc.querySelector("header").getAttribute("data-review-section"),"2.1");
+ assert.equal(doc.querySelector("header").getAttribute("data-review-visible-section"),"2.1");
  location.hash="#/szakmesterek_mesterek_szakemberek";ctx.SectionReview.snapshot();
- assert.equal(doc.querySelector("header").getAttribute("data-review-section"),"3.1");
+ assert.equal(doc.querySelector("header").getAttribute("data-review-visible-section"),"3.1");
  const marked=html("<html><body>Megőrzendő tartalom</body></html>","v1");
  assert(marked.includes("Megőrzendő tartalom"));assert.equal((html(marked,"v2").match(/data-section-review-loader/g)||[]).length,1);
  const wrapped=php('<?php declare(strict_types=1); ?><html><body>Űrlap</body></html>',"abc");
@@ -175,6 +175,6 @@ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+"
  vm.runInContext(fs.readFileSync(__dirname+"/public.js","utf8"),previewCtx);
  await new Promise(r=>setTimeout(r,20));
  assert.equal(previewCtx.SectionReview.page().page,1,"Preview base path is not an extra page");
- assert.equal(doc.querySelector("header").getAttribute("data-review-section"),"1.1");
+  assert.equal(doc.querySelector("header").getAttribute("data-review-visible-section"),"1.1");
  console.log("PASS: page prefixes 1/2/3, retained block references, no content/input removal, idempotent HTML/PHP injection.");
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});
