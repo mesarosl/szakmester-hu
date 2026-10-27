@@ -17,7 +17,9 @@ A tulajdonos utasítása szerint egyelőre csak jegyzetelni szabad: nincs tervez
 
 A megjelenítés két részből áll: a szűrési találatok kisebb, szűkebb adattartalmú nézete és a megnyitáskor látható bővebb tájékoztató nézet. Ez szakmesterhirdetésre, elvégzendő munka feladására és munkakeresői profilra is vonatkozik.
 
-A hirdetésen két keret van. Az első keret mutassa, melyik országos oldalról hirdetnek: magyar eredetnél „Magyarország” felirat és az országos oldal logója jelenjen meg. Ugyanez az elv vonatkozik a többi országos oldalra is. A második keret részleteit a tulajdonos még nem mondta el.
+A hirdetésen két keret van. Az első keret mutassa, melyik országos oldalról hirdetnek: magyar eredetnél „Magyarország” felirat és az országos oldal logója jelenjen meg. Ugyanez az elv vonatkozik a többi országos oldalra is.
+
+A második keret a hirdetés tartalmát fogja közre. Ne legyen túl nagy, és ne legyen messze az első kerettől. A felső részen ki lehessen olvasni a származási országot („Magyarország” vagy a megfelelő másik ország), és a saját országos logó is jelenjen meg. A felirat és a logó a kereten, annak felső élén is megjelenhet. A tulajdonos ezzel még csak a keretek elrendezését pontosította, nem adott megvalósítási engedélyt.
 
 Szakmesterek és munkakeresők más országokban is hirdethetnek. A feltett munkák kivételek: a tulajdonos szerint munkát csak Magyarországon lehet feltenni; nem várják el, hogy más ország mesterei például fűnyírásra Magyarországra utazzanak.
 
