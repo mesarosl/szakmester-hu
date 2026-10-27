@@ -21,6 +21,8 @@ A hirdetésen két keret van. Az első keret mutassa, melyik országos oldalról
 
 A második keret a hirdetés tartalmát fogja közre. Ne legyen túl nagy, és ne legyen messze az első kerettől. A felső részen ki lehessen olvasni a származási országot („Magyarország” vagy a megfelelő másik ország), és a saját országos logó is jelenjen meg. A felirat és a logó a kereten, annak felső élén is megjelenhet. A tulajdonos ezzel még csak a keretek elrendezését pontosította, nem adott megvalósítási engedélyt.
 
+A hirdetésben látszódjon a név és a cég saját logója, illetve a mestert kereső hirdető képe. Munkakeresőnél kép, név és életkor jelenjen meg; a név anonim is lehet. Az anonim név további működéséről a tulajdonos még nem adott részleteket.
+
 Szakmesterek és munkakeresők más országokban is hirdethetnek. A feltett munkák kivételek: a tulajdonos szerint munkát csak Magyarországon lehet feltenni; nem várják el, hogy más ország mesterei például fűnyírásra Magyarországra utazzanak.
 
 **Why:** A tulajdonos kifejezetten kérte e részletek jegyzetelését, és ismételten megtiltotta az egyeztetés közbeni változtatást.
