@@ -32,10 +32,11 @@ $base='';$suiteBasePath='';
 <style>.listing-document{max-width:1100px;margin:24px auto;padding:24px;background:#fff;color:#172c45}.listing-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.listing-gallery img{max-width:100%;height:auto}.listing-copy{white-space:pre-wrap;overflow-wrap:anywhere}.listing-document h1{font-size:clamp(24px,4vw,40px)}</style>
 </head><body class="market-site-body"><div class="market-site-page">
 <?php marketSiteRenderHeader(); ?>
-<main class="listing-document market-site-main"><article>
+<main class="listing-document market-site-main"><article data-ad-type="<?= $e($type) ?>" data-ad-origin-country="<?= $e($type==='job'?'':($record['originCountryName']??$record['originCountry']??'')) ?>">
 <p><a href="/">Főoldal</a> / Hirdetés</p>
 <?php if($meta['demo']||($record['kind']??'')==='platform'): ?><p>A Szakmester saját bemutatóhirdetése.</p><?php endif ?>
 <h1><?= $e($meta['name']) ?></h1>
+<?php if($type==='worker' && is_int($record['age']??null) && $record['age']>0 && $record['age']<130): ?><p data-ad-worker-age><?= $e($record['age']) ?> év</p><?php endif ?>
 <p><?= $e(implode(' · ',array_filter([$record['categoryName']??$record['categoryLabel']??$record['category']??'',$record['county']??'',$record['city']??'']))) ?></p>
 <div class="listing-gallery"><?php foreach($meta['images'] as $index=>$image): ?><figure><img src="<?= $e($image) ?>" alt="<?= $e($meta['alt'].' – '.($index+1).'. kép') ?>" loading="<?= $index===0?'eager':'lazy' ?>"><figcaption><?= $e($meta['alt']) ?></figcaption></figure><?php endforeach ?></div>
 <div class="listing-copy"><?= $e(huListingText($record['description']??$record['bio']??'',20000)) ?></div>

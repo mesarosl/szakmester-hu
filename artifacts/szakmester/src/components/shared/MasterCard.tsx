@@ -183,11 +183,15 @@ export function MasterDetail({ master, onClose }: { master: Master; onClose: () 
     .find((item) => item.id === specialties.parents[0]?.slug || item.label === categoryLabel)?.emoji ?? "🧰";
   const cat = getCat(categoryLabel);
   const photos = getPhotos(categoryLabel);
+  const publicOrigin = master as Master & { originCountryName?: string; originCountry?: string };
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex items-start justify-center overflow-y-auto py-8 px-4" onClick={onClose}>
       <div
         className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl relative"
+        data-ad-presentation="true"
+        data-ad-type="master"
+        data-ad-origin-country={publicOrigin.originCountryName || publicOrigin.originCountry || ""}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hero gradient header */}
@@ -467,11 +471,15 @@ export function MasterCard({ master, onClick }: { master: Master; onClick?: () =
   const cat = getCat(categoryLabel);
   const grp = GROUP_MAP[categoryLabel];
   const highlightStyle = getHighlightStyle(master);
+  const publicOrigin = master as Master & { originCountryName?: string; originCountry?: string };
 
   return (
     <div
       className="bg-white rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col cursor-pointer group"
       style={highlightStyle}
+      data-ad-presentation="true"
+      data-ad-type="master"
+      data-ad-origin-country={publicOrigin.originCountryName || publicOrigin.originCountry || ""}
       onClick={onClick}
     >
       {/* Top colour strip — coloured by group */}

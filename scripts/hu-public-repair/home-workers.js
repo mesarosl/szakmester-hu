@@ -29,6 +29,10 @@
       city:"",county:worker.county || (worker.workCounties || []).join(", "),
       description:[Number.isInteger(worker.age) ? `Életkor: ${worker.age} év` : "",worker.bio,worker.experienceDescription].filter(Boolean).join("\n\n"),
       imageUrl:worker.avatarUrl || "",subcategories:worker.subcategories || [],
+      displayName:worker.displayName || "Munkát kereső",
+      age:Number.isInteger(worker.age) ? worker.age : undefined,
+      originCountry:worker.originCountry || "",
+      originCountryName:worker.originCountryName || "",
       approvedAt:worker.approvedAt || worker.publishedAt || "",
       publicUrl:id ? `https://www.szakmester.hu/?worker=${encodeURIComponent(id)}` : "https://www.szakmester.hu/#/munkat-keresok",
     };

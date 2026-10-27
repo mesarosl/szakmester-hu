@@ -324,12 +324,26 @@ export function MunkatKeresok() {
                 subcategories?: Array<{ slug: string; name?: string }>;
                 experienceDescription?: string;
                 categorySlugs?: string[];
+                publicName?: string;
+                age?: number;
+                avatarUrl?: string;
+                originCountryName?: string;
+                originCountry?: string;
               };
+              const profilePhoto = typeof workerExtra.avatarUrl === "string" &&
+                (/^https?:\/\//i.test(workerExtra.avatarUrl) || (/^\/(?!\/)/.test(workerExtra.avatarUrl) && !workerExtra.avatarUrl.startsWith("/\\"))
+                  ? workerExtra.avatarUrl : "");
+              const publicName = workerExtra.publicName || s.name;
               const revealed = revealedCard === s.id;
               const card = (
                 <div
                   key={s.id}
                   className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
+                  data-ad-presentation="true"
+                  data-ad-type="worker"
+                  data-ad-origin-country={workerExtra.originCountryName || workerExtra.originCountry || ""}
+                  data-ad-public-identity={publicName}
+                  data-ad-react-owned="true"
                 >
                   {/* Top accent */}
                   <div className="h-1.5 bg-gradient-to-r from-[#0f1f4a] to-[#1e3a8a]" />
@@ -337,6 +351,7 @@ export function MunkatKeresok() {
                   <div className="p-4 flex flex-col flex-1 gap-3">
                     {/* Logo + location row */}
                     <div className="flex items-center gap-2">
+                      {profilePhoto && <img src={profilePhoto} alt={`${publicName} profilképe`} loading="lazy" decoding="async" className="w-10 h-10 rounded-full object-cover shrink-0" />}
                       <div className="shrink-0 bg-[#0f1f4a] rounded-lg px-2 py-1 flex flex-col items-center leading-none border border-[#1e3a8a]">
                         <span className="text-[#f97316] font-black text-[11px] tracking-tight uppercase">SZAK</span>
                         <span className="text-white font-black text-[9px] tracking-tight uppercase">MESTER</span>
@@ -347,6 +362,7 @@ export function MunkatKeresok() {
                           <span className="truncate">{s.city}, {s.county}</span>
                         </div>
                         <div className="text-[11px] text-[#1e3a8a] font-semibold mt-0.5">{s.specialty}</div>
+                        <div className="text-xs font-bold text-gray-800 mt-1">{publicName}{Number.isInteger(workerExtra.age) && workerExtra.age! > 0 ? ` · ${workerExtra.age} év` : ""}</div>
                         {!!workerExtra.subcategories?.length && (
                           <div className="mt-1 flex flex-wrap gap-1">
                             {workerExtra.subcategories.map((child) => <span key={`${child.slug}-${child.name ?? ""}`} className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] text-blue-800">{child.name ?? child.slug}</span>)}

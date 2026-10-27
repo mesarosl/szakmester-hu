@@ -195,6 +195,10 @@
         <button type="button" class="hu-job-board__details" data-hj-open="${esc(job.id)}">Hirdetés részletei</button>
       `;
       card.querySelector("[data-hj-open]").addEventListener("click", () => openDetail(job.id));
+      window.HuAdCardPresentation?.decorate(card, {
+        publicName: job.posterName || "",
+        avatarUrl: job.posterAvatarUrl || job.posterPhotoUrl || "",
+      }, "job");
       results.append(card);
     });
   }
