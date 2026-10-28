@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs");
+const {removePanel,patchUi}=require("./publish-map-search-only.cjs");
+const before='const v=jsxs("main",{children:[jsx("div",{className:"hu-map-activity",children:jsx("form",{className:"nmf-form"})}),jsxs("section",{id:"job-search-filters",children:jsx("select",{id:"job-county"})}),jsx("section",{className:"hu-job-board"})]});';
+const after=removePanel(before);
+assert(!after.includes('id:"job-county"'),"redundant panel code is deleted");
+assert(after.includes('className:"nmf-form"'),"map search is unchanged");
+assert(after.includes('className:"hu-job-board"'),"listing area is unchanged");
+assert.throws(()=>removePanel(after),/exactly one/,"changed production boundary fails closed");
+const ui='  function positionResults(main) {\n  }\n  function scan() {\n    if (isJobRoute()) mount();\n  }\n';
+assert.equal(patchUi(patchUi(ui)),patchUi(ui),"anchor compatibility is repeat-safe");
+assert(!fs.readFileSync("artifacts/szakmester/src/pages/PausedJobSearch.tsx","utf8").includes('id="job-search-filters"'),"preview does not render the removed panel");
+console.log("PASS: redundant panel removed, map and listings retained, anchor preserved.");

@@ -9,9 +9,9 @@ function patchFooterLabel(source){
  if(source.split(before).length!==2)throw Error("Expected exactly one existing footer category link");
  return source.replace(before,prefix+JSON.stringify(label));
 }
-async function main({transformBundle=patchFooterLabel,assetTag="footer-categories",mapSource}={}){
+async function main({transformBundle=patchFooterLabel,assetTag="footer-categories",mapSource,transformEntry,connectClient=connect}={}){
  if(!process.argv.includes("--live"))throw Error("Explicit --live required");
- const c=await connect();
+ const c=await connectClient();
  try{
   const before=await read(c,root+"/index.html");if(!before)throw Error("Missing entry");
   const entries=[...before.toString().matchAll(/<script\b[^>]*type=["']module["'][^>]*src=["']([^"']+)/g)];
@@ -24,6 +24,7 @@ async function main({transformBundle=patchFooterLabel,assetTag="footer-categorie
   execFileSync("node",["--check"],{input:next});
   const nextPath="/assets/index."+assetTag+"-"+sha(next).slice(0,16)+".js";
   let html=before.toString().replaceAll(oldPath,nextPath),mapBefore,mapNext;
+  if(transformEntry)html=transformEntry(html);
   if(mapSource){
    if(mapSource!=="artifacts/szakmester/public/js/map-finder.js")throw Error("Unexpected map source");
    mapBefore=await read(c,root+"/js/map-finder.js");if(!mapBefore)throw Error("Missing live map");

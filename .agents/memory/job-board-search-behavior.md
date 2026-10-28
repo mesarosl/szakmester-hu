@@ -11,10 +11,22 @@ Egyszerre 20 találat jelenjen meg, „Tovább” gombbal a következő oldalhoz
 **Why:** A tulajdonos ezt a sorrendet és működést kérte, miután a keresőben
 nem lehetett kategóriát választani.
 
-**How to apply:** A gyorskereső és a részletes mezők is valódi találatokat
-szűrjenek. Új feltételnél induljon újra az első oldal. Ne legyen kötelező
+**How to apply:** A térkép alatti kereső valódi találatokat
+szűrjön. Új feltételnél induljon újra az első oldal. Ne legyen kötelező
 megye vagy kategória a találatok megjelenítéséhez, és ne tölts fel kitalált
 hirdetéseket az üres lista elfedésére.
+
+## Egyetlen kereső
+
+A tulajdonos a különálló, látható 4.7-es keresőrészt töröltette: a térkép
+alatti kereső elegendő. A többi munkabörze-tartalom maradjon meg.
+
+**Why:** A felhasználó kifejezetten a második kereső megszüntetését kérte,
+nem a térképes keresés vagy a munkalista eltávolítását.
+
+**How to apply:** Későbbi frissítés és régi felületi tartalékmegoldás se
+hozza vissza a külön keresőpanelt; a keresésre ugró link a térkép alatti
+megmaradó űrlaphoz vezessen.
 
 ## Két URL-paraméterréteg
 

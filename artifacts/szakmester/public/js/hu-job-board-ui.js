@@ -462,6 +462,8 @@
     }
   }
   function positionResults(main) {
+    const mapFilters = document.querySelector("[data-hu-map-activity] .nmf-form");
+    if (isJobRoute() && mapFilters && !document.querySelector(".job-search__panel#job-search-filters")) mapFilters.id = "job-search-filters";
     if (!main || !host) return;
     const quick = main.querySelector("[data-hu-map-activity] .nmf-form");
     const availability = main.querySelector(".job-search__availability");
