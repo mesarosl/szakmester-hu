@@ -5,6 +5,12 @@ description: A privát regisztrációtól elkülönített hirdetési adatok, el�
 
 ## Külön hirdetési adatok
 
+A munkakeresői hirdetésen WhatsApp-, Viber- és e-mail-ikon, valamint a kategóriákból kiválasztott keresett munka jól érthető megnevezése jelenjen meg.
+
+**Why:** A tulajdonos hiányolta az ikonokat és azt az egyértelmű leírást, hogy a hirdető milyen munkát szeretne végezni.
+
+**How to apply:** A kiválasztott közös kategóriák neveiből indulj ki; a megjelenítés javítása ne vezessen hallgatólagos kategóriaátrendezéshez vagy kitalált elérhetőségekhez.
+
 A meghívott munkakeresőknél nincs időkorlát: saját profiljukon ők döntik el,
 mikor veszik le a hirdetésüket.
 

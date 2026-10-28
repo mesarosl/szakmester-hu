@@ -64,6 +64,12 @@ A szakmester.hu hirdetéseinél és tippeinél minden felugró ablak mindig a k�
 
 **How to apply:** Asztali és mobilnézetben is a viewporthoz igazítsd a modalt; hosszú tartalomnál belül görgessen. Az oldalsó navigációs menü nem ilyen tartalmi felugró.
 
+A nagyított hirdetésnél az ablak határa mellett a kép, a szöveg és a bemutatójelvény egymáshoz viszonyított határát is ellenőrizd.
+
+**Why:** A teljes ablak a képernyőn belül volt és nem volt vízszintes görgetése, mégis a portré a szövegre lógott, a bemutatójelvény pedig az elérhetőségeket fedte. A külső ablak méretpróbája önmagában ezt nem mutatta ki.
+
+**How to apply:** A nagyított kártya saját öröklési környezetét és belső képbefoglalóját is kezeld; a nyilvános adatok láthatóságát tényleges megnyitás után ellenőrizd.
+
 A megfigyelt DOM változatlan attribútumait se írd vissza szükségtelenül.
 
 **Why:** A tippek keresőjének interaktív DOM-próbája ismételt hidden/disabled beállítások mellett nem fejeződött be; csak tényleges értékváltozáskor történő írás után a keresés és törlés is stabilan lefutott.

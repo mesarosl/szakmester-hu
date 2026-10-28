@@ -105,6 +105,29 @@
   font-weight: 600;
 }
 
+/* Content-card positioning must not override the viewport positioning of dialogs. */
+dialog[data-ad-type="worker"][data-ad-content-frame="true"] {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  transform: none !important;
+  box-sizing: border-box;
+  width: min(960px, calc(100vw - 24px)) !important;
+  height: fit-content !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+dialog[data-ad-type="worker"] .worker-live__public-photo {
+  display: block;
+  width: min(160px, 100%);
+  height: 160px;
+  object-fit: cover;
+}
+
 /* The actual company wordmark is wide; the original circular avatar clipped it. */
 .hu-master-card--logo .sm-card-header {
   flex-wrap: wrap;

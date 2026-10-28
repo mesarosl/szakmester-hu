@@ -322,6 +322,16 @@
     const names = (slugs) => Array.isArray(slugs) ? slugs.map((slug) => categoryNames.get(slug) || slug).join(", ") : "";
     const sourceDetails = worker.advertiserDetails;
     addLine("Keresett szakmák", names(worker.desiredCategorySlugs || worker.categorySlugs));
+    if(window.HuWorkerAdFields){
+      const selected=names(worker.desiredCategorySlugs || worker.categorySlugs);
+      window.HuWorkerAdFields.appendWork(box,selected?[selected]:[],worker.desiredWorkDescription||"");
+      const rows=sourceDetails?.contacts||worker.publicContacts;
+      for(const contact of (Array.isArray(rows)?rows:rows?[rows]:[])){
+        if(contact?.consent===true&&(!contact.country||contact.country==="HU")){
+          window.HuWorkerAdFields.appendContacts(box,contact);
+        }
+      }
+    }
     addLine("Tapasztalati szakmák", names(worker.experienceCategorySlugs || worker.categorySlugs));
     addLine("Megye", worker.county);
     addLine("Munkavállalási országok", Array.isArray(worker.workCountries) ? worker.workCountries.map((code) => countryNames.get(code) || code).join(", ") : "");
@@ -371,9 +381,10 @@
       box.append(results);
     }
     dialog.replaceChildren(box);
-    if (typeof dialog.showModal === "function") dialog.showModal();
+    if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
     else dialog.setAttribute("open", "");
-    close.focus();
+    dialog.scrollTop = 0;
+    close.focus({ preventScroll: true });
   }
 
   async function search() {
