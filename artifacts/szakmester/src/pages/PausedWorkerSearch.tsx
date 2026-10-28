@@ -274,7 +274,7 @@ export function PausedWorkerSearch() {
   const selectedCategory = categories.find((category) => category.id === filters.category);
 
   useSeo({
-    title: "Munkát keresők szűrése | Szakmester.hu",
+    title: "Állásbörze | Szakmester.hu",
     description: "Munkát kereső emberek jóváhagyott profiljai szűrhetők szakma, munkavégzési hely és munkaidő szerint.",
     canonical: "/munkat-keresok",
   });
@@ -442,7 +442,7 @@ export function PausedWorkerSearch() {
           </Link>
           <div className="worker-search__hero-grid">
             <div>
-              <p className="worker-search__eyebrow"><span /> SZAKMESTER.HU / MUNKÁT KERESŐK</p>
+              <p className="worker-search__eyebrow"><span /> SZAKMESTER.HU / ÁLLÁSBÖRZE</p>
               <h1 data-testid="text-worker-search-heading">Találja meg<br /><em>a megfelelő embert.</em></h1>
               <p className="worker-search__lead">Keressen jóváhagyott munkakeresői profilokat szakma, vállalt helyszín és munkarend szerint.</p>
               <p className="worker-search__free"><strong>0 Ft</strong><span>A munkát kereső hirdetése és munkakeresése díjmentes. A nyilvános megjelenés jelenleg szünetel.</span></p>

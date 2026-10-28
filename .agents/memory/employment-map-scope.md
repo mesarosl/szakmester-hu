@@ -3,6 +3,12 @@ name: Magyar álláskeresői és állásajánlati térkép
 description: A két munkaerőpiaci mód, képes választó, elrendezés és számítások tulajdonosi követelményei.
 ---
 
+A tulajdonos a korábbi „Munkát keresők” kategóriát „Állásbörze” névre nevezte át. Ez nem a különálló „Munkabörze” átnevezése.
+
+**Why:** Kifejezett tulajdonosi elnevezés; a munkakeresői/állásajánlati részt továbbra is külön kell kezelni az elvégzendő megbízásoktól.
+
+**How to apply:** Az új nevet használd a magyar részre hivatkozáskor; a névváltozás önmagában nem kérés az útvonalak vagy a működés átalakítására.
+
 A magyar munkakeresői oldalon az 5.54-es rész közvetlenül az 5.59-es rész fölé tartozik. Ez felülírja a korábbi, 5.36 fölötti elhelyezést. Az áthelyezett blokkok számozását meg kell őrizni.
 
 **Why:** A tulajdonos ezekkel az azonosítókkal kérte az áthelyezést; nem kért más oldalak átépítését.

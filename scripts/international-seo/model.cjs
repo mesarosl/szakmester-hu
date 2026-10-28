@@ -9,7 +9,7 @@ const single={
  ro:["","categorii","mesteri","bursa-de-lucrari","caut-loc-de-munca","sfaturi","despre-noi","contact","pachete","informatii-legale","termeni-si-conditii","confidentialitate","cookie-uri","magazin","anunturi-meseriasi"],
  pl:["","kategorie","fachowcy","gielda-zlecen","szukam-pracy","porady","o-nas","kontakt","cennik","informacje-prawne","regulamin","polityka-prywatnosci","pliki-cookie","sklep","ogloszenia-fachowcow"]
 };
-const huTitles=["Szakmesterek és szolgáltatások","Szakmakategóriák és szakmaleírások","Szakemberkereső","Munkabörze","Munkát keresők","Tippek és trükkök","Rólunk","Kapcsolat","Csomagok és díjak","Impresszum","Általános szerződési feltételek","Adatvédelem","Sütikezelés","Online piac és bérlés","Mesterek hirdetései"];
+const huTitles=["Szakmesterek és szolgáltatások","Szakmakategóriák és szakmaleírások","Szakemberkereső","Munkabörze","Állásbörze","Tippek és trükkök","Rólunk","Kapcsolat","Csomagok és díjak","Impresszum","Általános szerződési feltételek","Adatvédelem","Sütikezelés","Online piac és bérlés","Mesterek hirdetései"];
 const nativeTitles={
  nl:["Vakmensen en diensten","Vakgebieden en beroepen","Vakmensen zoeken","Klussenmarkt","Werkzoekenden","Tips en trucs","Over ons","Contact","Pakketten en tarieven","Colofon","Algemene voorwaarden","Privacy","Cookiebeleid","Online marktplaats en verhuur","Advertenties"],
  ro:["Meseriași și servicii","Categorii de meserii și servicii","Căutare meseriași","Bursa de lucrări","Persoane în căutarea unui loc de muncă","Sfaturi practice","Despre noi","Contact","Pachete și tarife","Informații legale","Termeni și condiții","Confidențialitate","Politica privind cookie-urile","Piață online și închirieri","Anunțurile meseriașilor"],

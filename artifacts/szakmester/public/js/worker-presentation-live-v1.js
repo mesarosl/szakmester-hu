@@ -121,7 +121,7 @@
 
     const eyebrow = document.createElement("p");
     eyebrow.className = "worker-guide-live__eyebrow";
-    eyebrow.textContent = "Szakmester.hu · Munkát keresők";
+    eyebrow.textContent = "Szakmester.hu · Állásbörze";
     card.append(eyebrow);
 
     const title = document.createElement("h2");

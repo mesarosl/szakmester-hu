@@ -17,7 +17,7 @@ const navigation = [
   { href: "/", label: "Főoldal" },
   { href: MASTER_BASE_PATH, label: "Szakmesterek" },
   { href: JOB_BASE_PATH, label: "Munkabörze" },
-  { href: "/munkat-keresok", label: "Munkát keresők" },
+  { href: "/munkat-keresok", label: "Állásbörze" },
   { href: "/tippek-trukkok", label: "Tippek és trükkök" },
   { href: "/rolunk", label: "Rólunk" },
   { href: "/kontakt", label: "Kapcsolat" },

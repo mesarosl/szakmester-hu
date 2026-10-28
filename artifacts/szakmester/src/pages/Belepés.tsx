@@ -55,7 +55,7 @@ const TYPES = [
     notWho: "NEM neked szól, ha saját vállalkozásod van — arra van a Szakember opció.",
     howItWorks: [
       { icon: "📝", text: "Regisztrálsz: megadod a neved, telefonszámodat, szakmádat — adószám NEM kell" },
-      { icon: "👀", text: "A profilod megjelenik a Munkát keresők listájában" },
+      { icon: "👀", text: "A profilod megjelenik az Állásbörzén" },
       { icon: "📞", text: "A munkáltatók és vállalkozók közvetlenül felhívnak téged" },
       { icon: "🆓", text: "Teljesen ingyenes — nincs semmilyen díj" },
     ],

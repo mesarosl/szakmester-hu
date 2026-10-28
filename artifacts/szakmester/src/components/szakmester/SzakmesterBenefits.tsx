@@ -171,7 +171,7 @@ export function SzakmesterBenefits() {
             <BenefitCard
               emoji="👷"
               title="Alkalmi munkásokat találhat"
-              desc="Ha vállalkozóként kisegítőre van szüksége egy munkához, a Munkát keresők listájából közvetlenül felhívhatja őket."
+              desc="Ha vállalkozóként kisegítőre van szüksége egy munkához, az Állásbörze hirdetéseiből közvetlenül felhívhatja őket."
               detail={[
                 "Megye szerinti szűrő a munkakeresőkre",
                 "Közvetlen telefon — nincs közvetítő iroda",
@@ -251,7 +251,7 @@ export function SzakmesterBenefits() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
             <TrafficCard icon="🗺️" title="Interaktív Magyarország térkép" desc="Megye alapú kereséssel böngészhet a szakemberek között" delay={0} inView={trafficView.inView} />
             <TrafficCard icon="📋" title="Munkabörze oldal" desc="A megrendelők munkát hirdethetnek, a szakemberek pedig jelentkezhetnek" delay={100} inView={trafficView.inView} />
-            <TrafficCard icon="🔍" title="Munkát keresők listája" desc="A vállalkozások megtekinthetik a munkát keresők profiljait" delay={200} inView={trafficView.inView} />
+            <TrafficCard icon="🔍" title="Állásbörze – munkakeresői hirdetések" desc="A vállalkozások megtekinthetik a munkát keresők profiljait" delay={200} inView={trafficView.inView} />
             <TrafficCard icon="💡" title="Tippek & Trükkök blog" desc="Tájékoztató cikkek a szakembereknek és megrendelőknek" delay={300} inView={trafficView.inView} />
             <TrafficCard icon="🏠" title="Kategória böngésző" desc="Szakmák szerint szűrheti és tekintheti meg a szakembereket" delay={400} inView={trafficView.inView} />
             <TrafficCard icon="📣" title="További tájékoztatók" desc="Hasznos tartalmak segítik az eligazodást a szolgáltatás felületein" delay={500} inView={trafficView.inView} />

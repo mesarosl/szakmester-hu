@@ -333,7 +333,7 @@
     function render(index) {
       current = Math.max(0, Math.min(slides.length - 1, index));
       const slide = slides[current];
-      const eyebrow = node("p", "ih-live-guide__eyebrow", kind === "worker" ? "Szakmester.hu · Munkát keresők" : "Szakmester.hu · Munkabörze");
+      const eyebrow = node("p", "ih-live-guide__eyebrow", kind === "worker" ? "Szakmester.hu · Állásbörze" : "Szakmester.hu · Munkabörze");
       const title = node("h2", "ih-live-guide__title", slide.title);
       const list = node("ul", "ih-live-guide__takeaways");
       slide.takeaways.forEach((point) => list.append(node("li", "", point)));
@@ -545,7 +545,7 @@
     const topics = node("div", "ih-category-info__topics");
     const items = [
       ["Szakemberek", `${context}a szakemberkeresőben a megrendelő ajánlatkérése 0 Ft; a mesterek csomagjai ettől külön fizetősek. A nyilvános mesterprofilok és az új regisztráció jelenleg szünetelnek.`, "Mesterek tájékoztatója", `${MASTER_PATH}${categoryQuery}`],
-      ["Munkát keresők", `${context}a munkakeresői hirdetés 0 Ft, a munkakeresés 0 Ft. A jelentkezési adatlap jelenleg nem hoz létre belépési fiókot, a nyilvános megjelenés szünetel.`, "Munkakeresők keresőoldala", `${WORKER_PATH}${categoryQuery}`],
+      ["Állásbörze", `${context}a munkakeresői hirdetés 0 Ft, a munkakeresés 0 Ft. A jelentkezési adatlap jelenleg nem hoz létre belépési fiókot, a nyilvános megjelenés szünetel.`, "Munkakeresők keresőoldala", `${WORKER_PATH}${categoryQuery}`],
       ["Munkabörze", `${context}a munka meghirdetése 0 Ft, az ajánlatkérés 0 Ft a megrendelőnek; a munka díja külön megállapodás. A nyilvános feladatfeladás most szünetel.`, "Munkabörze tájékoztató", `${JOB_PATH}${categoryQuery}`]
     ];
     items.forEach(([title, text, label, href], index) => {

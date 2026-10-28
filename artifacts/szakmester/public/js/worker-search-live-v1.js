@@ -418,7 +418,7 @@
     section.className = "job-live worker-live";
     section.setAttribute("aria-labelledby", "worker-live-title");
     section.innerHTML = `
-      <div class="job-live__hero"><p class="job-live__eyebrow">SZAKMESTER.HU / MUNKÁT KERESŐK</p>
+      <div class="job-live__hero"><p class="job-live__eyebrow">SZAKMESTER.HU / ÁLLÁSBÖRZE</p>
         <h1 id="worker-live-title">Milyen munkavállalót keres?</h1>
         <p>Szűrjön szakma, munkavégzés és helyszín szerint. Csak admin által jóváhagyott, nyilvános profilok láthatók.</p></div>
       <div class="job-live__panel">
