@@ -331,6 +331,7 @@ final class CategoryUpdateController {
         $all = $current === 'master' ? ['master'=>$changes, 'worker'=>$this->load('worker')] : ['worker'=>$changes, 'master'=>$this->load('master')];
         $urls = [];
         foreach ($all as $catalogue => $files) {
+            if ($catalogue === 'worker' && $this->host === 'szakmester.hu') continue;
             [$categories,$children] = $this->paths($catalogue);
             foreach (array_merge($files[$categories], $files[$children]) as $row) {
                 if (!($row['isActive'] ?? true) || !($row['cmManaged'] ?? false)) continue;
@@ -354,7 +355,7 @@ final class CategoryUpdateController {
                 }
                 [$categories,$children] = $this->paths($catalogue);
                 foreach (array_merge($files[$categories],$files[$children]) as $node) {
-                    if (!($node['isActive'] ?? true)) $oldPaths[$this->url($catalogue,$node)] = true;
+                    if (!($node['isActive'] ?? true) || ($catalogue === 'worker' && $this->host === 'szakmester.hu')) $oldPaths[$this->url($catalogue,$node)] = true;
                 }
             }
             $main = (string)preg_replace_callback('~<url\b[^>]*>.*?</url>~s', static function($match) use ($oldPaths) {

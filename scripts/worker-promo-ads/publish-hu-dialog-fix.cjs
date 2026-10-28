@@ -43,13 +43,14 @@ async function main(){
   });
   const native=await add("js/worker-search-live-v1.js",source=>{
    const blockStart='    if(window.HuWorkerAdFields){';
-   const blockEnd='    addLine("Tapasztalati szakmák",';
+    const blockEnd=source.includes('    addLine("Korábban végzett munkák",')?'    addLine("Korábban végzett munkák",':'    addLine("Tapasztalati szakmák",';
    const localNative=require("node:fs").readFileSync("artifacts/szakmester/public/js/worker-search-live-v1.js","utf8");
-   if(source.includes(blockStart))source=replaceFunction(source,localNative,blockStart,blockEnd);
+    const compatibleNative=localNative.replace('    addLine("Korábban végzett munkák",',blockEnd);
+    if(source.includes(blockStart))source=replaceFunction(source,compatibleNative,blockStart,blockEnd);
    else {
-    const a=localNative.indexOf(blockStart),b=localNative.indexOf(blockEnd,a);
+     const a=compatibleNative.indexOf(blockStart),b=compatibleNative.indexOf(blockEnd,a);
     if(a<0||b<a||!source.includes(blockEnd))throw Error("Missing native public work/contact boundary");
-    source=source.replace(blockEnd,localNative.slice(a,b)+blockEnd);
+     source=source.replace(blockEnd,compatibleNative.slice(a,b)+blockEnd);
    }
    const old='    if (typeof dialog.showModal === "function") dialog.showModal();\n    else dialog.setAttribute("open", "");\n    close.focus();';
    const next='    if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();\n    else dialog.setAttribute("open", "");\n    dialog.scrollTop = 0;\n    close.focus({ preventScroll: true });';

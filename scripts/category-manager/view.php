@@ -8,4 +8,4 @@ $cmBoot = ['endpoint'=>$cmEndpoint, 'csrf'=>$cmCsrf, 'locale'=>$cm->locales[0], 
 <link rel="stylesheet" href="/css/category-manager.css?v=1">
 <div id="category-manager"></div>
 <script>window.CategoryManagerBoot=<?= json_encode($cmBoot, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE) ?>;</script>
-<script defer src="/js/category-manager.js?v=1"></script>
+<script defer src="/js/category-manager.js?v=worker-selection-policy"></script>

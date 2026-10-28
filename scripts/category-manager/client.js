@@ -118,6 +118,9 @@
       tabs.appendChild(b);
     });
     shell.appendChild(tabs);
+    if (catalogue === "worker" && boot.site === "szakmester.hu") {
+      shell.appendChild(el("p", "cm-banner", "Belső munkakeresői szakmalista. Az aktív szakmák az álláskereső választólistáiban és a bejelentkezés nélkül használható munkáltatói szűrőben szerepelnek. Az adatlapokon külön látszik: korábban végzett munkák és jövőben keresett munkák. Ezekből nem készül külön nyilvános kategóriaoldal."));
+    }
 
     var workspace = el("div", "cm-workspace");
     var listPanel = el("section", "cm-list-panel");
@@ -288,7 +291,7 @@
     slugLine.appendChild(slug);
     slugLine.appendChild(button(label("normalize", "Normalizál"), "cm-small-btn", "normalize-slug"));
     form.appendChild(field(label("slug", "Slug"), slugLine));
-    var slugPreview = el("div", "cm-preview", label("preview", "Előnézet") + ": /" + (slug.value || "kategoria-slug"));
+    var slugPreview = el("div", "cm-preview", (catalogue === "worker" && boot.site === "szakmester.hu" ? "Belső hivatkozás: " : label("preview", "Előnézet") + ": /") + (slug.value || "kategoria-slug"));
     slugPreview.dataset.slugPreview = "true";
     form.appendChild(slugPreview);
 
@@ -323,7 +326,7 @@
     active.name = "isActive";
     active.type = "checkbox";
     active.checked = existing ? !!existing.isActive : true;
-    form.appendChild(field(label("active", "Aktív — megjelenhet a nyilvános katalógusban"), active));
+    form.appendChild(field(catalogue === "worker" && boot.site === "szakmester.hu" ? "Aktív — kiválasztható és szűrhető munkakör" : label("active", "Aktív — megjelenhet a nyilvános katalógusban"), active));
 
     var metaTitle = el("input");
     metaTitle.name = "metaTitle";
@@ -757,7 +760,7 @@
 
   function updateSlugPreview(form) {
     var preview = form.querySelector("[data-slug-preview]");
-    if (preview) preview.textContent = label("preview", "Előnézet") + ": /" + (form.elements.slug.value || "kategoria-slug");
+    if (preview) preview.textContent = (catalogue === "worker" && boot.site === "szakmester.hu" ? "Belső hivatkozás: " : label("preview", "Előnézet") + ": /") + (form.elements.slug.value || "kategoria-slug");
   }
 
   render();

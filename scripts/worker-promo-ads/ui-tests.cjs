@@ -47,11 +47,11 @@ class Element {
  const toolbar=section.querySelector('.worker-promo__toolbar');
  const selects=toolbar.children.filter(n=>n.tag==='label').map(n=>n.children.find(c=>c.tag==='select'));
  const category=selects[1],group=toolbar.querySelector('fieldset');
- assert.equal(category.children.length,240);
+ assert.equal(category.children.length,dataset().categories.length+1);
  category.value='1120';category.events.change();assert.equal(grid.children.length,0);assert(!section.querySelector('.worker-promo__empty').hidden);
  const radios=group.children.filter(n=>n.tag==='label').map(n=>n.children.find(c=>c.tag==='input'));
  radios[0].checked=false;radios[1].checked=true;group.events.change();assert.equal(grid.children.length,1);assert.equal(grid.children[0].dataset.originCountry,'hu');
  filter.value='de';filter.events.change();assert.equal(grid.children.length,0);
  filter.value='';filter.events.change();assert.equal(grid.children.length,1);
- console.log('DOM flow: anonymous38 first, all239 categories, country+experience/desired filters, empty result, local CTA and load all121 passed.');
+ console.log(`DOM flow: anonymous38 first, all${dataset().categories.length} categories, country+experience/desired filters, empty result, local CTA and load all121 passed.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});

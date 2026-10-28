@@ -12,6 +12,15 @@ try {
     $catalogue = (string)($_GET['catalogue'] ?? 'master');
     $locale = (string)($_GET['locale'] ?? $controller->locales[0]);
     $snapshot = $controller->snapshot($catalogue, $locale);
+    $selectionOnly = $catalogue === 'worker' && $controller->host === 'szakmester.hu';
+    if ($selectionOnly) {
+        header('X-Robots-Tag: noindex, follow');
+        if (($_GET['feed'] ?? '') !== '1') {
+            // Occupations remain usable in public search, not as public category pages.
+            header('Location: /#/munkat-keresok', true, 302);
+            exit;
+        }
+    }
     if (($_GET['feed'] ?? '') === '1') {
         header('Content-Type: application/json; charset=utf-8');
         $public = array_values(array_filter($snapshot['nodes'], static fn($n) => $n['isActive']));
@@ -19,6 +28,10 @@ try {
             foreach (['metaTitle','metaDescription','shortDescription','longDescription','servicesOffered','avgPrice'] as $field) $record[$field]='';
         }
         unset($record);
+        if ($selectionOnly) {
+            $fields = array_flip(['id','kind','slug','parentSlug','name','group','isActive','sortOrder']);
+            $public = array_map(static fn($row) => array_intersect_key($row, $fields), $public);
+        }
         echo json_encode(['ok'=>true,'locale'=>$locale,'nodes'=>$public], JSON_UNESCAPED_UNICODE); exit;
     }
     $path = rtrim((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');

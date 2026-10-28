@@ -87,7 +87,7 @@
     filterPanel.append(county.wrap, city.wrap, category.wrap, subcategory.wrap, workType.wrap);
     const reset = text("button", "Szűrők törlése", "hem__reset");
     reset.type = "button"; reset.dataset.action = "reset";
-    const professionMode = makeSelect("professionMode", "A kiválasztott szakma típusa", "Keresett szakma");
+    const professionMode = makeSelect("professionMode", "A kiválasztott szakma típusa", "Jövőben keresett munkák");
     const workerStatus = makeSelect("workerStatus", "Munkakereső státusza", "Mindegy");
     const country = makeSelect("country", "Vállal munkát ebben az országban", "Bármely ország");
     const workCounty = makeSelect("workCounty", "Vállalási terület (megye)", "Bármely megye");
@@ -290,7 +290,7 @@
     const children = (options.subcategories || []).filter(value => !state.filters.category || value.parentSlug === state.filters.category);
     fill(subcategory.select, children.map(value => [`${value.parentSlug}/${value.slug}`, value.name]), "Bármely alkategória");
     fill(workType.select, state.mode === "seekers" ? [...workTypes, ["side", "Másodállás"]] : workTypes, "Bármelyik forma");
-    fill(professionMode.select, [["experience", "Tapasztalati szakma"]], "Keresett szakma");
+    fill(professionMode.select, [["experience", "Korábban végzett munkák"]], "Jövőben keresett munkák");
     professionMode.select.options[0].value = "desired";
     fill(workerStatus.select, [["other", "Egyéb"], ["student", "Tanuló"], ["retired", "Nyugdíjas"]], "Mindegy");
     fill(country.select, state.countries.map(value => [value.code, value.name]), "Bármely ország");
@@ -531,6 +531,15 @@
     return Object.values(state.filters).some(Boolean);
   }
 
+  function occupationSelections(item, categories) {
+    const names = new Map((categories || []).map(row => [row.slug, row.name]));
+    const selected = slugs => Array.isArray(slugs) ? slugs.map(slug => names.get(slug) || slug).join(" · ") : "";
+    return [
+      ["Korábban végzett munkák", selected(item.experienceCategorySlugs) || "Nincs megadva"],
+      ["Jövőben keresett munkák", selected(item.desiredCategorySlugs || item.categorySlugs) || "Nincs megadva"],
+    ];
+  }
+
   function renderCard(item) {
     const card = text("article", undefined, "hem__card");
     if (item.isTest === true || item.isFictional === true) {
@@ -549,6 +558,13 @@
     } else card.append(title);
     const meta = [item.city, item.county, item.company].filter(value => typeof value === "string" && value.trim());
     if (meta.length) card.append(text("p", meta.join(" · "), "hem__card-meta"));
+    if (state.mode === "seekers") {
+      for (const [label, value] of occupationSelections(item, state.options?.categories)) {
+        const row = text("p", undefined, "hem__card-tags");
+        row.append(text("strong", label + ": "), document.createTextNode(value));
+        card.append(row);
+      }
+    }
     const categoryLabels = (item.subcategories || []).map(value => value?.name).filter(Boolean);
     if (categoryLabels.length) card.append(text("p", categoryLabels.join(" · "), "hem__card-tags"));
     const types = (item.workTypes || []).map(id => workTypes.find(item => item[0] === id)?.[1] || (id === "side" ? "Másodállás" : "")).filter(Boolean);

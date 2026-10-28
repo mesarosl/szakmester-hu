@@ -57,6 +57,8 @@ blocked(fn()=>$c->mutate($add),'worker duplicates checked independently');
 $wf['name']='Eperszedő';$wf['slug']='eper szedő';$add['fields']=$wf;
 $wa=$c->mutate($add);$new=current(array_filter($wa['nodes'],fn($n)=>$n['slug']==='eper-szedo'));
 check($new!==false && count($wa['nodes'])===2,'worker append keeps existing professions');
+check(!str_contains((string)file_get_contents($root.'/sitemap-category-manager.xml'),'/munkas-szakma/'),'HU worker catalogue creates no public sitemap pages');
+check(str_contains((string)file_get_contents($root.'/sitemap.xml'),'/eredeti-oldal'),'internal worker edits preserve existing public pages');
 $moved=$request;$moved['revision']=$after['revision'];$moved['fields']['group']='egyeb';$moved['fields']['parentSlug']='szerelo';
 $moved['fields']['slug']='uj-epito';
 $ma=$c->mutate($moved);

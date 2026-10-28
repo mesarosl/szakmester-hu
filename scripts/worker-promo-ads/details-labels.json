@@ -263,7 +263,8 @@
       "1147": "manicure",
       "1148": "schoonheidsspecialist",
       "1149": "beveiliger",
-      "1150": "ouderenzorger"
+      "1150": "ouderenzorger",
+      "1151": "Overige werkzaamheden"
     }
   },
   "pl": {
@@ -529,7 +530,8 @@
       "1147": "Manikiurzystka",
       "1148": "Kosmetyczka",
       "1149": "Ochroniarz",
-      "1150": "Opiekun osób starszych"
+      "1150": "Opiekun osób starszych",
+      "1151": "Inne prace"
     }
   },
   "ro": {
@@ -795,7 +797,8 @@
       "1147": "manichiurist",
       "1148": "cosmetician",
       "1149": "agent de pază",
-      "1150": "îngrijitor de vârstnici"
+      "1150": "îngrijitor de vârstnici",
+      "1151": "Alte activități"
     }
   },
   "de": {
@@ -1061,7 +1064,8 @@
       "1147": "Manikürist",
       "1148": "Kosmetiker",
       "1149": "Sicherheitsmann",
-      "1150": "Altenpfleger"
+      "1150": "Altenpfleger",
+      "1151": "Sonstige Arbeiten"
     }
   },
   "hr": {
@@ -1327,7 +1331,8 @@
       "1147": "manikerka",
       "1148": "kozmetičar",
       "1149": "zaštitar",
-      "1150": "njegovatelj starijih osoba"
+      "1150": "njegovatelj starijih osoba",
+      "1151": "Ostali poslovi"
     }
   },
   "sl": {
@@ -1593,7 +1598,8 @@
       "1147": "manikerka",
       "1148": "kozmetičarka",
       "1149": "varnostnik",
-      "1150": "oskrbnik starejših"
+      "1150": "oskrbnik starejših",
+      "1151": "Druga dela"
     }
   },
   "bs": {
@@ -1859,7 +1865,8 @@
       "1147": "Manikirka",
       "1148": "Kozmetičarka",
       "1149": "Zaštitar",
-      "1150": "Njegovatelj starijih osoba"
+      "1150": "Njegovatelj starijih osoba",
+      "1151": "Ostali poslovi"
     }
   },
   "sr-Latn": {
@@ -2125,7 +2132,8 @@
       "1147": "Manikirka",
       "1148": "Kozmetičarka",
       "1149": "Obezbeđenje",
-      "1150": "Negovatelj starijih osoba"
+      "1150": "Negovatelj starijih osoba",
+      "1151": "Ostali poslovi"
     }
   },
   "sr-Cyrl": {
@@ -2391,7 +2399,8 @@
       "1147": "Маникур",
       "1148": "Козметичар",
       "1149": "Обезбеђење",
-      "1150": "Неговатељ старих лица"
+      "1150": "Неговатељ старих лица",
+      "1151": "Остали послови"
     }
   },
   "me": {
@@ -2657,7 +2666,8 @@
       "1147": "manikir",
       "1148": "kozmetičar",
       "1149": "obezbjeđenje",
-      "1150": "njegovatelj starijih osoba"
+      "1150": "njegovatelj starijih osoba",
+      "1151": "Ostali poslovi"
     }
   },
   "mk": {
@@ -2923,7 +2933,8 @@
       "1147": "Маникир",
       "1148": "Козметичар",
       "1149": "Чувар",
-      "1150": "Негувател на стари лица"
+      "1150": "Негувател на стари лица",
+      "1151": "Други работи"
     }
   }
 }

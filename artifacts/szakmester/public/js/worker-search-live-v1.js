@@ -5,7 +5,7 @@
   const groups = [["haz", "Ház & Lakás"], ["auto", "Autó & Jármű"], ["egyeb", "Egyéb szolgáltatások"]];
   const counties = ["Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén", "Budapest", "Csongrád-Csanád", "Fejér", "Győr-Moson-Sopron", "Hajdú-Bihar", "Heves", "Jász-Nagykun-Szolnok", "Komárom-Esztergom", "Nógrád", "Pest", "Somogy", "Szabolcs-Szatmár-Bereg", "Tolna", "Vas", "Veszprém", "Zala"];
   const workTypes = [["full", "Teljes munkaidő"], ["part", "Részmunkaidő"], ["side", "Mellékállás"], ["occasional", "Alkalmi munka"]];
-  const professionModes = [["desired", "Keresett szakma"], ["experience", "Tapasztalati szakma"]];
+  const professionModes = [["desired", "Jövőben keresett munkák"], ["experience", "Korábban végzett munkák"]];
   const statuses = [["other", "Egyéb munkakereső"], ["student", "Tanuló"], ["retired", "Nyugdíjas"]];
   const searchScriptUrl = document.currentScript && document.currentScript.src ? document.currentScript.src : location.href;
   let advertiserDetailsAssetPromise;
@@ -321,7 +321,7 @@
     };
     const names = (slugs) => Array.isArray(slugs) ? slugs.map((slug) => categoryNames.get(slug) || slug).join(", ") : "";
     const sourceDetails = worker.advertiserDetails;
-    addLine("Keresett szakmák", names(worker.desiredCategorySlugs || worker.categorySlugs));
+    addLine("Jövőben keresett munkák", names(worker.desiredCategorySlugs || worker.categorySlugs));
     if(window.HuWorkerAdFields){
       const selected=names(worker.desiredCategorySlugs || worker.categorySlugs);
       window.HuWorkerAdFields.appendWork(box,selected?[selected]:[],worker.desiredWorkDescription||"");
@@ -332,7 +332,7 @@
         }
       }
     }
-    addLine("Tapasztalati szakmák", names(worker.experienceCategorySlugs || worker.categorySlugs));
+    addLine("Korábban végzett munkák", names(worker.experienceCategorySlugs || []));
     addLine("Megye", worker.county);
     addLine("Munkavállalási országok", Array.isArray(worker.workCountries) ? worker.workCountries.map((code) => countryNames.get(code) || code).join(", ") : "");
     addLine("Munkavégzési megyék", Array.isArray(worker.workCounties) ? worker.workCounties.join(", ") : "");
@@ -431,7 +431,7 @@
     section.innerHTML = `
       <div class="job-live__hero"><p class="job-live__eyebrow">SZAKMESTER.HU / ÁLLÁSBÖRZE</p>
         <h1 id="worker-live-title">Milyen munkavállalót keres?</h1>
-        <p>Szűrjön szakma, munkavégzés és helyszín szerint. Csak admin által jóváhagyott, nyilvános profilok láthatók.</p></div>
+        <p>Bejelentkezés nélkül szűrhet a korábban végzett vagy a jövőben keresett munkákra. A szakmalista belső választólista; csak admin által jóváhagyott, nyilvános profilok láthatók.</p></div>
       <div class="job-live__panel">
         <div class="job-live__heading"><div><p>KERESÉSI SZEMPONTOK</p><h2>Találja meg a megfelelő munkavállalót</h2></div><span>Jóváhagyott profilok</span></div>
         <div class="job-live__fields">
@@ -497,6 +497,7 @@
       return;
     }
     if (path() !== route) return;
+    applyWorkerCataloguePolicy();
     if (document.querySelector(".worker-search__panel")) {
       enhanceExistingPanel();
       return;
@@ -515,12 +516,16 @@
       select = document.createElement("select");
       select.dataset.professionModeEnhancement = "";
       select.setAttribute("aria-label", "A kiválasztott szakma típusa");
-      select.append(new Option("Keresett szakma", "desired"), new Option("Tapasztalati szakma", "experience"));
+      select.append(...professionModes.map(([value,label])=>new Option(label,value)));
       const label = document.createElement("label");
       label.textContent = "A kiválasztott szakma típusa";
       label.append(select);
       const anchor = panel.querySelector("#worker-category")?.closest(".worker-search__field") || panel.querySelector("label, select, input");
       (anchor?.parentElement || panel).insertBefore(label, anchor?.nextSibling || null);
+    }
+    for(const option of select.options){
+      const caption=professionModes.find(([value])=>value===option.value)?.[1];
+      if(caption&&option.textContent!==caption)option.textContent=caption;
     }
     if (select.dataset.workerModeBridgeBound) return;
     select.dataset.workerModeBridgeBound = "true";
@@ -564,6 +569,31 @@
       } catch (_) {}
       return originalFetch(input, init);
     };
+  }
+  function applyWorkerCataloguePolicy() {
+    // Keep React-owned parents and controls; only adjust this worker-page CTA/text.
+    const browse=document.querySelector('[data-testid="link-browse-categories"]');
+    if(browse&&!browse.dataset.workerSelectionLink){
+      browse.dataset.workerSelectionLink="true";
+      browse.setAttribute("href","/#/munkat-keresok");
+      for(const node of browse.childNodes)if(node.nodeType===3&&node.textContent.trim())node.textContent="Szakma választása a keresőben ";
+      browse.addEventListener("click",event=>{
+        event.preventDefault();event.stopPropagation();
+        document.querySelector("#worker-category,[data-worker-field='category']")?.focus();
+      },true);
+    }
+    const panel=document.querySelector(".worker-search__panel");
+    if(panel&&!panel.querySelector("[data-worker-catalogue-policy]")){
+      const note=document.createElement("p");
+      note.dataset.workerCataloguePolicy="true";
+      note.textContent="A cégek bejelentkezés nélkül szűrhetnek. Válassza ki, hogy korábban végzett vagy jövőben keresett munkára keres. A szakmák választólistaként szerepelnek, nem külön nyilvános kategóriaoldalakon.";
+      panel.append(note);
+    }
+    const labels={"Keresett szakmák":"Jövőben keresett munkák","Tapasztalati szakmák":"Korábban végzett munkák"};
+    for(const heading of document.querySelectorAll(".worker-search__detail-dialog h3")){
+      const caption=labels[heading.textContent.trim()];
+      if(caption&&heading.firstChild?.nodeType===3)heading.firstChild.textContent=caption;
+    }
   }
   function schedule() {
     if (scheduled) return;

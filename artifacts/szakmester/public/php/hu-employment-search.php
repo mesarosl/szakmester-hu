@@ -20,6 +20,7 @@ try {
             $records[]=['id'=>(string)$worker['id'],'title'=>$worker['displayName'],'displayName'=>$worker['displayName'],
                 'company'=>'','description'=>$worker['bio']??'','county'=>$worker['county']??'','city'=>$worker['city']??'',
                 'categorySlugs'=>$worker['categorySlugs']??[],'subcategories'=>$worker['subcategories']??[],
+                'desiredCategorySlugs'=>$worker['desiredCategorySlugs']??$worker['categorySlugs']??[],
                 'experienceCategorySlugs'=>$worker['experienceCategorySlugs']??[],
                 'experienceDescription'=>$worker['experienceDescription']??'',
                 'workerStatus'=>$worker['workerStatus']??'','workCountries'=>$worker['workCountries']??[],

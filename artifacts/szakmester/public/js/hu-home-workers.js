@@ -9,6 +9,9 @@
   const base = preview ? new URL("../",script.src).pathname : "/";
   const endpoint = script?.dataset.endpoint || new URL("../php/public-workers.php?country=HU&limit=8&sort=latest",script.src).href;
   let rows = [], state = "loading", revision = "", pending = false, deepHandled = "";
+  let professionNames = new Map();
+  const professionEndpoint = new URL("worker-professions.php", endpoint).href;
+  const workLabels = slugs => Array.isArray(slugs) ? slugs.map(slug => professionNames.get(slug) || slug).join(" · ") : "";
   const el = (tag,value,className) => {
     const node = document.createElement(tag);
     if (value != null) node.textContent = value;
@@ -23,11 +26,15 @@
   function mapped(worker,index) {
     const id = worker.id;
     return {
+      ...worker,
       id:"worker:"+(id ?? "public-"+index),kind:"worker",
       name:worker.displayName || "Munkát kereső",
       category:"Munkát keres",
       city:"",county:worker.county || (worker.workCounties || []).join(", "),
-      description:[Number.isInteger(worker.age) ? `Életkor: ${worker.age} év` : "",worker.bio,worker.experienceDescription].filter(Boolean).join("\n\n"),
+      description:[Number.isInteger(worker.age) ? `Életkor: ${worker.age} év` : "",
+        `Korábban végzett munkák: ${workLabels(worker.experienceCategorySlugs) || "Nincs megadva"}`,
+        `Jövőben keresett munkák: ${workLabels(worker.desiredCategorySlugs || worker.categorySlugs) || "Nincs megadva"}`,
+        worker.publicBio || worker.bio,worker.experienceDescription].filter(Boolean).join("\n\n"),
       imageUrl:worker.avatarUrl || "",subcategories:worker.subcategories || [],
       displayName:worker.displayName || "Munkát kereső",
       age:Number.isInteger(worker.age) ? worker.age : undefined,
@@ -94,12 +101,18 @@
     if (pending) return;
     pending=true;state="loading";render();
     try {
-      const response = await fetch(endpoint,{cache:"no-store",credentials:"same-origin"});
-      if (!response.ok) throw Error("PUBLIC_WORKERS_UNAVAILABLE");
+      const [response,catalogueResponse] = await Promise.all([
+        fetch(endpoint,{cache:"no-store",credentials:"same-origin"}),
+        fetch(professionEndpoint,{cache:"no-store",credentials:"same-origin"})
+      ]);
+      if (!response.ok || !catalogueResponse.ok) throw Error("PUBLIC_WORKERS_UNAVAILABLE");
       const result = await response.json();
+      const catalogue = await catalogueResponse.json();
+      if (!Array.isArray(catalogue) || !catalogue.every(row=>typeof row.slug==="string"&&typeof row.name==="string")) throw Error("INVALID_WORKER_PROFESSIONS");
+      professionNames=new Map(catalogue.map(row=>[row.slug,row.name]));
       if (!Array.isArray(result.items)) throw Error("INVALID_PUBLIC_WORKERS");
       rows=result.items.slice(0,8);
-      revision=JSON.stringify(rows);state="ready";
+      revision=JSON.stringify([rows,[...professionNames]]);state="ready";
     } catch (_) {rows=[];state="error";}
     finally {pending=false;render();}
   }
@@ -120,8 +133,14 @@
     deepHandled=id;
     try {
       const url=new URL(endpoint);url.searchParams.set("id",id);url.searchParams.set("limit","1");
-      const response=await fetch(url,{cache:"no-store",credentials:"same-origin"});
-      if(!response.ok)throw Error("UNAVAILABLE");
+      const [response,catalogueResponse]=await Promise.all([
+        fetch(url,{cache:"no-store",credentials:"same-origin"}),
+        fetch(professionEndpoint,{cache:"no-store",credentials:"same-origin"})
+      ]);
+      if(!response.ok||!catalogueResponse.ok)throw Error("UNAVAILABLE");
+      const catalogue=await catalogueResponse.json();
+      if(!Array.isArray(catalogue)||!catalogue.every(row=>row&&typeof row.slug==="string"&&typeof row.name==="string"))throw Error("INVALID_WORKER_PROFESSIONS");
+      professionNames=new Map(catalogue.map(row=>[row.slug,row.name]));
       const result=await response.json();
       const worker=result.items?.find(row=>String(row.id)===id);
       if(!worker)throw Error("NO_PUBLIC_WORKER");

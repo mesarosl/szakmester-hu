@@ -495,8 +495,8 @@ export function PausedWorkerSearch() {
                 <label htmlFor="worker-profession-mode">A kiválasztott szakma típusa</label>
                 <select id="worker-profession-mode" data-worker-profession-mode value={filters.professionMode}
                   onChange={(event) => setFilter("professionMode", event.target.value === "experience" ? "experience" : "desired")}>
-                  <option value="desired">Keresett szakma</option>
-                  <option value="experience">Tapasztalati szakma</option>
+                  <option value="desired">Jövőben keresett munkák</option>
+                  <option value="experience">Korábban végzett munkák</option>
                 </select>
               </div>
             </div>
@@ -600,7 +600,7 @@ export function PausedWorkerSearch() {
                       </span>
                         <div><h3>{worker.displayName}{publicAge !== null ? ` · ${publicAge} éves` : ""}</h3><p>{professionSlugs.map((slug) => resolveCategoryLabel(slug, groups)).join(" · ")}</p></div>
                       </div>
-                      {worker.subcategories.length > 0 && <p className="worker-search__card-copy">{worker.subcategories.map((item) => typeof item === "string" ? item : item.name || item.slug).join(" · ")}</p>}
+                       {worker.subcategories.length > 0 && <p className="worker-search__card-copy">{worker.subcategories.map((item) => typeof item === "string" ? item : item.name || item.slug).join(" · ")}</p>}
                       {(worker.publicBio || worker.bio) && <p className="worker-search__card-copy">{worker.publicBio || worker.bio}</p>}
                       {worker.experienceDescription && <p className="worker-search__card-copy">{worker.experienceDescription}</p>}
                       <WorkerQuizResults results={worker.quizResults} />
@@ -622,9 +622,9 @@ export function PausedWorkerSearch() {
           <span className="worker-search__availability-icon"><Clock3 size={25} strokeWidth={1.7} aria-hidden="true" /></span>
           <div><p className="worker-search__kicker">ADATVÉDELEM</p><h2>Csak jóváhagyott, hozzájárulással közzétett profilok</h2>
             <p>A teljes név, telefonszám, e-mail-cím, lakóhely és más kapcsolattartási adat nem jelenik meg a keresőben.</p></div>
-          <Link href={CATEGORY_BASE_PATH} className="worker-search__browse" data-testid="link-browse-categories">
-            Kategóriák böngészése <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+           <button type="button" onClick={() => document.getElementById("worker-category")?.focus()} className="worker-search__browse" data-testid="link-browse-categories">
+             Szakma választása a keresőben <ArrowRight size={17} aria-hidden="true" />
+           </button>
         </section>
         <div className="worker-search__guide"><WorkerSeekerPresentation /></div>
       </div>
@@ -636,8 +636,8 @@ export function PausedWorkerSearch() {
           <p className="worker-search__kicker">JÓVÁHAGYOTT MUNKAKERESŐI PROFIL</p>
           <h2 id="worker-public-detail-title">{selectedWorker.displayName}</h2>
           {safeWorkerAvatar(selectedWorker.avatarUrl) && <img className="worker-search__detail-photo" src={safeWorkerAvatar(selectedWorker.avatarUrl)} alt={selectedWorker.displayName} />}
-          <section><h3>Keresett szakmák</h3><p>{(selectedWorker.desiredCategorySlugs ?? selectedWorker.categorySlugs).map((slug) => resolveCategoryLabel(slug, groups)).join(" · ") || "Nincs megadva"}</p></section>
-          <section><h3>Tapasztalati szakmák</h3><p>{(selectedWorker.experienceCategorySlugs ?? selectedWorker.categorySlugs).map((slug) => resolveCategoryLabel(slug, groups)).join(" · ") || "Nincs megadva"}</p></section>
+           <section><h3>Jövőben keresett munkák</h3><p>{(selectedWorker.desiredCategorySlugs ?? selectedWorker.categorySlugs).map((slug) => resolveCategoryLabel(slug, groups)).join(" · ") || "Nincs megadva"}</p></section>
+           <section><h3>Korábban végzett munkák</h3><p>{(selectedWorker.experienceCategorySlugs ?? []).map((slug) => resolveCategoryLabel(slug, groups)).join(" · ") || "Nincs megadva"}</p></section>
           {selectedWorker.subcategories.length > 0 && <section><h3>Szakterületek</h3><p>{selectedWorker.subcategories.map((item) => typeof item === "string" ? item : item.name || item.slug).join(" · ")}</p></section>}
           {(selectedWorker.publicBio || selectedWorker.bio) && <section><h3>Bemutatkozás</h3><p className="worker-search__detail-copy">{selectedWorker.publicBio || selectedWorker.bio}</p></section>}
           {selectedWorker.experienceDescription && <section><h3>Tapasztalat</h3><p className="worker-search__detail-copy">{selectedWorker.experienceDescription}</p></section>}

@@ -5,6 +5,18 @@ description: A privát regisztrációtól elkülönített hirdetési adatok, el�
 
 ## Külön hirdetési adatok
 
+A teljes munkakeresői szakmakatalógus belső, adminból kezelt választólista legyen, ne nyilvános kategóriaböngésző. Az állásadó munkaerő-szűréshez, az álláskereső a korábban végzett és a jövőben keresett munkák külön kiválasztásához használja. Az álláskereső adatlapján mindkét kiválasztott lista jelenjen meg.
+
+**Why:** A tulajdonos kifejezetten ezt a belső katalógusra épülő munkáltatói és munkakeresői működést kérte.
+
+**How to apply:** A munkakeresői és a mesterkatalógus maradjon elkülönített. A teljes szakmalista nem nyilvános böngészőoldal; a hirdető által kiválasztott előzmény és keresett munka viszont az adatlap tartalma. A tulajdonos külön megerősítette: a céges szűrés bejelentkezés nélkül, nyilvános keresőből működjön.
+
+Az „Egyéb munkák” önálló, új munkakeresői szakmakategória legyen, ne külön szabad szöveges választási lehetőség.
+
+**Why:** A tulajdonos a két megoldás közül kifejezetten az „Új szakmakategória” lehetőséget választotta.
+
+**How to apply:** A munkakeresői szakmák közé tartozik; ez nem engedély a mesterek szakmakatalógusának átalakítására vagy más országok automatikus frissítésére.
+
 A munkakeresői hirdetésen WhatsApp-, Viber- és e-mail-ikon, valamint a kategóriákból kiválasztott keresett munka jól érthető megnevezése jelenjen meg.
 
 **Why:** A tulajdonos hiányolta az ikonokat és azt az egyértelmű leírást, hogy a hirdető milyen munkát szeretne végezni.
