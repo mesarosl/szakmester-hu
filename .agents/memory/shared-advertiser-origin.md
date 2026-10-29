@@ -19,6 +19,12 @@ A megjelenítés két részből áll: a szűrési találatok kisebb, szűkebb ad
 
 A hirdetésen két keret van. Az első keret mutassa, melyik országos oldalról hirdetnek: magyar eredetnél „Magyarország” felirat és az országos oldal logója jelenjen meg. Ugyanez az elv vonatkozik a többi országos oldalra is.
 
+A keresési találatokban már megnyitás előtt minden szakember- és álláskereső-hirdetésen legyen látható az ország és az eredeti országos oldal kicsi, normál körülmények között olvasható logója. A logó ne legyen óriási; a nagy céges képtől külön gyorsinformáció.
+
+**Why:** A tulajdonos ismételt korrekciója szerint ez korábban csak félig készült el; először ezt kérte kijavítani minden ilyen hirdetésen.
+
+**How to apply:** Ellenőrizd a találati kártyákat mindkét hirdetőtípusnál, a külföldi eredetű és a külön jelölt bemutatóhirdetésekkel együtt. A részletes adatlap önmagában nem teljesíti ezt a követelményt.
+
 A második keret a hirdetés tartalmát fogja közre. Ne legyen túl nagy, és ne legyen messze az első kerettől. A felső részen ki lehessen olvasni a származási országot („Magyarország” vagy a megfelelő másik ország), és a saját országos logó is jelenjen meg. A felirat és a logó a kereten, annak felső élén is megjelenhet.
 
 A hirdetésben látszódjon a név és a cég saját logója, illetve a mestert kereső hirdető képe. Munkakeresőnél kép, név és életkor jelenjen meg; a név anonim is lehet. Az anonim név további működéséről a tulajdonos még nem adott részleteket.

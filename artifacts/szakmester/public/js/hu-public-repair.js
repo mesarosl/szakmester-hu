@@ -924,6 +924,11 @@
       if (!event.target.closest("a,button,input,select,textarea")) window.HuPublicRepair.openMaster(record);
     });
     article.append(publicLink);
+    // Keep origin metadata on cards rendered through lexical (unwrapped) calls too.
+    article.dataset.adOriginCountry = record.originCountryName || record.originCountry || record.originCountryCode || "";
+    article.dataset.adOriginCountryCode = record.originCountryCode || "";
+    window.HuAdCardPresentation?.decorate(article, record,
+      record.kind === "worker" ? "worker" : record.kind === "platform" ? "company" : "master");
     return article;
   }
   function renderCards(rows, container, append = false) {

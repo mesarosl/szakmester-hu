@@ -20,7 +20,10 @@ function injectPhp(source,tag){
 async function main(){
   const root="/szakmester.hu/public_html",out="generated-artifacts/ad-card-presentation/release";
   const assets=[];
-  for(const name of ["js/ad-card-presentation.js","css/ad-card-presentation.css"]){
+  for(const name of [
+    ...["fachmeister","masterbun","dobrymistrz","werkbijons","mastrolavoro","mojmajstor"].map(brand=>"images/ad-origin/"+brand+"-kis-logo.webp"),
+    "js/ad-card-presentation.js","css/ad-card-presentation.css"
+  ]){
     const after=await fs.readFile("artifacts/szakmester/public/"+name);
     if(name.endsWith(".js"))execFileSync("node",["--check"],{input:after});
     assets.push({name,after});
@@ -29,7 +32,22 @@ async function main(){
   const tag='<script defer data-hu-ad-card-presentation src="/js/ad-card-presentation.js?v='+version+'"></script>';
   const c=await connect(),files=[];
   try{
+    await c.ensureDir(root+"/images/ad-origin");
+    await c.cd(root);
     for(const asset of assets)files.push({...asset,before:await read(c,root+"/"+asset.name)});
+    const nativeName="js/hu-public-repair.js",nativeBefore=await read(c,root+"/"+nativeName);
+    if(!nativeBefore)throw Error("Missing native public card renderer");
+    let nativeText=nativeBefore.toString();
+    if(!nativeText.includes("// Keep origin metadata on cards rendered through lexical")){
+      const anchor="    article.append(publicLink);\n    return article;";
+      const local=await fs.readFile("artifacts/szakmester/public/"+nativeName,"utf8");
+      const a=local.indexOf("    article.append(publicLink);\n    // Keep origin metadata");
+      const b=local.indexOf("    return article;",a);
+      if(!nativeText.includes(anchor)||a<0||b<a)throw Error("Native card origin metadata boundary changed");
+      nativeText=nativeText.replace(anchor,local.slice(a,b)+"    return article;");
+    }
+    execFileSync("node",["--check"],{input:nativeText});
+    files.push({name:nativeName,before:nativeBefore,after:Buffer.from(nativeText)});
     for(const name of ["index.html","index.php","php/platform-ad-page-shell.php","hirdetes.php"]){
       const before=await read(c,root+"/"+name);if(!before)throw Error("Missing HU public template "+name);
       let source=before.toString();
@@ -44,6 +62,7 @@ async function main(){
           source=source.replace(heading,heading+'\n<?php if($type===\'worker\' && is_int($record[\'age\']??null) && $record[\'age\']>0 && $record[\'age\']<130): ?><p data-ad-worker-age><?= $e($record[\'age\']) ?> év</p><?php endif ?>');
         }
       }
+      source=source.replace(/hu-public-repair\.js\?v=[a-zA-Z0-9_-]+/g,"hu-public-repair.js?v="+version);
       const next=name.endsWith(".php")?injectPhp(source,tag):injectHtml(source,tag);
       const after=Buffer.from(next);
       if(name.endsWith(".php"))execFileSync("php",["-l"],{input:after});

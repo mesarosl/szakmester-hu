@@ -7,6 +7,15 @@
   if (!/^(www\.)?szakmester\.hu$/i.test(location.hostname) &&
       base.pathname !== "/szakmester/" && script?.dataset.preview !== "hu") return;
   const logoUrl = new URL("images/category-scenes/szakmester-magyarorszag-logo.webp", base).href;
+  const platformLogos = {
+    hu: logoUrl, hun: logoUrl, "hu-hu": logoUrl,
+    at: "fachmeister-kis-logo.webp", de: "fachmeister-kis-logo.webp",
+    ro: "masterbun-kis-logo.webp", pl: "dobrymistrz-kis-logo.webp",
+    nl: "werkbijons-kis-logo.webp", it: "mastrolavoro-kis-logo.webp",
+    hr: "mojmajstor-kis-logo.webp", si: "mojmajstor-kis-logo.webp",
+    rs: "mojmajstor-kis-logo.webp", ba: "mojmajstor-kis-logo.webp",
+    me: "mojmajstor-kis-logo.webp", mk: "mojmajstor-kis-logo.webp",
+  };
   const stylesheet = new URL("css/ad-card-presentation.css", base);
   const version = script?.src ? new URL(script.src).searchParams.get("v") : "";
   if (version) stylesheet.searchParams.set("v", version);
@@ -36,10 +45,11 @@
     return code ? { code, name: countries[code][0], platform: countries[code][1] } : { code: "", name: value, platform: "" };
   };
   const explicitOrigin = (record) => {
-    const raw = record?.originCountryName ?? record?.origin_country_name ??
-      record?.originCountry ?? record?.origin_country ?? record?.countryOfOrigin ??
-      record?.originCountryCode ?? record?.origin_country_code ?? "";
-    const explicit = normalizeCountry(raw);
+    const values = [record?.originCountryCode, record?.origin_country_code,
+      record?.originCountryName, record?.origin_country_name,
+      record?.originCountry, record?.origin_country, record?.countryOfOrigin];
+    const explicit = values.map(normalizeCountry).find(origin => origin?.code)
+      || values.map(normalizeCountry).find(Boolean);
     if (explicit) return explicit;
     // Own company ads carry their originating brand domain, not an origin field.
     // This is deliberately restricted to platform-owned ads, never target URLs.
@@ -54,7 +64,8 @@
     return null;
   };
   const safeLogo = (record, origin) => {
-    if (origin?.code === "hu") return logoUrl;
+    const knownLogo = platformLogos[origin?.code];
+    if (knownLogo) return knownLogo === logoUrl ? logoUrl : new URL(`images/ad-origin/${knownLogo}`, base).href;
     const value = record?.originPlatformLogoUrl ?? record?.originLogoUrl ?? "";
     if (!value) return "";
     try {
@@ -63,7 +74,8 @@
     } catch (_) { return ""; }
   };
   const visibleOrigin = (card) => {
-    const fromData = normalizeCountry(card.getAttribute("data-ad-origin-country"));
+    const fromData = normalizeCountry(card.getAttribute("data-ad-origin-country"))
+      || normalizeCountry(card.getAttribute("data-origin-country"));
     if (fromData) return fromData;
     const text = card.textContent || "";
     const match = text.match(/Hirdető országa:\s*([^·;\n\r]+)/i);
@@ -137,7 +149,8 @@
       setIfChanged(card, "data-ad-origin-country", origin.name);
       setIfChanged(card, "data-ad-origin-platform", origin.platform);
       const logo = safeLogo(publicRecord, origin);
-      setIfChanged(card, "data-ad-origin-legend", logo ? origin.name : origin.platform ? `${origin.name} · ${origin.platform}` : origin.name);
+      setIfChanged(card, "data-ad-origin-legend", origin.name);
+      setIfChanged(card, "data-ad-origin-label", origin.platform ? `${origin.name} · ${origin.platform}` : origin.name);
       if (logo) {
         card.style.setProperty("--ad-origin-logo", `url("${logo.replace(/["\\\n\r]/g, "")}")`);
         setIfChanged(card, "data-ad-origin-logo", "true");
@@ -150,6 +163,7 @@
       card.removeAttribute("data-ad-origin-country");
       card.removeAttribute("data-ad-origin-platform");
       card.removeAttribute("data-ad-origin-legend");
+      card.removeAttribute("data-ad-origin-label");
       card.style.removeProperty("--ad-origin-logo");
       card.removeAttribute("data-ad-origin-logo");
     }
@@ -171,11 +185,11 @@
   const recordsById = new Map();
   const api = () => window.HuPublicRepair;
   function decoratePublicCards(root = document) {
-    const cards = root.querySelectorAll?.("[data-ad-presentation],.hu-master-card,.sm-master-card,.worker-live__card,.worker-search__card,[data-worker-full-dialog],.worker-search__detail-dialog") || [];
+    const cards = root.querySelectorAll?.("[data-ad-presentation],.hu-master-card,.sm-master-card,.worker-live__card,.worker-search__card,.worker-promo__card,[data-worker-full-dialog],.worker-search__detail-dialog") || [];
     cards.forEach((card) => {
       const id = card.dataset?.masterId;
       const record = id ? recordsById.get(String(id)) : null;
-      const worker = card.matches?.(".worker-live__card,.worker-search__card,[data-worker-full-dialog],.worker-search__detail-dialog");
+      const worker = card.matches?.(".worker-live__card,.worker-search__card,.worker-promo__card,[data-worker-full-dialog],.worker-search__detail-dialog");
       const type = card.dataset?.adType || (worker || record?.kind === "worker" ? "worker" : record?.kind === "platform" ? "company" : "master");
       decorate(card, record || {
         originCountryName: card.dataset?.adOriginCountry,
@@ -184,6 +198,32 @@
     });
     const jobs = root.querySelectorAll?.(".hu-job-board__card,[data-ad-type='job']") || [];
     jobs.forEach((card) => decorate(card, {}, "job"));
+  }
+  const requestedIds = new Set();
+  let metadataPending = false;
+  function hydrateCardOrigins() {
+    if (metadataPending) return;
+    const ids = [...document.querySelectorAll(".hu-master-card[data-master-id]")]
+      .map(card => card.dataset.masterId)
+      .filter(id => id && !id.startsWith("worker:") && !recordsById.has(id) && !requestedIds.has(id));
+    const batch = [...new Set(ids)].slice(0, 20);
+    if (!batch.length) return;
+    batch.forEach(id => requestedIds.add(id));
+    metadataPending = true;
+    const endpoint = new URL("php/hu-public-masters.php", base);
+    endpoint.searchParams.set("view", "cards");
+    endpoint.searchParams.set("ids", JSON.stringify(batch));
+    fetch(endpoint, { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => {
+        if (payload?.ok !== true || !Array.isArray(payload.records)) return;
+        payload.records.forEach(record => {
+          if (batch.includes(String(record.id))) recordsById.set(String(record.id), record);
+        });
+        decoratePublicCards(document);
+      })
+      .catch(() => {})
+      .finally(() => { metadataPending = false; hydrateCardOrigins(); });
   }
   function attachPublicApi() {
     const current = api();
@@ -214,6 +254,12 @@
   function scan() {
     attachPublicApi();
     decoratePublicCards(document);
+    hydrateCardOrigins();
+    // These explicitly labeled owner demos are generated by this HU platform,
+    // not imported advertisements; leave their test labels and content intact.
+    document.querySelectorAll(".proba-card[data-proba-kind='master'],.proba-card[data-proba-kind='worker']").forEach(node => {
+      decorate(node, { kind: "platform", domain: "szakmester.hu" }, node.dataset.probaKind);
+    });
     document.querySelectorAll(".listing-document > article").forEach((node) => {
       const type = node.dataset.adType || new URL(location.href).searchParams.get("type");
       if (["master","worker","job"].includes(type)) decorate(node, {
@@ -228,7 +274,7 @@
       const record = id ? recordsById.get(String(id)) : null;
       if (record) decorate(profileDetail, record, record.kind === "worker" ? "worker" : record.kind === "platform" ? "company" : "master");
     }
-    document.querySelectorAll(".worker-live__card,.worker-search__card,[data-worker-full-dialog],.worker-search__detail-dialog").forEach((node) => {
+    document.querySelectorAll(".worker-live__card,.worker-search__card,.worker-promo__card,[data-worker-full-dialog],.worker-search__detail-dialog").forEach((node) => {
       const origin = visibleOrigin(node);
       decorate(node, origin ? { originCountryName: origin.name } : {}, "worker");
     });
