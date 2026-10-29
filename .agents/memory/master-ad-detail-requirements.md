@@ -120,6 +120,16 @@ kártya keretén belül.
 **How to apply:** A kis kártyát mobilon is ellenőrizd: a kapcsolati ikonok
 azonosíthatóságát és a teljes szívgomb kártyán belüli helyét is.
 
+A tulajdonos megerősítette: a zárt kis hirdetés az ikonokkal „teljesen jó
+lett”; csak a kinyitott nagy megjelenítést kellett volna pontosítani.
+A kis kártyák jóváhagyott megjelenése maradjon érintetlen.
+
+**Why:** Ismét kifogásolta a két nézet összekeverését és a nagy adatlap
+korábbi rossz megjelenésének visszahozását.
+
+**How to apply:** A nagy adatlap javítása ne módosítsa a kis kártyák
+elrendezését vagy ikonjait; a korábbi hibás nagy nézet nem visszaállítási cél.
+
 **Why:** A tulajdonos pontosította: „maradjon a kis resz ami akkora amekkora
 votl”; nem nagyobb kártyákat kért.
 
