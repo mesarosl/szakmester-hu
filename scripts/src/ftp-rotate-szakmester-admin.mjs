@@ -21,15 +21,24 @@ try {
   await client.cd(remoteRoot);
   const liveAdmin = join(temp, "admin-index.php");
   await client.downloadTo(liveAdmin, "admin/index.php");
-  const expectedAdmin = readFileSync("artifacts/szakmester/public/admin/index.php");
+   // An explicitly reviewed live snapshot permits credential-only rotation
+   // without overwriting newer admin features with the local version.
+   const expectedAdmin = readFileSync(process.env.SZ_ADMIN_REVIEWED_BASELINE || "artifacts/szakmester/public/admin/index.php");
   if (digest(readFileSync(liveAdmin)) !== digest(expectedAdmin)) {
     throw new Error("Az éles admin nem egyezik az ellenőrzött változattal; jelszócsere leállítva.");
   }
   const htaccess = join(temp, "htaccess");
   await client.downloadTo(htaccess, "admin-data/.htaccess");
-  if (!readFileSync(htaccess, "utf8").includes("Deny from all")) {
+   const protection = readFileSync(htaccess, "utf8");
+   if (!protection.includes("Deny from all")
+       && !(/^\s*RewriteEngine\s+On\s*$/im.test(protection)
+         && /^\s*RewriteRule\s+\^\s+-\s+\[F,L\]\s*$/im.test(protection))) {
     throw new Error("A hitelesítési fájl hozzáférésvédelme nem igazolt.");
   }
+   const protectionCheck = await fetch("https://www.szakmester.hu/admin-data/admin-credentials.php",
+     { redirect: "manual", signal: AbortSignal.timeout(30000) });
+   if (protectionCheck.status !== 403) throw new Error("A hitelesítési fájl HTTP-tiltása nem igazolt.");
+   await protectionCheck.body?.cancel();
   const before = join(temp, "old-credentials.php");
   await client.downloadTo(before, "admin-data/admin-credentials.php");
   execFileSync("php", ["-l", before], { stdio: "ignore" });
@@ -67,7 +76,8 @@ try {
       const panel = await fetch("https://www.szakmester.hu/admin/?tab=master-ads",
         { headers: { cookie }, redirect: "manual" });
       const page = await panel.text();
-      if (panel.status === 200 && page.includes("Mesterfiók csomagja")) {
+       if (panel.status === 200 && !page.includes('id="loginForm"')
+           && page.includes("?tab=") && page.includes("Főadmin")) {
         authenticated = true;
         break;
       }

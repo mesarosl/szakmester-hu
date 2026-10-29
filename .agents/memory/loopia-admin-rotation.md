@@ -8,3 +8,9 @@ A korábbi szakmester.hu admin PHP-változatokat ne állítsd vissza változtat�
 **Why:** A korábbi adminbelépés jelszava a forráskódban volt. A tulajdonos jóváhagyta a biztonságos cserét és az éles feltöltést; a régi jelszó nem tekinthető titkosnak.
 
 **How to apply:** Célzott FTP-feltöltés vagy visszaállítás előtt ellenőrizd a távoli adminfájl alapverzióját, és ne tölts fel régi hitelesítési logikát. Ne írj felül védett éles adatokat; ha hitelesítési forgatás kell, a védett fájlt és a belépőt együtt ellenőrizd.
+
+Jelszócsere esetén az újabb éles admin megőrzendő: helyi eltérésnél a hitelesítési logika áttekintése után az éles pillanatkép legyen a változatellenőrzés alapja, ne régi admin feltöltése.
+
+**Why:** Az éles országos munkatársi jogosultságkezelés előrébb járhat a helyi példánynál; a teljes fájlegyezés hiánya önmagában nem hitelesítési hiba.
+
+**How to apply:** Ellenőrizd külön a védett tárolót, a főadmin jelszóellenőrzését és a kanonikus hostot. A hozzáférésvédelmet a tényleges HTTP 403 is igazolja; ne csak egy régi Apache-direktíva szövegét keresd. A végső belépési próba a látható űrlap felhasználónévmezőjével együtt történjen.
