@@ -45,6 +45,11 @@ function pmp_registered_masters(string $country): array {
                 }
                 foreach (['openingHours','sos','videos','socials','map','foundedYear','primaryColor','secondaryColor','colors'] as $key)
                     if (isset($listing[$key])) $item[$key]=$listing[$key];
+                // Both names belong to the approved public listing, never the current draft.
+                $item['socials']=array_replace(
+                    is_array($listing['socialContent']??null)?$listing['socialContent']:[],
+                    is_array($listing['socials']??null)?$listing['socials']:[]
+                );
                 foreach(['category','city','county','shortDescription']as$key){
                     $value=pmp_registration_text($listing[$key]??null,$key==='shortDescription'?800:120);
                     if($value!==null)$item[$key]=$value;

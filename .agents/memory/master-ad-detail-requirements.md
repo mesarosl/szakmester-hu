@@ -146,6 +146,15 @@ sötétkék legyen; mellette valódi Google-értékelés, szerveren számolt
 kedvencek és a hirdetési csatlakozás dátuma. A közvetlen e-mailes
 érdeklődés maradjon működő.
 
+A tulajdonos a teljes adatmegjelenítést kéri a Profi csomag valamennyi
+közzétehető adatával és profiljával, külön megnevezve a Messengert és a
+TikTokot, valamint az üzenetküldési lehetőséget.
+
+**Why:** A néhány elérhetőségre szűkített nagy hirdetést hiányosnak találta.
+
+**How to apply:** Ne csak a telefont és az e-mailt ellenőrizd; minden
+megadott, jogosultan nyilvános közösségi profilt és az érdeklődő űrlapot is.
+
 **Why:** A tulajdonos ezt a konkrét tartalmi és megjelenési sorrendet kérte;
 a narancs–sötétkék kérés a pecsétre vonatkozik, nem egy teljes oldal-újratervezésre.
 

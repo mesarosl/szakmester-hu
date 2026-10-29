@@ -104,6 +104,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     console.log(await evaluate('JSON.stringify({url:location.href,dialog:document.querySelector("dialog")?.textContent?.slice(0,1200),open:document.querySelector("dialog")?.open,layout:typeof window.HuAdvertiserProfile?.decorateDialog,firstButton:document.querySelector(".hu-master-card button")?.className,firstId:document.querySelector(".hu-master-card")?.dataset.masterId,errors:window.__profileCheckErrors})'));
     throw Error(name+" card did not open native modal");
    }
+    await evaluate('Promise.race([Promise.all([...document.querySelectorAll("dialog[open] img")].map(image=>image.decode().catch(()=>{}))),new Promise(resolve=>setTimeout(resolve,6000))])');
    const modal=await evaluate('({sections:[...document.querySelectorAll("dialog[open] .hu-ad-profile-v2-flow > section h3")].map(x=>x.textContent),hours:!!document.querySelector("dialog[open] .hu-ad-profile-v2-week"),form:!!document.querySelector("dialog[open] .hu-ad-detail__form"),screenshot:!!document.querySelector("dialog[open] .hu-ad-profile-v2-website-shot")})');
    async function checkDocumentLayout(width){
     const layout=await evaluate(`(()=>{
@@ -138,6 +139,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    const mobile=await checkDocumentLayout(390);
    shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
    await fs.writeFile(directory+"/"+name+"-modal-mobile.jpg",Buffer.from(shot.data,"base64"));
+    await evaluate('[...document.querySelectorAll("dialog[open] section")].find(section=>/közösségi oldalak/i.test(section.querySelector("h3")?.textContent||""))?.scrollIntoView({block:"start"})');
+    shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
+    await fs.writeFile(directory+"/"+name+"-modal-socials-mobile.jpg",Buffer.from(shot.data,"base64"));
+    await evaluate('document.querySelector("dialog[open] .hu-ad-detail__form")?.scrollIntoView({block:"start"})');
+    shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
+    await fs.writeFile(directory+"/"+name+"-modal-inquiry-mobile.jpg",Buffer.from(shot.data,"base64"));
    await c("Emulation.setDeviceMetricsOverride",{width:320,height:760,deviceScaleFactor:1,mobile:true});
    const narrow=await checkDocumentLayout(320);
    report.push({name,cards,modal,desktop,mobile,narrow});console.log(JSON.stringify({name,cards,modal}));

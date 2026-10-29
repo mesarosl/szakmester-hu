@@ -39,6 +39,14 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     }
     foreach (['openingHours','sos','videos','socials','map','foundedYear','registrationNumber'] as $key)
         if (isset($row[$key])) $safe[$key]=$row[$key];
+    $safe['socials']=[];
+    foreach (['socialContent','social','socials'] as $alias) {
+        foreach (is_array($row[$alias]??null)?$row[$alias]:[] as $key=>$value) {
+            if (!in_array($key,['facebook','instagram','tiktok','twitter','x','youtube','linkedin','messenger'],true)) continue;
+            $url=huAdWeb($value);
+            if ($url!=='') $safe['socials'][$key]=$url;
+        }
+    }
     $safe['messenger']=huAdWeb($row['messenger']??'');
     $safe['publicAddress']=huAdText($row['publicAddress']??'',300);
     $safe['address']=$safe['publicAddress'];
@@ -91,6 +99,9 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         $safe['phone']='+436677855141';$safe['phones']=[$safe['phone']];
         $safe['whatsapp']=$safe['phone'];$safe['viber']=$safe['phone'];
         $safe['messenger']='https://m.me/SzakMesterOnline';
+        // Existing public Szakmester channels; never apply these to member listings.
+        $safe['socials']['facebook']='https://www.facebook.com/SzakMesterOnline';
+        $safe['socials']['tiktok']='https://www.tiktok.com/@szakmesterhu';
         $safe['workingHours']['weekday']='A munkaidőről a megadott telefonszámon érdeklődhet.';
         foreach(['badogos'=>'Bádogos munkajelenet','burkolo'=>'Burkoló munkajelenet','festo'=>'Festő munkajelenet'] as $slug=>$caption)
             $safe['gallery'][]=['url'=>'https://www.szakmester.hu/images/category-scenes/szakmester-magyarorszag-'.$slug.'-640.webp','alt'=>$caption.' – a platform bemutatóképe','isDemo'=>true];

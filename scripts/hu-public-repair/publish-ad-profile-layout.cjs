@@ -14,7 +14,11 @@ function patchOnlyChangedHunks(remote,name){
     const lines=hunk.split("\n");if(lines.at(-1)==="")lines.pop();
     const old=lines.filter(l=>l.startsWith(" ")||l.startsWith("-")).map(l=>l.slice(1)).join("\n")+"\n";
     const replacement=lines.filter(l=>l.startsWith(" ")||l.startsWith("+")).map(l=>l.slice(1)).join("\n")+"\n";
-    if(!old||next.split(old).length!==2)throw Error("Live source differs at requested hunk: "+name);
+    if(!old)throw Error("Empty scoped hunk: "+name);
+    if(next.split(old).length!==2){
+      if(replacement&&next.split(replacement).length===2)continue; // A prior scoped release already applied this exact hunk.
+      throw Error("Live source differs at requested hunk: "+name);
+    }
     next=next.replace(old,replacement);
   }
   return Buffer.from(next);
@@ -24,7 +28,8 @@ function patchOnlyChangedHunks(remote,name){
  const refresh=process.argv.includes("--refresh-assets");
  const prior=refresh?JSON.parse(await fs.readFile(out+"/receipt.json","utf8")):null;
  try{
-  for(const name of refresh?[]:updated){
+  const sourceFiles=refresh?(process.argv.includes("--refresh-public-fields")?["php/hu-ad-profile-core.php","php/public-member-registrations.php"]:[]):updated;
+  for(const name of sourceFiles){
    const before=await read(client,root+"/"+name);if(!before)throw Error("Missing live file: "+name);
    await save("before/"+name,before);
    entries.push({name,before,after:patchOnlyChangedHunks(before.toString(),name)});

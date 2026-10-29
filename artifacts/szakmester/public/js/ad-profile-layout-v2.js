@@ -245,32 +245,80 @@
     const find = (pattern) => allSections.find((section) => pattern.test(sectionTitle(section)));
     const hours = find(/munkaidő|nyitvatartás/);
     const contacts = find(/^kapcsolat$/);
-    const gallery = find(/referenciamunkák|bemutató munkaképek/);
-    const description = find(/bemutatkozás/);
-    const categories = find(/szakmák és kategóriák|kategóriák/);
+    let gallery = find(/referenciamunkák|bemutató munkaképek/);
+    let description = find(/bemutatkozás/);
+    let categories = find(/szakmák és kategóriák|kategóriák/);
     const publicData = find(/nyilvános adatai/);
     let socials = find(/közösségi oldalak/);
     const google = find(/google|helyszín/);
+
+    // Complete public detail only. The compact card renderer above is unchanged.
+    const social = record.socials && typeof record.socials === "object" ? record.socials :
+      record.social && typeof record.social === "object" ? record.social : {};
+    const missing = (target, value = "Nincs megadva nyilvános adat.") =>
+      target.append(node("p", "hu-ad-profile-v2-missing", value));
+    const extraSection = (title, className = "") => {
+      const section = node("section", `hu-ad-profile-v2-extra ${className}`.trim());
+      section.append(node("h3", "sm-box-title", title));
+      allSections.push(section);
+      return section;
+    };
+    if (contacts) {
+      const contactList = node("div", "hu-ad-profile-v2-full-contacts");
+      const phones = unique([...(Array.isArray(record.phones) ? record.phones : []), record.phone]);
+      const messenger = safeUrl(record.messenger || social.messenger);
+      const rows = [
+        ["Telefonszámok", phones.map((value) => [value, phoneHref(value)])],
+        ["Viber", [[record.viber, phoneHref(record.viber) ? `viber://chat?number=${encodeURIComponent(text(record.viber).replace(/[^\d+]/g, ""))}` : ""]]],
+        ["WhatsApp", [[record.whatsapp, phoneHref(record.whatsapp) ? `https://wa.me/${text(record.whatsapp).replace(/\D/g, "")}` : ""]]],
+        ["Messenger", [[messenger, messenger]]],
+        ["E-mail", [[record.email, emailHref(record.email)]]],
+        ["Weboldal", [[record.website, safeUrl(record.website)]]],
+      ];
+      rows.forEach(([label, values]) => {
+        const row = node("div", "hu-ad-profile-v2-full-contact");
+        row.append(node("strong", "", `${label}: `));
+        const links = values.filter(([, href]) => href);
+        if (!links.length) row.append(node("span", "hu-ad-profile-v2-missing", "Nincs megadva nyilvánosan."));
+        links.forEach(([value, href]) => row.append(link(value, href)));
+        contactList.append(row);
+      });
+      const previous = contacts.querySelector(".hu-ad-detail__contact-list, .hu-ad-profile-v2-full-contacts");
+      if (previous) previous.replaceWith(contactList);
+      else contacts.append(contactList);
+    }
+    if (publicData) {
+      const business = node("dl", "hu-ad-profile-v2-business");
+      for (const [label, value] of [
+        ["Cégnév / hirdető neve", record.name],
+        ["Nyilvános cím", address],
+        ["Irányítószám", record.zip],
+        ["Település", record.city],
+        ["Megye", record.county],
+      ]) business.append(node("dt", "", label), node("dd", "", text(value) || "Nincs megadva nyilvánosan."));
+      publicData.querySelector(".hu-ad-profile-v2-business")?.remove();
+      publicData.querySelector("h3")?.after(business);
+      if (!safeImage(record.imageUrl) && !publicData.querySelector(".hu-ad-profile-v2-missing"))
+        missing(publicData, "Céges logó nincs megadva.");
+    }
+    if (!gallery) { gallery = extraSection("Referenciamunkák"); missing(gallery, "A hirdető még nem tett közzé referenciaképet."); }
+    if (!description) { description = extraSection("Bemutatkozás"); missing(description, text(record.description) || "A hirdető még nem adott meg bemutatkozást."); }
+    if (!categories) { categories = extraSection("Szakmák és kategóriák"); missing(categories, "Nincs megadva nyilvános kategória."); }
 
     const dates = node("section", "hu-ad-profile-v2-extra hu-ad-profile-v2-dates");
     dates.append(node("h3", "sm-box-title", "Hirdetés adatai"));
     appendDateLine(dates, "Csatlakozott", record.firstPublishedAt);
     appendDateLine(dates, "Jóváhagyva", record.approvedAt);
-    if (dates.childElementCount > 1) allSections.push(dates);
+    if (dates.childElementCount === 1) missing(dates, "A közzététel és a csatlakozás dátuma nincs megadva.");
+    allSections.push(dates);
 
-    const social = record.socials && typeof record.socials === "object" ? record.socials :
-      record.social && typeof record.social === "object" ? record.social : {};
     const videosEnabled = record.videos?.enabled === true;
     const videoUrls = record.videos?.enabled === true && Array.isArray(record.videos.urls)
       ? record.videos.urls
       : videosEnabled && record.video?.enabled === true && Array.isArray(record.video.items)
         ? record.video.items.map((item) => item?.url)
         : [];
-    const hasSocial = ["facebook", "instagram", "linkedin", "tiktok", "x", "twitter"]
-      .some((key) => safeUrl(social[key])) ||
-      (videosEnabled && Boolean(safeUrl(social.youtube))) ||
-      videoUrls.some((url) => safeUrl(url));
-    if (!socials && hasSocial) {
+    if (!socials) {
       socials = node("section", "hu-ad-profile-v2-extra");
       socials.append(node("h3", "sm-box-title", "Közösségi oldalak és videók"));
       allSections.push(socials);
@@ -298,7 +346,7 @@
       };
       items.forEach(([label, value]) => appendSocialLink(label, value));
       if (videosEnabled) appendSocialLink("YouTube", social.youtube);
-      if (videoUrls.length) {
+      if (videosEnabled) {
         videoUrls.forEach((url, index) => {
           appendSocialLink(`YouTube-videó ${index + 1}`, url);
         });
@@ -315,6 +363,17 @@
           }
         });
       }
+      const profileRows = node("div", "hu-ad-profile-v2-social-status");
+      for (const [label, value] of [
+        ["Facebook", social.facebook], ["Instagram", social.instagram],
+        ["TikTok", social.tiktok], ["X / Twitter", social.x || social.twitter],
+        ["YouTube", videosEnabled ? social.youtube || videoUrls[0] : ""],
+      ]) {
+        if (safeUrl(value)) continue;
+        profileRows.append(node("p", "hu-ad-profile-v2-missing", `${label}: ${label === "YouTube" && !videosEnabled ? "nincs engedélyezett nyilvános videó." : "nincs megadva nyilvános profil."}`));
+      }
+      socials.querySelector(".hu-ad-profile-v2-social-status")?.remove();
+      socials.append(profileRows);
     }
 
     // Only explicitly accepted AND public partnerships are eligible for display.
@@ -338,7 +397,8 @@
       item.append(profileUrl ? link(partner.name || "Partner adatlapja", profileUrl) : node("span", "", partner.name || "Partner"));
       partnerSection.append(item);
     });
-    if (partners.length) allSections.push(partnerSection);
+    if (!partners.length) missing(partnerSection, "Nincs közzétett, elfogadott brigádpartner.");
+    allSections.push(partnerSection);
 
     const screenshotUrl = safeImage(record.websiteScreenshotUrl);
     const screenshot = node("section", "hu-ad-profile-v2-extra hu-ad-profile-v2-website-shot");
@@ -351,14 +411,15 @@
       image.decoding = "async";
       screenshot.append(image);
     }
-    if (screenshotUrl) allSections.push(screenshot);
+    if (!screenshotUrl) missing(screenshot, "A hirdető nem tett közzé saját weboldal-képernyőképet.");
+    allSections.push(screenshot);
 
     const approvalOkay = record.verification?.approved === true &&
       record.kind !== "platform" && record.isTest !== true && record.isDemo !== true && record.demo !== true;
     const ratingValue = Number(record.google?.rating);
     const hasRating = record.google?.consent === true && Number.isFinite(ratingValue) && ratingValue >= 1 && ratingValue <= 5;
     const hasFavoriteCount = Number.isInteger(record.favoriteCount) && record.favoriteCount >= 0;
-    if (approvalOkay || hasRating || hasFavoriteCount || text(record.firstPublishedAt)) {
+    {
       const trust = node("aside", "hu-ad-profile-v2-trust");
       trust.setAttribute("aria-label", "Nyilvános bizalmi adatok");
       if (approvalOkay) {
@@ -406,18 +467,21 @@
       if (hasFavoriteCount) {
         trust.append(node("p", "hu-ad-profile-v2-trust-line", `${Number(record.favoriteCount).toLocaleString("hu-HU")} mentés`));
       }
+      if (!approvalOkay) missing(trust, record.kind === "platform" || record.isTest === true || record.isDemo === true
+        ? "Bemutató / próbahirdetés — nem jóváhagyott mesterprofil."
+        : "Jóváhagyási pecsét nem érhető el.");
+      if (!hasRating) missing(trust, "Google-értékelés: nincs hozzájárulással közzétett, ellenőrzött értékelés.");
+      if (!hasFavoriteCount) missing(trust, "A kedvencek száma jelenleg nem érhető el.");
+      if (!text(record.firstPublishedAt)) missing(trust, "Csatlakozás dátuma: nincs megadva.");
       if (trust.childElementCount) {
         if (!previousTrust) shell.append(trust);
         else previousTrust.replaceWith(trust);
       }
-    } else {
-      shell.querySelector(":scope > .hu-ad-profile-v2-trust")?.remove();
     }
 
     const ordered = unique([
       contacts, hours, gallery, description, categories, publicData, dates, socials,
-      partnerSection.childElementCount > 1 ? partnerSection : null,
-      screenshotUrl ? screenshot : null, google,
+      partnerSection, screenshot, google,
     ].filter(Boolean).map((section) => String(allSections.indexOf(section))));
     const preferred = ordered.map((index) => allSections[Number(index)]).filter(Boolean);
     const included = new Set(preferred);

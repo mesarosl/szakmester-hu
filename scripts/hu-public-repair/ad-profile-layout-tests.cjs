@@ -8,7 +8,10 @@ const layout=window.HuAdvertiserProfile;
 const record={id:"master:fixture",kind:"master",name:"Fixture business",imageType:"logo",imageUrl:"https://example.test/logo.webp",
     publicAddress:"1234 Példaváros, Minta utca 2.",zip:"1234",city:"Példaváros",phone:"+3612345678",viber:"+3612345678",whatsapp:"+3612345678",email:"fixture@example.test",website:"https://example.test",
     firstPublishedAt:"2026-10-01T12:00:00Z",approvedAt:"2026-10-01T12:00:00Z",verification:{approved:true},favoriteCount:2,
-    websiteScreenshotUrl:"https://example.test/screenshot.webp",socials:{linkedin:"https://linkedin.com/company/example"},
+    messenger:"https://m.me/fixture",phones:["+3612345678","+3622345678"],
+    websiteScreenshotUrl:"https://example.test/screenshot.webp",socials:{linkedin:"https://linkedin.com/company/example",
+      facebook:"https://facebook.com/fixture",instagram:"https://instagram.com/fixture",
+      tiktok:"https://www.tiktok.com/@fixture",twitter:"https://x.com/fixture",youtube:"https://youtube.com/@fixture"},
     videos:{enabled:true,urls:["https://www.youtube.com/watch?v=fixture"]},
     teamPartners:[{name:"Accepted fixture",logoUrl:"https://example.test/team.webp",profileUrl:"https://example.test/partner",accepted:true,isPublic:true}]};
 const card=document.createElement("article");
@@ -38,6 +41,9 @@ layout.decorateDialog(dialog,record,new AbortController().signal);
 layout.decorateDialog(dialog,record,new AbortController().signal);
 assert.equal(dialog.querySelectorAll("form").length,1);dialog.querySelector("#inquiry-button").click();assert.equal(clicks,1);
 assert(dialog.querySelector("#map-button"));assert(dialog.querySelector("#gallery-button"));
+for(const href of ["https://m.me/fixture","https://facebook.com/fixture","https://instagram.com/fixture","https://www.tiktok.com/@fixture","https://x.com/fixture","https://youtube.com/@fixture","tel:+3622345678"])
+  assert(dialog.querySelector(`a[href="${href}"]`),"complete Profi public contact/profile: "+href);
+assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-full-contacts").length,1);
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-shot").length,1);
 assert(dialog.textContent.includes("Accepted fixture"));assert(dialog.querySelector("svg"));
 assert(dialog.textContent.includes("2 mentés"));assert(dialog.querySelector('a[href^="https://www.youtube.com/"]'));
@@ -51,4 +57,6 @@ assert(titles.indexOf("Bemutatkozás")<titles.indexOf("Szakmák és kategóriák
 assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Üzenet a mesternek"));
 layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
 assert.equal(dialog.querySelectorAll("svg").length,0);assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
+assert(dialog.textContent.includes("nincs engedélyezett nyilvános videó"));
+assert(dialog.textContent.includes("Nincs közzétett, elfogadott brigádpartner."));
 console.log("PASS native cards, section order, private form listeners, optional evidence, idempotence, no demo approval or disabled YouTube");

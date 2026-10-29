@@ -304,6 +304,57 @@ table.hu-premium-hours td {
   font-size: 13px;
 }
 
+/* Full opened advertisement only; approved compact cards are not restyled. */
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contacts {
+  display: block !important;
+  font: 500 14px/1.6 system-ui, sans-serif !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 5px 0 !important;
+  min-width: 0;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact a {
+  color: #173b5d !important;
+  font: inherit !important;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact strong,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business dt,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business dd {
+  color: #173b5d !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > h3 {
+  color: #173b5d !important;
+  font: 750 16px/1.4 system-ui, sans-serif !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business {
+  margin: 12px 0;
+  font: 500 14px/1.6 system-ui, sans-serif !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business dt {
+  display: inline;
+  font-weight: 750;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business dt::after { content: ": "; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business dd {
+  display: inline;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-business dd::after { content: ""; display: block; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-missing {
+  color: #526170 !important;
+  font: 400 13px/1.6 system-ui, sans-serif !important;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 600px) {
   .hu-ad-profile-v2-flow {
     gap: 14px;
