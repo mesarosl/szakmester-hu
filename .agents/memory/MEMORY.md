@@ -123,3 +123,4 @@
 - [Nagy shell-kimenetek](large-shell-content.md) — a CodeExecution shellExec csonkolt fájltartalmat is adhat hamis truncated jelzéssel; teljes fájlhoz közvetlen olvasás kell.
 - [Főoldali reklámhiba](optional-ad-errors.md) — a hirdetés hálózati hibája ne okozzon felugró oldalhibát; javítás és ellenőrzés előnézetben és Loopia-élesben.
 - [Álláskeresők és állásajánlatok térképe](employment-map-scope.md) — HU: két képes mód, 200 pixeles közös sáv, külön munkáltatói állások, azonos szűrésű térkép és húszas lista.
+- [Analitikai országok értelmezése](analytics-country-coverage.md) — minden rögzített ország kell; a geo-cache nem látogatási napló, és az ismeretlen múlt nem pótolható találgatással.

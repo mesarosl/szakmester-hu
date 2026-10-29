@@ -4922,6 +4922,7 @@ $byBrowser = [
     'unknown' => ['views'=>0, 'sessions'=>[]],
 ];
 $byPage    = [];
+$pagesByCountry = [];
 $byRefCat  = [];
 $sessions  = [];
 
@@ -4964,6 +4965,7 @@ foreach ($events as $e) {
         $pgKey = $hashRoute === false ? (preg_split('/[?#]/', $pg)[0] ?: '/') : substr($pg, $hashRoute + 1);
         $pgKey = preg_split('/[?#]/', $pgKey)[0] ?: '/';
         $byPage[$pgKey] = ($byPage[$pgKey] ?? 0) + 1;
+        $pagesByCountry[$cc][$pgKey] = ($pagesByCountry[$cc][$pgKey] ?? 0) + 1;
         $byRefCat[$rc] = ($byRefCat[$rc] ?? 0) + 1;
     }
 
@@ -4971,6 +4973,13 @@ foreach ($events as $e) {
 
 uasort($byCountry,static fn($a,$b)=>$b['count']<=>$a['count']);
 arsort($byPage);
+$selectedCountry = is_string($_GET['country'] ?? null) ? $_GET['country'] : '';
+if (!isset($byCountry[$selectedCountry])) $selectedCountry = '';
+$selectedCountryName = $selectedCountry !== ''
+    ? (['CZ'=>'Csehország','PL'=>'Lengyelország','unknown'=>'Ismeretlen'][$selectedCountry] ?? $byCountry[$selectedCountry]['name'])
+    : 'Összes ország';
+$countryPages = $selectedCountry !== '' ? ($pagesByCountry[$selectedCountry] ?? []) : $byPage;
+arsort($countryPages);
 
 $todayData = $byDay[$today] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
 $yesterData = $byDay[$yesterday] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
@@ -5230,34 +5239,38 @@ $browserTotal = array_sum(array_column($byBrowser, 'views'));
   <!-- ── ORSZÁGOK ──────────────────────────────────────────────────────── -->
   <div class="col-12 col-md-6">
     <div class="form-card h-100">
-      <h6 class="fw-black mb-3" style="color:var(--navy)">🌍 Látogatók országa (top 10)</h6>
+      <h6 class="fw-black mb-3" style="color:var(--navy)">🌍 Látogatók országa — minden ország</h6>
+      <p class="small">Kattints egy országra: jobb oldalon megjelennek az onnan látogatott oldalak.</p>
+      <a class="btn btn-sm <?= $selectedCountry === '' ? 'btn-orange' : 'btn-outline-secondary' ?> mb-3" href="?tab=analytics#analytics-pages"<?= $selectedCountry === '' ? ' aria-current="true"' : '' ?>>Összes ország</a>
+      <p class="text-muted small">Az utolsó 30 nap összes rögzített országa, oldalmegnyitások szerint. Az IP-címhez tartozó hálózat országát mutatja; VPN vagy mobilhálózat esetén ez eltérhet a tartózkodási helytől. Csehország (CZ) és Lengyelország (PL) külön ország.</p>
+      <p class="text-muted small">Az „Ismeretlen” azt jelenti, hogy az IP alapján nem sikerült országot meghatározni. Ezeket a megnyitásokat is beleszámítjuk, de nem rendeljük találomra országhoz.</p>
       <?php
-        $topCountries = array_slice($byCountry, 0, 10, true);
+        $topCountries = $byCountry;
         $maxCountry   = max(array_column($topCountries, 'count') ?: [1]);
         $flags = ['HU'=>'🇭🇺','DE'=>'🇩🇪','AT'=>'🇦🇹','US'=>'🇺🇸','SK'=>'🇸🇰','RO'=>'🇷🇴','GB'=>'🇬🇧','FR'=>'🇫🇷','CZ'=>'🇨🇿','PL'=>'🇵🇱','UA'=>'🇺🇦','HR'=>'🇭🇷','RS'=>'🇷🇸','IT'=>'🇮🇹','NL'=>'🇳🇱','CH'=>'🇨🇭','SE'=>'🇸🇪','CA'=>'🇨🇦','AU'=>'🇦🇺'];
         foreach ($topCountries as $cc => $info):
           $pct = $maxCountry > 0 ? round($info['count']/$maxCountry*100) : 0;
           $flag = $flags[$cc] ?? '🏳️';
       ?>
-      <div class="d-flex align-items-center gap-2 mb-2">
+      <a class="d-flex align-items-center gap-2 mb-2 text-decoration-none rounded p-2" href="?tab=analytics&amp;country=<?= rawurlencode((string)$cc) ?>#analytics-pages" aria-controls="analytics-pages"<?= $selectedCountry === (string)$cc ? ' aria-current="true" style="background:#fff7ed;outline:2px solid #f97316"' : '' ?>>
         <span style="font-size:1.1rem"><?= $flag ?></span>
-        <span style="min-width:110px;font-size:.82rem;color:#374151"><?= h($info['name']) ?></span>
+        <span style="min-width:110px;max-width:55%;overflow-wrap:anywhere;font-size:.82rem;color:#374151"><?= h(['CZ'=>'Csehország','PL'=>'Lengyelország','unknown'=>'Ismeretlen'][$cc] ?? $info['name']) ?><?= $cc !== 'unknown' ? ' (' . h($cc) . ')' : '' ?></span>
         <div style="flex:1;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
           <div style="background:#1e3a8a;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
         </div>
         <span style="font-size:.8rem;min-width:36px;text-align:right;color:#64748b"><?= $info['count'] ?></span>
-      </div>
+      </a>
       <?php endforeach; ?>
     </div>
   </div>
 
   <!-- ── TOP OLDALAK ──────────────────────────────────────────────────── -->
   <div class="col-12 col-md-6">
-    <div class="form-card h-100">
-      <h6 class="fw-black mb-1" style="color:var(--navy)">📄 Oldalak látogatása (top 10)</h6>
-      <p class="text-muted small mb-3">Oldalankénti megnyitások, a legnézettebbhez viszonyított oszlopokkal.</p>
+    <div class="form-card h-100" id="analytics-pages" style="scroll-margin-top:20px">
+      <h6 class="fw-black mb-1" style="color:var(--navy)">📄 Oldalak látogatása — <?= h($selectedCountryName) ?><?= $selectedCountry === '' ? ' (top 10)' : '' ?></h6>
+      <p class="text-muted small mb-3">Utolsó 30 nap · <?= number_format(array_sum($countryPages),0,',',' ') ?> oldalmegnyitás<?= $selectedCountry !== '' ? ' ebből az országból. Az összes látogatott oldal látható.' : '. Oldalankénti megnyitások, a legnézettebbhez viszonyított oszlopokkal.' ?></p>
       <?php
-        $topPages = array_slice($byPage, 0, 10, true);
+        $topPages = $selectedCountry !== '' ? $countryPages : array_slice($countryPages, 0, 10, true);
         $maxPg    = max(array_values($topPages) ?: [1]);
         foreach ($topPages as $pg => $cnt):
           $pct = $maxPg > 0 ? round($cnt/$maxPg*100, 1) : 0;
