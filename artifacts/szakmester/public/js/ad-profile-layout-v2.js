@@ -65,6 +65,7 @@
     });
     anchor.append(svg);
     if (showNumber) anchor.append(node("span", "hu-ad-profile-v2-phone-number", value));
+    if (kind === "viber" || kind === "whatsapp") anchor.append(node("span", "hu-ad-profile-v2-app-name", label));
     return anchor;
   }
 
@@ -113,7 +114,8 @@
       details.append(row);
     }
 
-    const contacts = node("div", "hu-ad-profile-v2-card-contacts");
+    const contacts = header?.querySelector(":scope > .hu-ad-profile-v2-card-contacts") || node("div", "hu-ad-profile-v2-card-contacts");
+    contacts.replaceChildren();
     contacts.setAttribute("aria-label", "Kapcsolatfelvétel");
     const contactValues = [];
     const phones = unique([...(Array.isArray(record.phones) ? record.phones : []), record.phone]);
@@ -133,7 +135,8 @@
       contacts.append(compactContact(kind, label, href, value));
       contactValues.push(text(value));
     }
-    if (contacts.childElementCount) details.append(contacts);
+    if (contacts.childElementCount) (header || details).append(contacts);
+    else contacts.remove();
     // These are the same public contacts, now represented by the compact links;
     // do not retain the previous extra, tall duplicate contact block as well.
     const duplicate = card.querySelector(".hu-master-card__public-preview");
@@ -159,6 +162,7 @@
     const shell = dialog.querySelector(".hu-ad-detail");
     const content = dialog.querySelector(".hu-ad-detail__content");
     if (!shell || !content) return dialog;
+    dialog.dataset.huAdProfileLayout = "document";
     if (record.isTest === true || record.isFictional === true) {
       const eyebrow = shell.querySelector(".hu-master-dialog__eyebrow");
       if (eyebrow) eyebrow.textContent = "Próbahirdetés — nem valódi szakember";
@@ -167,13 +171,47 @@
     // profile must own its width instead of inheriting those old columns.
     dialog.style.setProperty("width", "min(1120px, calc(100vw - 32px))", "important");
     dialog.style.setProperty("max-width", "none", "important");
+    dialog.style.setProperty("max-height", "calc(100dvh - 16px)", "important");
+    dialog.style.setProperty("height", "auto", "important");
+    dialog.style.setProperty("overflow-y", "auto", "important");
+    dialog.style.setProperty("overflow-x", "hidden", "important");
     for (const element of [shell, content]) {
       element.style.setProperty("width", "100%", "important");
       element.style.setProperty("max-width", "none", "important");
       element.style.setProperty("min-width", "0", "important");
       element.style.setProperty("box-sizing", "border-box", "important");
     }
+    shell.style.setProperty("overflow", "visible", "important");
     content.style.setProperty("display", "block", "important");
+    const hero = shell.querySelector(".hu-ad-detail__hero");
+    if (hero) {
+      for (const control of shell.querySelectorAll(".sm-fav-btn, .hu-master-dialog__close")) {
+        if (!control.matches(".hu-master-dialog__close") && !hero.contains(control)) continue;
+        const previousParent = control.parentElement;
+        hero.append(control);
+        control.style.setProperty("position", "absolute", "important");
+        control.style.setProperty("top", "12px", "important");
+        control.style.setProperty("right", control.matches(".hu-master-dialog__close") ? "10px" : "64px", "important");
+        control.style.setProperty("margin", "0", "important");
+        if (previousParent !== hero && previousParent !== shell && !previousParent.childElementCount && !text(previousParent.textContent)) previousParent.remove();
+      }
+    }
+    for (const frame of shell.querySelectorAll(".hu-ad-detail__country-platform")) {
+      frame.style.setProperty("flex-wrap", "wrap", "important");
+      const country = frame.querySelector(".hu-ad-detail__country");
+      country?.style.setProperty("flex", "1 1 200px", "important");
+      country?.style.setProperty("min-width", "0", "important");
+    }
+    const identity = shell.querySelector(".hu-ad-detail__identity");
+    const publicAddress = text(record.publicAddress) || text(record.address);
+    const missingPlace = [record.zip, record.city].map(text).filter((part) => part && !publicAddress.toLocaleLowerCase("hu-HU").includes(part.toLocaleLowerCase("hu-HU"))).join(" ");
+    const address = publicAddress ? [missingPlace, publicAddress].filter(Boolean).join(", ") :
+      unique([[record.zip, record.city].filter(Boolean).join(" "), record.street, record.county]).join(", ");
+    if (identity && address) {
+      let place = identity.querySelector(".hu-ad-detail__place");
+      if (!place) { place = node("p", "hu-ad-detail__place"); identity.append(place); }
+      place.textContent = address;
+    }
 
     // Premium renderer supplies the live status and already consent-gated map/form.
     const left = content.querySelector(".hu-premium-left");
@@ -206,6 +244,7 @@
     const inquiry = allSections.find((section) => /üzenet/.test(sectionTitle(section)));
     const find = (pattern) => allSections.find((section) => pattern.test(sectionTitle(section)));
     const hours = find(/munkaidő|nyitvatartás/);
+    const contacts = find(/^kapcsolat$/);
     const gallery = find(/referenciamunkák|bemutató munkaképek/);
     const description = find(/bemutatkozás/);
     const categories = find(/szakmák és kategóriák|kategóriák/);
@@ -376,7 +415,7 @@
     }
 
     const ordered = unique([
-      hours, gallery, description, categories, publicData, dates, socials,
+      contacts, hours, gallery, description, categories, publicData, dates, socials,
       partnerSection.childElementCount > 1 ? partnerSection : null,
       screenshotUrl ? screenshot : null, google,
     ].filter(Boolean).map((section) => String(allSections.indexOf(section))));
@@ -403,8 +442,32 @@
     if (flow.parentElement !== content) content.append(flow);
 
     const table = hours?.querySelector("table");
-    if (table) table.classList.add("hu-ad-profile-v2-week");
-    hours?.querySelector(".hu-premium-open-status")?.classList.add("hu-ad-profile-v2-live-status");
+    const status = hours?.querySelector(".hu-premium-open-status");
+    if (table) {
+      table.classList.add("hu-ad-profile-v2-week");
+      const shortDays = ["H", "K", "Sze", "Cs", "P", "Szo", "V"];
+      table.querySelectorAll("tbody th").forEach((heading, index) => {
+        if (heading.querySelector("abbr")) return;
+        const full = text(heading.textContent);
+        const abbreviation = node("abbr", "", shortDays[index] || full);
+        abbreviation.title = full;
+        heading.replaceChildren(node("span", "hu-ad-profile-v2-day-full", full), abbreviation);
+      });
+      table.querySelectorAll("tbody td").forEach((cell) => {
+        if (cell.querySelector(".hu-ad-profile-v2-hour-full")) return;
+        const full = text(cell.textContent);
+        if (!/nincs megadva/i.test(full)) return;
+        cell.setAttribute("aria-label", full);
+        const short = node("span", "hu-ad-profile-v2-hour-short", "—");
+        short.title = full;
+        cell.replaceChildren(node("span", "hu-ad-profile-v2-hour-full", full), short);
+      });
+      let bar = hours.querySelector(".hu-ad-profile-v2-hours-bar");
+      if (!bar) { bar = node("div", "hu-ad-profile-v2-hours-bar"); hours.querySelector("h3")?.after(bar); }
+      if (status) bar.append(status);
+      bar.append(table);
+    }
+    status?.classList.add("hu-ad-profile-v2-live-status");
     return dialog;
   }
 

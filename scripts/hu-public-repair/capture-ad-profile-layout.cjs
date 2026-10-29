@@ -42,6 +42,25 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await fs.writeFile(directory+"/"+name+"-cards.jpg",Buffer.from(shot.data,"base64"));
    const cards=await evaluate('({count:document.querySelectorAll(".hu-master-card").length,formatted:document.querySelectorAll(".hu-master-card [data-hu-ad-profile-v2-card-details]").length,origins:document.querySelectorAll(".hu-master-card[data-ad-origin-country]").length,overflow:document.documentElement.scrollWidth>innerWidth})');
    if(cardsOnly){
+    async function checkCardControls(){
+     const result=await evaluate(`(()=>{
+       const cards=[...document.querySelectorAll(".hu-master-card")],failures=[];
+       let hearts=0,messaging=0;
+       for(const card of cards){
+         const bounds=card.getBoundingClientRect(),heart=card.querySelector(".sm-fav-btn");
+         if(heart){hearts++;const r=heart.getBoundingClientRect();if(r.left<bounds.left+2||r.right>bounds.right-2||r.top<bounds.top||r.bottom>bounds.bottom)failures.push({id:card.dataset.masterId,issue:"heart outside card"});}
+         for(const anchor of card.querySelectorAll(".hu-ad-profile-v2-contact-icon--viber,.hu-ad-profile-v2-contact-icon--whatsapp")){
+           messaging++;const icon=anchor.querySelector("svg")?.getBoundingClientRect(),r=anchor.getBoundingClientRect();
+           if(!icon||icon.width<24||icon.height<24||!anchor.querySelector(".hu-ad-profile-v2-app-name")||r.left<bounds.left||r.right>bounds.right)failures.push({id:card.dataset.masterId,issue:"messaging icon too small or clipped"});
+         }
+       }
+       return {width:innerWidth,hearts,messaging,failures};
+     })()`);
+     console.log(JSON.stringify({name,cardControls:result}));
+     if(!result||result.failures.length)throw Error(name+" card icon or favorite geometry failed");
+     return result;
+    }
+    const desktopControls=await checkCardControls();
     const dimensions=await evaluate(`(async()=>{
       const current=[...document.querySelectorAll(".hu-master-card")].slice(0,20);
       const ids=[...new Set(current.map(card=>card.dataset.masterId))];
@@ -72,12 +91,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     console.log(JSON.stringify({name,cards,baselineComparison:dimensions,grew}));
     if(grew.length)throw Error(name+" compact cards exceed original dimensions");
     await c("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await evaluate('document.querySelector(".hu-master-card").scrollIntoView({block:"start"})');
+    await evaluate('(document.querySelector(".hu-master-card .hu-ad-profile-v2-contact-icon--phone")?.closest(".hu-master-card")||document.querySelector(".hu-master-card")).scrollIntoView({block:"start"})');
+    const mobileControls=await checkCardControls();
     shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
     await fs.writeFile(directory+"/"+name+"-cards-mobile.jpg",Buffer.from(shot.data,"base64"));
-    report.push({name,cards,dimensions});continue;
+    report.push({name,cards,dimensions,desktopControls,mobileControls});continue;
    }
-   await evaluate('document.querySelector(".hu-master-card button.hu-master-card__open")?.click()');
+   await evaluate('(document.querySelector(".hu-master-card .hu-ad-profile-v2-contact-icon--phone")?.closest(".hu-master-card") || document.querySelector(".hu-master-card"))?.querySelector("button.hu-master-card__open")?.click()');
    let opened=false;
    for(let i=0;i<80;i++){if(await evaluate('Boolean(document.querySelector("dialog[open] .hu-ad-profile-v2-flow"))')){opened=true;break;}await sleep(250);}
    if(!opened){
@@ -85,13 +105,42 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     throw Error(name+" card did not open native modal");
    }
    const modal=await evaluate('({sections:[...document.querySelectorAll("dialog[open] .hu-ad-profile-v2-flow > section h3")].map(x=>x.textContent),hours:!!document.querySelector("dialog[open] .hu-ad-profile-v2-week"),form:!!document.querySelector("dialog[open] .hu-ad-detail__form"),screenshot:!!document.querySelector("dialog[open] .hu-ad-profile-v2-website-shot")})');
+   async function checkDocumentLayout(width){
+    const layout=await evaluate(`(()=>{
+      const dialog=document.querySelector("dialog[open]"),flow=dialog.querySelector(".hu-ad-profile-v2-flow"),bounds=dialog.getBoundingClientRect();
+      const outside=[...dialog.querySelectorAll(".hu-ad-profile-v2-section, .hu-ad-profile-v2-week tr, .hu-master-dialog__title")].filter(element=>{
+        const r=element.getBoundingClientRect();return r.width>0&&(r.left<bounds.left-1||r.right>bounds.right+1);
+      }).map(element=>element.className);
+      const fields=[...dialog.querySelectorAll(".hu-ad-detail__form input, .hu-ad-detail__form textarea")].map(field=>({name:field.name,value:field.value}));
+      const table=dialog.querySelector(".hu-ad-profile-v2-week"),days=table?[...table.querySelectorAll("tbody tr")]:[];
+      const last=dialog.querySelector(".hu-ad-detail__form")||flow.lastElementChild;
+      last?.scrollIntoView({block:"end"});
+      const lastBounds=last?.getBoundingClientRect();
+      const bottomReachable=!!lastBounds&&lastBounds.bottom<=Math.min(innerHeight,bounds.bottom)+2&&lastBounds.bottom>=bounds.top;
+      dialog.scrollTop=0;
+      return {width:innerWidth,mode:dialog.dataset.huAdProfileLayout,flowDisplay:getComputedStyle(flow).display,
+        horizontalOverflow:dialog.scrollWidth>dialog.clientWidth+2,outside,days:days.length,
+        dayCellMaxHeight:Math.max(0,...days.map(day=>day.getBoundingClientRect().height)),
+        sectionRadius:getComputedStyle(flow.querySelector("section")).borderRadius,
+        contentBackground:getComputedStyle(dialog.querySelector(".hu-ad-detail__content")).backgroundColor,
+        bottomReachable,formFields:fields.length,bodyOverflow:document.documentElement.scrollWidth>innerWidth};
+    })()`);
+    console.log(JSON.stringify({name,documentLayout:layout}));
+    if(!layout||layout.mode!=="document"||layout.flowDisplay!=="block"||layout.horizontalOverflow||layout.outside.length||!layout.bottomReachable||layout.sectionRadius!=="0px"||layout.contentBackground!=="rgb(255, 255, 255)"||(width<=600&&layout.dayCellMaxHeight>100))
+      throw Error(name+" full advertisement clipping at "+width+"px");
+    return layout;
+   }
+   const desktop=await checkDocumentLayout(1440);
    shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
    await fs.writeFile(directory+"/"+name+"-modal-desktop.jpg",Buffer.from(shot.data,"base64"));
    await c("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
    await evaluate('document.querySelector("dialog[open] .hu-master-dialog__shell")?.scrollTo(0,0)');
+   const mobile=await checkDocumentLayout(390);
    shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
    await fs.writeFile(directory+"/"+name+"-modal-mobile.jpg",Buffer.from(shot.data,"base64"));
-   report.push({name,cards,modal});console.log(JSON.stringify({name,cards,modal}));
+   await c("Emulation.setDeviceMetricsOverride",{width:320,height:760,deviceScaleFactor:1,mobile:true});
+   const narrow=await checkDocumentLayout(320);
+   report.push({name,cards,modal,desktop,mobile,narrow});console.log(JSON.stringify({name,cards,modal}));
   }
   await fs.writeFile(directory+"/visual-check.json",JSON.stringify(report,null,2));
  }finally{socket?.close();chrome.kill("SIGTERM");}

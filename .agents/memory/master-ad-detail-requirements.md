@@ -78,6 +78,27 @@ adatlap elrendezésének jóváhagyását.
 jóváhagyott mintának. Ha a kívánt teljes elrendezés nem állapítható meg
 egyértelműen a tulajdonos mintájából, tisztázd, ne találj ki újabbat.
 
+A tulajdonos további minta helyett megerősítette: „nem kell oszlop hanem
+az adatokat helyezd el a kovetelmenyeknek”. A meglévő részletes
+követelményekből dolgozz, ne kérj új tervet ugyanennek a javításnak a feltételéül.
+
+**Why:** A tulajdonos a nagy hirdetés adatainak elhelyezését kérte kijavítani,
+nem egy új oszlopos tervet.
+
+**How to apply:** A teljes nyilvános tartalom, az elérhetőségek és a munkaidő
+maradjanak olvashatók és hozzáférhetők mobilon is; a kis kártyák külön felület.
+
+A nagy adatlap ellenőrzésénél a kilógásmérés önmagában nem elég: az
+örökölt, fontos CSS-szabályok külön felülírhatják a kereteket, hátteret,
+betűszínt és táblázatcellák belső térközét.
+
+**Why:** A helyesen mért szélesség mellett is lehet olvashatatlan a szöveg
+vagy betűnként függőlegesre törhet a munkaidő.
+
+**How to apply:** A ténylegesen megnyitott nagy adatlap képe és számított
+stílusa is legyen ellenőrizve, különösen keskeny mobilon. A teljes
+olvashatóságot ne következtesd csak a vízszintes kilógás hiányából.
+
 A kártyán a hirdető saját logója balra, a cégnév jobbra kerüljön; alattuk a
 nyilvános teljes cím, irányítószám és település, majd a telefonok, Viber,
 WhatsApp, e-mail és weboldal következzenek. Az országot és a forrásplatformot
@@ -88,6 +109,16 @@ kifejezetten kifogásolta a megnagyobbított részeket: saját céges logó a ba
 szélen, név a jobb oldalon, alatta pontos cím irányítószámmal; kis Viber- és
 WhatsApp-ikonok, kattintható hívás vagy látható telefonszám. Ne adj ezekhez
 többsoros, külön nagy kapcsolati blokkot.
+
+A Viber és WhatsApp ikonja ne legyen annyira kicsi, hogy ne lehessen
+felismerni, melyik alkalmazáshoz tartozik. A kedvencszív maradjon a kis
+kártya keretén belül.
+
+**Why:** A tulajdonos külön jelezte, hogy az ikonok nem felismerhetők,
+és a szív kilóg a keretből.
+
+**How to apply:** A kis kártyát mobilon is ellenőrizd: a kapcsolati ikonok
+azonosíthatóságát és a teljes szívgomb kártyán belüli helyét is.
 
 **Why:** A tulajdonos pontosította: „maradjon a kis resz ami akkora amekkora
 votl”; nem nagyobb kártyákat kért.

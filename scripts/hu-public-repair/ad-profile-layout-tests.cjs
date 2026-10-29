@@ -25,8 +25,9 @@ assert.equal(card.querySelectorAll(".hu-master-card__copy > .hu-master-card__met
 assert.equal(card.querySelectorAll(".hu-master-card__public-preview").length,0,"remove duplicate expanded contacts, not their functionality");
 assert(card.querySelector('a[href="viber://chat?number=%2B3612345678"] svg'));
 assert(card.querySelector('a[href="https://wa.me/3612345678"] svg'));
-assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--viber").textContent,"");
-assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--whatsapp").textContent,"");
+assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--viber").textContent,"Viber");
+assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--whatsapp").textContent,"WhatsApp");
+assert.equal(card.querySelector(".hu-ad-profile-v2-card-contacts").parentElement,card.querySelector(".sm-card-header"));
 assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--phone").getAttribute("aria-label"),"Telefonhívás: +3612345678");
 assert.equal(card.querySelector(".hu-ad-profile-v2-phone-number").textContent,"+3612345678");
 assert(card.querySelector('a[href="mailto:fixture@example.test"]'));
@@ -42,6 +43,10 @@ assert(dialog.textContent.includes("Accepted fixture"));assert(dialog.querySelec
 assert(dialog.textContent.includes("2 mentés"));assert(dialog.querySelector('a[href^="https://www.youtube.com/"]'));
 const titles=[...dialog.querySelector(".hu-ad-profile-v2-flow").children].map(e=>e.querySelector("h3")?.textContent||"");
 assert(titles.indexOf("Nyitvatartás")<titles.indexOf("Referenciamunkák"));
+assert.equal(titles[0],"Kapcsolat","public contacts must be visible at the beginning, not after the entire profile");
+assert.equal(dialog.dataset.huAdProfileLayout,"document");
+assert(dialog.querySelector(".hu-ad-profile-v2-hours-bar table"));
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-week abbr").getAttribute("title"),"Hétfő");
 assert(titles.indexOf("Bemutatkozás")<titles.indexOf("Szakmák és kategóriák"));
 assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Üzenet a mesternek"));
 layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
