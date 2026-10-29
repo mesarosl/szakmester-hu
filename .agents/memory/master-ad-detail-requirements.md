@@ -64,3 +64,50 @@ elküldött kód ellenére sem történt meg a csere.
 **How to apply:** A beküldött kódot illeszd a tényleges adatlaphoz az adatok,
 kapcsolati jogosultságok és funkciók megtartásával. A referencia
 megjelenését ne helyettesítsd más színekkel, méretekkel vagy elrendezéssel.
+
+## A kártya és a kinyitott adatlap kért sorrendje
+
+A teljes hirdetés önkényes, függőlegesen elnyújtott, oszlopos átalakítását
+a tulajdonos kifejezetten elutasította: „soha nem kertem ilyent”.
+
+**Why:** A teljes hirdetés elrendezését hibásnak találta, és jelezte, hogy
+a tartalom fele nem látszik. A kis kártyák javítása nem jelentette a teljes
+adatlap elrendezésének jóváhagyását.
+
+**How to apply:** Ne tekintsd a korábbi, egymás alá rendezett nagy blokkokat
+jóváhagyott mintának. Ha a kívánt teljes elrendezés nem állapítható meg
+egyértelműen a tulajdonos mintájából, tisztázd, ne találj ki újabbat.
+
+A kártyán a hirdető saját logója balra, a cégnév jobbra kerüljön; alattuk a
+nyilvános teljes cím, irányítószám és település, majd a telefonok, Viber,
+WhatsApp, e-mail és weboldal következzenek. Az országot és a forrásplatformot
+jelző kis logó ettől külön maradjon meg.
+
+A kis kártyák maradjanak akkorák, amekkorák eredetileg voltak. A tulajdonos
+kifejezetten kifogásolta a megnagyobbított részeket: saját céges logó a bal
+szélen, név a jobb oldalon, alatta pontos cím irányítószámmal; kis Viber- és
+WhatsApp-ikonok, kattintható hívás vagy látható telefonszám. Ne adj ezekhez
+többsoros, külön nagy kapcsolati blokkot.
+
+**Why:** A tulajdonos pontosította: „maradjon a kis resz ami akkora amekkora
+votl”; nem nagyobb kártyákat kért.
+
+**How to apply:** A bővebb adatok a kinyitott adatlapon férnek el. A kis
+kártyák méretét az eredeti natív kártyákhoz hasonlítsd, ne az elrontott,
+megnagyobbított változatot tekintsd méretreferenciának.
+
+A kinyitott adatlapon vízszintes munkaidő és mellette aktuális nyitva/zárva
+jelzés legyen; utána referenciák, rövid bemutatkozás, választott kategóriák
+és közzétételi dátum, jogosultság szerinti YouTube és üzleti közösségi
+hivatkozások, elfogadott brigádpartnerek logói, opcionális saját
+weboldalképernyőkép és Google-térkép. A modern jóváhagyási pecsét narancs és
+sötétkék legyen; mellette valódi Google-értékelés, szerveren számolt
+kedvencek és a hirdetési csatlakozás dátuma. A közvetlen e-mailes
+érdeklődés maradjon működő.
+
+**Why:** A tulajdonos ezt a konkrét tartalmi és megjelenési sorrendet kérte;
+a narancs–sötétkék kérés a pecsétre vonatkozik, nem egy teljes oldal-újratervezésre.
+
+**How to apply:** Csak mentett, jóváhagyott, nyilvános adat jelenhet meg.
+Próbahirdetés, platformbemutató vagy hiányzó adat nem jogosít valós tagságot,
+értékelést, brigádpartnerséget vagy címadatot kitaláló megjelenítésre.

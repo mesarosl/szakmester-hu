@@ -53,6 +53,8 @@ function pmp_registered_masters(string $country): array {
                 foreach(['longBio'=>'description','shortBio'=>'shortDescription','website'=>'website','whatsapp'=>'whatsapp','viber'=>'viber','workingHours'=>'workingHours','messenger'=>'messenger','googlePlaceUrl'=>'googlePlaceUrl','publicAddress'=>'publicAddress']as$from=>$to)
                     if(is_string($listing[$from]??null))$item[$to]=huAdText($listing[$from],$from==='longBio'?16000:2000);
                 $item['phones']=is_array($listing['phones']??null)?$listing['phones']:[];
+                $item['zip']=pmp_registration_text($listing['zip']??$listing['zipCode']??$listing['postcode']??'',20)??'';
+                $item['firstPublishedAt']=$row['firstPublishedAt']??$row['approvedAt'];
                 $item['categorySlugs']=is_array($listing['categorySlugs']??null)?$listing['categorySlugs']:[];
                 $item['subcategories']=is_array($listing['subcategories']??null)?$listing['subcategories']:[];
                 $item['googleConsent']=($listing['googleConsent']??false)===true;
@@ -79,6 +81,7 @@ function pmp_registered_masters(string $country): array {
                     if(!$base||!$path||!str_starts_with($path,$base.DIRECTORY_SEPARATOR)||!is_file($path)||is_link($path))continue;
                     $url='https://www.szakmester.hu/php/hu-master-media.php?adId='.rawurlencode('master:'.registrationPublicId($row)).'&mediaId='.$media['id'];
                     if($kind==='logo'&&(($draft['formVersion']??0)!==2||($draft['business']['logoPublicConsent']??false)===true)){$item['imageUrl']=$url;$item['imageType']='logo';}
+                    elseif($kind==='photo'&&($listing['websiteScreenshotMediaId']??'')===$media['id']&&in_array($media['id'],$selected,true))$item['websiteScreenshotUrl']=$url;
                     elseif(in_array($media['id'],$selected,true))$item['gallery'][]=['url'=>$url,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
                 }
                 $items[]=$item;break;

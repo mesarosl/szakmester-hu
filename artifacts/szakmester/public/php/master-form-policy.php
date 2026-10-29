@@ -56,6 +56,10 @@ function masterFormValidate(array $draft,bool $complete=false): void {
     $policy=masterFormPolicy($draft['plan']);
     foreach ($draft['listings']??[] as $listing) {
         if (!is_array($listing)) throw new InvalidArgumentException('Hibás hirdetési adatlap.');
+        $screenshot=$listing['websiteScreenshotMediaId']??'';
+        if(!is_string($screenshot)||($screenshot!==''&&(!preg_match('/^[a-f0-9]{16,64}$/D',$screenshot)
+            ||!in_array($screenshot,$listing['mediaIds']??[],true))))
+            throw new InvalidArgumentException('A weboldal képernyőképét a saját feltöltött képek közül válassza ki.');
         $profiles=[];
         foreach (['socialContent','socials'] as $alias) {
             if (isset($listing[$alias])&&!is_array($listing[$alias])) throw new InvalidArgumentException('Hibás közösségi hivatkozások.');

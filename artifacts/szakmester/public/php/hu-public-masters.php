@@ -162,7 +162,9 @@ if (!defined('HU_PUBLIC_MASTERS_LIBRARY_ONLY')) {
                 echo '{"ok":false,"error":"Ez a hirdetés jelenleg nem nyilvános vagy nem elérhető."}';
                 exit;
             }
-            echo json_encode(['ok'=>true,'country'=>'hu','record'=>$selected[0]], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+            require_once __DIR__.'/hu-ad-profile-extras.php';
+            $detail=huAdPublicDetails($selected[0],$records);
+            echo json_encode(['ok'=>true,'country'=>'hu','record'=>$detail], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
             exit;
         }
         $postcodesFile=dirname(__DIR__).'/data/hu-public-postcodes.json';

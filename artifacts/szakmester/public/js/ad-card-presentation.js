@@ -20,6 +20,17 @@
   const version = script?.src ? new URL(script.src).searchParams.get("v") : "";
   if (version) stylesheet.searchParams.set("v", version);
   const stylesheetUrl = stylesheet.href;
+  if (!document.querySelector("script[data-hu-ad-profile-v2]")) {
+    const profileScript = document.createElement("script");
+    profileScript.src = new URL(`js/ad-profile-layout-v2.js${version ? `?v=${encodeURIComponent(version)}` : ""}`, base).href;
+    profileScript.dataset.huAdProfileV2 = "true";
+    profileScript.addEventListener("load", () => decoratePublicCards(document), { once: true });
+    document.head?.append(profileScript);
+    const profileStyle = document.createElement("link");
+    profileStyle.rel = "stylesheet";
+    profileStyle.href = new URL(`css/ad-profile-layout-v2.css${version ? `?v=${encodeURIComponent(version)}` : ""}`, base).href;
+    document.head?.append(profileStyle);
+  }
   const countries = {
     hu: ["Magyarország", "Szakmester.hu"], hun: ["Magyarország", "Szakmester.hu"], "hu-hu": ["Magyarország", "Szakmester.hu"],
     at: ["Ausztria", "Fachmeister.eu"], de: ["Németország", "Fachmeister.eu"],
@@ -171,6 +182,9 @@
       publicRecord?.companyName ?? publicRecord?.name ?? publicRecord?.publicName ?? "";
     if (identity) setIfChanged(card, "data-ad-public-identity", String(identity));
     if (kind === "worker" || kind === "job") decorateWorkerIdentity(card, publicRecord);
+    if ((kind === "master" || kind === "company") && publicRecord.name && publicRecord.id) {
+      window.HuAdvertiserProfile?.decorateCard(card, publicRecord);
+    }
     return card;
   }
   window.HuAdCardPresentation = Object.freeze({ decorate });

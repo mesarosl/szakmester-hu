@@ -1,0 +1,315 @@
+/* Native public advertiser layout: editorially precise, restrained Szakmester navy/gold. */
+html body .hu-master-card.hu-ad-profile-v2-card .sm-card-header.hu-ad-profile-v2-card-head {
+  display: grid !important;
+  grid-template-columns: 60px minmax(0, 1fr) 30px !important;
+  align-items: start !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+html body .hu-master-card.hu-ad-profile-v2-card .sm-card-header > .sm-card-avatar {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 60px !important;
+  height: 60px !important;
+  max-width: 60px !important;
+  object-fit: contain !important;
+}
+html body .hu-master-card.hu-ad-profile-v2-card .sm-card-header > .sm-card-identity {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+html body .hu-master-card.hu-ad-profile-v2-card .sm-card-header > .sm-fav-btn {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+}
+html body .hu-master-card.hu-ad-profile-v2-card .hu-ad-profile-v2-card-contacts {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 5px;
+}
+html body .hu-master-card.hu-ad-profile-v2-card .hu-ad-profile-v2-card-details a.hu-ad-profile-v2-contact-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 3px;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 24px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #183755 !important;
+  font: 600 11px/1.25 system-ui, sans-serif !important;
+  text-decoration: none;
+}
+html body .hu-master-card.hu-ad-profile-v2-card .hu-ad-profile-v2-card-details a.hu-ad-profile-v2-contact-icon--viber { color: #7360a8 !important; }
+html body .hu-master-card.hu-ad-profile-v2-card .hu-ad-profile-v2-card-details a.hu-ad-profile-v2-contact-icon--whatsapp { color: #168b46 !important; }
+.hu-ad-profile-v2-contact-icon svg { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+.hu-ad-profile-v2-contact-icon:not(.hu-ad-profile-v2-contact-icon--phone) { min-width: 24px !important; }
+.hu-ad-profile-v2-contact-icon:focus-visible { outline: 2px solid #ef7d19; outline-offset: 2px; }
+.hu-ad-profile-v2-phone-number { white-space: nowrap; }
+html body dialog.hu-master-dialog .hu-ad-profile-v2-flow {
+  display: grid !important;
+  width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.hu-master-card .hu-ad-profile-v2-card-head {
+  min-width: 0;
+}
+.hu-master-card .hu-ad-profile-v2-card-logo {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  flex: none !important;
+  object-fit: contain !important;
+  padding: 5px;
+  border: 1px solid #e4e0d5;
+  border-radius: 7px !important;
+  background: #fffdf8;
+}
+.hu-master-card .hu-ad-profile-v2-card-identity {
+  grid-column: 2;
+  min-width: 0;
+}
+.hu-ad-profile-v2-card-details {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  color: #26384e;
+  font: 500 11px/1.35 system-ui, sans-serif;
+}
+.hu-master-card .hu-ad-profile-v2-address {
+  display: block;
+  min-width: 0;
+  margin: 0 !important;
+  color: #526170;
+  font: 500 11px/1.35 system-ui, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+
+.hu-ad-profile-v2-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.hu-ad-detail__content:has(> .hu-ad-profile-v2-flow) {
+  display: block !important;
+}
+.hu-ad-profile-v2-section {
+  min-width: 0;
+  margin: 0;
+}
+.hu-ad-profile-v2-section > h3 {
+  margin-bottom: 13px;
+}
+.hu-ad-profile-v2-section.hu-ad-profile-v2-inquiry {
+  order: 20;
+  border-top: 2px solid #d8bd77;
+  padding-top: 20px;
+}
+.hu-ad-profile-v2-week,
+table.hu-premium-hours {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 5px 0;
+}
+.hu-ad-profile-v2-week tbody,
+table.hu-premium-hours tbody {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(72px, 1fr));
+  gap: 6px;
+}
+.hu-ad-profile-v2-week tr,
+table.hu-premium-hours tr {
+  display: grid;
+  min-width: 0;
+  padding: 9px 6px;
+  border: 1px solid #e6e0d2;
+  border-radius: 7px;
+  background: #fffdf8;
+}
+.hu-ad-profile-v2-week th,
+.hu-ad-profile-v2-week td,
+table.hu-premium-hours th,
+table.hu-premium-hours td {
+  display: block;
+  border: 0;
+  padding: 1px 0;
+  text-align: center;
+  white-space: normal;
+}
+.hu-ad-profile-v2-week th,
+table.hu-premium-hours th {
+  color: #173b5d;
+  font-size: 12px;
+  font-weight: 800;
+}
+.hu-ad-profile-v2-week td,
+table.hu-premium-hours td {
+  color: #59616a;
+  font-size: 11px;
+}
+.hu-ad-profile-v2-live-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 12px;
+  padding: 6px 11px;
+  border: 1px solid #d8bd77;
+  border-radius: 99px;
+  background: #fff8e7;
+  color: #173b5d;
+  font-size: 12px;
+  font-weight: 850;
+}
+.hu-ad-profile-v2-section:has(> .hu-ad-profile-v2-live-status) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 16px;
+}
+.hu-ad-profile-v2-section:has(> .hu-ad-profile-v2-live-status) > h3 {
+  grid-column: 1 / -1;
+}
+.hu-ad-profile-v2-section:has(> .hu-ad-profile-v2-live-status) > table.hu-premium-hours {
+  min-width: 0;
+}
+.hu-ad-profile-v2-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 20px;
+}
+.hu-ad-profile-v2-dates h3 {
+  flex-basis: 100%;
+}
+.hu-ad-profile-v2-date {
+  margin: 0;
+  color: #425168;
+  font-size: 13px;
+}
+.hu-ad-profile-v2-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hu-ad-profile-v2-social-link {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid #d7dce1;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: #173b5d;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.hu-ad-profile-v2-social-link:hover,
+.hu-ad-profile-v2-social-link:focus-visible {
+  border-color: #c6a94d;
+  background: #fff8e7;
+}
+.hu-ad-profile-v2-partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hu-ad-profile-v2-partners h3 {
+  flex-basis: 100%;
+}
+.hu-ad-profile-v2-partner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 150px;
+  padding: 9px 12px;
+  border: 1px solid #e4e0d5;
+  border-radius: 6px;
+  background: #fffdf8;
+}
+.hu-ad-profile-v2-partner-logo {
+  width: 54px;
+  height: 38px;
+  object-fit: contain;
+}
+.hu-ad-profile-v2-partner a {
+  color: #173b5d;
+  font-weight: 700;
+}
+.hu-ad-profile-v2-website-shot img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  border: 1px solid #ded8ca;
+  border-radius: 5px;
+  object-fit: contain;
+  object-position: top left;
+}
+.hu-ad-profile-v2-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 18px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #e6e0d2;
+  border-radius: 8px;
+  background: #fffdf8;
+}
+.hu-ad-profile-v2-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #102b4c;
+  font-size: 13px;
+  font-weight: 850;
+}
+.hu-ad-profile-v2-seal svg {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+.hu-ad-profile-v2-trust-line {
+  margin: 0;
+  color: #34465b;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .hu-ad-profile-v2-flow {
+    gap: 14px;
+  }
+  .hu-ad-profile-v2-section:has(> .hu-ad-profile-v2-live-status) {
+    display: block;
+  }
+  .hu-ad-profile-v2-week,
+  table.hu-premium-hours {
+    display: block;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+  .hu-ad-profile-v2-week tbody,
+  table.hu-premium-hours tbody {
+    width: max-content;
+    min-width: 100%;
+    grid-template-columns: repeat(7, minmax(82px, 1fr));
+  }
+  .hu-ad-profile-v2-partner {
+    min-width: min(100%, 150px);
+  }
+}
+
+@media (max-width: 390px) {
+  .hu-ad-profile-v2-trust {
+    gap: 9px;
+    padding: 11px;
+  }
+}

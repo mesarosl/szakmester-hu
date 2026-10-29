@@ -153,7 +153,7 @@
     country, displayName: "", street: "", houseNumber: "", district: "", zip: "", city: "", address: "",
     phones: [""], whatsapp: "", viber: "", website: "", socials: { facebook: "", instagram: "", tiktok: "", twitter: "", youtube: "" },
     workingHours: "", messageEmail: "", messenger: "", googleConsent: false, googlePlaceUrl: "", publicAddress: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
-    regionMode: "all", regions: [], province: "", mediaIds: [],
+    regionMode: "all", regions: [], province: "", mediaIds: [], websiteScreenshotMediaId: "",
     businessRelationship: "domestic", foreignCompany: { companyName: "", taxNumber: "", address: "", phone: "" },
     publicEmail: "", visibility: { phone: false, email: false, whatsapp: false, viber: false, googleReviews: false },
     foundedYear: "", openingHours: Array.from({ length: 7 }, (_, day) => ({ day, closed: true, from: "", to: "" })),
@@ -530,6 +530,7 @@
         }) : [blankListing("HU")];
       draft.listings.forEach((listing) => {
         listing.mediaIds = Array.isArray(listing.mediaIds) ? listing.mediaIds : [];
+        listing.websiteScreenshotMediaId = asText(listing.websiteScreenshotMediaId);
       });
       this.state.draft = draft;
       this.state.activeCountry = draft.listings.some((row) => row.country === "HU") ? "HU" : draft.listings[0].country;
@@ -617,7 +618,10 @@
               const result = await this.postJson("remove", { id: item.id });
               if (!Array.isArray(result.media)) throw new Error("A szerver nem adott vissza média-listát.");
               this.state.media = this.mediaWithBase(result.media);
-              this.state.draft.listings.forEach((row) => { row.mediaIds = row.mediaIds.filter((id) => String(id) !== String(item.id)); });
+              this.state.draft.listings.forEach((row) => {
+                row.mediaIds = row.mediaIds.filter((id) => String(id) !== String(item.id));
+                if (row.websiteScreenshotMediaId === item.id) row.websiteScreenshotMediaId = "";
+              });
             } catch (error) {
               this.state.busy = false;
               this.state.error = `A csomagváltás megszakadt: a fényképek eltávolítása nem sikerült. ${error instanceof Error ? error.message : "Próbálja újra."}`;
@@ -1106,6 +1110,7 @@
           subcategories: listing.subcategories.map((sub) => ({ parentSlug: sub.parentSlug, slug: sub.slug })),
           regionMode: listing.regionMode,
           regions: [...listing.regions],
+          websiteScreenshotMediaId: this.state.media.some((item) => item.kind === "photo" && item.id === listing.websiteScreenshotMediaId) ? listing.websiteScreenshotMediaId : "",
           mediaIds: [...new Set([
             ...listing.mediaIds.filter((id) => this.state.media.some((item) => item.id === id && item.kind === "photo")),
             ...this.state.media.filter((item) => item.kind === "photo").map((item) => item.id),
@@ -2083,6 +2088,8 @@
           <div class="sm-field sm-field--wide">Munkákról készült képek <span class="sm-help">Referenciafotók: ${photos.filter((item) => item.kind === "photo").length} / ${PLANS[this.state.draft.plan].photos} · a logó külön számít</span>
             <div class="sm-upload-box"><label for="sm-upload-photo">Képek kiválasztása</label><input id="sm-upload-photo" data-media-file="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple></div></div>
         </div>
+        <section class="sm-notice sm-notice--blue"><h3>Saját weboldal képernyőképe — opcionális</h3><p>A fenti képkiválasztóval feltöltheti weboldala képernyőképét, majd itt kijelölheti. A kép a meglévő képkeretbe számít bele, és csak a hirdetés jóváhagyása után jelenik meg nyilvánosan.</p>
+        ${this.state.draft.listings.map((listing) => `<label class="sm-field">${escapeHtml(countryByCode(listing.country).name)} — weboldal képernyőképe<select data-model="listings.${attr(listing.country)}.websiteScreenshotMediaId"><option value="">Nem jelenítek meg képernyőképet</option>${this.state.media.filter((item) => item.kind === "photo").map((item,index) => `<option value="${attr(item.id)}"${listing.websiteScreenshotMediaId === item.id ? " selected" : ""}>${escapeHtml(item.name || `Feltöltött kép ${index+1}`)}</option>`).join("")}</select></label>`).join("")}</section>
         ${photos.length ? `<div class="sm-media-grid">${photos.map((item) => `<figure class="sm-media"><img src="${attr(item.url)}" alt="${item.kind === "logo" ? "Vállalkozás logója" : "Munkáról készült kép"}" loading="lazy"><figcaption>${item.kind === "logo" ? "Logó" : item.name ? `Csak helyi előnézet · ${escapeHtml(item.name)}` : "Fénykép"}</figcaption>
           <button type="button" data-action="remove-media" data-id="${attr(item.id)}" data-kind="${item.kind}" aria-label="Kép eltávolítása">×</button></figure>`).join("")}</div>` : `<div class="sm-loading" style="margin-top:12px">Még nincs feltöltött kép. A logóhely üresen marad, ha nem ad meg logót.</div>`}
         ${this.state.localMedia.length ? `<p class="sm-notice sm-notice--error">A helyi előnézeti képek nem kerülnek a piszkozatba, és bezáráskor törlődnek.</p>` : ""}

@@ -1,0 +1,49 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const {parseHTML}=require("../node_modules/linkedom");
+const {window}=parseHTML('<html><head><base href="https://www.szakmester.hu/"></head><body></body></html>');
+const document=window.document;
+vm.runInNewContext(fs.readFileSync("artifacts/szakmester/public/js/ad-profile-layout-v2.js","utf8"),{window,document,URL,console});
+const layout=window.HuAdvertiserProfile;
+const record={id:"master:fixture",kind:"master",name:"Fixture business",imageType:"logo",imageUrl:"https://example.test/logo.webp",
+    publicAddress:"1234 Példaváros, Minta utca 2.",zip:"1234",city:"Példaváros",phone:"+3612345678",viber:"+3612345678",whatsapp:"+3612345678",email:"fixture@example.test",website:"https://example.test",
+    firstPublishedAt:"2026-10-01T12:00:00Z",approvedAt:"2026-10-01T12:00:00Z",verification:{approved:true},favoriteCount:2,
+    websiteScreenshotUrl:"https://example.test/screenshot.webp",socials:{linkedin:"https://linkedin.com/company/example"},
+    videos:{enabled:true,urls:["https://www.youtube.com/watch?v=fixture"]},
+    teamPartners:[{name:"Accepted fixture",logoUrl:"https://example.test/team.webp",profileUrl:"https://example.test/partner",accepted:true,isPublic:true}]};
+const card=document.createElement("article");
+card.innerHTML='<div class="sm-card-header"><img class="sm-card-avatar" src="https://example.test/logo.webp"><div class="sm-card-identity"><h3>Fixture business</h3></div></div><div class="hu-master-card__copy"><span class="hu-master-card__badge">Jóváhagyott szakember</span><span class="hu-master-card__meta">Példaváros</span><span class="hu-master-card__public-preview"><span>Telefon: +3612345678</span><span>E-mail: fixture@example.test</span><span>Weboldal: https://example.test</span></span></div><a href="/keep-action">Megnyitás</a>';
+layout.decorateCard(card,record);
+const stableContact=card.querySelector(".hu-ad-profile-v2-card-contacts");
+layout.decorateCard(card,record);
+assert.equal(card.querySelector(".hu-ad-profile-v2-card-contacts"),stableContact,"unchanged observer rescans must not mutate card DOM");
+assert.equal(card.querySelectorAll("[data-hu-ad-profile-v2-card-details]").length,1);
+assert(card.textContent.includes(record.publicAddress));assert(card.querySelector('a[href="tel:+3612345678"]'));assert(card.querySelector('a[href="/keep-action"]'));
+assert.equal(card.querySelector("[data-hu-ad-profile-v2-card-details]").parentElement,card.querySelector(".sm-card-identity"));
+assert.equal(card.querySelectorAll(".hu-ad-profile-v2-address").length,1);
+assert.equal(card.querySelectorAll(".hu-master-card__copy > .hu-master-card__meta").length,0);
+assert.equal(card.querySelectorAll(".hu-master-card__public-preview").length,0,"remove duplicate expanded contacts, not their functionality");
+assert(card.querySelector('a[href="viber://chat?number=%2B3612345678"] svg'));
+assert(card.querySelector('a[href="https://wa.me/3612345678"] svg'));
+assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--viber").textContent,"");
+assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--whatsapp").textContent,"");
+assert.equal(card.querySelector(".hu-ad-profile-v2-contact-icon--phone").getAttribute("aria-label"),"Telefonhívás: +3612345678");
+assert.equal(card.querySelector(".hu-ad-profile-v2-phone-number").textContent,"+3612345678");
+assert(card.querySelector('a[href="mailto:fixture@example.test"]'));
+const dialog=document.createElement("dialog");
+dialog.innerHTML='<div class="hu-ad-detail"><div class="hu-ad-detail__content"><div class="hu-premium-left"><section><h3>Nyitvatartás</h3><p class="hu-premium-open-status">NYITVA</p><table class="hu-premium-hours"><tbody><tr><th>Hétfő</th><td>8–16</td></tr></tbody></table></section><section><h3>Kapcsolat</h3><a href="tel:+3612345678">Telefon</a></section><section><h3>Szakmák és kategóriák</h3><p>Kőműves</p></section></div><div class="hu-premium-right"><section><h3>Referenciamunkák</h3><button id="gallery-button">Kép</button></section><section><h3>Bemutatkozás</h3><p>Fixture description</p></section><section><h3>Helyszín és Google-adatok</h3><button id="map-button">Térkép betöltése</button></section><section><h3>Üzenet a mesternek</h3><form><input name="name"><button id="inquiry-button">Küldés</button></form></section></div></div></div>';
+let clicks=0;dialog.querySelector("#inquiry-button").addEventListener("click",()=>clicks++);
+layout.decorateDialog(dialog,record,new AbortController().signal);
+layout.decorateDialog(dialog,record,new AbortController().signal);
+assert.equal(dialog.querySelectorAll("form").length,1);dialog.querySelector("#inquiry-button").click();assert.equal(clicks,1);
+assert(dialog.querySelector("#map-button"));assert(dialog.querySelector("#gallery-button"));
+assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-shot").length,1);
+assert(dialog.textContent.includes("Accepted fixture"));assert(dialog.querySelector("svg"));
+assert(dialog.textContent.includes("2 mentés"));assert(dialog.querySelector('a[href^="https://www.youtube.com/"]'));
+const titles=[...dialog.querySelector(".hu-ad-profile-v2-flow").children].map(e=>e.querySelector("h3")?.textContent||"");
+assert(titles.indexOf("Nyitvatartás")<titles.indexOf("Referenciamunkák"));
+assert(titles.indexOf("Bemutatkozás")<titles.indexOf("Szakmák és kategóriák"));
+assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Üzenet a mesternek"));
+layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
+assert.equal(dialog.querySelectorAll("svg").length,0);assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
+console.log("PASS native cards, section order, private form listeners, optional evidence, idempotence, no demo approval or disabled YouTube");

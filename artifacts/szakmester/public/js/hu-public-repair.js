@@ -1788,6 +1788,7 @@
         if (signal.aborted || !dialog.isConnected) return;
         mountedCleanup = baseMount(dialog, result.record, options);
         decorate(dialog, result.record, signal);
+        window.HuAdvertiserProfile?.decorateDialog(dialog, result.record, signal);
     dialog.querySelector(".hu-master-dialog__close")?.focus();
       } catch (error) {
         if (signal.aborted) return;

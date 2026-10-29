@@ -40,6 +40,12 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     foreach (['openingHours','sos','videos','socials','map','foundedYear','registrationNumber'] as $key)
         if (isset($row[$key])) $safe[$key]=$row[$key];
     $safe['messenger']=huAdWeb($row['messenger']??'');
+    $safe['publicAddress']=huAdText($row['publicAddress']??'',300);
+    $safe['address']=$safe['publicAddress'];
+    $safe['websiteScreenshotUrl']=huAdWeb($row['websiteScreenshotUrl']??'');
+    $safe['verification']=['approved'=>$safe['kind']==='master' && ($row['approved']??false)===true
+        && ($row['isTest']??false)!==true && ($row['isFictional']??false)!==true];
+    if (($safe['videos']['enabled']??false)!==true && is_array($safe['socials']??null)) unset($safe['socials']['youtube']);
     $safe['workingHours']=['weekday'=>huAdText($row['workingHoursWeekday']??$row['workingHours']??'',300),'weekend'=>huAdText($row['workingHoursWeekend']??'',300)];
     $safe['categories']=[];
     $raw=$row['categories']??$row['categorySlugs']??[];
