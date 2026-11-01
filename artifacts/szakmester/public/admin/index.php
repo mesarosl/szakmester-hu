@@ -678,6 +678,7 @@ $action = $_GET['action'] ?? '';
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $msg    = '';
 $msgType = 'success';
+require __DIR__.'/person-moderation-controller.php';
 
 // Jogosultság-ellenőrzés
 
@@ -3143,6 +3144,7 @@ $allPendingW  = readJson(PENDING_MUNKAS_FILE);
 $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPendingW, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null;
 ?>
 <div class="topbar">
+  <?php require __DIR__.'/pending-rejection-modal.php'; ?>
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔔 Beérkezett regisztrációk (<?= $totalPending ?>)</h5>
 </div>
 
@@ -3297,6 +3299,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
           <a href="?tab=pending&action=approve-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod ezt a mestert?')">✅ Jóváhagyás</a>
           <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-mester', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">❌ Elutasít</button>
           <a href="?tab=pending&action=edit-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️ Szerkeszt</a>
+          <?php huAdminDeleteForm('pending','delete-mester',(string)$pm['id']); ?>
           <button type="button" class="btn btn-outline-success btn-sm" title="Weboldali előnézet" onclick="openMasterPreview(<?= h(json_encode([
             'id'=> $pm['id'], 'name'=> trim(($pm['firstName']??'').' '.($pm['lastName']??'')),
             'category'=> $pm['categorySlug']??'', 'city'=> $pm['city']??'', 'county'=> $pm['county']??'',
@@ -3356,6 +3359,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
             <button type="submit" class="btn btn-success btn-sm fw-bold">✅ Jóváhagyás</button>
           </form>
           <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-munkas', <?= (int)$pm['id'] ?>, <?= h(json_encode($pm['name']??'')) ?>)">❌</button>
+          <?php huAdminDeleteForm('pending','delete-munkas',(string)$pm['id']); ?>
           <a href="?tab=pending&action=edit-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️</a>
         </div>
       </td>
@@ -3398,7 +3402,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
-        <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-megrendelo', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">❌ Töröl</button>
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-megrendelo', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">Elutasítás</button>
+        <?php huAdminDeleteForm('pending','delete-megrendelo',(string)$pm['id']); ?>
       </td>
     </tr>
     <?php endforeach; ?>
@@ -3576,7 +3581,7 @@ if ($action==='edit'||$action==='add'): ?>
           <td class="text-nowrap">
             <button onclick="openMasterPreview(<?= h(json_encode($m, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Weboldali előnézet">👁️ Előnézet</button>
             <a href="?tab=masters&action=edit&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=masters&action=delete&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
+            <?php huAdminDeleteForm('masters','delete',(string)$m['id']); ?>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -3658,9 +3663,9 @@ elseif ($tab === 'workers'):
             <?php if (!$approved): ?>
             <a href="?tab=workers&action=approve&id=<?= $w['id'] ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Jóváhagyja?')">✅</a>
             <?php else: ?>
-            <a href="?tab=workers&action=reject&id=<?= $w['id'] ?>" class="btn btn-sm btn-warning me-1" onclick="return confirm('Visszavonja a jóváhagyást?')">↩️</a>
+            <?php huAdminWorkerRejectForm((string)$w['id']); ?>
             <?php endif; ?>
-            <a href="?tab=workers&action=delete&id=<?= $w['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
+            <?php huAdminDeleteForm('workers','delete',(string)$w['id']); ?>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -5752,6 +5757,7 @@ function openReject(id, title) {
 }
 function openPendingReject(actionName, id, name) {
   // reset checkboxes
+  if (!['reject-mester','reject-munkas','reject-megrendelo'].includes(actionName)) return;
   document.querySelectorAll('#pendingRejectModal input[type=checkbox]').forEach(c => c.checked = false);
   document.querySelector('#pendingRejectModal textarea').value = '';
   document.getElementById('pendingRejectName').textContent = name;
