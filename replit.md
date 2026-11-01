@@ -5,6 +5,13 @@
 >
 > A replben más projektek is vannak (fagyi.com, palacsinta.com) — ezek másodlagosak.
 
+## Kötelező forrás és másolási sorrend
+
+- A valódi, hiteles változat a **https://www.szakmester.hu/** éles oldal. Az itteni projekt és előnézet csak mentés, nem másolási forrás.
+- Minden másolás a **www.szakmester.hu éles oldaláról** történjen, ne az itteni szerverről vagy helyi mentésből.
+- Előbb az oldal teljes tartalmát és funkcióit kell átvinni és ellenőrizni; a nyelvi fordítás csak ezután folytatható.
+- Ez a tulajdonos kötelező alaputasítása; más munkafolyamat vagy technikai kényelmi döntés nem írhatja felül.
+
 ## Jelenlegi fejlesztési fókusz
 
 - **Az 1-es hirdetési hely követelményei:** a tulajdonos jóváhagyta a szakmester.hu háromhirdetéses sávját, és kérte: „minden oldalba es admin panelbe vezesd ezt be”. Az engedély minden országos testvérplatformra és azok meglévő védett adminjaira vonatkozik, nem a különálló fagyi/palacsinta termékekre. A regisztrációs és teljes piactéri indulási szünet továbbra is érvényes:
