@@ -49,15 +49,24 @@ function huAuditCategoryMetadata(string $path, ?string $root = null): ?array
         foreach ($rows as $row) if (($row['slug'] ?? '') === $segments[0]) { $page = $row; break; }
     }
     $name = (string)$item['name'];
-    $title = trim((string)($page['metaTitle'] ?? '')) ?: $name.' – szakma és feladatok | szakmester.hu';
+    $title = trim((string)($page['metaTitle'] ?? ''));
+    if ($title === '' || $title === ($item['slug'] ?? '') || preg_match('~^[a-z0-9-]+$~D', $title)) {
+        $title = $name.' – szakmaleírás és szakemberek | Szakmester.hu';
+    }
     $description = trim((string)($page['metaDescription'] ?? $page['shortDescription'] ?? ''));
     $description = html_entity_decode(strip_tags($description), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    if ($description === '') $description = $name.': tájékoztató a szakma feladatairól és a kapcsolódó lehetőségekről a szakmester.hu oldalon.';
     $body = trim((string)($page['description'] ?? $page['shortDescription'] ?? ''));
+    if ($body === '') $body = trim((string)($item['description'] ?? $item['shortDescription'] ?? ''));
+    $plain = trim((string)preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    if ($description === '' || $description === ($item['slug'] ?? '') || preg_match('~^[a-z0-9-]+$~D', $description)) {
+        $letters = preg_split('//u', $plain, -1, PREG_SPLIT_NO_EMPTY);
+        $description = $letters ? implode('', array_slice($letters, 0, 160)) : $name.': szakmaleírás, feladatok és kapcsolódó szakemberek a Szakmester.hu oldalon.';
+    }
     // A no-JS fallback must not trust stored WYSIWYG markup.
     $fallback = '<noscript><main><h1>'.$escape($name).'</h1><p>'.nl2br($escape(html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8'))).'</p><p><a href="'.$base.'">Összes mesterség</a></p></main></noscript>';
     return ['title'=>$title, 'description'=>$description, 'canonical'=>'https://www.szakmester.hu'.$path,
-        'robots'=>'index, follow', 'noscript'=>$fallback];
+        'robots'=>'index, follow', 'noscript'=>$fallback, 'name'=>$name, 'content'=>$plain,
+        'categorySlug'=>$segments[0], 'shortDescription'=>trim((string)($page['shortDescription'] ?? ''))];
 }
 
 function huAuditSpecialMetadata(string $path, array $query = []): ?array

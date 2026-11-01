@@ -1,0 +1,93 @@
+<?php
+declare(strict_types=1);
+// Initial, visible HTML for crawlers/no-JS visitors; React keeps its existing UI.
+require_once __DIR__.'/hu-route-integrity.php';
+ob_start(static function(string $html):string {
+    if(stripos($html,'</head>')===false||http_response_code()>=400)return $html;
+    $base='/szakember-kategoria-mester-kategoriak-mestersegek-leirasai';
+    $path=rtrim(rawurldecode(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/'),'/')?:'/';
+    $category=$path===$base||str_starts_with($path,$base.'/');
+    try{
+        $mapFile=dirname(__DIR__).'/data/hu-category-icons.json';
+        $iconData=json_decode((string)file_get_contents($mapFile),true,512,JSON_THROW_ON_ERROR);
+        $icons=$iconData['icons']??[];
+        if(!$icons)throw new RuntimeException('ICON_MAP_UNAVAILABLE');
+        $escape=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $metadata=$category?huAuditCategoryMetadata($path):null;
+        $config=['base'=>$base,'icons'=>$icons,'page'=>null];
+        $markup='';$structured=null;
+        if($metadata){
+            $html=huAuditHead($html,$metadata);
+            // Keep the existing international controller as the sole metadata owner.
+            // Correct its current Hungarian row instead of creating competing observers.
+            $html=preg_replace_callback('~(<script\b[^>]*\bid=["\']international-seo-config["\'][^>]*>)([\s\S]*?)(</script>)~i',
+                static function(array $m)use($metadata,$path):string{
+                    $settings=json_decode($m[2],true,512,JSON_THROW_ON_ERROR);$found=false;
+                    foreach($settings['rows'] as &$row){
+                        $rowPath=rtrim(rawurldecode(parse_url((string)($row['path']??''),PHP_URL_PATH)?:'/'),'/')?:'/';
+                        if(($row['site']??'')===($settings['site']??'szakmester')&&$rowPath===$path){
+                            $row['title']=$metadata['title'];$row['description']=$metadata['description'];$row['path']=$path;$found=true;
+                        }
+                    }
+                    unset($row);
+                    if(!$found){
+                        $family='hu-category-'.sha1($path);$settings['clusters'][$family]=[];
+                        $settings['rows'][]=['site'=>$settings['site']??'szakmester','country'=>'hu','language'=>'hu-HU',
+                            'name'=>'Magyarország','path'=>$path,'title'=>$metadata['title'],'description'=>$metadata['description'],'family'=>$family];
+                    }
+                    return $m[1].json_encode($settings,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).$m[3];
+                },$html);
+            $config['page']=['path'=>$path,'title'=>$metadata['title'],'description'=>$metadata['description'],'canonical'=>$metadata['canonical']];
+            // Only remove the obsolete hash bootstrap for these exact public routes.
+            $html=preg_replace_callback('~<script\b([^>]*)>([\s\S]*?)</script>~i',
+                static fn(array $m):string=>!preg_match('~\bsrc=~i',$m[1])&&str_contains($m[2],"window.location.replace('/#'")?'':$m[0],$html);
+            $html=preg_replace('~<div\b[^>]*\bdata-hu-crawl-fallback[^>]*>\s*<noscript>[\s\S]*?</noscript>\s*</div>~i','',$html);
+            $crumbs=[['@type'=>'ListItem','position'=>1,'name'=>'Főoldal','item'=>'https://www.szakmester.hu/'],
+                ['@type'=>'ListItem','position'=>2,'name'=>'Szakmakategóriák és szakmaleírások','item'=>'https://www.szakmester.hu'.$base]];
+            if($path===$base){
+                $links='';$list=[];
+                foreach($icons as $i=>$icon){
+                    $url='https://www.szakmester.hu'.$base.'/'.$icon['slug'];
+                    $links.='<li><a href="'.$escape($url).'"><img width="24" height="24" src="'.$escape($icon['src']).'" alt="'.$escape($icon['name'].' szakmaikon').'"> '.$escape($icon['name']).'</a></li>';
+                    $list[]=['@type'=>'ListItem','position'=>$i+1,'name'=>$icon['name'],'url'=>$url];
+                }
+                $markup='<main data-hu-initial-category><h1>Mesterségek leírása</h1><p>'.$escape($metadata['description']).'</p><ul>'.$links.'</ul></main>';
+                $structured=['@context'=>'https://schema.org','@graph'=>[
+                    ['@type'=>'CollectionPage','@id'=>$metadata['canonical'],'url'=>$metadata['canonical'],'name'=>$metadata['title'],
+                        'description'=>$metadata['description'],'inLanguage'=>'hu-HU','mainEntity'=>['@type'=>'ItemList','itemListElement'=>$list]],
+                    ['@type'=>'BreadcrumbList','itemListElement'=>$crumbs]]];
+            }else{
+                $name=$metadata['name'];$icon=null;
+                foreach($icons as $entry)if($entry['slug']===$metadata['categorySlug']){$icon=$entry;break;}
+                $image=$icon?'<img width="40" height="40" src="'.$escape($icon['src']).'" alt="'.$escape($name.' szakmaikon').'">':'';
+                $markup='<main data-hu-initial-category><nav aria-label="Morzsamenü"><a href="/">Főoldal</a> · <a href="'.$base.'">Szakmaleírások</a></nav><h1>'.$image.' '.$escape($name).'</h1>';
+                $short=trim(html_entity_decode(strip_tags($metadata['shortDescription']),ENT_QUOTES|ENT_HTML5,'UTF-8'));
+                if($short!==''&&$short!==$metadata['content'])$markup.='<p>'.$escape($short).'</p>';
+                $markup.='<article><p>'.nl2br($escape($metadata['content'])).'</p></article><p><a href="/szakmesterek/'.$escape($metadata['categorySlug']).'">'.$escape($name).' szakemberek keresése</a></p></main>';
+                $crumbs[]=['@type'=>'ListItem','position'=>3,'name'=>$name,'item'=>$metadata['canonical']];
+                $web=['@type'=>'WebPage','@id'=>$metadata['canonical'],'url'=>$metadata['canonical'],'name'=>$metadata['title'],
+                    'description'=>$metadata['description'],'inLanguage'=>'hu-HU','about'=>['@type'=>'Thing','name'=>$name,'description'=>$metadata['content']]];
+                if($icon)$web['image']='https://www.szakmester.hu'.$icon['src'];
+                $structured=['@context'=>'https://schema.org','@graph'=>[$web,['@type'=>'BreadcrumbList','itemListElement'=>$crumbs]]];
+            }
+        }elseif($path==='/'){
+            $markup='<main data-hu-initial-category><h1>Szakmester.hu – Szakemberek és szakmai megbízások</h1><p>Találjon megbízható szakembert vagy munkát az ország egész területén.</p><nav aria-label="Szakmakategóriák"><a href="'.$base.'">Szakmakategóriák és szakmaleírások</a></nav></main>';
+        }
+        if($markup!==''){
+            // Populate only the untouched initial React mount. Never move mounted React nodes.
+            $html=preg_replace_callback('~(<div\b[^>]*\bid=["\']root["\'][^>]*>)(?:\s|__SZ_NOSCRIPT__|<noscript>[\s\S]*?</noscript>)*(</div>)~i',
+                static fn(array $m):string=>$m[1].$markup.$m[2],$html,1);
+        }
+        $json=static fn($v)=>json_encode($v,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE);
+        $version=substr(hash_file('sha256',dirname(__DIR__).'/js/hu-category-public.js'),0,16);
+        $tags='<script type="application/json" id="hu-category-public-data">'.$json($config).'</script><script defer src="/js/hu-category-public.js?v='.$version.'"></script>';
+        if($structured)$tags.='<script type="application/ld+json" data-hu-category-schema>'.$json($structured).'</script>';
+        $html=preg_replace('~<script\b[^>]*\bsrc=["\']/php/category-extension/glyphs\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>~i','',$html);
+        $end=stripos($html,'</head>');
+        return $end===false?$html:substr_replace($html,$tags,$end,0);
+    }catch(Throwable $error){
+        error_log('Szakmester category public metadata unavailable');
+        if($category){http_response_code(503);header('Retry-After: 60');header('X-Robots-Tag: noindex');}
+        return $html;
+    }
+});

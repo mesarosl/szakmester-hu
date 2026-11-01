@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__.'/php/owner-requested-seo.php';
+require_once __DIR__.'/php/hu-category-public.php';
 require_once __DIR__.'/php/live-catalog-bootstrap.php';
 // SITE CONTENT PROTECTION PHP
 require_once __DIR__ . '/php/content-protection/guard.php';

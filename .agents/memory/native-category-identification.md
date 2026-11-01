@@ -9,6 +9,12 @@ A helyi kategóriahivatkozásból nem szabad általánosan számszerű azonosít
 
 **How to apply:** Az aktív kategóriaazonosság központi referencia maradjon; a helyi fordítási kulcsok csak a megjelenített elemek azonosítását segítsék, ne önálló kategória-hierarchiát hozzanak létre.
 
+Az élő, jóváhagyott kategóriaslugot ne igazítsd automatikusan egy szigorúbb, idealizált URL-formátumhoz.
+
+**Why:** A tárolt magyar kategóriacímek között kötőjelre végződő is előfordul; a csak két szó közötti kötőjelet engedő ellenőrzés működő katalógusbejegyzéseket zárhat ki. A név vagy az URL átírása külön tulajdonosi jóváhagyást igényel.
+
+**How to apply:** Az útvonal és az oldaltérkép ugyanazt a tényleges katalógusértéket fogadja el; a biztonságos karakterellenőrzést pontos katalógustalálattal egészítsd ki, ne néma átnevezéssel.
+
 Azonos helyi név több külön kategória fordítása is lehet; a látható cím nem egyedi azonosító.
 
 **Why:** Több balkáni fordítás két külön szakmát ugyanazzal a címkével jelöl. A névre keresett első találat a második szakma azonosítóját elfedte.
