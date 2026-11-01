@@ -3,6 +3,12 @@ name: Szakmester static deploy
 description: Production uses a static hash-routed bundle on Loopia; protect mutable live data during updates.
 ---
 
+A weboldal minden részének, funkciójának, megjelenésének és beépített motorjának a Loopia szerverén kell működnie, nem Replit-szerveren.
+
+**Why:** A tulajdonos ezt kifejezetten, ismételten kötelező követelményként adta meg.
+
+**How to apply:** A Replit-előnézet és a fejlesztői szolgáltatás nem helyettesíti az éles megvalósítást. Minden változtatásnak a Loopia-éles oldalon, Replit-futástól függetlenül kell működnie, és ott kell ellenőrizni. Pusztán előnézetben működő funkció nem tekinthető késznek.
+
 Use the static build, not the normal development build, for Loopia. Routine UI/PHP updates must upload only the changed assets, entry page, and changed PHP handlers; do not use a recursive upload that replaces live JSON files.
 
 **Why:** Loopia serves an Apache/PHP site with hash routing. Its admin-managed category catalogue and user listings can be newer than local snapshots, so copying the local data directory can undo live edits or restore old examples.
