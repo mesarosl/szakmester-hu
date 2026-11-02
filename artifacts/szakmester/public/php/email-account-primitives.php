@@ -569,11 +569,19 @@ function workerAccountSameOriginRequest(): bool
 
 function workerAccountPublicIdentity(array $account): array
 {
+    $firstName = (string)($account['firstName'] ?? '');
+    // Older email-only signup assigned the private login identifier as a name.
+    // Do not offer that generated placeholder as a public application name.
+    if (!empty($account['emailRegistrationConsentAt'])
+        && (string)($account['lastName'] ?? '') === ''
+        && $firstName === (string)($account['username'] ?? '')) {
+        $firstName = '';
+    }
     return [
         'id' => (string)$account['id'],
         'role' => workerAccountRole($account),
         'verified' => true,
-        'firstName' => (string)($account['firstName'] ?? ''),
+        'firstName' => $firstName,
         'lastName' => (string)($account['lastName'] ?? ''),
         'email' => (string)($account['email'] ?? ''),
         'phone' => (string)($account['phone'] ?? ''),

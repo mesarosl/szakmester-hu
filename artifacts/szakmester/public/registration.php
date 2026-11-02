@@ -1,12 +1,20 @@
 <?php
 declare(strict_types=1);
+$registrationStyleNonce=base64_encode(random_bytes(18));
+
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
 require_once __DIR__.'/php/email-registration-context.php';
 try {$context=emailRegistrationContext();$copy=emailRegistrationCopy($context['locale']);}
 catch(Throwable $e){http_response_code(404);exit;}
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
-header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'nonce-{$registrationStyleNonce}'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
 $esc=static fn(string $value):string=>htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 $role=$_GET['role'] ?? 'master';
 if(!is_string($role)||!in_array($role,['master','worker','megrendelo'],true))$role='master';
@@ -61,7 +69,7 @@ $notOpen=[
  'sr-Cyrl'=>'Провера испоруке е-поште је у току. Нова регистрација још није отворена.',
 ][$context['locale']];
 ?><!doctype html>
-<html lang="<?= $esc($context['locale']) ?>"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $esc($copy[0].' | '.$context['brand']) ?></title><link rel="stylesheet" href="/css/email-registration.css?v=1"><link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/email-registration-form.js?v=csrf-recovery-1"></script><script defer src="/js/advertiser-details-v1.js?v=2"></script><script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=master-stats-20261021"></script></head>
+<html lang="<?= $esc($context['locale']) ?>"><head><meta charset="UTF-8"><meta name="registration-style-nonce" content="<?= $esc($registrationStyleNonce) ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $esc($copy[0].' | '.$context['brand']) ?></title><link rel="stylesheet" href="/css/email-registration.css?v=fluid-layout-a474f2f8c53c"><link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/email-registration-form.js?v=csrf-recovery-4b757aaa5ad5"></script><script defer src="/js/advertiser-details-v1.js?v=owner-private-schedule-20261102"></script><script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=registration-csp-20261102"></script></head>
 <body><header><a href="<?= $esc($home) ?>" class="brand"><?= $esc($context['brand']) ?></a><a href="<?= $esc($home) ?>"><?= $esc($copy[12]) ?></a></header>
 <main data-email-registration data-country="<?= $esc($context['country']) ?>" data-role="<?= $esc($role) ?>" data-not-open="<?= $esc($notOpen) ?>">
 <h1><?= $esc($copy[0]) ?></h1><p><?= $esc($copy[13]) ?></p>
@@ -95,6 +103,5 @@ $notOpen=[
 <?php if($context['country']==='hu'&&in_array($role,['master','megrendelo'],true)): ?><p><a href="/munka-feladas.php">Új munka beküldése ellenőrzésre</a></p><?php endif; ?>
 <button id="registration-logout" type="button"><?= $esc($copy[11]) ?></button></section>
 <div hidden id="registration-copy" data-send="<?= $esc($copy[6]) ?>" data-login="<?= $esc($copy[7]) ?>" data-complete="<?= $esc($copy[10]) ?>" data-sent="<?= $esc($copy[14]) ?>" data-error="<?= $esc($copy[15]) ?>" data-new="<?= $esc($copy[19]) ?>" data-token="<?= $esc($copy[20]) ?>" data-mismatch="<?= $esc($copy[22]) ?>" data-birth-error="<?= $esc(['hu'=>'Adjon meg érvényes születési dátumot.','de'=>'Geben Sie ein gültiges Geburtsdatum ein.','ro'=>'Introduceți o dată de naștere validă.','pl'=>'Podaj prawidłową datę urodzenia.','nl'=>'Vul een geldige geboortedatum in.','hr'=>'Unesite valjan datum rođenja.','sl'=>'Vnesite veljaven datum rojstva.','sr'=>'Unesite važeći datum rođenja.','bs'=>'Unesite ispravan datum rođenja.','cnr'=>'Unesite važeći datum rođenja.','mk'=>'Внесете важечки датум на раѓање.','sr-Cyrl'=>'Унесите важећи датум рођења.','it'=>'Inserisci una data di nascita valida.','fr'=>'Saisissez une date de naissance valide.','es'=>'Introduce una fecha de nacimiento válida.','pt'=>'Indique uma data de nascimento válida.','tr'=>'Geçerli bir doğum tarihi girin.','bg'=>'Въведете валидна дата на раждане.','el'=>'Εισαγάγετε έγκυρη ημερομηνία γέννησης.','da'=>'Indtast en gyldig fødselsdato.','uk'=>'Введіть коректну дату народження.','ru'=>'Укажите корректную дату рождения.','ar'=>'أدخل تاريخ ميلاد صحيحًا.','en'=>'Enter a valid date of birth.'][$context['locale']] ?? 'Enter a valid date of birth.') ?>" data-availability-error="<?= $esc(['hu'=>'Adjon meg időzónát és legalább egy elérhetőségi idősávot.','de'=>'Wählen Sie eine Zeitzone und mindestens ein Erreichbarkeitszeitfenster.','ro'=>'Alegeți un fus orar și cel puțin un interval de disponibilitate.','pl'=>'Wybierz strefę czasową i co najmniej jeden przedział dostępności.','nl'=>'Kies een tijdzone en ten minste één bereikbaarheidsperiode.','hr'=>'Odaberite vremensku zonu i barem jedan termin dostupnosti.','sl'=>'Izberite časovni pas in vsaj en časovni termin dosegljivosti.','sr'=>'Izaberite vremensku zonu i bar jedan termin dostupnosti.','bs'=>'Odaberite vremensku zonu i barem jedan termin dostupnosti.','cnr'=>'Izaberite vremensku zonu i bar jedan termin dostupnosti.','mk'=>'Изберете временска зона и барем еден термин за достапност.','sr-Cyrl'=>'Изаберите временску зону и бар један термин доступности.','it'=>'Scegli un fuso orario e almeno una fascia di disponibilità.','fr'=>'Choisissez un fuseau horaire et au moins une plage de disponibilité.','es'=>'Elige una zona horaria y al menos una franja de disponibilidad.','pt'=>'Escolha um fuso horário e pelo menos um período de disponibilidade.','tr'=>'Bir saat dilimi ve en az bir uygun zaman aralığı seçin.','bg'=>'Изберете часова зона и поне един интервал на достъпност.','el'=>'Επιλέξτε ζώνη ώρας και τουλάχιστον ένα διάστημα διαθεσιμότητας.','da'=>'Vælg en tidszone og mindst ét tilgængelighedsrum.','uk'=>'Оберіть часовий пояс і щонайменше один проміжок доступності.','ru'=>'Выберите часовой пояс и хотя бы один интервал доступности.','ar'=>'اختر منطقة زمنية وفترة إتاحة واحدة على الأقل.','en'=>'Choose a time zone and at least one reachable time slot.'][$context['locale']] ?? 'Choose a time zone and at least one reachable time slot.') ?>"></div>
-</main><footer><a href="<?= $esc($home) ?>"><?= $esc($context['brand']) ?></a></footer>
-<?php if($context['country']==='hu'): ?><script defer src="/js/hu-ad-controls.js?v=owner-trial-1"></script><?php endif; ?>
+</main><footer><a href="<?= $esc($home) ?>"><?= $esc($context['brand']) ?></a></footer><script defer data-hu-ad-controls src=/js/hu-ad-controls.js?owner-f28eff2c3dda></script>
 </body></html>

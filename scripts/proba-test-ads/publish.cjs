@@ -7,7 +7,8 @@ const relevant=/szakmester|mesterek|mesteri|meseriasi|handwerker|fachleute|facho
 (async()=>{
  const js=await fs.readFile(__dirname+"/public.js"),css=await fs.readFile(__dirname+"/public.css"),data=Buffer.from(JSON.stringify(catalog)),version=sha(js).slice(0,12);
  const receipts=[];await fs.mkdir(out,{recursive:true});
- const targets=Object.keys(catalog.hosts).filter(host=>!process.argv[2]||host===process.argv[2]);
+ if(process.argv[2]==="szakmester.hu")throw Error("A magyar próbakampányt a tulajdonos lezárta. Éles oldalra teszthirdetés nem tölthető vissza.");
+ const targets=Object.keys(catalog.hosts).filter(host=>host!=="szakmester.hu"&&(!process.argv[2]||host===process.argv[2]));
  if(!targets.length)throw Error("Unknown country site");
  let cursor=0;
  await Promise.all(Array.from({length:Math.min(2,targets.length)},async()=>{

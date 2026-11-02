@@ -146,7 +146,7 @@ try {
             foreach($state['accounts'] as $key=>$row) if($key!==$id && isset($row['username'])
                 && mb_strtolower($row['username'])===mb_strtolower($username)) return [['code'=>'INPUT'],true];
             $row=&$state['accounts'][$id];
-            $row['username']=$username; $row['firstName']=$username; $row['passwordHash']=$hash;
+            $row['username']=$username; $row['passwordHash']=$hash;
             if (in_array($role,['master','worker'],true)) $row['birthDate']=$birthDate;
             $row['verified']=true; $row['onboardingPending']=false;
             $row['emailRegistrationTokenHash']=null; $row['emailRegistrationExpiresAt']=null;

@@ -101,9 +101,7 @@ foreach ($rows as $row) {
 }
 require_once __DIR__.'/public-member-registrations.php';
 $items=array_merge(pmp_registered_masters(strtoupper($country)),$items);
-require_once __DIR__.'/hu-master-trial-listings.php';
-$items=array_merge($items,huMasterTrialRows(dirname(__DIR__)));
-echo json_encode(['country'=>$country, 'type'=>'masters', 'items'=>$items, 'total'=>count($items), 'submissionsPaused'=>true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+echo json_encode(['country'=>$country, 'type'=>'masters', 'items'=>$items, 'total'=>count($items), 'submissionsPaused'=>false], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
 $slot=null;

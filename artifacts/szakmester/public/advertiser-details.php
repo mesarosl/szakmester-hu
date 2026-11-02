@@ -1,5 +1,12 @@
 <?php
 declare(strict_types=1);
+
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
 require_once __DIR__.'/php/email-registration-context.php';
 try {$context=emailRegistrationContext();}
 catch (Throwable) {http_response_code(404);exit;}
@@ -15,7 +22,7 @@ $auth='/registration.php?'.http_build_query(['country'=>$context['country'],'rol
 header('Cache-Control: no-store, private');header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
-?><!doctype html><html lang="<?= $esc($context['locale']) ?>"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $esc($copy['title'].' | '.$context['brand']) ?></title><link rel="stylesheet" href="/css/email-registration.css?v=1"><link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/advertiser-details-v1.js?v=2"></script></head>
+?><!doctype html><html lang="<?= $esc($context['locale']) ?>"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?= $esc($copy['title'].' | '.$context['brand']) ?></title><link rel="stylesheet" href="/css/email-registration.css?v=1"><link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/advertiser-details-v1.js?v=owner-private-schedule-20261102"></script></head>
 <body><header><a href="<?= $esc($context['prefix'].'/') ?>" class="brand"><?= $esc($context['brand']) ?></a></header><main>
 <p><a href="<?= $esc($auth) ?>"><?= $esc(emailRegistrationCopy($context['locale'])[7]) ?></a></p>
 <div data-advertiser-details data-locale="<?= $esc($locale) ?>" data-country="<?= $esc($context['country']) ?>" data-role="<?= $esc($role) ?>"></div>

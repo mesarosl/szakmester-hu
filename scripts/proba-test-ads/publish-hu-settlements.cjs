@@ -1,4 +1,5 @@
 "use strict";
+throw new Error("A HU próbahirdetések végleg kivezetve. A tulajdonos éles regisztrációt és valódi hirdetéseket kért; ez a régi kiadó nem futtatható.");
 const fs = require("node:fs/promises"), path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { Readable } = require("node:stream");

@@ -1,5 +1,12 @@
 <?php
 declare(strict_types=1);
+
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
 require_once __DIR__.'/php/hu-live-launch.php';
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -16,9 +23,9 @@ $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8
 <title>Munka feladása | Szakmester.hu</title><meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/css/email-registration.css"><link rel="stylesheet" href="/css/hu-job-intake.css?v=2">
 <style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}form{display:grid;gap:16px}label{display:grid;gap:6px}input,select,textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:4px;font:inherit}textarea{min-height:150px}.consent{display:flex;align-items:flex-start;gap:10px}.consent input{width:20px;flex-shrink:0}footer{padding:24px;text-align:center}#job-status{white-space:pre-wrap}</style>
-<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=master-stats-20261021"></script>
-</head><body><header><a href="/">Szakmester.hu</a> · <a href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">Munkabörze</a></header>
-<main><h1>Munka meghirdetése</h1><p>Az új munkahirdetéseket fogadjuk. A beküldés után a hirdetés ellenőrzésre vár; csak adminisztrátori jóváhagyás után jelenhet meg nyilvánosan. A beküldés nem jelent fizetést vagy garantált szakembert.</p>
+<style data-hu-map-reserve-style>main{--hu-map-reserve-height:528px}[data-hu-map-reserve],[data-hu-reserved-map]{min-height:var(--hu-map-reserve-height);box-sizing:border-box}[data-hu-map-reserve]{margin:18px auto 28px;width:calc(100% - 32px);padding:16px;color:#475569}@media(max-width:1023px){main{--hu-map-reserve-height:521px}}@media(max-width:639px){main{--hu-map-reserve-height:993px}}</style>
+<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script></head><body><header><a href="/">Szakmester.hu</a> · <a href="/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok">Munkabörze</a></header>
+<main><h1>Munka meghirdetése</h1><div data-hu-map-reserve role="status">Térkép és kereső betöltése…</div><p>Az új munkahirdetéseket fogadjuk. A beküldés után a hirdetés ellenőrzésre vár; csak adminisztrátori jóváhagyás után jelenhet meg nyilvánosan. A beküldés nem jelent fizetést vagy garantált szakembert.</p>
 <?php if (!$account): ?>
 <p>A feladáshoz igazolt munkát feladó vagy mesterfiók szükséges.</p>
 <p><a href="/registration.php?country=hu&amp;role=megrendelo">E-mailes regisztráció / belépés munkát feladóként</a></p>
@@ -62,4 +69,5 @@ $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8
 <label class="consent"><input name="consent" type="checkbox" required><span>Elolvastam az <a href="/adatvedelem" target="_blank" rel="noopener">adatkezelési tájékoztatót</a> és az <a href="/aszf" target="_blank" rel="noopener">ÁSZF-et</a>. Kérem az ellenőrzést és jóváhagyás után a megjelenést. A választott 24 vagy 48 órában szakmesteri elsőbbség érvényes; később is csak a külön engedélyezett adataim és kapcsolataim jelenhetnek meg.</span></label>
 <button type="submit">Beküldés ellenőrzésre</button><p id="job-status" role="status" aria-live="polite"></p>
 </form><script defer src="/js/hu-job-board-map.js?v=<?= (int) filemtime(__DIR__.'/js/hu-job-board-map.js') ?>"></script><script defer src="/js/hu-job-intake.js?v=<?= (int) filemtime(__DIR__.'/js/hu-job-intake.js') ?>"></script>
-<?php endif;?></main><footer><a href="/kontakt">Kapcsolat</a> · <a href="/">Főoldal</a> · Szakmester.hu</footer><script defer data-unified-map-search="hu-map-activity" data-site="szakmester" data-base="/" src="/js/map-finder.js?v=<?= (int) filemtime(__DIR__.'/js/map-finder.js') ?>"></script></body></html>
+<?php endif;?></main><footer><a href="/kontakt">Kapcsolat</a> · <a href="/">Főoldal</a> · Szakmester.hu</footer><script defer data-unified-map-search="aa41318e7fb186d7" data-site="szakmester" data-base="/" src="/js/map-finder.js?v=<?= (int) filemtime(__DIR__.'/js/map-finder.js') ?>"></script><script defer data-hu-ad-controls src=/js/hu-ad-controls.js?owner-f28eff2c3dda></script>
+</body></html>

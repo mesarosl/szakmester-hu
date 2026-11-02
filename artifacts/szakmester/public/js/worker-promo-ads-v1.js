@@ -18,7 +18,7 @@
       document.head.append(link);
     }
     const memberScript = document.createElement("script");
-    memberScript.src = new URL("js/public-member-parity.js?v=20261013-members-4", root).href;
+    memberScript.src = new URL("js/public-member-parity.js?v=f19d35526ea3", root).href;
     memberScript.defer = true;
     document.head.append(memberScript);
   }
@@ -89,7 +89,7 @@
     if (document.querySelector('link[data-worker-promo-ads-style]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-     link.href = urlFor("../css/worker-promo-ads-v1.css?v=hu-worker-dialog-layout").href;
+     link.href = urlFor("../css/worker-promo-ads-v1.css?v=4ffc976c11f2").href;
     link.dataset.workerPromoAdsStyle = "";
     document.head.append(link);
   }
@@ -112,8 +112,9 @@
           const response = await fetch(source.href, { credentials: "same-origin", cache: "no-cache" });
           if (!response.ok) continue;
           const data = await response.json();
+          if (Array.isArray(data.records)) { data.records = data.records.filter(r => r?.isTest !== true && r?.isFictional !== true && r?.status !== 'demo'); data.live = true; delete data.anonymousExample; }
            if (data?.version === 3 && Array.isArray(data.records) && data.locales && data.professions && data.roles &&
-              Array.isArray(data.categories) && data.anonymousExample) {
+              Array.isArray(data.categories) && (data.live === true || data.anonymousExample)) {
             const translations = await fetch(urlFor("../data/advertiser-details-locales.json").href, {
               credentials: "same-origin", cache: "no-cache"
             });
@@ -275,6 +276,7 @@
     });
   }
   function internationalRows(data,locale) {
+    if (data.live === true) return [];
     const ui=data.locales[locale],own=locale==="rsCyr"?"rs":locale;
     const candidates=data.records.filter(r=>r&&r.status==="demo"&&r.source==="platform-marketing"&&r.isFictional===true&&
       (r.country!=="rs"||r.script===(locale==="rsCyr"?"cyr":"lat")));
@@ -311,7 +313,7 @@
     const country=locale==="rsCyr"?"rs":locale;
     const script=locale==="rsCyr"?"cyr":"lat";
     const record=data.records.find(item=>item.country===country&&(country!=="rs"||item.script===script)&&item.registrationUrl);
-    return safeHref(record?.registrationUrl)||null;
+    return safeHref(record?.registrationUrl)||(country==="hu"?"/registration.php?country=hu&role=worker":null);
   }
   function categoryNames(ids,categories,locale) {
     const selected=new Set(Array.isArray(ids)?ids:[]);

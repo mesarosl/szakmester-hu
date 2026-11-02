@@ -111,7 +111,7 @@
     function identitySchedule() {
       const days = WEEKDAYS.map((day,index)=>{
         const current=value.availability.find(x=>x.day===index+1), slots=current?current.slots:[];
-        return `<div class="ad-details__availability-day"><label class="ad-details__check"><input type="checkbox" data-day="${index+1}"${slots.length?" checked":""}><span>${esc(t(day,day))}</span></label>${[0,1].map(n=>`<div class="ad-details__time-slot"><label>${esc(t("morningSlot","Slot"))} ${n+1} <input type="time" data-slot="${index+1}:${n}:from" value="${esc(slots[n]?.from || (n===0?"08:00":"13:00"))}"></label><label>${esc(t("to","to"))}<input type="time" data-slot="${index+1}:${n}:to" value="${esc(slots[n]?.to || (n===0?"12:00":"17:00"))}"></label></div>`).join("")}</div>`;
+        return `<div class="ad-details__availability-day"><label class="ad-details__check"><input type="checkbox" data-day="${index+1}"${slots.length?" checked":""}><span>${esc(t(day,day))}</span></label>${[0,1].map(n=>`<div class="ad-details__time-slot"><label>${esc(t("morningSlot","Slot"))} ${n+1} <input type="time" data-slot="${index+1}:${n}:from" value="${esc(slots[n]?.from ?? "")}"></label><label>${esc(t("to","to"))}<input type="time" data-slot="${index+1}:${n}:to" value="${esc(slots[n]?.to ?? "")}"></label></div>`).join("")}</div>`;
       }).join("");
       return `<section class="ad-details__section"><h3>${esc(t("identityTitle","Public identity and reachability"))}</h3>
         <p class="ad-details__section-intro">${esc(t("identityNote","Your login username stays private. Choose a public name only if you want one. Your date of birth is private; only age in years may be shown publicly."))}</p>
@@ -227,7 +227,6 @@
     async function save() {
       if (busy || status !== "ready") return;
       collectDOM();
-      const nonempty = item => [item.email,item.phone,item.whatsapp,item.viber].some(x=>x.trim() !== "") || item.social.length>0;
       const numericContact = item => [item.phone,item.whatsapp,item.viber].some(x=>x.trim()!=="");
       const invalidSocial = value.contacts.findIndex(item=>item.social.length>8 || item.social.some(raw=>{if(!/^https:\/\/[^\s]+$/i.test(raw))return true;try{return new URL(raw).protocol!=="https:";}catch(_){return true;}}));
       if(invalidSocial>=0){setNotice(t("socialError","Use up to eight valid HTTPS profile URLs per contact country."),"error");render();root.querySelector(`[data-contact-row="${invalidSocial}"] [data-field="social"]`)?.focus();return;}
@@ -238,12 +237,7 @@
       if (needsBirthDate && (!birth || !/^\d{4}-\d{2}-\d{2}$/.test(dob) || birth.toISOString().slice(0,10)!==dob || age<16 || age>99)) { setNotice(t("birthError","Enter a valid date of birth. You must be 16–99 years old."),"error"); render(); return; }
       for(const contact of value.contacts) if(numericContact(contact) && (!value.timezone || !value.availability.length)) { setNotice(t("availabilityError","Choose a time zone and at least one reachable time slot when publishing contact numbers."),"error"); render(); return; }
       if(value.availability.some(d=>d.slots.length>2 || d.slots.some((s,i)=>i>0 && s.from<d.slots[i-1].to))) { setNotice(t("availabilityError","Time slots must be valid, non-overlapping ranges."),"error"); render(); return; }
-      const invalid = value.contacts.findIndex(item => nonempty(item) && !item.consent);
-      if (invalid >= 0) {
-        setNotice(t("consentRequired","Please confirm public display for every contact row containing details."),"error"); render();
-        const checkbox = root.querySelector(`[data-contact-row="${invalid}"] input[data-field="consent"]`); if (checkbox) checkbox.focus();
-        return;
-      }
+      // Public-display consent controls the approved public projection, not private draft storage.
       const snapshot = normalize(value); if(!needsBirthDate) delete snapshot.birthDate;
       const savedVersion = changeVersion, ticket = ++epoch;
       busy = true; setNotice(""); render();

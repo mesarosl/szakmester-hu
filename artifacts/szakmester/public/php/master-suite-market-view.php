@@ -1,4 +1,18 @@
 <?php
+
+
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ if(!str_contains($html,"data-proba-loader"))$tag.='';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
+/* OWNER_PROBA_TEST_ADS */
+ob_start(static function(string $html):string {
+ if(stripos($html,'</body>')===false||str_contains($html,'data-proba-loader'))return $html;
+ return str_ireplace('</body>', '</body>', $html);
+});
 $suiteEsc = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $suiteBasePath = rtrim((string)($suiteBase ?? '..'), '/');
 $suiteEndpoint = $suiteBasePath . '/php/master-suite.php';
@@ -39,7 +53,6 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
 <meta name="twitter:title" content="<?= $suiteEsc($marketSeo['title']) ?>">
 <meta name="twitter:description" content="<?= $suiteEsc($marketSeo['description']) ?>">
 <link rel="stylesheet" href="https://www.szakmester.hu/assets/index-DZWKaadK.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/platform-shell-v1.css?v=public-frame-1360-1">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/hu-audit-fixes.css?v=20261017-1">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite.css?v=shop-media-20261011">

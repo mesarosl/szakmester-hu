@@ -3,6 +3,16 @@ name: Tulajdonosi Próba-teszthirdetések
 description: Kifejezetten engedélyezett nyilvános tesztkampány az összes szakmesteri országos oldalon, a valódi fiókoktól elkülönítve.
 ---
 
+## Magyar éles indulás – felülírja a korábbi magyar tesztkampányt
+
+A tulajdonos 2026-11-02-i utasítása: „felejsd el a teszt uzemmodot … az oldal elesbe fut … johetnek a regisztaciok es minden teszt proba hirdetest torolj ki az oldalon”.
+
+**Why:** A szakmester.hu élő, regisztrációkat fogadó oldal, nem bemutató vagy tesztüzem. A korábbi magyar próbahirdetés-kampány engedélyét visszavonta.
+
+**How to apply:** A szakmester.hu-n ne állítsd vissza a településenkénti Próba-profilokat, a hat tesztkampányt vagy a fiktív munkakeresői reklámprofilokat. A valódi fiókok, jóváhagyások és tényleges saját céges hirdetések maradjanak meg. Az e-mailes azonosítás és adminjóváhagyás nem tesztüzemi korlát. A lentebbi kampányutasítások Magyarországra történeti előzmények, nem végrehajtható jelenlegi utasítások; a többi országra nem történt új törlési vagy indulási engedély.
+
+## Korábbi kampány
+
 A tulajdonos kifejezetten kérte a „Próba” című, „Próba Kft.” nevű kitalált hirdető hat tesztmegjelenését: főhirdető, szakmester, munkakereső, mesterhirdetés, eladó virágcsokor és bérelhető betonkeverő. A pontosító kérdésre az összes országos testvéroldalt választotta, nem csak a szakmester.hu-t.
 
 **Why:** A tulajdonos ezek látható megjelenését teszteléshez rendelte el. Ez a konkrét tesztkampány a korábbi, általános „ne publikálj technikai álprofilt” korlát kifejezett kivétele, nem engedély más tesztfiókok jóváhagyására.

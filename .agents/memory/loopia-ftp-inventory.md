@@ -17,6 +17,12 @@ Do not conclude that Loopia FTP access is unavailable solely because the Replit 
 
 ## Directory existence checks
 
+Az FTP-n látható gyökér nem azonos bizonyíték a webszerver operációsrendszer-szintű DocumentRootjára. A HTTP/FTP SHA256-egyezés a kiszolgált fájlverziót köti a vizsgált könyvtárhoz, nem igazolja minden virtuális hoszt, URL vagy adatbázis futási útját.
+
+**Why:** A csak olvasó forrásleltár során a hozzáférhető FTP-névtérből lehetett fájlokat azonosítani, de a szolgáltatói virtuális hoszt konfigurációja nem állt rendelkezésre. A könyvtár elnevezéséből vagy egyező buildfájlból nem szabad teljes szerverazonosítást állítani.
+
+**How to apply:** Külön nevezd meg az ellenőrzött FTP-útvonalat, a HTTP-vel igazolt fájlokat és a még nem igazolt fizikai DocumentRootot. Csak olvasó feladathoz ne tölts fel diagnosztikai PHP-t.
+
 An empty Loopia FTP directory listing does not prove that the directory exists. Use CWD to verify existence before writing into an apparently empty folder.
 
 **Why:** The live server returned an empty LIST for a nonexistent directory, but CWD correctly returned 550. Treating it as an existing empty folder caused repeated failed writes.

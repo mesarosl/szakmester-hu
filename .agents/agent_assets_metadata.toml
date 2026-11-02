@@ -2799,3 +2799,129 @@ mtime_ms = 1792762780251
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/9acf103e-cda7-4a40-abbd-6a371ca2b49c/eacfc299-2747-431c-988e-116530cc8010"
 storage_version_token = "1792762883419543"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "R3W_RZvYb4UqSHqykgfnJ"
+uri = "file://generated-artifacts/hu-audit-crosscheck/szakmester-loopia-eles-audit.html"
+type = "html"
+title = "Szakmester.hu – Loopia-éles auditjelentés"
+description = "441 oldaltérkép-cím, 483 URL/API-próba és 198 erőforrás ellenőrzése; igazolt hibák, javítási irányok, böngészős bizonyítékok és az el nem végzett funkcionális próbák pontos határai."
+logical_id = "141398a6-bfe7-43b5-bf44-ef6bed0bafda"
+content_hash = "sha256:f96b35d174a13080c286b889a122f35ee3d75144c2b66cde3a0ea3f1590830f3"
+size = 1013022
+mtime_ms = 1793573176980
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/141398a6-bfe7-43b5-bf44-ef6bed0bafda/19aa840d-6c75-4b55-acac-367abf4f2b57"
+storage_version_token = "1793573192771297"
+content_type = "text/html"
+
+[[outputs]]
+id = "Q2E3HaVoIAWdsprW0G7Ja"
+uri = "file://generated-artifacts/hu-audit-crosscheck/szakmester-url-ellenorzes.csv"
+type = "table"
+title = "URL-ellenőrzés – részletes táblázat"
+description = "A 483 nyers URL/API-próba státuszai, címei és kanonikus URL-jei. A köztes átirányítások és a negatív próbák értelmezését az auditjelentés tartalmazza."
+logical_id = "a90fca59-a347-4224-88fb-ea14a16b9d1c"
+content_hash = "sha256:c4f0c66e12dfb7f6d5e929cd68a301b92fad96747c407f0569333944727d31f2"
+size = 105887
+mtime_ms = 1793573176992
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a90fca59-a347-4224-88fb-ea14a16b9d1c/35cce4e9-4aca-4eea-b9a7-9587a0fd090b"
+storage_version_token = "1793573193569062"
+content_type = "text/csv"
+
+[[outputs]]
+id = "rFmyOd8Hl2dpKC5h3_OFP"
+uri = "file://generated-artifacts/hu-seo-ai-audit/report.html"
+type = "html"
+title = "Szakmester.hu – SEO- és AI-keresési audit"
+description = "1235 vizsgált URL, teljes 441-es alapoldaltérkép, 8 böngészős minta; bizonyítékok, képernyőképek és lefedettségi korlátok. Éles módosítás nélkül."
+logical_id = "076eef4b-89cf-4fe5-a20a-500f67fef5cf"
+content_hash = "sha256:ea342eae664291881b6b7d86b6a3cc598ef2b39124c2bd57c1fca87aefd6f1f1"
+size = 438772
+mtime_ms = 1793575651276
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/076eef4b-89cf-4fe5-a20a-500f67fef5cf/b1c8ccd1-583e-43ac-b4cc-5f4e90da71fa"
+storage_version_token = "1793575652334932"
+content_type = "text/html"
+
+[[outputs]]
+id = "dzU1dUW8j1vuipiUPg9QS"
+uri = "file://generated-artifacts/hu-seo-ai-audit/combined-findings.csv"
+type = "table"
+title = "Szakmester.hu – részletes auditjelzések"
+description = "URL-enkénti jelzések súlyossággal, bizonyítéktípussal és megjegyzéssel. A figyelmeztetések nem automatikusan működési hibák."
+logical_id = "42ffeeb7-15e1-431a-b1de-5e2420c5f4c4"
+content_hash = "sha256:f4b088ea9dc45b09ffd361e68687f3148469905717056d5a55d1d75d2392cb05"
+size = 129996
+mtime_ms = 1793575651268
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/42ffeeb7-15e1-431a-b1de-5e2420c5f4c4/b0c4661e-6a68-4c0c-96bc-d82aa174bb7c"
+storage_version_token = "1793575653102405"
+content_type = "text/csv"
+
+[[outputs]]
+id = "xh2sa0NYXa5BhYW0SRRId"
+uri = "file://generated-artifacts/szakmester-source-inventory/report.html"
+type = "html"
+title = "Szakmester.hu – éles forrásleltár"
+description = "2071 fájl, 97 könyvtár; ellenőrzött FTP-forrás, 16 HTTP/FTP fájlegyezés és 96 célzott SHA256. Nyitott kérdések és a teljes mentéshez szükséges részek. Éles módosítás nélkül."
+logical_id = "c53fc344-8918-47cd-9adb-c418d10ea618"
+content_hash = "sha256:56e684de9571d6313ee008a1160c289c9dfba28c44a4a5501a0f22655d1b370f"
+size = 14048
+mtime_ms = 1793577788516
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/c53fc344-8918-47cd-9adb-c418d10ea618/0bbc7eb9-32ef-4b75-8033-b4286ce0e0ee"
+storage_version_token = "1793577834838594"
+content_type = "text/html"
+
+[[outputs]]
+id = "WoXeuonk-WRyZukhF9a8W"
+uri = "file://generated-artifacts/szakmester-source-inventory/file-inventory.csv"
+type = "table"
+title = "Szakmester.hu – fájlonkénti leltár"
+description = "Minden felsorolt fájl neve, útvonala, mérete, kategóriája, vizsgálati státusza és statikus hivatkozásjelzései. Egyetlen fájl sem kapott törlési engedélyt."
+logical_id = "6c4f36aa-bf97-4783-96dd-8e98b1b1f9e4"
+content_hash = "sha256:26ab1338fc5998b6ef48db81bd15bd926495c1e922dc8247b7f3db190a9c6ec1"
+size = 599244
+mtime_ms = 1793577788508
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6c4f36aa-bf97-4783-96dd-8e98b1b1f9e4/fbd85db6-fd15-41b4-b832-6272fabe2879"
+storage_version_token = "1793577835612358"
+content_type = "text/csv"
+
+[[outputs]]
+id = "iKR0DsO9O0Neo18AMNukZ"
+uri = "file://generated-artifacts/hu-owner-audit/szakmester-eles-ellenorzes-reszjelentes.html"
+type = "html"
+title = "Szakmester.hu – éles ellenőrzés részjelentése"
+description = "Tételes eredmények: 46 szolgáltatásellenőrzés, valóban kézbesített levelek, munkafeladói regisztráció és belépés, éles javítás, valamint a még nem ellenőrzött műveletek."
+logical_id = "d49765a9-024d-4112-8ea5-b79022b6889f"
+content_hash = "sha256:d686bdf408b35b82eb0446f90b98efd47f328384b8fee9e8d740a3591d6ec479"
+size = 12966
+mtime_ms = 1793582410172
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d49765a9-024d-4112-8ea5-b79022b6889f/1a683ded-373d-4358-8613-f24edb58ba13"
+storage_version_token = "1793582438313701"
+content_type = "text/html"
+
+[[outputs]]
+id = "xa9Q3QC-mZ8MmgBe_x7Vx"
+uri = "file://generated-artifacts/hu-owner-audit/szakmester-eles-ellenorzes-eredmenyek.html"
+type = "html"
+title = "Szakmester.hu – frissített éles ellenőrzési eredmények"
+description = "Tételes jelentés a három saját fiókról, hat kézbesített levélről, a privát mentési és feltöltési próbákról, az éles javításokról és a még nem igazolt műveletekről. Nem tartalmaz jelszót vagy születési dátumot."
+logical_id = "8f70453f-292c-49ac-8fdf-51c364dd80c8"
+content_hash = "sha256:5b374aceb6af05cff7f70f877c5cfd89a7199339e9b0670e01f9d4fcc657174a"
+size = 20217
+mtime_ms = 1793613908620
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/8f70453f-292c-49ac-8fdf-51c364dd80c8/9a2ad64e-ddc8-4d09-b67f-81e0b4b02a32"
+storage_version_token = "1793613919227727"
+content_type = "text/html"
+
+[[outputs]]
+id = "wExJuu16os4sVdOsfChNy"
+uri = "file://generated-artifacts/hu-readonly-recheck-20261102/szakmester-csak-olvasasi-ujraellenorzes.txt"
+type = "text"
+title = "Szakmester.hu – friss, csak olvasási újraellenőrzés"
+description = "Mindkét domain HTTP- és adatvégpont-eredményei, robots és sitemapek, éles fájllenyomatok, helyi eltérések és a szerverkonfigurációs vizsgálat korlátai. Éles feltöltés, törlés vagy felülírás nélkül."
+logical_id = "e963af35-1cb8-4bc7-b2c3-9c9b707f9d5c"
+content_hash = "sha256:694b1dc017c20d6f74282566b4d957c289aa7e45eb6233e4d10126212042effd"
+size = 8525
+mtime_ms = 1793614433260
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e963af35-1cb8-4bc7-b2c3-9c9b707f9d5c/786e8c11-920a-4e38-be1c-42ca355d099f"
+storage_version_token = "1793614467711992"
+content_type = "text/plain"

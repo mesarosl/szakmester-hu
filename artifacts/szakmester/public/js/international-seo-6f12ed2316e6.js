@@ -37,8 +37,17 @@
    let title=specific?document.title:(c.row?.title||document.title),desc=specific?document.head.querySelector('meta[name="description"]')?.content||c.row?.description||"":c.row?.description||document.head.querySelector('meta[name="description"]')?.content||"";
    if((!c.row||specific)&&!c.privatePage&&country){if(!title.includes(country))title+=" — "+country;if(desc&&!desc.includes(country))desc+=" — "+country+".";}
    for(const k of ["category","subcategory","city","location","varos","stadt","grad","miasto","oras"]){const city=c.keep.get(k);if(city&&!(["category","subcategory"].includes(k)&&/^\d+$/.test(city))){if(!title.includes(city))title+=" — "+city;if(desc&&!desc.includes(city))desc+=" — "+city+".";}}
-  if(document.title!==title)document.title=title;
-  meta("name","description",desc);meta("property","og:title",title);meta("property","og:description",desc);meta("property","og:url",c.canonical);
+   // The approved Hungarian homepage copy has one shared source for both observers.
+   let ownerHome=null;
+   try {
+    const owner=JSON.parse(document.getElementById("owner-requested-seo")?.textContent||"null");
+    let route=location.pathname.replace(/\/+$/,"")||"/",query=new URLSearchParams(location.search);
+    if(route==="/"&&location.hash.startsWith("#/")){const parts=location.hash.slice(1).split("?");route=parts[0].replace(/\/+$/,"")||"/";new URLSearchParams(parts[1]||"").forEach((v,k)=>query.set(k,v));}
+    if(owner?.home&&["/","/index.php"].includes(route)&&!query.get("category")&&!query.get("kategoria"))ownerHome=owner.home;
+   } catch {}
+   if(ownerHome){title=ownerHome.title;desc=ownerHome.description;c.canonical=ownerHome.website.url;}
+   if(document.title!==title)document.title=title;
+   meta("name","description",desc);meta("property","og:title",title);meta("property","og:description",ownerHome?ownerHome.ogDescription:desc);meta("property","og:url",c.canonical);
   meta("name","twitter:title",title);meta("name","twitter:description",desc);
   const canonical=[...document.head.querySelectorAll('link[rel="canonical"]')];let link=canonical.shift();
   if(!link){link=document.createElement("link");link.rel="canonical";document.head.append(link);}

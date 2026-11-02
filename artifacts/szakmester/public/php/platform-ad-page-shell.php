@@ -1,5 +1,25 @@
 <?php
 declare(strict_types=1);
+
+
+
+/* HU_AD_CARD_PRESENTATION_LOADER */
+ob_start(static function(string $html):string {
+ if(stripos($html,'</body>')===false||str_contains($html,'data-hu-ad-card-presentation'))return $html;
+ return str_ireplace('</body>',"<script defer data-hu-ad-card-presentation src=\"/js/ad-card-presentation.js?v=profile-3d6b34842128\"></script></body>",$html);
+});
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ if(!str_contains($html,"data-proba-loader"))$tag.='';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
+/* OWNER_PROBA_TEST_ADS */
+ob_start(static function(string $html):string {
+ if(stripos($html,'</body>')===false||str_contains($html,'data-proba-loader'))return $html;
+ return str_ireplace('</body>', '</body>', $html);
+});
 // Preserve independently served native public entry pages and their existing
 // pre-launch restrictions; add the same approved-own-ad module as the homepage.
 $root=dirname(__DIR__);$path=rawurldecode(parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/');

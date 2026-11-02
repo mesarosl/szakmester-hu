@@ -30,7 +30,7 @@ function huJobNormalize(string $value): string {
 function huJobSettlements(): array {
     static $rows;
     if($rows===null){
-        $data=json_decode((string)file_get_contents(dirname(__DIR__).'/data/hu-master-trial-settlements.json'),true,512,JSON_THROW_ON_ERROR);
+        $data=json_decode((string)file_get_contents(dirname(__DIR__).'/data/hu-settlements.json'),true,512,JSON_THROW_ON_ERROR);
         $rows=$data['settlements']??null;
         if(!is_array($rows))throw new RuntimeException('A településjegyzék nem érhető el.');
     }

@@ -39,12 +39,26 @@ RewriteRule ^ index.php [L]
 
 **How to apply:** Minden Loopia FTP deploy-nál CSAK ezt a minimális .htaccess-t használd. NE adj hozzá tömörítés/cache/security header direktívákat — ezek a Loopia vezérlőpultból kezelhetők.
 
+## Külső átirányítás HTTPS-célja
+
+A külső `[R]` átirányításnál a bizonyított kanonikus HTTPS-címet teljes URL-ként add meg; ezt ne keverd össze a belső PHP-átírás relatív fájlcéljával.
+
+**Why:** A magyar éles tárhely HTTPS-kérésére egyes perjellel kezdődő külső átirányítások HTTP-s Location választ állítottak elő, amelyet a tárhely újabb körben visszairányított HTTPS-re.
+
+**How to apply:** Külső átirányítás után ellenőrizd a tényleges Location-láncot, a végső oldalt, valamint az ország-, szerep- és egyéb megőrzendő paramétereket. A helyes HTTPS-URL sem helyettesíti a céloldal működésének ellenőrzését.
+
 ## Éles HTML gyorsítótár
 Az éles statikus HTML `Cache-Control: public, max-age=3600` fejléccel érkezhet, ezért az új FTP-feltöltés után egy korábban megnyitott URL-en a böngésző akár egy óráig a régi belépő HTML-t és annak régi JS-csomagját használhatja. A `#` utáni útvonal nem kerül a szerverhez, így annak módosítása nem kerüli meg a HTML gyorsítótárát.
 
 **Why:** Egy régi hash-útvonalon a felhasználó továbbra is régi tartalmat látott, miközben tiszta böngészőben az aktuális éles csomag már mást jelenített meg.
 
 **How to apply:** Éles ellenőrzéshez használj új lekérdezési paramétert a `#` elé és valódi böngészőt, ne csak az adat-JSON-okat ellenőrizd. Régi gyorsítótár esetén adj cache-busting URL-t vagy kérj teljes frissítést; ne próbáld a tiltott `Header` direktívát `.htaccess`-be tenni.
+
+A statikus `robots.txt` és `llms.txt` sima címe is átmenetileg a régi fájlt szolgálhatja ki, miközben az FTP-visszaolvasás és a frissítő paraméteres HTTP-kérés már az új tartalmat adja. A kérés `no-cache` fejléce sem feltétlenül szünteti meg ezt azonnal.
+
+**Why:** Célzott feltöltés után a paraméter nélküli válasz rövid ideig a régi tartalommal és módosítási idővel érkezett, majd újabb feltöltés nélkül átváltott az igazolt új fájlra.
+
+**How to apply:** Ilyenkor ne töltsd fel újra vakon ugyanazt a fájlt és ne módosíts átirányítást. A frissítő paraméter csak elkülönítő próba: a robotoknak szánt, paraméter nélküli címet is ellenőrizd, mielőtt késznek jelented a változtatást.
 
 ## Régi statikus verziók eltávolítása
 Az új FTP-feltöltés önmagában nem távolítja el a korábbi ujjlenyomatos JS-csomagokat vagy a külön közvetlenül megnyitható statikus belépőt. Üres adatfájlok mellett is maradhat elérhető régi felület, és egy már gyorsítótárazott böngésző tovább használhatja azt.

@@ -47,6 +47,8 @@
   function style() {
     if (document.getElementById("hu-master-new-advertisers-style")) return;
     var node = document.createElement("style");
+    var registrationNonce = document.querySelector('meta[name="registration-style-nonce"]');
+    if (registrationNonce) node.nonce = registrationNonce.content;
     node.id = "hu-master-new-advertisers-style";
     node.textContent = "#hu-master-new-advertisers{box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;min-height:34px;padding:5px max(16px,calc((100% - 1504px)/2));background:#f5f7fa;border-bottom:1px solid #e1e7ef;color:#163253;font:600 12px/1.3 system-ui,sans-serif}#hu-master-new-advertisers .hu-map-new-advertisers__label{color:#435a71}#hu-master-new-advertisers .hu-map-new-advertisers__value{font-weight:800;color:#e46f19;font-variant-numeric:tabular-nums}#hu-master-new-advertisers .hu-map-new-advertisers__value[data-stale=true]{color:#657586}#hu-master-new-advertisers .hu-map-new-advertisers__value[data-unavailable=true]{color:#657586;font-weight:600}#hu-master-new-advertisers .hu-map-new-advertisers__note{color:#657586;font-weight:500}@media(max-width:600px){#hu-master-new-advertisers{flex-wrap:wrap;padding:6px 14px}}";
     document.head.appendChild(node);

@@ -5,6 +5,7 @@
   var script=document.currentScript,base=new URL("../",script.src),registry={},current="",entries=[],timer,ready=false,markers={};
   var host=location.hostname.replace(/^www\./,""),storage="section-review-v1:"+host+":"+base.pathname;
   var style=document.createElement("style");
+  { var registrationNonce=document.querySelector('meta[name="registration-style-nonce"]'); if(registrationNonce) style.nonce=registrationNonce.content; }
   style.textContent="#section-review-layer{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}#section-review-layer .review-number{position:absolute;box-sizing:border-box;background:#fff8df;color:#142a4b;border:1px solid #b19653;border-radius:2px;font:700 11px/15px system-ui,sans-serif;padding:0 4px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #0002}@media print{#section-review-layer{display:none!important}}";
   document.head.appendChild(style);
   // HU home 1.221: use the full available width without replacing flags or links.
@@ -223,6 +224,8 @@
     registry[key]=saved;entries=rows;current=path;remember();draw();
   }
   function draw(){
+    // HU: numbering is retired; retain the metadata required by existing layouts.
+    if(sectionsOnly())return;
     var fragment=document.createDocumentFragment(),positions=[],shown={};
     entries.forEach(function(row){
       if(!row.el.isConnected||!visible(row.el))return;
@@ -261,6 +264,7 @@
   window.__huHomeTipsGalleryInstalled = true;
 
   const style = document.createElement("style");
+  { var registrationNonce=document.querySelector('meta[name="registration-style-nonce"]'); if(registrationNonce) style.nonce=registrationNonce.content; }
   style.dataset.huHomeTipsGalleryStyle = "true";
   const gallery = "#daily-tips[data-daily-tips][data-hu-home-gallery]";
   style.textContent = `
@@ -631,6 +635,7 @@
 
   const scope = "section[data-hu-home-masters-strip]";
   const style = document.createElement("style");
+  { var registrationNonce=document.querySelector('meta[name="registration-style-nonce"]'); if(registrationNonce) style.nonce=registrationNonce.content; }
   style.textContent = `
     ${scope}{width:calc(100% + var(--hu-strip-left,0px) + var(--hu-strip-right,0px));max-width:none;box-sizing:border-box;padding:clamp(10px,1vw,20px);margin:24px 0;margin-left:calc(-1 * var(--hu-strip-left,0px));margin-right:calc(-1 * var(--hu-strip-right,0px))}
     ${scope} .proba-section-head{background:transparent!important;color:#172c49!important}
@@ -759,6 +764,7 @@
   if(!hu)return;
   document.querySelectorAll("style[data-hu-public-width-style]").forEach(function(node){node.remove();});
   var style=document.createElement("style");
+  { var registrationNonce=document.querySelector('meta[name="registration-style-nonce"]'); if(registrationNonce) style.nonce=registrationNonce.content; }
   style.setAttribute("data-hu-public-width-style","");
   var scope="html[data-hu-fluid-public] ";
   var containers=[

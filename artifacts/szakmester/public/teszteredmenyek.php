@@ -1,6 +1,13 @@
 <?php
 declare(strict_types=1);
 
+
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
 header('Cache-Control: no-store, private, max-age=0');
 header('Pragma: no-cache');
 header('X-Content-Type-Options: nosniff');

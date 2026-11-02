@@ -66,7 +66,19 @@
   const root = document.createElement("div");
   root.id = "market-commerce-ui";
   root.innerHTML = `<button class="sm-commerce-cart-trigger" type="button" aria-expanded="false" aria-controls="sm-commerce-panel"><span>Kosár és ajánlatok</span><b data-cart-count>0</b></button><aside class="sm-commerce-panel" id="sm-commerce-panel" hidden aria-label="Kosár és ajánlatkérés"><div class="sm-commerce-panel-head"><div><p class="sm-eyebrow">Szakmester piactér</p><h2>Kosár és ajánlatok</h2></div><button class="sm-commerce-close" type="button" aria-label="Bezárás">×</button></div><div data-commerce-body></div></aside>`;
-  document.body.append(root);
+  const mobileCartViewport = window.matchMedia("(max-width: 767px)");
+  function placeCommerceCart() {
+    if (market && mobileCartViewport.matches) {
+      root.dataset.mobileMarketCart = "true";
+      (market.matches("main") ? market : market.querySelector("main") || market).prepend(root);
+    } else {
+      delete root.dataset.mobileMarketCart;
+      document.body.append(root);
+    }
+  }
+  placeCommerceCart();
+  if (mobileCartViewport.addEventListener) mobileCartViewport.addEventListener("change", placeCommerceCart);
+  else mobileCartViewport.addListener(placeCommerceCart);
   const body = root.querySelector("[data-commerce-body]");
   const panel = root.querySelector(".sm-commerce-panel");
   const trigger = root.querySelector(".sm-commerce-cart-trigger");

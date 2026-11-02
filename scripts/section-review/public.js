@@ -206,6 +206,8 @@
     registry[key]=saved;entries=rows;current=path;remember();draw();
   }
   function draw(){
+    // HU: numbering is retired; retain the metadata required by existing layouts.
+    if(sectionsOnly())return;
     var fragment=document.createDocumentFragment(),positions=[],shown={};
     entries.forEach(function(row){
       if(!row.el.isConnected||!visible(row.el))return;

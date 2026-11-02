@@ -14,3 +14,11 @@ Blokkhatáron látható hibánál a szomszédos elemek pszeudoelemeit is ellenő
 **Why:** Az infócsík alján megjelenő fél sáv valójában a következő blokk felső díszítése volt; a forrás alapján az infócsíkban keresni félrevezető.
 
 **How to apply:** A látható határhoz viszonyított tényleges pozíciót és a `::before` / `::after` számított méretét hasonlítsd össze.
+
+## Betöltési ugrás és kezdeti tartalom
+
+A JavaScript nélküli böngészőknek és keresőknek fenntartott kezdeti szöveg ne villanjon fel úgy, mintha az lenne az alkalmazás végleges oldala. A no-JS és hibás betöltési tartalékot ettől még meg kell őrizni.
+
+**Why:** A tulajdonos a fokozatos felületcserét úgy érzékelte, mintha másik oldalról vagy szerverről töltődne a tartalom; a gyors HTTP-válasz nem jelentett kész felületet.
+
+**How to apply:** Betöltési lassulásnál mérd külön a szerverválaszt, az első valódi megjelenést és az utólagos eltolódást. A később megérkező meglévő blokknak kezdeti helyfoglalást adj, ne a funkció eltávolításával javítsd az ugrást.

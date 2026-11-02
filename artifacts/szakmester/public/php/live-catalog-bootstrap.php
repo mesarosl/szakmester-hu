@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Also covers the legacy PHP entry point, which can serve a different template.
 ob_start(static function(string $html): string {
     /* HU_INSURANCE_COPY_VERSION */
-    $html=preg_replace('~section-review\.js(?:\?[^"\'<>\s]*)?~','section-review.js?v=insurance-inclusive-1',$html);
+    $html=preg_replace('~section-review\.js(?:\?[^"\'<>\s]*)?~','section-review.js?v=hu-labels-off-20261102',$html);
     /* HU_JOB_AD_PLACEMENT_VERSIONS: never force an older cached controller. */
     foreach (['banner-studio-live','ad-slider-trial'] as $name) {
         $file=dirname(__DIR__).'/js/'.$name.'.js';

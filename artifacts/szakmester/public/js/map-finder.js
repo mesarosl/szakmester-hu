@@ -963,6 +963,10 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       if(panelHeader)panelHeader.insertAdjacentElement("afterend",root);
       else hostPanel.prepend(root);
     }
+    else if(main.querySelector("[data-hu-map-reserve]")){
+      root.dataset.huReservedMap="";
+      main.querySelector("[data-hu-map-reserve]").replaceWith(root);
+    }
     else if (original) original.insertAdjacentElement("beforebegin", root);
     else {
       var heading = main.querySelector("h1");

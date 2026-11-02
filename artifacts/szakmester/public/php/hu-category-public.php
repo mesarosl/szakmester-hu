@@ -83,6 +83,23 @@ ob_start(static function(string $html):string {
         $tags='<script type="application/json" id="hu-category-public-data">'.$json($config).'</script><script defer src="/js/hu-category-public.js?v='.$version.'"></script>';
         if($structured)$tags.='<script type="application/ld+json" data-hu-category-schema>'.$json($structured).'</script>';
         $html=preg_replace('~<script\b[^>]*\bsrc=["\']/php/category-extension/glyphs\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>~i','',$html);
+        // Start the actual search data/controller before unrelated deferred widgets.
+        // Match the live category-fingerprinted copies as well as the normal entry.
+        $html=preg_replace_callback('~<script\b[^>]*\bsrc=["\'][^"\']*/hu-public-repair(?:\.category-[a-f0-9]+)?\.js[^"\']*["\'][^>]*>~i',
+            static fn(array $m):string=>preg_replace('~\sdefer\b~i','',$m[0]).'',$html);
+        $html=preg_replace_callback('~<script\b[^>]*\bsrc=["\'][^"\']*/hu-public-repair(?:\.category-[a-f0-9]+)?\.js[^"\']*["\'][^>]*>~i',
+            static fn(array $m):string=>str_replace('<script','<script async fetchpriority="high"',$m[0]),$html);
+        $early='<style data-hu-first-paint>html.hu-client-start #root>main[data-hu-initial-category]{visibility:hidden;min-height:100vh}#root header{min-height:107px}#root [class~="bg-[#f97316]"][class~="overflow-hidden"]{box-sizing:border-box;min-height:65px}@media(max-width:1023px){#root header{min-height:208px}#root [class~="bg-[#f97316]"][class~="overflow-hidden"]{min-height:86px}}@media(max-width:639px){#root [class~="bg-[#f97316]"][class~="overflow-hidden"]{min-height:147px}}</style><script>document.documentElement.classList.add("hu-client-start");setTimeout(function(){document.documentElement.classList.remove("hu-client-start")},8000)</script>';
+        preg_match_all('~<script\b[^>]*\bsrc=["\']([^"\']+)["\'][^>]*>~i',$html,$scripts,PREG_SET_ORDER);
+        $seen=[];
+        foreach($scripts as $script){
+            $src=html_entity_decode($script[1],ENT_QUOTES|ENT_HTML5,'UTF-8');
+            if(!preg_match('~/(?:assets/index[^/]*|js/(?:hu-public-repair|map-finder|platform-shell-v1)(?:\.category-[a-f0-9]+)?)\.js(?:\?|$)~',$src)||isset($seen[$src]))continue;
+            $seen[$src]=true;
+            $module=preg_match('~\btype=["\']module["\']~i',$script[0]);
+            $early.='<link rel="'.($module?'modulepreload':'preload').'"'.($module?' crossorigin':' as="script"').' fetchpriority="high" href="'.$escape($src).'">';
+        }
+        $html=preg_replace_callback('~<head\b[^>]*>~i',static fn(array $m):string=>$m[0].$early,$html,1);
         $end=stripos($html,'</head>');
         return $end===false?$html:substr_replace($html,$tags,$end,0);
     }catch(Throwable $error){

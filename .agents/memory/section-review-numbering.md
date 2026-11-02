@@ -4,13 +4,13 @@ description: Állandó oldal- és blokkjelzések az országos oldalak ellenőrz�
 ---
 ## Aktuális tulajdonosi utasítás
 
-„újra számozd szakmestert, de csak a szekciókat és csak a szakmester oldalt”.
+„a számozásokat tüntesd el”.
 
-Csak a szakmester.hu nagy szekciói legyenek újraszámozva, oldalanként folyamatos sorrendben. Belső kártyák, mezők, gombok és képek ne kapjanak külön jelzést. Ez felülírja a korábbi, minden belső részre vonatkozó számozási utasítást. Más országot emiatt nem szabad frissíteni.
+A szakmester.hu ellenőrző számozásai ne jelenjenek meg sem az előnézetben, sem az éles oldalon. Ez felülírja a korábbi számozási utasításokat. Más országot emiatt nem szabad frissíteni.
 
 **Why:** A tulajdonos kifejezetten ezt kérte.
 
-**How to apply:** Későbbi javítási utasításnál a ténylegesen látható új szekciószám legyen a referencia, ne a korábbi részletszám. A számozás megváltoztatása nem engedély tartalmi vagy megjelenési átalakításra.
+**How to apply:** A látható számjelölések eltávolítása nem engedély tartalmi vagy elrendezési változtatásra. A számozással közös modulban élő elrendezési működést meg kell őrizni; későbbi újragenerálás sem hozhatja vissza a jelöléseket.
 
 ## Korábbi részletszámozási előzmények
 

@@ -1,6 +1,6 @@
-// Registration opening does not move the separately announced public launch.
+// HU is live; other countries retain their separately approved launch copy.
 module.exports={
- hu:{notice:"Novemberben kezdünk. E-mailes regisztráció már elérhető; a nyilvános profilokhoz és hirdetésekhez külön jóváhagyás szükséges.",registration:"E-mailes regisztráció"},
+ hu:{notice:"A szakmester.hu élesben működik, a regisztráció nyitva áll. A nyilvános profilok és hirdetések adminisztrátori jóváhagyás után jelennek meg.",registration:"E-mailes regisztráció"},
  ro:{notice:"Începem în noiembrie. Înregistrarea prin e-mail este disponibilă; profilurile și anunțurile publice necesită aprobare separată.",registration:"Înregistrare prin e-mail"},
  de:{notice:"Wir starten im November. Die Registrierung per E-Mail ist geöffnet; öffentliche Profile und Anzeigen benötigen eine gesonderte Freigabe.",registration:"Registrierung per E-Mail"},
  pl:{notice:"Zaczynamy w listopadzie. Rejestracja przez e-mail jest dostępna; publiczne profile i ogłoszenia wymagają osobnego zatwierdzenia.",registration:"Rejestracja przez e-mail"},

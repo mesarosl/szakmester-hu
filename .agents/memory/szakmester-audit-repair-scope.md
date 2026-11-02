@@ -9,6 +9,14 @@ A szakmester.hu állapotfelméréséből következő javítások kizárólag a s
 
 **How to apply:** Ezekhez a javításokhoz ne tölts fel változtatást a testvéroldalakra az általános országos szinkronizálási preferencia alapján. Őrizd meg a meglévő képes felületet és funkciókat; a hiányzó üzleti adatot ne találd ki, és a részleges vagy nem igazolt működést ne nevezd késznek.
 
+## Éles funkciópróba
+
+Az ellenőrzés az egyes oldalak funkcióira és tényleges felhasználói műveleteire vonatkozzon az éles szakmester.hu-n, ne csupán sikeres oldalbetöltésre.
+
+**Why:** A tulajdonos ismételten kérte: „minden oldalnak dolgozni kell a funkciok alapjan mindent tesztelj elesbe”.
+
+**How to apply:** Különítsd el a bejárt műveleteket, az adat- vagy jogosultsághiány miatt nem végigpróbált folyamatokat és a tényleges hibákat. Ne nevezz minden funkciót késznek pusztán HTTP 200 alapján; valódi felhasználói adatot és tranzakciót ne használj ellenőrzési mintának.
+
 ## Nem kért bérlési sáv
 
 A piactér fejléc fölötti kiegészítő bérlési gyorslink-sávját ne állítsd vissza.

@@ -154,3 +154,5 @@
   .sm-commerce-quick .sm-button { grid-column: 1 / -1; }
   .sm-commerce-line { align-items: flex-start; flex-direction: column; }
 }
+
+@media (max-width: 767px) { #market-commerce-ui[data-mobile-market-cart] .sm-commerce-cart-trigger { position: static; margin: 0 0 16px auto; transform: none; } }

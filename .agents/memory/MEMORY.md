@@ -72,6 +72,8 @@
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
 - [Kezdeti nyilvános megjelenés](critical-public-visibility.md) — a szkript jelenléte nem bizonyítja az inicializálást; az első megjelenéshez kezdeti HTML/CSS-szabály kell.
+- [Natív regisztráció és CSP](native-registration-csp.md) — közös dinamikus stílushoz nonce kell; a Vite-os PHP-előnézet nem igazolja az éles űrlapot.
+- [Fiókazonosság két belépési úton](account-identity-parity.md) — külön alapfüggvények: az adatvédelmi javítást a régi és az e-mailes válaszban is igazolni kell.
 - [React és natív elemek](react-custom-element-properties.md) — React 19 írhat a korán definiált custom element getter-only propjára; az ilyen konfiguráció DOM-attribútum legyen.
 - [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.
 - [Webshop és gépbérlés](webshop-marketplace-rules.md) — tulajdonosi 50/100/200 termékkeret, méret–szín változatok, eladónkénti rendelési lapok és külön bérlési kérelmek.
@@ -80,6 +82,7 @@
 - [Célzott képretus](image-retouch-fidelity.md) — az AI átkeretezhet; apró javításnál az eredeti kompozíció és szereplők maradjanak érintetlenek.
 - [Loopia tárolási képességek](loopia-storage-capabilities.md) — éles driver, SQL-host és teljes felhasználónév; az igazolt alkalmazáskonfiguráció előzze meg a régi bekért mezőket.
 - [Űrlapfrissítési határok](form-refresh-boundaries.md) — fókuszváltás ne törölje a bevitelt; fiók- vagy jogosultságváltás viszont ürítse a régi felületet.
+- [Privát adatlap piszkozatként](private-profile-drafts.md) — üres idősáv ne kapjon mintaidőt; a privát kapcsolati mentés ne követeljen nyilvános megjelenítést.
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.
 - [Átlátszó böngészős kimentés](chromium-transparent-capture.md) — nagy felbontáshoz deviceScaleFactor; a CDP clip.scale ellapíthatja az alfát és eltérő méretet adhat.
 - [Browser testing targets](browser-testing-targets.md) — Chromium discovery may list extension backgrounds before actual pages; select the page explicitly.
@@ -113,10 +116,10 @@
 - [Magyar javítás és tisztítás](szakmester-audit-repair-scope.md) — csak HU, újratervezés nélkül; ellenőrzött tisztítás, nincs új fejlécsáv, csak az aktuális menüpont narancssárga.
 - [Éles SEO és SPA-átirányítás](live-head-spa-state.md) — a nyers HTTP-fejléc és a hash-es átirányítás utáni DOM külön ellenőrzendő; a régi helyőrzőcsere önmagában nem bizonyít javítást.
 - [Űrlapok mezőcsoport-zára](fieldset-readiness.md) — aktív gomb mellett is maradhat disabled fieldset; tényleges szerkeszthetőséget és hibás küldést kell ellenőrizni.
-- [Tulajdonosi Próba-teszthirdetések](owner-test-listings.md) — hatféle jelölt próba; szakemberpróba minden településen és látható külföldi eredet, valódi fiók nélkül.
+- [Próbahirdetések kivezetése](owner-test-listings.md) — HU éles indulás: minden Próba és fiktív munkakeresői hirdetés törlendő; a korábbi magyar kampány nem állítható vissza.
 - [Magyar térképek megyeazonossága](hu-map-county-identity.md) — a régi Csongrád név és a hivatalos Csongrád-Csanád ugyanaz; felirat helyett kanonikus azonosságot egyeztess.
 - [Szakmester-térkép és hirdetőszámok](master-map-statistics.md) — beépített, széles kereső; 24 órás számláló csak a térképen, hétnapos újdonságok és húszas betöltés.
-- [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — megőrzendő HU-blokkszámok; az osztrák másolatban a sorrend és a hozzájuk tartozó funkció is az éles HU-t kövesse.
+- [Tulajdonosi ellenőrző számozás](section-review-numbering.md) — a HU számozás ne jelenjen meg; a hozzá kapcsolódó elrendezés és minden tartalom maradjon meg.
 - [Fachmeister teljes másolata](fachmeister-source-copy.md) — az egész oldal az eredeti HU megfelelője legyen; a régi országos sablon részleges átrendezése nem elfogadott.
 - [PHP és HTML beszúrási határok](php-html-injection-boundaries.md) — a body-zárás PHP-idézetben is szerepelhet; csak a valódi kimeneti határt módosítsd, és feltöltés előtt lintelj.
 - [Főoldali képernyőfüggő panelek](home-responsive-panels.md) — tippek, képrács, próbasor; a legújabb mesterek Hírek fölötti helyét a szomszédos megjelenítők is tartsák meg.

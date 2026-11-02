@@ -2,6 +2,27 @@
 
 > Magyarországi szakemberkereső és szakmai hirdetési felület. Ez az útmutató a nyilvános tartalom megtalálását segíti; nem helyettesíti a robots.txt szabályait, és nem garantál kereső- vagy AI-megjelenést.
 
+> Magyarországi szakemberkereső és szolgáltatási platform.
+
+## About
+A Szakmester.hu célja, hogy összekapcsolja
+a szakembereket és a szolgáltatásaikat kereső embereket.
+
+## Main sections
+- Szakmakategóriák
+- Szakemberprofilok
+- Szolgáltatások
+- Munkalehetőségek
+- Szakmai információk
+
+## Language
+Hungarian (hu-HU)
+
+## Content guidelines
+- A szakemberprofilok saját, ellenőrizhető adatokon alapulnak.
+- A kategóriaoldalak az adott szakmáról tartalmaznak információkat.
+- A szolgáltatási adatok naprakészen tartandók.
+
 ## Nyilvános források
 
 - [Szakmester.hu](https://www.szakmester.hu/): a szolgáltatás nyilvános főoldala.
@@ -22,3 +43,9 @@ A szakmester.hu saját bemutatóhirdetései marketingtartalmak. Ezek nem bizony�
 Egy munkakeresői profil nem munkáltatói állásajánlat; egy munkafeladat nem garantált munkaviszony. Szakemberhirdetésből nem következik ellenőrzött szakképesítés. Árat, elérhetőséget és vállalási feltételeket csak akkor lehet idézni, ha az aktuális nyilvános adatlapon ténylegesen szerepelnek.
 
 Privát fiókok, piszkozatok, adminisztrációs felületek, belső adatállományok és nem nyilvános elérhetőségek nem nyilvános források. Ne következtessen nem létező vagy nem közzétett adatokra.
+
+## Sitemap
+https://www.szakmester.hu/sitemap.xml
+
+## Contact
+https://www.szakmester.hu/kontakt
