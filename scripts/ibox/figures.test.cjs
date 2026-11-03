@@ -8,8 +8,8 @@ check(src.includes('visibility(true, false, false)')&&src.includes('launcher.add
 check(src.includes("szakmester-magyarorszag-ai-fenygyuru.webp"),"Reference-inspired luminous ring launcher is used");
 const icon=fs.readFileSync("artifacts/szakmester/public/media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp");
 check(icon.subarray(0,4).toString()==="RIFF"&&icon.subarray(8,12).toString()==="WEBP"&&icon.length<30000,"Compact real WebP launcher icon");
-check(/\.launcher-mark\{[^}]*width:5mm/.test(css)&&/\.launcher-mark\{[^}]*height:5mm/.test(css),"Visible emblem is the requested five millimeters");
-check(/\.characters\{[^}]*height:96px/.test(css)&&/\.character-image\{[^}]*height:76px/.test(css),"Small portraits leave the conversation the main space");
+check(/\.launcher-mark\{[^}]*width:10mm/.test(css)&&/\.launcher-mark\{[^}]*height:10mm/.test(css),"Visible emblem is 200 percent of the previous five millimeters");
+check(/\.characters\{[^}]*height:120px/.test(css)&&/\.character-image\{[^}]*height:100px/.test(css),"Readable portraits still leave room for the conversation");
 check(!css.includes("height:210px")&&!css.includes("height:220px")&&!css.includes("height:188px"),"Mobile rules must not restore oversized portraits");
 check(src.includes("Max és Lea")&&src.includes("Fiatalok")&&src.includes("Idősebbek"),"Named young and older options are explicit");
 check(!src.includes('A Groq AI megfogalmazza')&&!src.includes('AI által megfogalmazott válasz · Groq'),"Routine Groq notices do not take space from questions and answers");
@@ -25,7 +25,7 @@ check(src.includes('prefers-reduced-motion')&&css.includes('prefers-reduced-moti
 check(src.includes('if (!greeted)')&&src.includes('greeted = true;'),"Welcome animation occurs once");
 check(css.includes('[hidden]'),"Hidden panel cannot be revealed by display CSS");
 check(src.includes("state-fulel")&&src.includes("state-beszel")&&src.includes("resetFigures"),"Typing, response and reset remain connected");
-for(const name of ["illes-anna-piheno.webp","illes-anna-beszel.webp","illes-anna-figyel.webp","max-lea-beszel.webp","max-lea-figyel.webp","max-lea-piheno.webp"].map(n=>"szakmester-magyarorszag-"+n)){
+for(const name of ["illes-anna-piheno","illes-anna-beszel","illes-anna-figyel","max-lea-beszel","max-lea-figyel","max-lea-piheno"].map(n=>"szakmester-magyarorszag-"+n+"-arcok.webp")){
  const data=fs.readFileSync("artifacts/szakmester/public/media/ibox/"+name);
  check(data.subarray(0,4).toString()==="RIFF"&&data.subarray(8,12).toString()==="WEBP","Real optimized WebP: "+name);
  check(data.length<90000,"Compact widget asset: "+name);

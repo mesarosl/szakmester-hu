@@ -15,7 +15,7 @@
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=hu-helper-small-portraits-20261103", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-helper-equal-portraits-20261103", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -292,8 +292,8 @@
   };
   function figureAsset(pose) {
     const prefix = characterStyle === "folk" ? "illes-anna" : "max-lea";
-    const suffix = pose === "listen" ? "figyel" : pose === "speak" ? "beszel" : "piheno";
-    const version = "hu-max-lea-20261103";
+    const suffix = (pose === "listen" ? "figyel" : pose === "speak" ? "beszel" : "piheno") + "-arcok";
+    const version = "hu-helper-equal-portraits-20261103";
     return new URL("media/ibox/szakmester-magyarorszag-" + prefix + "-" + suffix + ".webp?v=" + version, base).href;
   }
   function updateCharacterStyle() {

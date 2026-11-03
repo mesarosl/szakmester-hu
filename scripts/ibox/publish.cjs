@@ -2,7 +2,7 @@
 // Publish only the HU visitor widget and its additive public-document loader.
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert/strict"),{Readable}=require("stream");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const version="hu-helper-small-portraits-20261103";
+const version="hu-helper-equal-portraits-20261103";
 const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox/"+version;
 async function main(){
  fs.mkdirSync(out,{recursive:true});const c=await connect(),receipt=[];
@@ -21,7 +21,7 @@ async function main(){
  }
  try {
   const drawings=fs.readdirSync(local+"/media/ibox")
-   .filter(n=>/^szakmester-magyarorszag-(?:illes-anna|max-lea)-(?:piheno|beszel|figyel)[.]webp$/.test(n))
+   .filter(n=>/^szakmester-magyarorszag-(?:illes-anna|max-lea)-(?:piheno|beszel|figyel)-arcok[.]webp$/.test(n))
    .map(n=>"media/ibox/"+n);
   assert.equal(drawings.length,6,"Both complete character gesture sets are required");
   drawings.push("media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp");

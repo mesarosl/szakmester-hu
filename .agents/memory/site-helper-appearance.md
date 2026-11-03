@@ -27,9 +27,9 @@ A fiatal mester neve Max, a nőé Lea; rendes, fotószerű képekkel jelenjenek 
 
 **How to apply:** A választó ne legyen apró vagy eldugott; mindkét lehetőség maradjon látható. A korábbi fiatalpár-rajzot ne állítsd vissza javítás címén. Max és Lea virtuális figurák, nem valódi munkatársak vagy regisztrált mesterek.
 
-Az AI-indító a tulajdonos fénygyűrűs mintájához hasonló kör legyen apró fényekkel, narancssárga–sötétkék színben. Látható mérete körülbelül 5 mm, nagy feliratos gomb nélkül.
+Az AI-indító a tulajdonos fénygyűrűs mintájához hasonló kör legyen apró fényekkel, narancssárga–sötétkék színben. Látható mérete körülbelül 10 mm, nagy feliratos gomb nélkül.
 
-**Why:** A tulajdonos képi mintát adott, és kifejezetten ezt a formát, a két márkaszínt és az 5 mm-es kis méretet kérte.
+**Why:** A tulajdonos képi mintát adott. Az eredetileg kért 5 mm-es jelet túl kicsinek találta, és később kifejezetten kétszeres, 200%-os méretet kért.
 
 **How to apply:** A fénylő gyűrű nem az elutasított egyszerű kör alakú betűjelzés. A kis látható jelhez maradjon nagyobb átlátszó kattintási terület és akadálymentes megnevezés; a segítő ne nyíljon meg automatikusan.
 
@@ -57,8 +57,8 @@ A Groq részletes állapotjelzései ne foglaljanak helyet a kérdésektől és v
 
 **How to apply:** A rutinszerű folyamatjelzés és szolgáltatói válaszcímke ne jelenjen meg külön sorban. A külső AI hozzájárulása maradjon rövid és olvasható; valódi hibáról rövid, tényszerű jelzés kell.
 
-A figurák feje és a körülöttük lévő kereten belüli üres tér legyen kicsi; a beszélgetés kapja a fő helyet.
+A figurák legyenek jól láthatók, de a körülöttük lévő kereten belüli üres tér maradjon kicsi; a beszélgetés kapja a fő helyet. A rajzolt és fotószerű páros azonos látható méretű legyen.
 
-**Why:** A tulajdonos jelezte, hogy a nagy képek elfoglalják az oszlopot, és emiatt nem látszik rendesen a kérdés és a válasz.
+**Why:** A túl nagy képek korábban eltakarták a beszélgetést; az ezután lekicsinyített képeket viszont nem látta megfelelően. Nagyobb, egységes méretű rajzolt és fotószerű képeket kért.
 
-**How to apply:** Mindkét páros teljes képsávját csökkentsd, ne csak a képen belüli arcot. Mobilon se álljon vissza nagy portré vagy magas üres sáv; a párosválasztó és az AI-indító ettől még maradjon használható.
+**How to apply:** Ne csak a külső képfájl vagy képsáv mérete legyen azonos: a fejek tényleges látható méretét és képkivágását is igazítsd egymáshoz. Mobilon se álljon vissza az oszlopot elfoglaló nagy portré vagy magas üres sáv; a kérdés, válasz és beviteli mező maradjon használható.

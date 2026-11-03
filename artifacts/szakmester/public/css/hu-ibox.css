@@ -13,8 +13,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff79
 .window-controls button{width:40px;height:40px;padding:0;border:0;border-radius:7px;background:transparent;color:#fff;font-size:23px;line-height:1}
 .window-controls button:focus-visible{outline-color:#fff;outline-offset:-4px}
 .window-controls button:hover{background:#ffffff1c}
-.characters{position:relative;flex-shrink:0;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:1px 4px;border-bottom:1px solid #d8e1e5;background:#fffefa}
-.character-image{display:block;width:min(100%,144px);height:76px;object-fit:contain;transition:opacity .2s ease,transform .24s ease;transform-origin:center bottom}
+.characters{position:relative;flex-shrink:0;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:1px 4px;border-bottom:1px solid #d8e1e5;background:#fffefa}
+.character-image{display:block;width:min(100%,176px);height:100px;object-fit:contain;transition:opacity .2s ease,transform .24s ease;transform-origin:center bottom}
 .character-name{font-size:12px;line-height:17px;font-weight:700;color:#10264d;text-align:center}
 .characters.motion-enabled .character-image.state-beszel{transform:translateY(-2px)}
 .characters.motion-enabled .character-image.state-fulel{transform:translateY(1px)}
@@ -48,10 +48,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff79
 .privacy-note{flex-shrink:0;margin:0;padding:0 10px 8px;color:#617480;font-size:10px;line-height:1.35;background:#fffefa}
 .launcher{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:#10264d}
 .launcher:hover{background:transparent}
-.launcher-mark{display:block;flex:0 0 5mm;width:5mm;height:5mm;padding:0;border:0;border-radius:50%;background:transparent;object-fit:contain}
+.launcher-mark{display:block;flex:0 0 10mm;width:10mm;height:10mm;padding:0;border:0;border-radius:50%;background:transparent;object-fit:contain}
 .launcher-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:600px){:host{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-width:420px;margin-left:auto}:host([data-closed]){left:auto;width:auto}.i-box{height:min(720px,calc(100vh - 24px));height:min(720px,calc(100dvh - 24px));border-radius:14px}.character-tools{padding-inline:9px}.style-choices{gap:6px}.style-choices button{font-size:12px;padding-inline:5px}}
-@media(max-height:700px){.characters{height:72px}.character-image{height:52px}}
+@media(max-height:700px){.characters{height:88px}.character-image{height:68px}}
 @media(max-width:360px){.style-choices button{font-size:11px;padding-inline:4px}}
-@media(max-height:520px){.i-box{height:calc(100dvh - 20px)}.box-header{min-height:44px}.characters{height:64px}.character-image{height:44px}.character-tools{padding-block:3px}.style-label{font-size:12px}.style-choices button{min-height:36px}.helper-note{padding-block:3px}.privacy-note{font-size:9px}.quick-actions{padding-top:3px}}
+@media(max-height:520px){.i-box{height:calc(100dvh - 20px)}.box-header{min-height:44px}.characters{height:88px}.character-image{height:68px}.character-tools{padding-block:3px}.style-label{font-size:12px}.style-choices button{min-height:36px}.helper-note{padding-block:3px}.privacy-note{font-size:9px}.quick-actions{padding-top:3px}}
 @media(prefers-reduced-motion:reduce){.character-image{animation:none!important;transition:none!important;transform:none!important}}
