@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Illés bátyja kalappal, bajusszal és görbe bottal</title>
+  <path d="M25 75C25 100 35 100 35 100H85C85 100 95 100 95 75C95 65 85 60 85 60H35S25 65 25 75Z" fill="#fff"/>
+  <path d="M45 60V100M75 60V100" stroke-width="1.5"/>
+  <path d="M40 35C40 60 80 60 80 35" fill="#fff"/>
+  <path d="M15 35Q60 15 105 35Z" fill="#fff" stroke-width="2.5"/>
+  <path d="M35 35Q60 5 85 35" fill="#fff" stroke-width="2.5"/>
+  <path d="M33 31H87"/>
+  <circle cx="50" cy="45" r="2.5" fill="#000"/>
+  <circle cx="70" cy="45" r="2.5" fill="#000"/>
+  <path d="M45 40Q50 38 55 40M65 40Q70 38 75 40" stroke-width="1.5"/>
+  <path d="M60 52Q40 45 30 58Q45 64 60 55Q75 64 90 58Q80 45 60 52Z" fill="#fff"/>
+  <path d="M90 100V55C90 35 110 35 105 50" stroke-width="3"/>
+</svg>

@@ -19,16 +19,21 @@ async function main(){
   }finally{await c.remove(stage,true).catch(()=>{});}
  }
  try {
+  const drawings=["media/ibox/illes-batyja-szakmester-segito.svg","media/ibox/anna-nene-szakmester-segito.svg"];
+  await c.ensureDir(root+"/media/ibox");
+  for(const name of drawings)await put(name,fs.readFileSync(local+"/"+name));
   await put("css/hu-ibox.css",fs.readFileSync(local+"/css/hu-ibox.css"));
   await put("js/hu-ibox.js",fs.readFileSync(local+"/js/hu-ibox.js"));
   const before=await read(c,root+"/php/hu-document-contract.php");assert(before);
   let code=before.toString();
   if(!code.includes("data-hu-ibox-loader")){
    const marker="    return preg_replace_callback('~(\\b(?:href|src|action)";
-   const block=`    if (!str_contains($html, 'data-hu-ibox-loader')) {\n        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=1"></script></body>', $html);\n    }\n`;
+   const block=`    if (!str_contains($html, 'data-hu-ibox-loader')) {\n        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=4"></script></body>', $html);\n    }\n`;
    assert.equal(code.split(marker).length,2,"Unknown public wrapper");
    code=code.replace(marker,block+marker);
   }
+  code=code.replace(/(data-hu-ibox-loader src="\/js\/hu-ibox\.js\?v=)\d+/g,(_,prefix)=>prefix+"4");
+  assert(code.includes('data-hu-ibox-loader src="/js/hu-ibox.js?v=4"'),"Widget version not updated");
   const candidate=out+"/checked-wrapper.php";fs.writeFileSync(candidate,code);
   require("child_process").execFileSync("php",["-l",candidate]);
   await put("php/hu-document-contract.php",Buffer.from(code));
@@ -37,7 +42,7 @@ async function main(){
    assert.equal(r.status,200);assert.equal((html.match(/data-hu-ibox-loader/g)||[]).length,1);
    assert(!html.includes('id="admin-panel"'));console.log("Live loader verified",p);
   }
-  for(const name of ["css/hu-ibox.css","js/hu-ibox.js"]){
+  for(const name of ["css/hu-ibox.css","js/hu-ibox.js",...drawings]){
    const r=await fetch("https://www.szakmester.hu/"+name);assert.equal(r.status,200);
    assert(Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(local+"/"+name)));
   }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Anna néne kendővel, kötőtűkkel és fonalgombolyaggal</title>
+  <path d="M28 80C28 100 92 100 92 80C92 72 80 70 80 70H40S28 72 28 80Z" fill="#fff"/>
+  <path d="M36 42C36 20 84 20 84 42C84 65 78 72 74 75H46C42 72 36 65 36 42Z" fill="#fff" stroke-width="2.5"/>
+  <path d="M46 75L60 85L74 75" fill="#fff" stroke-width="1.5"/>
+  <path d="M42 40C42 62 78 62 78 40" fill="#fff"/>
+  <circle cx="52" cy="48" r="2.5" fill="#000"/>
+  <circle cx="68" cy="48" r="2.5" fill="#000"/>
+  <path d="M56 55Q60 58 64 55" stroke-width="1.5"/>
+  <path d="M43 79L79 99M78 78L43 100" stroke-width="2"/>
+  <circle cx="60" cy="92" r="8" fill="#fff" stroke-width="1.5"/>
+  <path d="M55 86Q65 91 55 98M60 84Q70 91 60 100M53 92Q60 88 67 93" stroke-width="1"/>
+</svg>

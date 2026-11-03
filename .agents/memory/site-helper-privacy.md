@@ -14,3 +14,9 @@ A kulcsszavas válaszkeresést ne nevezd generatív AI-nak vagy tartós tanulás
 **Why:** A feltöltött példa „ingyenes AI/RAG” leírása ellenére csak kulcsszavas böngészős szövegkeresést végzett. Ennek beépítése nem volt külső AI-szolgáltatás vagy beszélgetésküldés engedélyezése.
 
 **How to apply:** A tényleges képességet egyértelműen jelezd, a biztos válasz nélküli kérdést ne válaszold meg kitalált információval. Külső AI-ra váltáskor külön tisztázd az adatküldést és a működési feltételeket.
+
+A mondatok pontozásán alapuló kereséshez is csak nyilvános, ellenőrzött tudásanyag használható, nem az éppen megnyitott oldal teljes DOM-szövege.
+
+**Why:** A segítő belépés után is elérhető lehet; az automatikus oldalszöveg-gyűjtés így privát fiókadatot emelhetne a válaszok közé. A csatolt alapminta tájékoztatása sem mindenben felelt meg a tényleges oldal működésének.
+
+**How to apply:** A meglévő, ellenőrzött tájékoztatómondatokat használd. A csatolt minta „tanulási anyagát” ne kezeld bizonyított termékszabályként.

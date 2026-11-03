@@ -51,6 +51,7 @@
 - [Napi új tippek készítése](daily-tips-schedule.md) — első három nap napi 3 új tipp, utána automatikusan napi 1 új tipp minden működő oldalra.
 - [Tippek és hírek közös csoportja](tips-news-grouping.md) — minden korábbi publikált cikk a közös gyűjtőbe tartozik; saját SEO és keresők számára olvasható tartalom kell.
 - [Weboldali segítő adatvédelme](site-helper-privacy.md) — a csatolt adminminta nem nyilvános kezelőfelület; a kulcsszavas keresés nem generatív AI.
+- [Weboldali segítő megjelenése](site-helper-appearance.md) — kompakt sötétkék-fehér panel, emojik helyett márkaszínű A jel és 3 másodperces késleltetés.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.
