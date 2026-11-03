@@ -15,7 +15,7 @@
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=hu-helper-click-20261103-final", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-max-lea-20261103", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -29,7 +29,7 @@
   panel.setAttribute("aria-modal", "false");
   panel.setAttribute("aria-labelledby", "ibox-title");
   const top = make("header", null, "box-header");
-  const title = make("h2", "Mester és segítő");
+  const title = make("h2", "Max és Lea · virtuális segítők");
   title.id = "ibox-title";
   const close = make("button", "×", "close-btn");
   close.type = "button";
@@ -50,16 +50,16 @@
   portrait.width = 260;
   portrait.height = 112;
   portrait.decoding = "async";
-  portrait.alt = "Mai segítők: egy szakember és egy segítő";
-  const figureCaption = make("span", "Mester és segítő", "character-name");
+  portrait.alt = "Max és Lea, a Szakmester.hu fiatal virtuális segítőpárja";
+  const figureCaption = make("span", "Max és Lea · virtuális segítők", "character-name");
   figures.append(portrait, figureCaption);
   const characterTools = make("div", null, "character-tools");
-  const styleLabel = make("span", "Megjelenés", "style-label");
+  const styleLabel = make("span", "Válasszon segítőpárt", "style-label");
   const styleChoices = make("div", null, "style-choices");
   styleChoices.setAttribute("role", "group");
-  styleChoices.setAttribute("aria-label", "Segítők megjelenése");
+  styleChoices.setAttribute("aria-label", "Válasszon segítőpárt");
   const styleButtons = {};
-  for (const [id, text] of [["modern", "Mai segítők"], ["folk", "Illés és Anna"]]) {
+  for (const [id, text] of [["modern", "Max és Lea · Fiatalok"], ["folk", "Illés és Anna · Idősebbek"]]) {
     const button = make("button", text);
     button.type = "button";
     button.dataset.style = id;
@@ -69,7 +69,9 @@
   const motionButton = make("button", "Mozgás kikapcsolása", "motion-toggle");
   motionButton.type = "button";
   motionButton.setAttribute("aria-pressed", "true");
-  characterTools.append(styleLabel, styleChoices, motionButton);
+  const motionTools = make("div", null, "motion-tools");
+  motionTools.append(motionButton);
+  characterTools.append(styleLabel, styleChoices, motionTools);
   const note = make("p", "Jóváhagyott weboldali tudás · nem élő ügyfélszolgálat", "helper-note");
   const aiChoice = make("label", null, "ai-choice");
   aiChoice.hidden = true;
@@ -105,12 +107,15 @@
   const privacy = make("p", "A beszélgetés csak ebben a böngészőlapon él. Jelszót, pontos címet vagy bizalmas adatot ne írjon ide. A város megadása önkéntes.", "privacy-note");
   panel.append(top, figures, characterTools, note, aiChoice, messages, quick, form, aiStatus, socialControls, privacy);
   const launcher = make("button", null, "launcher");
-  const launcherMark = make("span", "AI", "launcher-mark");
-  const launcherLabel = make("span", "Segítő", "launcher-label");
+  const launcherMark = make("img", null, "launcher-mark");
+  launcherMark.src = new URL("media/ibox/szakmester-magyarorszag-modern-ai-jel.svg?v=hu-max-lea-20261103", base).href;
+  launcherMark.alt = "";
+  launcherMark.setAttribute("aria-hidden", "true");
+  const launcherLabel = make("span", "Segítő megnyitása", "launcher-label");
   launcher.append(launcherMark, launcherLabel);
   launcher.id = "i-box-launcher";
   launcher.type = "button";
-  launcher.setAttribute("aria-label", "Szakmester.hu Segítő megnyitása");
+  launcher.setAttribute("aria-label", "Szakmester.hu segítőablak megnyitása");
   launcher.setAttribute("aria-controls", panel.id);
   root.append(panel, launcher);
   document.body.append(host);
@@ -119,7 +124,7 @@
   let welcomeSpeaker = "modern";
   let motionEnabled = true;
   let social = null;
-  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-click-20261103-final", base).href).then(module => {
+  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-max-lea-20261103", base).href).then(module => {
     social = module.createSocialHelper({ base, soundButton, isOpen: () => !closed });
     return social;
   }).catch(() => {
@@ -248,7 +253,7 @@
   const turns = ["Nézzük meg.", "Ezt érdemes tudni.", "Vegyük sorra.", "Íme a tudnivaló.", "Mutatjuk a választ."];
   let turn = Math.floor(Math.random() * turns.length);
   function withoutGreeting(text) {
-     return text.replace(/^(?:(?:Illés|Anna|Mester|Segítő|Mester és segítő):\s*)?(?:(?:Adjon az Isten|Békességes|Jó napot|Üdvözlöm)[^.!?\n]*[.!?]\s*)?/iu, "").trim();
+     return text.replace(/^(?:(?:Illés|Anna|Max|Lea|Mester|Segítő|Mester és segítő|Max és Lea):\s*)?(?:(?:Adjon az Isten|Békességes|Jó napot|Üdvözlöm)[^.!?\n]*[.!?]\s*)?/iu, "").trim();
   }
   // BEGIN CONTEXT SEARCH: pure sentence scoring, also exercised by Node tests.
   function bestContextAnswer(question, articles) {
@@ -284,17 +289,17 @@
     "state-nemtudja": "idle"
   };
   function figureAsset(pose) {
-    const prefix = characterStyle === "folk" ? "illes-anna" : "mai-segitok";
+    const prefix = characterStyle === "folk" ? "illes-anna" : "max-lea";
     const suffix = pose === "listen" ? "figyel" : pose === "speak" ? "beszel" : "piheno";
-    const version = "hu-helper-click-20261103-final";
+    const version = "hu-max-lea-20261103";
     return new URL("media/ibox/szakmester-magyarorszag-" + prefix + "-" + suffix + ".webp?v=" + version, base).href;
   }
   function updateCharacterStyle() {
-    title.textContent = characterStyle === "folk" ? "Illés és Anna" : "Mester és segítő";
+    title.textContent = characterStyle === "folk" ? "Illés és Anna" : "Max és Lea";
     figureCaption.textContent = title.textContent;
     portrait.alt = characterStyle === "folk"
-      ? "Illés és Anna, régi magyar viseletben ábrázolt segítők"
-      : "Mai segítők: egy szakember és egy segítő";
+      ? "Illés és Anna, az idősebb virtuális segítőpár"
+      : "Max és Lea, a Szakmester.hu fiatal virtuális segítőpárja";
     for (const [id, button] of Object.entries(styleButtons)) {
       button.setAttribute("aria-pressed", String(characterStyle === id));
     }
@@ -338,7 +343,11 @@
   input.addEventListener("input", () => animateFigures(null, "state-fulel"));
   function message(text, type, rule) {
     const line = make("div", null, "msg " + type);
-     if (type === "bot") line.append(make("strong", characterStyle === "folk" ? (rule?.who === "illes" ? "Illés: " : "Anna: ") : "Mester és segítő: "));
+     if (type === "bot") {
+       const modernSpeaker = rule?.pair ? "Max és Lea" : rule?.who === "illes" ? "Max" : rule?.who === "anna" ? "Lea" : "Max és Lea";
+       const folkSpeaker = rule?.pair ? "Illés és Anna" : rule?.who === "illes" ? "Illés" : "Anna";
+       line.append(make("strong", characterStyle === "folk" ? folkSpeaker + ": " : modernSpeaker + ": "));
+     }
     line.append(document.createTextNode(text));
     if (rule?.label) {
       const link = make("a", rule.label + " megnyitása");
@@ -427,10 +436,10 @@
     button.addEventListener("click", () => ask(text));
     quick.append(button);
   }
-   const welcomeText = characterStyle === "folk"
-     ? "Jó napot kívánok! Illés és Anna vagyunk, és segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; a város megadása önkéntes. Miben segíthetünk?"
-     : "Jó napot kívánok! Mester és segítő vagyunk, és segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; a város megadása önkéntes. Miben segíthetünk?";
-   message(welcomeText, "bot", { who: welcomeSpeaker });
+    const welcomeText = characterStyle === "folk"
+      ? "Jó napot kívánok! Illés és Anna vagyunk, a Szakmester.hu virtuális segítői. Segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; ez önkéntes. Miben segíthetünk?"
+      : "Jó napot kívánok! Max és Lea vagyunk, a Szakmester.hu virtuális segítői. Segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; ez önkéntes. Miben segíthetünk?";
+   message(welcomeText, "bot", { who: welcomeSpeaker, pair: true });
   loadKnowledge();
   css.addEventListener("load", () => {
     host.hidden = false;

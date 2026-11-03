@@ -21,6 +21,12 @@ A népi figurák mellett legyen választható, normális, mai megjelenésű mest
 
 **How to apply:** A másik változat választható maradjon ugyanabban a chatben; a képek animálhatók, de a mozgás legyen kikapcsolható és tartsa tiszteletben a csökkentett mozgás beállítását.
 
+A fiatal mester neve Max, a nőé Lea; rendes, fotószerű képekkel jelenjenek meg, ne a korábbi rajzokkal. A látogató egyértelműen választhasson a fiatal és az idősebb páros között. Az AI-jel legyen modern, narancssárga és sötétkék.
+
+**Why:** A tulajdonos név szerint megadta Maxot és Leát, visszakérte az idősek és fiatalok közötti választást, és ismét elutasította a maradinak tartott AI-jelet.
+
+**How to apply:** A választó ne legyen apró vagy eldugott; mindkét lehetőség maradjon látható. A korábbi fiatalpár-rajzot és kör alakú AI-betűjelzést ne állítsd vissza javítás címén. Max és Lea virtuális figurák, nem valódi munkatársak vagy regisztrált mesterek.
+
 Gépeléskor figyeljenek vagy tegyék a kezüket a fülükhöz. Amikor az egyik válaszol, a másik nézzen rá, bólintson vagy emelje a kezét. Ha nem tudják a választ, orrot dörzsölhetnek, grimaszolhatnak vagy megfordulhatnak. Illés köszönéskor emelheti a kalapját.
 
 **Why:** A tulajdonos valódi karaktergesztusokat kért; a teljes kép billegtetése és a vállnál megálló kéz nem teljesítette ezt.

@@ -4,7 +4,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function main(){
  const browser=await connect(),out="generated-artifacts/ibox/click-verification";fs.mkdirSync(out,{recursive:true});
  const evaluate=code=>browser.evaluate("(()=>{const s=document.querySelector('#szakmester-ibox')?.shadowRoot;"+code+"})()");
- async function wait(code){for(let i=0;i<80;i++){if(await evaluate(code))return;await pause(200);}throw Error("Timed out: "+code);}
+ async function wait(code){for(let i=0;i<80;i++){try{if(await evaluate(code))return;}catch(e){if(!e.message.includes("Browser evaluation failed"))throw e;}await pause(200);}throw Error("Timed out: "+code);}
  async function shot(name){const r=await browser.send("Page.captureScreenshot",{format:"jpeg",quality:85});fs.writeFileSync(out+"/"+name+".jpg",Buffer.from(r.data,"base64"));}
  try{
   await browser.send("Network.setCacheDisabled",{cacheDisabled:true});
@@ -16,6 +16,10 @@ async function main(){
   await shot("closed-mobile");
   await evaluate("s.querySelector('.launcher').click()");
   await wait("return !s.querySelector('#i-box').hidden&&s.querySelector('.character-image').complete");
+  await evaluate("s.querySelector('button[data-style=\"modern\"]').click()");
+  await wait("return s.querySelector('.character-image').complete&&s.querySelector('.character-image').naturalWidth>0");
+  assert(await evaluate("return s.querySelector('#ibox-title').textContent==='Max és Lea'&&s.querySelector('.character-image').src.includes('max-lea-piheno')"),"Young photographic pair must be named Max and Lea");
+  assert(await evaluate("return [...s.querySelectorAll('.style-choices button')].every(b=>b.getBoundingClientRect().height>=40&&parseFloat(getComputedStyle(b).fontSize)>=12)"),"Pair choice must be legible and easy to tap");
   assert(await evaluate("return s.querySelector('#chat-messages').textContent.includes('Jó napot kívánok!')"),"Missing normal greeting");
   assert(await evaluate("const r=s.querySelector('#i-box').getBoundingClientRect();return r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight"),"Panel does not fit phone");
   await shot("modern-mobile");
@@ -23,7 +27,8 @@ async function main(){
   await wait("return s.querySelector('#chat-messages').textContent.includes('Budapest belterület')");
   assert(await evaluate("return s.querySelector('#chat-messages').textContent.includes('Győző')"),"Live Hungarian name day missing");
   await shot("weather-mobile");
-  await evaluate("[...s.querySelectorAll('button')].find(b=>b.textContent.includes('Illés')).click()");
+  await evaluate("s.querySelector('button[data-style=\"folk\"]').click()");
+  assert(await evaluate("return s.querySelector('#ibox-title').textContent==='Illés és Anna'&&s.querySelector('button[data-style=\"folk\"]').getAttribute('aria-pressed')==='true'"),"Older choice must update name and selection");
   await pause(400);
   await evaluate("s.querySelector('#user-input').value='Figyeljen';s.querySelector('#user-input').dispatchEvent(new Event('input',{bubbles:true}))");
   await pause(250);
@@ -35,6 +40,7 @@ async function main(){
   assert(await evaluate("return s.querySelector('#i-box').hidden"),"Close failed");
   await browser.send("Page.reload",{ignoreCache:true});
   await wait("return s&&s.querySelector('.launcher')&&!document.querySelector('#szakmester-ibox').hidden");
+  assert(await evaluate("return s.querySelector('button[data-style=\"folk\"]')&&s.querySelector('button[data-style=\"modern\"]')"),"Both choices must stay visible");
   await pause(3200);
   assert(await evaluate("return s.querySelector('#i-box').hidden"),"Returning visitor auto-opened");
   await evaluate("s.querySelector('.launcher').click()");

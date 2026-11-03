@@ -5,7 +5,10 @@ const css=fs.readFileSync("artifacts/szakmester/public/css/hu-ibox.css","utf8");
 let count=0;function check(ok,message){assert(ok,message);count++;}
 check(!src.includes("autoOpenTimer")&&!/setTimeout\s*\(\s*\(\)\s*=>\s*visibility\s*\(\s*false/.test(src),"No automatic opening timer");
 check(src.includes('visibility(true, false, false)')&&src.includes('launcher.addEventListener("click"'),"Starts closed; launcher opens on demand");
-check(src.includes('"AI"')||src.includes('"I"'),"Legible complete AI mark");
+check(src.includes("szakmester-magyarorszag-modern-ai-jel.svg"),"Dedicated modern AI mark replaces the old circle badge");
+const icon=fs.readFileSync("artifacts/szakmester/public/media/ibox/szakmester-magyarorszag-modern-ai-jel.svg","utf8");
+check(icon.includes("<svg")&&!/<script|foreignObject|\son\w+=/i.test(icon),"Safe vector launcher icon");
+check(src.includes("Max és Lea")&&src.includes("Fiatalok")&&src.includes("Idősebbek"),"Named young and older options are explicit");
 check(src.includes('let characterStyle = "modern"'),"Unobtrusive contemporary pair is default");
 check(src.includes('localStorage.setItem(styleKey, characterStyle)'),"Only character preference is persisted");
 check(src.includes('"folk"')&&src.includes('"modern"'),"Both requested styles available");
@@ -16,7 +19,7 @@ check(src.includes('prefers-reduced-motion')&&css.includes('prefers-reduced-moti
 check(src.includes('if (!greeted)')&&src.includes('greeted = true;'),"Welcome animation occurs once");
 check(css.includes('[hidden]'),"Hidden panel cannot be revealed by display CSS");
 check(src.includes("state-fulel")&&src.includes("state-beszel")&&src.includes("resetFigures"),"Typing, response and reset remain connected");
-for(const name of ["illes-anna-piheno.webp","illes-anna-beszel.webp","illes-anna-figyel.webp","mai-segitok-beszel.webp","mai-segitok-figyel.webp","mai-segitok-piheno.webp"].map(n=>"szakmester-magyarorszag-"+n)){
+for(const name of ["illes-anna-piheno.webp","illes-anna-beszel.webp","illes-anna-figyel.webp","max-lea-beszel.webp","max-lea-figyel.webp","max-lea-piheno.webp"].map(n=>"szakmester-magyarorszag-"+n)){
  const data=fs.readFileSync("artifacts/szakmester/public/media/ibox/"+name);
  check(data.subarray(0,4).toString()==="RIFF"&&data.subarray(8,12).toString()==="WEBP","Real optimized WebP: "+name);
  check(data.length<90000,"Compact widget asset: "+name);
