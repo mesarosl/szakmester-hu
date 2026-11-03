@@ -1,4 +1,4 @@
-import { createAmbientSounds } from "./hu-ibox-sounds.js?v=9";
+import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-sound-scenes-20261103";
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const jokes = [
   "– Mit mond az egyik fal a másiknak?\n– Találkozunk a sarkon!",
@@ -60,8 +60,8 @@ export function weatherSentence(data) {
   if (w.wind >= 12) advice = "Erős a szél: most a kinti munkával is érdemes óvatosnak lenni.";
   return data.city + ": most kb. " + t + " °C, " + condition + ". " + nameday + " " + advice;
 }
-export function createSocialHelper({ base, soundButton, isOpen }) {
-  const ambient = createAmbientSounds({ button: soundButton, base });
+export function createSocialHelper({ base, soundButton, soundPreviewButton, isOpen, getCharacterStyle = () => "modern", onSound }) {
+  const ambient = createAmbientSounds({ button: soundButton, previewButton: soundPreviewButton, base, style: getCharacterStyle(), onSound });
   ambient.setOpen(isOpen());
   let town = null, selection = null, awaitingTown = true, jokeBag = [], lastJoke = -1, lastWasJoke = false;
   function country(code) {
@@ -95,6 +95,7 @@ export function createSocialHelper({ base, soundButton, isOpen }) {
   }
   return {
     setOpen: value => ambient.setOpen(value),
+    setStyle: value => ambient.setStyle(value),
     async respond(text, { known = false } = {}) {
       const n = norm(text);
       if (/\bvicc(?:et|ek|eket|el|es(?:et)?)?\b/.test(n) || (lastWasJoke && /meg egyet|meg egy|masikat|johet meg/.test(n))) {

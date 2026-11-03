@@ -54,7 +54,7 @@
 - [Tippek és hírek közös csoportja](tips-news-grouping.md) — minden korábbi publikált cikk a közös gyűjtőbe tartozik; saját SEO és keresők számára olvasható tartalom kell.
 - [Weboldali segítő adatvédelme](site-helper-privacy.md) — a csatolt adminminta nem nyilvános kezelőfelület; a kulcsszavas keresés nem generatív AI.
 - [Weboldali segítő megjelenése](site-helper-appearance.md) — csak kattintásra nyíljon; választható mai és népi figurapár, hétköznapi „jó napot” köszönés.
-- [Segítő hangjai és társalgása](site-helper-smalltalk.md) — halk 1/2/5 perces hangok, szalonképes viccek, önkéntes város, valódi időjárás és névnap.
+- [Segítő hangjai és társalgása](site-helper-smalltalk.md) — mai és népi hangkészlet, 3 mp-es minták, 1/2/5 perces időzítés; önkéntes város, valódi időjárás és névnap.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.

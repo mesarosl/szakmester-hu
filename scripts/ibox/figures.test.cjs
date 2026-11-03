@@ -8,7 +8,9 @@ check(src.includes('visibility(true, false, false)')&&src.includes('launcher.add
 check(src.includes("szakmester-magyarorszag-ai-fenygyuru.webp"),"Reference-inspired luminous ring launcher is used");
 const icon=fs.readFileSync("artifacts/szakmester/public/media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp");
 check(icon.subarray(0,4).toString()==="RIFF"&&icon.subarray(8,12).toString()==="WEBP"&&icon.length<30000,"Compact real WebP launcher icon");
-check(/\.launcher-mark\{[^}]*width:10mm/.test(css)&&/\.launcher-mark\{[^}]*height:10mm/.test(css),"Visible emblem is 200 percent of the previous five millimeters");
+check(/\.launcher-mark\{[^}]*width:100px/.test(css)&&/\.launcher-mark\{[^}]*height:100px/.test(css),"Clearly legible ring artwork replaces the repeatedly rejected tiny icon");
+check(css.includes("@keyframes ring-turn")&&src.includes('const scenes ='),"Visible rim-light animation and multi-frame character gesture sequences");
+check(src.includes("soundPreviewButton")&&src.includes("social?.setStyle(characterStyle)"),"Immediate sound preview and pair-specific sound switching are wired");
 check(/\.characters\{[^}]*height:120px/.test(css)&&/\.character-image\{[^}]*height:100px/.test(css),"Readable portraits still leave room for the conversation");
 check(!css.includes("height:210px")&&!css.includes("height:220px")&&!css.includes("height:188px"),"Mobile rules must not restore oversized portraits");
 check(src.includes("Max és Lea")&&src.includes("Fiatalok")&&src.includes("Idősebbek"),"Named young and older options are explicit");

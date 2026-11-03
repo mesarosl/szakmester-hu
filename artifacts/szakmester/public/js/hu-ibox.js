@@ -15,7 +15,7 @@
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=hu-helper-equal-portraits-20261103", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-helper-sound-scenes-20261103", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -104,12 +104,21 @@
   const soundButton = make("button", "Hang bekapcsolása");
   soundButton.type = "button";
   soundButton.disabled = true;
-  socialControls.append(soundButton);
+  soundButton.title = "A kiválasztott segítőpár hangjának be- vagy kikapcsolása";
+  const soundPreviewButton = make("button", "Hangpróba", "sound-preview");
+  soundPreviewButton.type = "button";
+  soundPreviewButton.title = "A kiválasztott segítőpár hangjának kipróbálása";
+  soundPreviewButton.setAttribute("aria-label", "Hangpróba a kiválasztott segítőpárral");
+  const socialStatus = make("span", "", "social-status");
+  socialStatus.setAttribute("role", "status");
+  socialStatus.setAttribute("aria-live", "polite");
+  socialStatus.hidden = true;
+  socialControls.append(soundButton, soundPreviewButton, socialStatus);
   const privacy = make("p", "A beszélgetés csak ebben a böngészőlapon él. Jelszót, pontos címet vagy bizalmas adatot ne írjon ide. A város megadása önkéntes.", "privacy-note");
   panel.append(top, figures, characterTools, note, aiChoice, messages, quick, form, aiStatus, socialControls, privacy);
   const launcher = make("button", null, "launcher");
   const launcherMark = make("img", null, "launcher-mark");
-  launcherMark.src = new URL("media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp?v=hu-ai-ring-20261103", base).href;
+  launcherMark.src = new URL("media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp?v=hu-helper-sound-scenes-20261103", base).href;
   launcherMark.alt = "";
   launcherMark.setAttribute("aria-hidden", "true");
   const launcherLabel = make("span", "Segítő megnyitása", "launcher-label");
@@ -126,11 +135,28 @@
   let welcomeSpeaker = "modern";
   let motionEnabled = true;
   let social = null;
-  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-max-lea-20261103", base).href).then(module => {
-    social = module.createSocialHelper({ base, soundButton, isOpen: () => !closed });
+  let socialStatusTimer;
+  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-sound-scenes-20261103", base).href).then(module => {
+    social = module.createSocialHelper({
+      base, soundButton, soundPreviewButton,
+      isOpen: () => !closed,
+      getCharacterStyle: () => characterStyle,
+      onSound: ({ style, label, durationMs }) => {
+        if (style !== characterStyle || closed) return;
+        animateFigures(null, "state-beszel", 3000);
+        socialStatus.textContent = label ? "Most szól: " + label : "Hangpróba";
+        socialStatus.hidden = false;
+        clearTimeout(socialStatusTimer);
+        socialStatusTimer = setTimeout(() => { socialStatus.hidden = true; }, Math.min(3000, Math.max(1200, durationMs || 2200)));
+      }
+    });
+    social?.setStyle(characterStyle);
+    social?.setOpen(!closed);
     return social;
   }).catch(() => {
     soundButton.textContent = "A hang és az időjárás most nem tölthető be";
+    soundPreviewButton.disabled = true;
+    soundPreviewButton.title = "A hangpróba most nem tölthető be";
     return null;
   });
   function visibility(next, focus = false, remember = true) {
@@ -151,6 +177,8 @@
       }
     } else if (greeted) {
       clearTimeout(animationTimer);
+      clearTimeout(socialStatusTimer);
+      socialStatus.hidden = true;
       resetFigures();
     }
   }
@@ -293,7 +321,7 @@
   function figureAsset(pose) {
     const prefix = characterStyle === "folk" ? "illes-anna" : "max-lea";
     const suffix = (pose === "listen" ? "figyel" : pose === "speak" ? "beszel" : "piheno") + "-arcok";
-    const version = "hu-helper-equal-portraits-20261103";
+    const version = "hu-helper-sound-scenes-20261103";
     return new URL("media/ibox/szakmester-magyarorszag-" + prefix + "-" + suffix + ".webp?v=" + version, base).href;
   }
   function updateCharacterStyle() {
@@ -315,6 +343,7 @@
       clearTimeout(animationTimer);
       updateCharacterStyle();
       resetFigures();
+      social?.setStyle(characterStyle);
     });
   }
   motionButton.addEventListener("click", () => {
@@ -322,7 +351,11 @@
     motionButton.textContent = motionEnabled ? "Mozgás kikapcsolása" : "Mozgás bekapcsolása";
     motionButton.setAttribute("aria-pressed", String(motionEnabled));
     figures.classList.toggle("motion-enabled", motionEnabled);
-    if (!motionEnabled) resetFigures();
+    host.toggleAttribute("data-motion-off", !motionEnabled);
+    if (!motionEnabled) {
+      clearTimeout(animationTimer);
+      resetFigures();
+    }
   });
   figures.classList.add("motion-enabled");
   function setFigurePose(pose, state = "") {
@@ -330,17 +363,55 @@
     const activePose = motionEnabled && !reducedMotion ? pose : "idle";
     portrait.className = "character-image" + (activePose !== "idle" && state ? " " + state : "");
     const src = figureAsset(activePose);
-    if (portrait.src !== src) portrait.src = src;
+    if (portrait.src !== src) {
+      portrait.src = src;
+      if (motionEnabled && !reducedMotion) {
+        portrait.classList.remove("frame-arrive");
+        void portrait.offsetWidth;
+        portrait.classList.add("frame-arrive");
+      }
+    }
   }
   const resetFigures = () => setFigurePose("idle");
   const reducedMotionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   reducedMotionQuery?.addEventListener?.("change", event => {
-    if (event.matches) resetFigures();
+    if (event.matches) {
+      clearTimeout(animationTimer);
+      resetFigures();
+    }
   });
   function animateFigures(active, state, duration = state === "state-fulel" ? 1400 : 4500) {
     clearTimeout(animationTimer);
-    setFigurePose(figurePoses[state] || "idle", state);
-    animationTimer = setTimeout(resetFigures, duration);
+    const reducedMotion = reducedMotionQuery?.matches;
+    if (!motionEnabled || reducedMotion || closed) {
+      resetFigures();
+      return;
+    }
+    const basePose = figurePoses[state] || "idle";
+    const scenes = state === "state-koszon"
+      ? ["listen", "speak", "idle", "speak"]
+      : state === "state-fulel"
+        ? ["listen", "idle", "listen"]
+        : state === "state-beszel"
+          ? ["speak", "listen", "speak", "idle"]
+          : [basePose, "listen", basePose];
+    let frame = 0;
+    const startedAt = Date.now();
+    const showNext = () => {
+      if (closed || !motionEnabled || reducedMotionQuery?.matches) {
+        resetFigures();
+        return;
+      }
+      setFigurePose(scenes[frame % scenes.length], state);
+      frame += 1;
+      const elapsed = Date.now() - startedAt;
+      if (elapsed >= duration) {
+        resetFigures();
+        return;
+      }
+      animationTimer = setTimeout(showNext, Math.min(1150, duration - elapsed));
+    };
+    showNext();
   }
   input.addEventListener("input", () => animateFigures(null, "state-fulel"));
   function message(text, type, rule) {

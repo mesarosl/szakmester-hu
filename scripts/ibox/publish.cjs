@@ -2,7 +2,7 @@
 // Publish only the HU visitor widget and its additive public-document loader.
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert/strict"),{Readable}=require("stream");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const version="hu-helper-equal-portraits-20261103";
+const version="hu-helper-sound-scenes-20261103";
 const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox/"+version;
 async function main(){
  fs.mkdirSync(out,{recursive:true});const c=await connect(),receipt=[];
@@ -25,7 +25,9 @@ async function main(){
    .map(n=>"media/ibox/"+n);
   assert.equal(drawings.length,6,"Both complete character gesture sets are required");
   drawings.push("media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp");
-  const sounds=["halk-uvegkopogas.mp3","tavoli-kutyaugatas.mp3","halk-macskanyavogas.mp3","kerti-madarfutty.mp3"].map(n=>"media/ibox/"+n);
+  const sounds=fs.readdirSync(local+"/media/ibox")
+   .filter(n=>/^szakmester-magyarorszag-(?:mai|regi)-[a-z-]+[.]mp3$/.test(n)).map(n=>"media/ibox/"+n);
+  assert.equal(sounds.length,26,"Both complete style-specific sound sets and retained traditional sounds are required");
   const socialFiles=["data/ibox-places.json.gz","data/ibox-namedays.json","data/ibox-social-data-LICENSE.txt",
     "php/ibox-hu-data.php","php/ibox-weather-lib.php","php/ibox-weather.php","js/hu-ibox-sounds.js","js/hu-ibox-social.js"];
   for(const name of socialFiles.filter(n=>n.endsWith(".php")))

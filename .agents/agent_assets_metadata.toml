@@ -3037,3 +3037,157 @@ uri = "file://artifacts/szakmester/public/media/ibox/halk-macskanyavogas.mp3"
 type = "audio"
 title = "sound_effect"
 description = "Generated sound effect: One short soft friendly cat meow from a little distance, natural outdoor village ambience, isolated gentle meowing, no speech, no music, not loud or distressed."
+
+[[outputs]]
+id = "gPMRwRZEOlQilpBG0vOyS"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-betonkevero.mp3"
+type = "audio"
+title = "mai-betonkevero"
+description = "Generated sound effect: A small concrete cement mixer rotating with soft gravel tumbling and a quiet motor, distant yard sound, no voices no music."
+
+[[outputs]]
+id = "6wwJxR_2rPIXdO6T53qxi"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-utvefuro.mp3"
+type = "audio"
+title = "mai-utvefuro"
+description = "Generated sound effect: A realistic hammer drill briefly tapping and drilling masonry, recognizably percussive motor, distant quiet indoor perspective, no voices no music."
+
+[[outputs]]
+id = "7aUcWKtJsypOk42cDkMb-"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-porszivozas.mp3"
+type = "audio"
+title = "mai-porszivozas"
+description = "Generated sound effect: A household vacuum cleaner moving briefly on carpet, soft distant suction motor, no voices no music."
+
+[[outputs]]
+id = "hhyK9dqLkaQTzeS0PF_ej"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-furo.mp3"
+type = "audio"
+title = "mai-furo"
+description = "Generated sound effect: A realistic small electric hand drill running briefly, indoor workshop, gentle distant perspective, clean isolated sound, no voices no music."
+
+[[outputs]]
+id = "UjrsT9W44pq3iIKXEE7xM"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-kerekcsere.mp3"
+type = "audio"
+title = "mai-kerekcsere"
+description = "Generated sound effect: Car wheel change: short pneumatic impact wrench pulses and one gentle metallic wheel nut click, realistic quiet garage, no voices no music."
+
+[[outputs]]
+id = "NKFqdNP0CXCpQTEdXon89"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-ajtonyitas.mp3"
+type = "audio"
+title = "mai-ajtonyitas"
+description = "Generated sound effect: A modern interior door handle turning and door opening softly, latch click, realistic household sound, no voices no music."
+
+[[outputs]]
+id = "28Dd-4N8G9HXJxCt3gjDq"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-rollo-lehuzas.mp3"
+type = "audio"
+title = "mai-rollo-lehuzas"
+description = "Generated sound effect: A window roller blind being pulled down, soft fabric rolling and mechanical ratchet, quiet household sound, no voices."
+
+[[outputs]]
+id = "ZSlyzkH7Ks1xSkGESBdGv"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-mosogep-csikorgas.mp3"
+type = "audio"
+title = "mai-mosogep-csikorgas"
+description = "Generated sound effect: A household washing machine rotating slowly with a slight squeaky rubber bearing creak, realistic gentle indoor appliance, no alarms no voices."
+
+[[outputs]]
+id = "A6IvA13e0FbrZJJw1idrb"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-nevetes.mp3"
+type = "audio"
+title = "mai-nevetes"
+description = "Generated sound effect: A friendly adult woman gives a brief natural warm gentle chuckle, no words, no music, quiet close recording."
+
+[[outputs]]
+id = "KnTr88baS5Fpyi4feAmnR"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-rollo-felhuzas.mp3"
+type = "audio"
+title = "mai-rollo-felhuzas"
+description = "Generated sound effect: A window roller blind rolling upwards, quiet spring and fabric mechanism, realistic gentle household sound, no voices."
+
+[[outputs]]
+id = "IsbkTtYB7zRSOf0E01ol0"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-kacaj.mp3"
+type = "audio"
+title = "mai-kacaj"
+description = "Generated sound effect: A friendly adult man gives a brief natural cheerful laugh, no words, no music, not shouting."
+
+[[outputs]]
+id = "jRKN6x-wkeNqZ3gBVwTX0"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-suttogas.mp3"
+type = "audio"
+title = "mai-suttogas"
+description = "Generated sound effect: Two adults softly whispering indistinct friendly nonverbal murmurs, no intelligible words, brief distant human whisper, not spooky."
+
+[[outputs]]
+id = "qqIGUDuKRoff-WJpOBLJy"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-hallo.mp3"
+type = "audio"
+title = "hallo"
+description = "Text-to-speech audio: Halló!"
+
+[[outputs]]
+id = "X3EfkZycfjFVWOgioM78Q"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-hello.mp3"
+type = "audio"
+title = "hello"
+description = "Text-to-speech audio: Helló!"
+
+[[outputs]]
+id = "qfosNL0T0IQDrNXitAbV2"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-szervusz.mp3"
+type = "audio"
+title = "szervusz"
+description = "Text-to-speech audio: Szervusz!"
+
+[[outputs]]
+id = "pdEq3Oc9OlwiQfNi44-99"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-lift.mp3"
+type = "audio"
+title = "mai-lift"
+description = "Generated sound effect: A quiet elevator arrives: a soft two-tone chime and sliding doors opening, realistic distant apartment building sound, no words."
+
+[[outputs]]
+id = "Q6WfDZzANbdcOygmVTAfA"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-autofekezes.mp3"
+type = "audio"
+title = "mai-autofekezes"
+description = "Generated sound effect: A distant car braking gently with a short recognizable tire squeak and slowing motor, no crash, not an alarm, quiet safe street sound."
+
+[[outputs]]
+id = "g2R7h_yBjkilxddm06POo"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-futty.mp3"
+type = "audio"
+title = "mai-futty"
+description = "Generated sound effect: One short tuneful friendly human whistle, a cheerful two-note motif, no words no music background."
+
+[[outputs]]
+id = "swlG8lXRR0Ut1n4sgNH7U"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-dallam.mp3"
+type = "audio"
+title = "mai-dallam"
+description = "Generated sound effect: A tiny original pleasant three-note plucked melodic jingle, warm soft notes, no recognizable song, no vocals."
+
+[[outputs]]
+id = "VQ0dkkqhxmO0YUC04jP-i"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-soprogetes.mp3"
+type = "audio"
+title = "regi-soprogetes"
+description = "Generated sound effect: A traditional straw broom sweeping a wooden doorstep, three gentle brushing strokes, old rural cottage sound, no electricity no voices no music."
+
+[[outputs]]
+id = "mBx6kEjE44n72VWVe_whG"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-ajtocsikorgas.mp3"
+type = "audio"
+title = "regi-ajtocsikorgas"
+description = "Generated sound effect: An old wooden cottage door opening with a gentle rusty hinge creak, a soft wooden latch, traditional rural house, no voices no music."
+
+[[outputs]]
+id = "Sj-SPTifCxl7VDqZS91iR"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-szekreccsenes.mp3"
+type = "audio"
+title = "regi-szekreccsenes"
+description = "Generated sound effect: An old wooden chair gently creaking as someone sits, short natural wood crackle not breaking, traditional country kitchen, no voices no music."

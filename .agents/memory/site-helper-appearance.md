@@ -27,11 +27,11 @@ A fiatal mester neve Max, a nőé Lea; rendes, fotószerű képekkel jelenjenek 
 
 **How to apply:** A választó ne legyen apró vagy eldugott; mindkét lehetőség maradjon látható. A korábbi fiatalpár-rajzot ne állítsd vissza javítás címén. Max és Lea virtuális figurák, nem valódi munkatársak vagy regisztrált mesterek.
 
-Az AI-indító a tulajdonos fénygyűrűs mintájához hasonló kör legyen apró fényekkel, narancssárga–sötétkék színben. Látható mérete körülbelül 10 mm, nagy feliratos gomb nélkül.
+Az AI-indító a tulajdonos fénygyűrűs mintájához hasonló, jól felismerhető kör legyen apró mozgó fényekkel, narancssárga–sötétkék színben és olvasható AI-felirattal, nagy szöveges gomb nélkül.
 
-**Why:** A tulajdonos képi mintát adott. Az eredetileg kért 5 mm-es jelet túl kicsinek találta, és később kifejezetten kétszeres, 200%-os méretet kért.
+**Why:** A tulajdonos a korábbi 5 mm-es, majd megduplázott jelet is túl kicsinek, alig láthatónak és a mintától idegennek találta; a modern, fénylő megjelenést hiányolta.
 
-**How to apply:** A fénylő gyűrű nem az elutasított egyszerű kör alakú betűjelzés. A kis látható jelhez maradjon nagyobb átlátszó kattintási terület és akadálymentes megnevezés; a segítő ne nyíljon meg automatikusan.
+**How to apply:** Ne ragaszkodj az elutasított apró méretekhez: a tényleges oldalon ellenőrizd a felismerhető fénygyűrűt és az olvasható betűket. Maradjon akadálymentes megnevezés, és a segítő ne nyíljon meg automatikusan.
 
 Gépeléskor figyeljenek vagy tegyék a kezüket a fülükhöz. Amikor az egyik válaszol, a másik nézzen rá, bólintson vagy emelje a kezét. Ha nem tudják a választ, orrot dörzsölhetnek, grimaszolhatnak vagy megfordulhatnak. Illés köszönéskor emelheti a kalapját.
 

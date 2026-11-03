@@ -1,16 +1,39 @@
 /* Decorative sound only after explicit activation. No microphone or audio upload. */
 export const intervals = [60000, 120000, 300000];
-const files = ["halk-uvegkopogas.mp3", "tavoli-kutyaugatas.mp3", "halk-macskanyavogas.mp3", "kerti-madarfutty.mp3"];
-export function createAmbientSounds({ button, base, env = window, doc = document }) {
-  let context, gain, buffers, enabled = false, open = false, loading = false, errorMessage = "";
+export const soundSets = {
+  modern: [
+    ["mai-furo", "Fúró"], ["mai-utvefuro", "Ütvefúró"], ["mai-betonkevero", "Betonkeverő"],
+    ["mai-porszivozas", "Porszívózás"], ["mai-kerekcsere", "Kerékcsere"],
+    ["mai-mosogep-csikorgas", "Mosógép csikorgása"], ["mai-ajtonyitas", "Ajtónyitás"],
+    ["mai-rollo-lehuzas", "Rolló lehúzása"], ["mai-rollo-felhuzas", "Rolló felhúzása"],
+    ["mai-suttogas", "Suttogás"], ["mai-nevetes", "Nevetés"], ["mai-kacaj", "Kacaj"],
+    ["mai-futty", "Fütty"], ["mai-autofekezes", "Autófékezés"], ["mai-lift", "Lift"],
+    ["mai-hallo", "Halló!"], ["mai-hello", "Helló!"], ["mai-szervusz", "Szervusz!"],
+    ["mai-dallam", "Rövid dallam"]
+  ],
+  folk: [
+    ["regi-soprogetes", "Söprögetés"], ["regi-ajtocsikorgas", "Régi ajtó csikorgása"],
+    ["regi-kutyaugatas", "Kutyaugatás"], ["regi-macskanyavogas", "Macskanyávogás"],
+    ["regi-szekreccsenes", "Szék reccsenése"], ["regi-uvegkopogas", "Halk üvegkopogás"],
+    ["regi-madarfutty", "Kerti madárfütty"]
+  ]
+};
+export function createAmbientSounds({ button, previewButton, base, style: initialStyle = "modern", onSound = () => {}, env = window, doc = document }) {
+  let context, gain, enabled = false, open = false, loading = false, errorMessage = "";
+  let style = initialStyle === "folk" ? "folk" : "modern", loadId = 0;
+  const decoded = new Map(), pending = new Map();
   let timer = null, due = 0, remaining = 60000, bag = [], last = -1;
   let openedAt = 0, firstPending = true;
   const playing = new Set();
   function label() {
     button.textContent = loading ? "Hangok betöltése…" : enabled ? "Hang kikapcsolása" : errorMessage ? "Hang újrapróbálása" : "Hang bekapcsolása";
     button.setAttribute("aria-pressed", String(enabled));
-    button.title = errorMessage || "Halk háttérhang: 1 perc után, majd véletlenszerűen 1, 2 vagy 5 percenként. Csak nyitott, látható chatnél.";
+    button.title = errorMessage || "Halk, legfeljebb 3 másodperces hangok a választott pároshoz. Automatikusan 1 perc után, majd 1, 2 vagy 5 percenként; a Hangpróba azonnal lejátszik egy mintát.";
     button.disabled = loading;
+    if (previewButton) {
+      previewButton.disabled = loading;
+      previewButton.title = errorMessage || (style === "folk" ? "Illés és Anna korabeli hangjaiból egy rövid minta" : "Max és Lea mai hangjaiból egy rövid minta");
+    }
   }
   function pause() {
     if (timer !== null) {
@@ -22,16 +45,21 @@ export function createAmbientSounds({ button, base, env = window, doc = document
     playing.clear();
   }
   function schedule() {
-    if (!enabled || !open || doc.hidden || !buffers || context.state !== "running" || timer !== null) return;
+    if (!enabled || loading || !open || doc.hidden || !decoded.has(style) || context.state !== "running" || timer !== null) return;
     due = Date.now() + remaining;
     timer = env.setTimeout(tick, remaining);
   }
-  function tick() {
-    timer = null;
-    if (!enabled || !open || doc.hidden || context.state !== "running") return;
+  function playOne() {
+    if (!enabled || !open || doc.hidden || context.state !== "running") return false;
+    const buffers = decoded.get(style);
+    if (!buffers) return false;
     if (!bag.length) {
-      bag = [0, 1, 2, 3].sort(() => Math.random() - .5);
-      if (bag.at(-1) === last) [bag[0], bag[3]] = [bag[3], bag[0]];
+      bag = Array.from({ length: buffers.length }, (_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+      if (bag.length > 1 && bag.at(-1) === last) [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
     }
     last = bag.pop();
     firstPending = false;
@@ -40,9 +68,27 @@ export function createAmbientSounds({ button, base, env = window, doc = document
     source.connect(gain);
     playing.add(source);
     source.onended = () => playing.delete(source);
-    source.start();
+    source.start(0, 0, 3);
+    try { onSound({ style, label: soundSets[style][last][1], durationMs: 3000 }); } catch { /* Decorative UI must not stop sound scheduling. */ }
+    return true;
+  }
+  function tick() {
+    timer = null;
+    if (!playOne()) return;
     remaining = intervals[Math.floor(Math.random() * intervals.length)];
     schedule();
+  }
+  function ensureBuffers(which) {
+    if (decoded.has(which)) return Promise.resolve(decoded.get(which));
+    if (pending.has(which)) return pending.get(which);
+    const promise = Promise.all(soundSets[which].map(async ([slug]) => {
+      const response = await env.fetch(new URL("media/ibox/szakmester-magyarorszag-" + slug + ".mp3?v=hu-helper-sound-scenes-20261103", base));
+      if (!response.ok) throw new Error("sound");
+      return context.decodeAudioData(await response.arrayBuffer());
+    })).then(buffers => { decoded.set(which, buffers); return buffers; })
+      .finally(() => pending.delete(which));
+    pending.set(which, promise);
+    return promise;
   }
   async function activate() {
     const AudioContext = env.AudioContext || env.webkitAudioContext;
@@ -50,7 +96,7 @@ export function createAmbientSounds({ button, base, env = window, doc = document
     if (!context) {
       context = new AudioContext();
       gain = context.createGain();
-      gain.gain.value = .16;
+      gain.gain.value = .22;
       gain.connect(context.destination);
       context.addEventListener("statechange", () => {
         if (enabled && context.state !== "running") { enabled = false; pause(); label(); }
@@ -59,26 +105,35 @@ export function createAmbientSounds({ button, base, env = window, doc = document
     // Called directly by the click handler, before fetching/decoding any files.
     await context.resume();
     if (context.state !== "running") throw new Error("gesture");
-    if (!buffers) buffers = await Promise.all(files.map(async file => {
-      const response = await env.fetch(new URL("media/ibox/" + file + "?v=1", base));
-      if (!response.ok) throw new Error("sound");
-      return context.decodeAudioData(await response.arrayBuffer());
-    }));
+    let requested;
+    do { requested = style; await ensureBuffers(requested); } while (requested !== style);
     enabled = true;
     remaining = firstPending ? Math.max(0, 60000 - (Date.now() - openedAt)) : 60000;
     schedule();
   }
   button.type = "button";
-  button.addEventListener("click", async () => {
+  async function enableOrPreview(preview) {
     if (loading) return;
-    if (enabled) { enabled = false; pause(); label(); return; }
+    if (enabled && !preview) { enabled = false; pause(); label(); return; }
     errorMessage = ""; loading = true; label();
-    try { await activate(); }
+    try {
+      if (!enabled) await activate();
+      if (preview) {
+        pause();
+        playOne();
+        remaining = 60000;
+      }
+    }
     catch {
       enabled = false; pause();
       errorMessage = "A hang most nem indítható. Újabb kattintással próbálhatja meg; hang nélkül is működik a segítő.";
-    } finally { loading = false; label(); }
-  });
+    } finally { loading = false; label(); schedule(); }
+  }
+  button.addEventListener("click", () => enableOrPreview(false));
+  if (previewButton) {
+    previewButton.type = "button";
+    previewButton.addEventListener("click", () => enableOrPreview(true));
+  }
   doc.addEventListener("visibilitychange", () => doc.hidden ? pause() : schedule());
   env.addEventListener("pagehide", pause);
   env.addEventListener("pageshow", () => { remaining = 60000; schedule(); });
@@ -87,6 +142,24 @@ export function createAmbientSounds({ button, base, env = window, doc = document
     setOpen(value) {
       if (open === value) return;
       pause(); open = value; remaining = 60000; openedAt = Date.now(); firstPending = true; schedule();
+    },
+    setStyle(value) {
+      const next = value === "folk" ? "folk" : "modern";
+      if (next === style) return;
+      pause(); style = next; bag = []; last = -1;
+      remaining = 60000; openedAt = Date.now(); firstPending = true;
+      if (!enabled) { label(); return; }
+      const id = ++loadId;
+      loading = true; label();
+      ensureBuffers(style).then(() => {
+        if (id === loadId) { loading = false; label(); schedule(); }
+      }).catch(() => {
+        if (id === loadId) {
+          loading = false; enabled = false;
+          errorMessage = "A választott páros hangjai most nem tölthetők be. Próbálja újra.";
+          label();
+        }
+      });
     },
     // Exposed only to the host for clean removal, never a timer acceleration flag.
     destroy() { enabled = false; pause(); context?.close(); }
