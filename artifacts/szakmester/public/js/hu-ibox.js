@@ -15,7 +15,7 @@
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=hu-max-lea-20261103", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-helper-small-portraits-20261103", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -77,7 +77,8 @@
   aiChoice.hidden = true;
   const aiConsent = make("input");
   aiConsent.type = "checkbox";
-  aiChoice.append(aiConsent, document.createTextNode("Külső AI: a kérdésemet a Groq feldolgozhatja."));
+  aiChoice.append(aiConsent, document.createTextNode("Külső AI engedélyezése (Groq)"));
+  aiChoice.title = "Bekapcsolva a kérdését a Groq feldolgozhatja.";
   const aiStatus = make("p", "", "ai-status");
   aiStatus.setAttribute("role", "status");
   aiStatus.hidden = true;
@@ -108,13 +109,14 @@
   panel.append(top, figures, characterTools, note, aiChoice, messages, quick, form, aiStatus, socialControls, privacy);
   const launcher = make("button", null, "launcher");
   const launcherMark = make("img", null, "launcher-mark");
-  launcherMark.src = new URL("media/ibox/szakmester-magyarorszag-modern-ai-jel.svg?v=hu-max-lea-20261103", base).href;
+  launcherMark.src = new URL("media/ibox/szakmester-magyarorszag-ai-fenygyuru.webp?v=hu-ai-ring-20261103", base).href;
   launcherMark.alt = "";
   launcherMark.setAttribute("aria-hidden", "true");
   const launcherLabel = make("span", "Segítő megnyitása", "launcher-label");
   launcher.append(launcherMark, launcherLabel);
   launcher.id = "i-box-launcher";
   launcher.type = "button";
+  launcher.title = "Segítő megnyitása";
   launcher.setAttribute("aria-label", "Szakmester.hu segítőablak megnyitása");
   launcher.setAttribute("aria-controls", panel.id);
   root.append(panel, launcher);
@@ -401,8 +403,6 @@
         }
       }
       if (aiEnabled && aiConsent.checked) {
-        aiStatus.hidden = false;
-        aiStatus.textContent = "A Groq AI megfogalmazza a választ…";
         animateFigures(who, "state-fulel", 24000);
         try {
           const response = await fetch(new URL("php/ibox-chat.php", base), { method: "POST",
@@ -411,9 +411,9 @@
           const data = await response.json();
           if (!response.ok || typeof data.answer !== "string" || !data.answer.trim()) throw new Error("AI");
           answer = withoutGreeting(data.answer);
-          aiStatus.textContent = "AI által megfogalmazott válasz · Groq";
         } catch {
-          aiStatus.textContent = "Az AI most nem adott választ. A saját tudásbázist használjuk.";
+          aiStatus.hidden = false;
+          aiStatus.textContent = "Az AI nem elérhető; saját tudásbázisból válaszolunk.";
         }
       }
        if (!answer && /^(?:szia|hello|jo napot|koszon|udvoz)/.test(normalized)) {
