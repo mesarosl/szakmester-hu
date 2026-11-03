@@ -5,6 +5,12 @@ description: Egymástól független kiegészítések jelölt blokkjai együtt é
 
 A PHP-héj ugyanazt a modult inline is beágyazhatja a verziózott külső fájl mellett. A `script.src`-lista önmagában nem mutatja meg az összes inicializálási tulajdonost.
 
+A tényleges HTTP-válaszban is ellenőrizd a kiadott gyorsítótár-verziót, ne csak az FTP-n visszaolvasott belépőfájlban.
+
+**Why:** Egy később futó közös PHP-burkoló visszaírta a régi verzióparamétert, így a feltöltött belépőfájlok frissítése önmagában nem juttatta el az új megjelenítést a korábbi látogatóknak.
+
+**How to apply:** A teljes HTML-feldolgozási lánc utolsó normalizálóját is vizsgáld. Csak az érintett modul verzióját módosítsd, és a szokásos, lekérdezés nélküli nyilvános URL kimenetét is ellenőrizd.
+
 **Why:** A korábban lefutó inline kereső beállította a globális inicializálási őrt, ezért a bizonyítottan új külső fájl nem tudta átvenni a működést.
 
 **How to apply:** Ütközésnél az inline scriptblokkokat és az első inicializálás tényleges forrását is vizsgáld. Csak a saját, egyértelműen azonosított régi modult váltsd ki; más kiegészítések és országok maradjanak érintetlenek.

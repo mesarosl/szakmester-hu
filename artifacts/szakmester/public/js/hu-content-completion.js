@@ -1,3 +1,6 @@
+/* HU CRITICAL UI REPAIRS */
+(()=>{const s=document.currentScript;if(!s||document.querySelector("[data-hu-critical-ui-loader]"))return;const e=document.createElement("script");e.src=new URL("hu-critical-ui-repairs.js?v=20261102",s.src).href;e.dataset.huCriticalUiLoader="";document.head.append(e);})();
+(()=>{const current=document.currentScript;if(!current||document.querySelector("[data-hu-contact-address]"))return;const script=document.createElement("script");script.src=new URL("hu-contact-address.js?v=1",current.src).href;script.dataset.huContactAddress="";document.head.append(script);})();
 (() => {
   "use strict";
   if (window.__huContentCompletion) return;

@@ -1,5 +1,9 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__.'/php/hu-document-contract.php';
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 require_once __DIR__.'/php/listing-seo-core.php';

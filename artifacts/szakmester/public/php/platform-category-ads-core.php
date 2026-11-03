@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/platform-ad-invoices.php';
 // Own platform promotions, not member accounts, package grants or category writes.
 function platformAdCountries(): array {

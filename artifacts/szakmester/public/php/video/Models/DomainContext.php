@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 namespace Szakmester\Video;
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once dirname(__DIR__) . '/languages.php';
 
 final class DomainContext

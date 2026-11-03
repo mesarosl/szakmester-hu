@@ -2,6 +2,9 @@
 declare(strict_types=1);
 namespace Szakmester\Video;
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class VideoJobService
 {
     public function __construct(private readonly VideoRepository $repository) {}

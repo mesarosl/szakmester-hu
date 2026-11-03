@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/InvoiceEngine.php';
 
 /** Every billing message must also reach the owner's central accounting inbox. */

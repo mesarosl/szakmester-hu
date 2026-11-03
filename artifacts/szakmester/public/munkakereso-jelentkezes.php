@@ -1,6 +1,9 @@
 <?php
 
 /* OWNER_SECTION_REVIEW */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 ob_start(static function(string $html):string {
  if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
  $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';

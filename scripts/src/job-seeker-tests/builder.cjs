@@ -1,10 +1,13 @@
 /* Content is deterministic; the browser chooses a cryptographically shuffled attempt. */
+const {normalize}=require("./editorial.cjs");
 const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(4))).replace(".", ",");
 function builder() {
   const groups = new Map(), prompts = new Set();
   function add(group, prompt, answer, distractors, explanation) {
-    answer = String(answer);
-    const options = [...new Set([answer, ...distractors.map(String)])].slice(0, 4);
+    prompt = normalize(prompt);
+    explanation = normalize(explanation);
+    answer = normalize(answer);
+    const options = [...new Set([answer, ...distractors.map(normalize)])].slice(0, 4);
     if (options.length !== 4 || prompts.has(prompt)) return;
     if (!prompt || !explanation) throw Error("Missing question text");
     prompts.add(prompt);

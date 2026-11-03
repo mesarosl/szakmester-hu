@@ -1,5 +1,8 @@
 <?php
 // Loaded by master-ads.php, after its protected store and response helpers.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!defined('MASTER_ADS_FILE')) { http_response_code(404); exit; }
 require_once __DIR__ . '/../services/MasterB2BCatalog.php';
 

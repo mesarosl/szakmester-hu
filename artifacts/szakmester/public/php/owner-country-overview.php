@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // This console neither uploads nor renders private registration media.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))define('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP',true);
 require_once __DIR__.'/master-registration-core.php';
 

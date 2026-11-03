@@ -3,6 +3,9 @@
  * Field-sales message editor. This partial is intended to be included by the
  * authenticated admin router after its field-sales permission check.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $fieldSalesAllowed = function_exists('loggedIn')
     && function_exists('canDo')
     && loggedIn()

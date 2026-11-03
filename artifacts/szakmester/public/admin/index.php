@@ -1,5 +1,8 @@
 <?php
 // Start the new editor's CSRF session before any existing HTML output.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (($_GET['tab'] ?? '') === 'banners' && session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params(['path'=>'/admin/','secure'=>!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off','httponly'=>true,'samesite'=>'Lax']);
     if (!session_start()) { http_response_code(503); exit('Admin security session is unavailable.'); }
@@ -11,7 +14,8 @@ if (($_GET['tab'] ?? '') === 'banners' && session_status() !== PHP_SESSION_ACTIV
 
 // ── Konfiguráció ──────────────────────────────────────────────────────────────
 define('AUTH_COOKIE',    'sz_adm4');
-define('SITE_URL',       'https://www.szakmester.hu');
+require_once __DIR__.'/../php/platform-heart/bootstrap.php';
+define('SITE_URL', platformHeartOrigin('https://www.szakmester.hu'));
 require_once __DIR__ . '/../php/worker-approval-security.php';
 require_once __DIR__ . '/../php/article-media.php';
 
@@ -679,6 +683,8 @@ $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $msg    = '';
 $msgType = 'success';
 require __DIR__.'/person-moderation-controller.php';
+// PLATFORM_HEART_CONTROLLER_V1: owner-only; no changes to existing admin routes.
+if ($tab === 'platform-heart') require __DIR__.'/platform-heart-controller.php';
 
 // Jogosultság-ellenőrzés
 
@@ -3045,6 +3051,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <?php if (isAdmin()): ?>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
     <a href="?tab=owner-overview" class="<?= $tab==='owner-overview'?'active':'' ?>">Országos főadmin – jelentkezők</a>
+    <a href="?tab=platform-heart" class="<?= $tab==='platform-heart'?'active':'' ?>">Rendszervédelem – központi vezérlő</a>
     <a href="?tab=platform-category-ads">Platformhirdetések – országok és lépések</a>
     <a href="adriagroup-nexus.php?view=owner-overview">Nexus – minden ország áttekintése</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
@@ -3906,6 +3913,8 @@ elseif ($tab === 'jobs'):
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'platform-category-ads' && isAdmin()):
   require __DIR__.'/../services/platform-category-ads/ui/admin.php';
+elseif ($tab === 'platform-heart' && isAdmin()):
+  require __DIR__.'/platform-heart-view.php';
 elseif ($tab === 'owner-overview' && isAdmin()):
   require __DIR__.'/../services/adriagroup/overview-ui/panel.php';
 elseif ($tab === 'master-registration' && isAdmin()):

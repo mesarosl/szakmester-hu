@@ -139,7 +139,7 @@ const hungarianSpelling = [
   ["Melyik a helyesen írt szó? (a jövőben dolgozni szeretne)","jelentkezés",["jelent kezés","jelentkkezés","jelentkezéss"]],
   ["Egészítsd ki: ___ még nem tudjuk az eredményt.","Egyelőre",["Egyenlőre","Egyelöre","Egylőre"]],
   ["Egészítsd ki: A két deszkát ___ hosszúra vágták.","egyenlő",["egyelő","egyenlö","eggyenlő"]],
-  ["Egészítsd ki: A feladatot ___ kell kezdeni, nem halogatni.","el kell",["elkell","elkel","ell kell"]],
+  ["Egészítsd ki: A feladatot ___ kezdeni, nem halogatni.","el kell",["elkell","elkel","ell kell"]],
   ["Egészítsd ki: A kollégák ___ dolgoztak a feladaton.","együtt",["együt","eggyütt","eggyüt"]],
   ["Egészítsd ki: Kérlek, ___ a hiányzó adatot!","pótold",["pótóld","póttold","pottold"]],
   ["Egészítsd ki: A munkát ___ ellenőriztük.","kétszer",["két szer","kéttszzer","kéttszer"]],

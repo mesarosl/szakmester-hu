@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Only serves the same public HTML file selected by the reviewed Apache rules.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $publicRoot = realpath(dirname(__DIR__, 2));
 $rawUri = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
 $uri = is_string($rawUri) ? rawurldecode($rawUri) : '';

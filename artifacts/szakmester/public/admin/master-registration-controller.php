@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('isAdmin') || !isAdmin() || !canDo('masters') || !defined('AUTH_COOKIE')) {
     http_response_code(403); exit('Csak a főadmin kezelheti a regisztrációkat.');
 }

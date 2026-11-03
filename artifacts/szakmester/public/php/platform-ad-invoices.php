@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Actual, owner-supplied invoices. Never manufacture a legal invoice or debt for an own promotion.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 class PlatformInvoiceNotSent extends InvalidArgumentException {}
 function platformInvoiceDir(string $root): string {
     $dir=$root.'/admin-data/platform-ad-invoices';

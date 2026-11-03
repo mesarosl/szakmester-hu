@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $registrationStyleNonce=base64_encode(random_bytes(18));
 
 /* OWNER_SECTION_REVIEW */

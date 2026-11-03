@@ -81,7 +81,10 @@
 
   function fetchManifest(force) {
     // The selector must reflect the current registry, never a cached older topic list.
-    var url = new URL('job-seeker-tests/manifest.json?v=logic-list-20261008', baseUrl).href;
+    var manifestPath = window.SzakmesterHeart ? window.SzakmesterHeart.endpoint('practice-tests', 'manifest') : new URL('job-seeker-tests/manifest.json', baseUrl).href;
+    var url = new URL(manifestPath);
+    url.searchParams.set('v', 'logic-list-20261008');
+    url = url.href;
     return fetch(url, { credentials: 'same-origin', cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('A tesztkategóriák most nem érhetők el. Ellenőrizd a kapcsolatot, majd próbáld újra.');
@@ -371,7 +374,7 @@
     if (!category) return Promise.reject(new Error('A kiválasztott témakör nem található.'));
     var url = safeAsset(category.file);
     if (!url) return Promise.reject(new Error('A kiválasztott témakör fájlja nem biztonságos hivatkozás.'));
-    return fetch(url, { credentials: 'same-origin' }).then(function (response) {
+    return fetch(url, { credentials: 'same-origin', cache: 'no-store' }).then(function (response) {
       if (!response.ok) throw new Error('A kérdések most nem érhetők el. Próbáld újra.');
       return response.json();
     }).then(function (bank) {
@@ -758,7 +761,7 @@
     var prompt = String((question && question.prompt) || '').toLocaleLowerCase('hu-HU');
     var kind = /háromszög|átfogó|befogó|derékszög/.test(prompt) ? 'triangle' :
       /téglalap|négyzet.*(?:oldal|terület|kerület)/.test(prompt) ? 'rectangle' :
-      /kör(?!nyezet|ül)|sugár|átmérő/.test(prompt) ? 'circle' :
+      /(?:^|[^\p{L}])kör(?!nyezet|ül)|sugár|átmérő/u.test(prompt) ? 'circle' :
       /koordináta|függvény|grafikon|tengely|egyenlet/.test(prompt) ? 'graph' :
       /áram|feszültség|ellenállás|kapcsolás/.test(prompt) ? 'circuit' :
       /molekula|atom|kémiai|vegyület/.test(prompt) ? 'molecule' : 'context';
@@ -855,7 +858,7 @@
           button === document.activeElement);
       });
       if (!feedback.correct) {
-        var pane = container.closest('.jst-quiz-question-pane');
+        var pane = container.closest('.jst-quiz-question-pane') || container.querySelector('.jst-quiz-question-pane');
         if (pane) {
           pane.classList.remove('jst-quiz-wrong-flash');
           void pane.offsetWidth;

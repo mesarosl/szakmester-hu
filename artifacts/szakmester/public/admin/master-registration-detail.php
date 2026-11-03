@@ -4,6 +4,9 @@
  * This view deliberately edits only the private draft; approval/package state and
  * consent are controlled by their dedicated server-side workflows.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('isAdmin') || !isAdmin()) {
     http_response_code(403);
     echo '<section class="alert alert-danger" role="alert">Ehhez a tulajdonosi felülethez nincs hozzáférése.</section>';

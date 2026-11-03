@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/email-registration-context.php';
 require_once __DIR__.'/advertiser-details-core.php';
 if (!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP')) define('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP',true);

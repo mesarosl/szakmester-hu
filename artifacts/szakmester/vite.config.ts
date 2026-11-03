@@ -3,6 +3,7 @@ import { sosPreviewBridge } from "../../scripts/sos/preview.mjs";
 import { publicLaunchPreviewBridge } from "../../scripts/public-launch/preview-bridge.mjs";
 import { communityPreviewBridge } from "../../scripts/home-community/preview-bridge.mjs";
 import { workerQuizPreviewBridge } from "../../scripts/src/job-seeker-tests/preview-bridge.mjs";
+import { nativePhpSourceGuard } from "../../scripts/public-launch/native-preview.mjs";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -54,6 +55,7 @@ export default defineConfig({
           ),
         ]
       : []),
+    nativePhpSourceGuard(),
   ],
   resolve: {
     alias: {
@@ -74,6 +76,26 @@ export default defineConfig({
     allowedHosts: true,
     // The Loopia-admin catalogue is authoritative; do not preview an older local JSON snapshot.
     proxy: {
+      [`${previewPrefix}/php/platform-heart.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/api/content.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/articles.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/category-pages.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
       [`${previewPrefix}/php/hu-employment-search.php`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,
@@ -190,12 +212,6 @@ export default defineConfig({
         rewrite: (url) => url.slice(previewPrefix.length),
       },
       [`${previewPrefix}/php/subcategories.php`]: {
-        target: "https://www.szakmester.hu",
-        changeOrigin: true,
-        rewrite: (url) => url.slice(previewPrefix.length),
-      },
-      // Preview only the consent-filtered, public worker search feed.
-      [`${previewPrefix}/php/public-workers.php`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,
         rewrite: (url) => url.slice(previewPrefix.length),

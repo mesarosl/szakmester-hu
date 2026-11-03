@@ -7,6 +7,22 @@ $sosEndpoint = $sosBasePath . '/php/sos.php';
 $sosLogin = '#sos-master-area';
 $sosBrandName = (string) (($sosContext['brand'] ?? '') ?: 'Szakmester.hu');
 $sosCategoryList = is_array($sosCategories ?? null) ? $sosCategories : [];
+$sosCssVersion = (string) filemtime(__DIR__.'/../css/sos.css');
+require_once __DIR__.'/market-site-shell.php';
+$sosRenderSitePart = static function (string $part) use ($sosBasePath): void {
+    ob_start();
+    marketSiteRenderSnapshot($part);
+    $markup = (string) ob_get_clean();
+    // The production snapshots are authoritative. Only preview base paths vary.
+    if ($sosBasePath !== '.') {
+        $markup = preg_replace_callback(
+            '~\b(href|src)="(?:https://www\.szakmester\.hu)?(/[^"]*)"~',
+            static fn(array $m): string => $m[1].'="'.htmlspecialchars($sosBasePath.htmlspecialchars_decode($m[2], ENT_QUOTES), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"',
+            $markup
+        );
+    }
+    echo $markup;
+};
 $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): string {
     // The static main site uses hash routes; PHP services keep their real paths.
     $suffix = str_contains($route, '.php') || $sosBasePath !== '.' ? $route : '/#' . $route;
@@ -21,12 +37,19 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <title>SOS szakipari segítség – Szakmester.hu</title>
 <meta name="description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
 <link rel="canonical" href="https://www.szakmester.hu/sos-mentoszolgalat.php">
-<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=public-frame-1360-2">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/assets/index-DZWKaadK.css">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/platform-shell-v1.css?v=public-frame-1360-1">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/hu-audit-fixes.css?v=20261017-1">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=<?= $sosEsc($sosCssVersion) ?>">
 <link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=footer-final">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/market-site-shell.css?v=sos-shared-20261102">
 <script defer src="<?= $sosEsc($sosBasePath) ?>/js/platform-shell-v1.js?v=public-frame-1360-1"></script>
 <script defer src="<?= $sosEsc($sosBasePath) ?>/js/master-finder-slider.js?v=master-finder-montage-3" data-master-finder-slider></script>
 </head>
-<body<?= ($_GET['view'] ?? '')==='master' ? ' class="sos-master-embedded"' : '' ?>>
+<body class="market-site-body<?= ($_GET['view'] ?? '')==='master' ? ' sos-master-embedded' : '' ?>">
+<div class="market-site-page sos-shared-site-frame">
+<?php $sosRenderSitePart('header'); ?>
+<?php $sosRenderSitePart('notice'); ?>
 <main
   class="sos-app"
   id="sos-app"
@@ -36,52 +59,10 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
   lang="hu"
 >
   <div class="sos-shell">
-    <header class="sos-header">
-      <a class="sos-brand" href="<?= $sosEsc($sosBasePath) ?>/" aria-label="<?= $sosEsc($sosBrandName) ?> főoldal">
-        <span class="sos-brand-name"><span class="sos-brand-first">SZAK</span><b>MESTER</b><small>.HU</small></span>
-      </a>
-      <div class="sos-header-note"><span class="sos-header-mark" aria-hidden="true"></span> Sürgős szakipari segítség</div>
-      <a class="sos-site-login" href="<?= $sosSiteHref('/belepés') ?>">Belépés</a>
-      <details class="sos-register-menu">
-        <summary>Regisztráció <span aria-hidden="true">⌄</span></summary>
-        <div class="sos-register-options">
-          <a href="<?= $sosSiteHref('/regisztracio/mester') ?>"><b>Szakember vagyok</b><small>Hirdetem a szolgáltatásaimat</small></a>
-          <a href="<?= $sosSiteHref('/regisztracio/munkas') ?>"><b>Munkát keresek</b><small>Elhelyezkedem vagy állást váltok</small></a>
-          <a href="<?= $sosSiteHref('/regisztracio/megrendelo') ?>"><b>Munkát adok fel</b><small>Hirdetést teszek a munkabörze oldalra</small></a>
-        </div>
-      </details>
+    <div class="sos-service-access">
+      <span>SOS 0–24 · Sürgős szakipari segítség</span>
       <a class="sos-master-login" href="<?= $sosEsc($sosLogin) ?>">Mester belépés <span aria-hidden="true">↗</span></a>
-    </header>
-    <nav class="sos-site-navigation" aria-label="Fő navigáció">
-      <a href="<?= $sosSiteHref('/') ?>">Főoldal</a>
-      <a href="<?= $sosSiteHref('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>">Szakmester kereső</a>
-      <a href="<?= $sosSiteHref('/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>">Munkabörze</a>
-      <a href="<?= $sosSiteHref('/munkat-keresok') ?>">Munkát keresők</a>
-      <a href="<?= $sosSiteHref('/tippek-trukkok') ?>">Tippek és trükkök</a>
-      <a href="<?= $sosSiteHref('/kontakt') ?>">Kontakt</a>
-      <a href="<?= $sosSiteHref('/mesterek-hirdetesei') ?>">Mesterek hirdetései</a>
-      <a href="<?= $sosSiteHref('/webshop') ?>">Webshop</a>
-      <a class="sos-site-navigation-current" href="<?= $sosSiteHref('/sos-mentoszolgalat.php') ?>" aria-current="page">SOS 0–24</a>
-    </nav>
-    <details class="sos-mobile-navigation">
-      <summary aria-controls="sos-mobile-menu">Menü <span aria-hidden="true">+</span></summary>
-      <nav id="sos-mobile-menu" aria-label="Mobil fő navigáció">
-        <a href="<?= $sosSiteHref('/') ?>">Főoldal</a>
-        <a href="<?= $sosSiteHref('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>">Szakmester kereső</a>
-        <a href="<?= $sosSiteHref('/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>">Munkabörze</a>
-        <a href="<?= $sosSiteHref('/munkat-keresok') ?>">Munkát keresők</a>
-        <a href="<?= $sosSiteHref('/tippek-trukkok') ?>">Tippek és trükkök</a>
-        <a href="<?= $sosSiteHref('/kontakt') ?>">Kontakt</a>
-        <a href="<?= $sosSiteHref('/mesterek-hirdetesei') ?>">Mesterek hirdetései</a>
-        <a href="<?= $sosSiteHref('/webshop') ?>">Webshop</a>
-        <a href="<?= $sosSiteHref('/sos-mentoszolgalat.php') ?>" aria-current="page">SOS 0–24</a>
-        <a href="<?= $sosSiteHref('/belepés') ?>">Belépés</a>
-        <a href="<?= $sosSiteHref('/regisztracio/mester') ?>">Szakember vagyok · regisztráció</a>
-        <a href="<?= $sosSiteHref('/regisztracio/munkas') ?>">Munkát keresek · regisztráció</a>
-        <a href="<?= $sosSiteHref('/regisztracio/megrendelo') ?>">Munkát adok fel · regisztráció</a>
-        <a href="#sos-master-area">Mester belépés</a>
-      </nav>
-    </details>
+    </div>
 
     <section class="sos-hero" aria-labelledby="sos-title">
       <div class="sos-hero-copy">
@@ -233,50 +214,17 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
     </div>
 
     <?php require __DIR__.'/master-suite-footer-view.php'; ?>
-    <footer class="sos-footer">
-      <div class="sos-footer-grid">
-        <div class="sos-footer-about">
-          <a class="sos-footer-brand" href="<?= $sosSiteHref('/') ?>" aria-label="Szakmester.hu főoldal"><span class="sos-brand-name"><span class="sos-brand-first">SZAK</span><b>MESTER</b><small>.HU</small></span></a>
+    <div class="sos-service-notes">
           <p>Magyarország szakemberkeresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!</p>
           <p class="sos-footer-sos-tagline">Helyi szakipari segítségkérés, egyértelműen.</p>
-        </div>
-        <div class="sos-footer-column">
-          <h2>Navigáció</h2>
-          <a href="<?= $sosSiteHref('/') ?>">Főoldal</a>
-          <a href="<?= $sosSiteHref('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>">Szakmester kereső</a>
-          <a href="<?= $sosSiteHref('/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>">Munkabörze</a>
-          <a href="<?= $sosSiteHref('/munkat-keresok') ?>">Munkát keresők</a>
-          <a href="<?= $sosSiteHref('/tippek-trukkok') ?>">Tippek és trükkök</a>
-          <a href="<?= $sosSiteHref('/szakember-kategoria-mester-kategoriak-mestersegek-leirasai') ?>">Mesterségek leírása</a>
-          <a href="<?= $sosSiteHref('/hirdetes-feladasa') ?>">Hirdetés feladása</a>
-          <a href="<?= $sosSiteHref('/mesterek-hirdetesei') ?>">Mesterek hirdetései</a>
-          <a href="<?= $sosSiteHref('/webshop') ?>">Webshop</a>
-          <a href="<?= $sosSiteHref('/kontakt') ?>">Kontakt</a>
-          <a href="<?= $sosSiteHref('/master/dashboard.php') ?>">Mesteri felület</a>
-        </div>
-        <div class="sos-footer-column">
-          <h2>Jogi információk</h2>
-          <a href="<?= $sosSiteHref('/aszf') ?>">ÁSZF</a>
-          <a href="<?= $sosSiteHref('/adatvedelem') ?>">Adatvédelem (GDPR)</a>
-          <a href="<?= $sosSiteHref('/cookie-kezeles') ?>">Cookie kezelés</a>
-          <a href="<?= $sosSiteHref('/arjegyzek') ?>">Árjegyzék</a>
-          <a href="<?= $sosSiteHref('/impresszum') ?>">Impresszum</a>
-          <a href="<?= $sosSiteHref('/rolunk') ?>">Rólunk</a>
-          <a href="<?= $sosSiteHref('/szabalyzat') ?>">Szabályzat</a>
-        </div>
-        <div class="sos-footer-column sos-footer-contact">
-          <h2>Elérhetőség</h2>
           <a href="<?= $sosSiteHref('/kontakt') ?>">Kapcsolatfelvétel a Szakmester.hu-val</a>
-        </div>
-      </div>
-      <div class="sos-footer-bottom">
-        <span>© <?= date('Y') ?> SZAKMESTER.HU — Minden jog fenntartva.</span>
-        <span>Megbízható Magyar Szolgáltatói Platform</span>
-        <span class="sos-footer-domain"><?= $sosEsc($sosContext['domain'] ?? 'szakmester.hu') ?></span>
-      </div>
-    </footer>
+          <a href="<?= $sosSiteHref('/master/dashboard.php') ?>">Mesteri felület</a>
+    </div>
   </div>
 </main>
+<?php $sosRenderSitePart('footer'); ?>
+</div>
+<script src="<?= $sosEsc($sosBasePath) ?>/js/market-site-shell.js?v=sos-shared-20261102" defer></script>
 <script src="<?= $sosEsc($sosBasePath) ?>/js/sos.js?v=sos-20261009" defer></script>
 </body>
 </html>

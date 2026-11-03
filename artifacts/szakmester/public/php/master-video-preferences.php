@@ -3,6 +3,9 @@
  * Private registration metadata only. Never renders, publishes, creates a
  * public profile, stores credentials or opens registration.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function masterVideoSettings(): array {
     $file = __DIR__ . '/../admin-data/master-video-config.json';
     $config = is_file($file) ? json_decode((string)file_get_contents($file), true) : null;

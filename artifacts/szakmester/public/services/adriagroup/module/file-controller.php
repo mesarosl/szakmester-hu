@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/file-nexus.php';
 ini_set('display_errors','0');
 header('Cache-Control: private, no-store');

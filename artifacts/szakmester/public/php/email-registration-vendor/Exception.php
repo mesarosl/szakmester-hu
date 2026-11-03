@@ -26,6 +26,9 @@ namespace PHPMailer\PHPMailer;
  *
  * @author Marcus Bointon <phpmailer@synchromedia.co.uk>
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 class Exception extends \Exception
 {
     /**

@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** HU registration-sheet policy. A saved draft never grants a public entitlement. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function masterFormPolicy(string $tier): array {
     $policies = [
         'minimalista'=>['price'=>1100,'photos'=>8,'socials'=>1,'categories'=>3,'countries'=>1,'ads'=>0,'products'=>0,'rentals'=>false],

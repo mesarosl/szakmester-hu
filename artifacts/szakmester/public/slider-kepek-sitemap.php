@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/xml; charset=utf-8');
 header('X-Content-Type-Options: nosniff');header('Cache-Control: no-cache');
 require_once __DIR__.'/services/HuSliderSeo.php';

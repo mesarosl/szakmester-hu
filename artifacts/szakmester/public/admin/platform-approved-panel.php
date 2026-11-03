@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if(!function_exists('isAdmin')||!isAdmin())return;
 require_once dirname(__DIR__).'/php/platform-category-ads-core.php';
 $ownEscape=static fn($value)=>htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8');

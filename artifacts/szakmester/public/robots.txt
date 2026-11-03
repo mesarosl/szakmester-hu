@@ -4,6 +4,7 @@ Disallow: /admin
 Disallow: /moderator
 Disallow: /api
 Disallow: /php
+Allow: /php/platform-category-ad-image.php?id=
 Allow: /php/hu-master-media.php
 Allow: /php/worker-photo.php?id=
 Allow: /php/hu-job-media.php?token=
@@ -20,3 +21,4 @@ Sitemap: https://www.szakmester.hu/hirdetes-sitemap.php
 Sitemap: https://www.szakmester.hu/slider-kepek-sitemap.php
 Disallow: /private/
 Disallow: /tmp/
+Sitemap: https://www.szakmester.hu/tippek-sitemap.php

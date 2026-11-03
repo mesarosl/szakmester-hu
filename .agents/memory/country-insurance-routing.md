@@ -11,6 +11,12 @@ A szakmester.hu biztosítási kérelmeinek fogadó e-mail-címét a központi f�
 
 **How to apply:** A főadmin kezdőnézetéből és országos áttekintéséből egyaránt legyen elérhető a magyar biztosítás beállítása. A mentés és a tényleges ajánlatkérés ugyanazt a címzettbeállítást használja; ne külön, hatástalan adminpéldányt tároljon. Más ország címzettjét ez a magyar kérés nem módosíthatja. A címzett szerkeszthetősége nem bizonyítja levél kézbesítését; éles teszt ne írjon be kitalált címet, és ne küldjön kéretlen tesztlevelet.
 
+Az üres fogadóbeállítás nem felhatalmazás egy régi, forrásba égetett partnercím visszaállítására.
+
+**Why:** A két aktív magyar beállítás üres volt, a tulajdonos pedig a régi forrásban szereplőtől eltérő fogadót adott meg. Automatikus visszaesés a korábbi címre ügyféladatot továbbíthatna jóváhagyás nélkül.
+
+**How to apply:** Címzetthibánál kérj konkrét tulajdonosi megerősítést. Csak a jóváhagyott mezőt módosítsd, minden más élő beállítást őrizz meg; az admin és a beküldő által olvasott aktív források ne térjenek el. A fogadó címét ne másold az ügynöki memóriába.
+
 A magyar biztosítási partner bemutatkozása a szakemberek és vállalkozások mellett a lakosságnak, magánszemélyeknek és családoknak is szóljon. Legyen egyértelmű, hogy bárki tájékozódhat és ingyenes ajánlatot kérhet.
 
 Az elsődleges főcím és bevezető is mindenkinek szóljon. Nem elég külön

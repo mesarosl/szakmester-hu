@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!defined('AUTH_COOKIE') || !function_exists('isAdmin')) { http_response_code(403); exit; }
 require_once __DIR__.'/../php/admin-moderation-core.php';
 $personRoutes=[

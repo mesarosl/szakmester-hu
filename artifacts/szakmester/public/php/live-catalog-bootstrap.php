@@ -2,9 +2,12 @@
 declare(strict_types=1);
 // Attach to actual rendered HTML, not a PHP string containing a closing tag.
 // Also covers the legacy PHP entry point, which can serve a different template.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 ob_start(static function(string $html): string {
     /* HU_INSURANCE_COPY_VERSION */
-    $html=preg_replace('~section-review\.js(?:\?[^"\'<>\s]*)?~','section-review.js?v=hu-labels-off-20261102',$html);
+    $html=preg_replace('~section-review\.js(?:\?[^"\'<>\s]*)?~','section-review.js?v=61f52e185873',$html);
     /* HU_JOB_AD_PLACEMENT_VERSIONS: never force an older cached controller. */
     foreach (['banner-studio-live','ad-slider-trial'] as $name) {
         $file=dirname(__DIR__).'/js/'.$name.'.js';

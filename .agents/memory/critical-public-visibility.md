@@ -22,3 +22,9 @@ A JavaScript nélküli böngészőknek és keresőknek fenntartott kezdeti szöv
 **Why:** A tulajdonos a fokozatos felületcserét úgy érzékelte, mintha másik oldalról vagy szerverről töltődne a tartalom; a gyors HTTP-válasz nem jelentett kész felületet.
 
 **How to apply:** Betöltési lassulásnál mérd külön a szerverválaszt, az első valódi megjelenést és az utólagos eltolódást. A később megérkező meglévő blokknak kezdeti helyfoglalást adj, ne a funkció eltávolításával javítsd az ugrást.
+
+A tiszta URL-ről induló hash-router inicializálásnál a dokumentumbetöltések számát is vizsgáld: egy címállapot-váltás szükségtelenül újra letöltheti a teljes HTML-t és újraindíthatja a kiegészítőket.
+
+**Why:** A fejlécből nyíló szakemberkeresőn és Munkabörzén a látható tartalékszöveg mellett második dokumentumbetöltés is késleltette a végleges felületet. A szöveg késői elrejtése önmagában ezt nem javítaná.
+
+**How to apply:** A halasztott alkalmazás indulása előtt beállított útvonalállapotot és a kész felületet együtt ellenőrizd hideg betöltéssel és valódi menükattintással. A meglévő canonicalt, szűrőparamétereket, JavaScript nélküli tartalmat és betöltési hiba esetére szolgáló tartalékot őrizd meg; más útvonalakra csak külön vizsgálat után általánosíts.

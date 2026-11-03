@@ -1,4 +1,8 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__.'/php/hu-document-contract.php';
 require_once __DIR__.'/php/owner-requested-seo.php';
 // Old category-query bookmarks share the existing clean search URL.
 if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)

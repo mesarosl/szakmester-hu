@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Counts only public projections supplied by the existing publication guards. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huMapActivitySummary(array $masters, array $workers, array $jobs, array $counties): array {
     $empty = ['masters'=>0, 'workers'=>0, 'jobs'=>0];
     $rows = [];

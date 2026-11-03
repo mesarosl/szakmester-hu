@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /* Included only in the existing, authenticated Hungarian worker management tab. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('loggedIn')||!loggedIn()||!function_exists('canDo')||!canDo('workers')
     ||!in_array(strtolower((string)($_SERVER['HTTP_HOST']??'')),['szakmester.hu','www.szakmester.hu'],true)) return;
 require_once dirname(__DIR__).'/php/hu-employment-core.php';

@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 namespace Szakmester\Security;
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/RateLimiter.php';
 
 /** Explicit public-document hook, NOT a replacement router or authorization layer. */

@@ -2,6 +2,9 @@
 declare(strict_types=1);
 // Called only after HTTPS, same-origin, session and CSRF validation in master-onboarding.php.
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if ($action==='logout') {
     if (!$account) masterOnboardingJson(401,['error'=>'Nincs aktív mesterfiók.']);
     workerAccountEndSession();

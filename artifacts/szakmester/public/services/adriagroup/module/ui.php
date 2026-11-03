@@ -1,5 +1,8 @@
 <?php
 /** ADRIAGROUP owner control room. The controller supplies the state through its GET response. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $assetPrefix = isset($assetPrefix) ? (string) $assetPrefix : '../services/adriagroup/';
 $escapedAssetPrefix = htmlspecialchars($assetPrefix, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>

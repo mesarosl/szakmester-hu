@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

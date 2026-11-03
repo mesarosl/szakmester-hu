@@ -344,6 +344,12 @@
   .direction-hero__story p:not(.direction-hero__eyebrow) { font-size: 13px; line-height: 1.45; }
   .direction-hero__cta { min-height: 47px; margin-top: 17px; }
 }
+@media (max-width: 640px) {
+  [data-testid="link-hero-direction-5"] .direction-hero__column-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 @media (max-width: 370px) {
   .direction-hero__column.is-active { flex-grow: 1.9; }
   .direction-hero__column-expanded strong { font-size: 18px; }

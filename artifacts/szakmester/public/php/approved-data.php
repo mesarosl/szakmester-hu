@@ -8,6 +8,9 @@
  * GET /php/approved-data.php?key=szak2024&type=jobs
  */
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 

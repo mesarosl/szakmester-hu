@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function emailRegistrationContext(): array
 {
     $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));

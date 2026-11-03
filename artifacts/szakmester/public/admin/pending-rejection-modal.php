@@ -1,4 +1,7 @@
-<?php if (!function_exists('isAdmin') || !isAdmin()) return; ?>
+<?php 
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+if (!function_exists('isAdmin') || !isAdmin()) return; ?>
 <div class="approve-modal" id="pendingRejectModal" role="dialog" aria-modal="true" aria-labelledby="pendingRejectHeading">
   <div class="approve-box" style="max-width:500px">
     <h5 id="pendingRejectHeading" class="fw-black mb-1" style="color:#991b1b">Regisztráció elutasítása</h5>

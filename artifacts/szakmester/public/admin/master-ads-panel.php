@@ -3,6 +3,9 @@
  * Dedicated moderator panel for master-owned classified ads.
  * Shares the public endpoint's lock and protected admin-data JSON store.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/../php/master-ads-eligibility.php';
 require_once __DIR__ . '/../services/MasterB2BCatalog.php';
 

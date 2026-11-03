@@ -15,8 +15,8 @@
   style.textContent = `
     @media(min-width:1600px){.sn-section [data-hu-home-first-wrap]{width:calc(100% - 32px)!important;max-width:none!important;box-sizing:border-box;margin-inline:auto}}
     ${gallery}{width:calc(100% - 32px);max-width:none;box-sizing:border-box;margin:40px auto;padding:clamp(16px,2vw,28px)}
-    ${gallery} .daily-tips-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,20px);align-items:stretch}
-    ${gallery} .daily-tips-card{min-width:0;width:auto;max-width:none;flex:none;box-sizing:border-box}
+    ${gallery} .daily-tips-cards{--hu-tips-gap:clamp(8px,1.2vw,20px);display:flex;flex-wrap:wrap;gap:var(--hu-tips-gap);align-items:stretch}
+    ${gallery} .daily-tips-card{min-width:0;width:auto;max-width:none;flex:1 1 calc((100% - (var(--hu-tips-columns,2) - 1)*var(--hu-tips-gap))/var(--hu-tips-columns,2));box-sizing:border-box}
     ${gallery} .daily-tips-card[hidden],${gallery} .daily-tips-card[data-hu-home-offpage]{display:none!important}
     ${gallery} .daily-tip-open{display:block;width:100%;height:100%;box-sizing:border-box;padding:clamp(8px,1vw,16px)}
     ${gallery} .daily-tip-open img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
@@ -28,11 +28,9 @@
     ${gallery} .hu-home-tips-controls button:focus-visible,${gallery} .hu-home-tips-more:focus-visible{outline:3px solid #e87924;outline-offset:3px}
     ${gallery} .hu-home-tips-status{margin:0 auto 0 0;font-size:13px;line-height:1.4}
     ${gallery} .hu-home-tips-more{display:inline-block;margin-top:20px;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
-    @media(min-width:1200px) and (max-width:1919px){${gallery} .daily-tips-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    @media(min-width:1920px){${gallery} .daily-tips-cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
     @media(max-width:767px){
       ${gallery}{padding:12px}
-      ${gallery} .daily-tips-cards{gap:8px}
+      ${gallery} .daily-tips-cards{--hu-tips-gap:8px}
       ${gallery} .daily-tip-open{padding:7px}
       ${gallery} .daily-tip-open time{margin-top:6px;font-size:10px}
       ${gallery} .daily-tip-open h3{margin:5px 0 3px;font-size:13px;line-height:1.25}
@@ -78,13 +76,18 @@
   }
 
   function columns() {
-    if (window.matchMedia("(min-width: 1920px)").matches) return 5;
+    if (window.matchMedia("(min-width: 2400px)").matches) return 10;
+    if (window.matchMedia("(min-width: 1920px)").matches) return 6;
+    if (window.matchMedia("(min-width: 1440px)").matches) return 5;
     if (window.matchMedia("(min-width: 1200px)").matches) return 4;
-    return 3;
+    if (window.matchMedia("(min-width: 768px)").matches) return 3;
+    if (window.matchMedia("(min-width: 380px)").matches) return 2;
+    return 1;
   }
 
   function pageSize() {
-    return columns() * 2;
+    const count = columns();
+    return Math.min(20, count * (count === 10 ? 2 : 3));
   }
 
   function searchInput() {
@@ -125,6 +128,7 @@
 
   function render() {
     if (!activeGrid) return;
+    activeGrid.style.setProperty("--hu-tips-columns", String(columns()));
     const matching = cards.filter(card => matchingCards.has(card));
     const size = pageSize();
     page = Math.max(0, Math.min(page, Math.max(0, Math.ceil(matching.length / size) - 1)));
@@ -268,7 +272,7 @@
   }
 
   function activate() {
-    if (!isHome()) {
+    if (!isHome() && logicalPath() !== "/tippek-trukkok") {
       if (activeSection) release();
       if (firstWrap) firstWrap.removeAttribute("data-hu-home-first-wrap");
       firstWrap = null;
@@ -281,7 +285,7 @@
     const section = document.querySelector("#daily-tips[data-daily-tips]");
     // SectionReview assigns the canonical 1.34 identity asynchronously. Wait for it
     // before decorating anything so its first cold-load identity scan stays stable.
-    if (!section || section.getAttribute("data-review-section") !== "1.34") {
+    if (!section || (isHome() && section.getAttribute("data-review-section") !== "1.34")) {
       if (activeSection) release();
       return;
     }

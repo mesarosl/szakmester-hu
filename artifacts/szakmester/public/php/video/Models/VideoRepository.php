@@ -3,6 +3,9 @@ declare(strict_types=1);
 namespace Szakmester\Video;
 
 /** Uses the existing private file store; no migration of accounts or billing data. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class VideoRepository
 {
     public function __construct(private readonly string $root)

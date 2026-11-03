@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if(!function_exists('isAdmin')||!isAdmin()){http_response_code(403);exit('Főadmin-hozzáférés szükséges.');}
 require_once __DIR__.'/../php/platform-category-ads-core.php';
 $platformAction=(string)($_GET['action']??'');

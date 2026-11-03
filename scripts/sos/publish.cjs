@@ -16,15 +16,29 @@ async function read(c,p){const chunks=[];await c.downloadTo(new Writable({write(
 async function optional(c,p){try{return await read(c,p);}catch(e){if(e.code===550)return null;throw e;}}
 (async()=>{
   if(!process.argv.includes('--live'))throw Error('Explicit --live required.');
+  const heart=await (await fetch('https://www.szakmester.hu/php/platform-heart.php')).json();
+  if(heart.state!=='awaiting-approval')throw Error('Active owner reference: use the protected proposal flow instead of direct publication.');
   const requested=process.argv.filter(x=>x.startsWith('--file=')).map(x=>x.slice(7));
   if(requested.some(p=>!files.includes(p)))throw Error('File is outside the SOS release allowlist.');
   // Explicit releases preserve dependency order supplied by the caller.
   const targets=requested.length ? [...new Set(requested)] : files;
   const c=new ftp.Client(45000);
   await c.access({host:process.env.FTP_HOST,user:process.env.FTP_USER,password:process.env.FTP_PASSWORD,secure:true,secureOptions:{rejectUnauthorized:true}});
+  c.prepareTransfer=ftp.enterPassiveModeIPv4;
   await fs.mkdir(release,{recursive:true});
   const protectedBefore=new Map(),baseline=new Map(),receipt=[];
   try{
+    // Use the existing approved shared frame; never replace its other consumers.
+    if(targets.includes('php/sos-view.php')){
+      for(const dep of ['php/market-site-shell.php','css/market-site-shell.css','css/platform-shell-v1.css','css/hu-audit-fixes.css','js/market-site-shell.js','assets/index-DZWKaadK.css']){
+        if(!await optional(c,dep))throw Error('Missing shared frame dependency: '+dep);
+      }
+      for(const part of ['header','info-strip','footer']){
+        const dep='php/templates/market-site-'+part+'.html',live=await optional(c,dep);
+        const local=await fs.readFile(path.join('artifacts/szakmester/public',dep));
+        if(!live?.equals(local))throw Error('Approved shared snapshot differs from local reference: '+part);
+      }
+    }
     for(const p of protectedFiles){const b=await optional(c,p);protectedBefore.set(p,b?hash(b):null);}
     if(!protectedBefore.get('php/worker-account-core.php') || !protectedBefore.get('php/master-account-service.php'))throw Error('Existing professional account service is required.');
     for(const p of targets){

@@ -14,7 +14,22 @@ A magyar, német és román tárhely meglévő, Deny alapú admin-adatvédelme a
 **How to apply:** Ezeken a konkrét tárhelyeken külön bizonyítsd a privát fájl elérhetetlenségét és az aláírt API működését. Ne tekints általában minden 500-at helyes jogosultsági védelemnek; ne lazítsd a meglévő tiltást csak a státuszkód kedvéért.
 
 ## Szabály
-Loopia shared hosting-on csak az alapvető `RewriteEngine` + `RewriteRule` direktívák engedélyezettek `.htaccess`-ben. Az összetettebb direktívák 500-t okoznak.
+
+### A PHP-verziófejléc beállítási határa
+
+A PHP hivatalos direktívalistája szerint az `expose_php` csak a tényleges `php.ini`-ben módosítható; egy `.user.ini`-be írt `expose_php=Off` nem igazolt megoldás. A Loopia dokumentációja szerint a tárhelyfiókból a globális `php.ini` közvetlenül nem szerkeszthető.
+
+**Why:** A tulajdonos kifejezetten a `X-Powered-By` fejléc kikapcsolását kérte. Nem szabad egy feltöltött, de hatástalan konfigurációt kész javításként jelenteni.
+
+**How to apply:** A szolgáltatói beállítást és a fejléc alkalmazásszintű eltávolítását különböztesd meg. Az eredményt a tényleges éles HTTP-válaszokban ellenőrizd; ne következtess rá a konfigurációs fájl tartalmából. Dokumentáció: https://support.loopia.com/wiki/editing-php-ini és https://www.php.net/ini.list .
+
+Az élő magyar tárhelyen az elkülönített `Header unset` / `Header always unset` és a `php_value auto_prepend_file` próba HTTP 200 mellett is hatástalan volt. A PHP-ból végzett `header_remove('X-Powered-By')` viszont eltávolította a fejlécet. A szolgáltatónak saját automatikus PHP-levélküldési betöltője is van; ezt nem szabad vakon lecserélni.
+
+**Why:** A sikeres HTTP-státusz önmagában nem bizonyítja a tárhelydirektíva végrehajtását. A működő megoldásnak a tényleges válaszfejlécben kell látszania.
+
+**How to apply:** Ezen a tárhelyen a működő, kimenet előtti PHP-fejléceltávolítást őrizd meg az újragenerált belépőkben is. A `strict_types` és a névtér elsőutasítás-szabályát tartsd meg; egy már eleve szintaktikailag hibás, levelet küldő végpontot ne aktiválj egy fejlécjavítás mellékhatásaként.
+
+Loopia shared hosting-on az alapvető `RewriteEngine`, `RewriteCond` és `RewriteRule` működése igazolt. Egyes Options-, tömörítési, cache- és fejlécdirektívák 500-at okoztak; ezt ne általánosítsd minden összetettebb átirányításra.
 
 **Why:** Loopia Apache konfigurációja korlátozott `AllowOverride` beállítással fut. Ezért:
 - `Options -MultiViews` → 500 (Options direktíva tiltott)
@@ -37,7 +52,7 @@ RewriteRule ^ - [L]
 RewriteRule ^ index.php [L]
 ```
 
-**How to apply:** Minden Loopia FTP deploy-nál CSAK ezt a minimális .htaccess-t használd. NE adj hozzá tömörítés/cache/security header direktívákat — ezek a Loopia vezérlőpultból kezelhetők.
+**How to apply:** A meglévő, működő szabályokat őrizd meg; célzott átirányítást a bizonyított alapdirektívákkal, külön HTTP-ellenőrzéssel módosíts. Ne helyettesíts egyedi szabályokat vakon ezzel a minimális példával, és ne adj hozzá igazolatlan tömörítési, cache- vagy fejlécdirektívákat.
 
 ## Külső átirányítás HTTPS-célja
 
@@ -94,6 +109,14 @@ A két testvérdomain www nélküli országos kéréseit a szolgáltatói nginx 
 **Why:** A www URL ugyanazzal az országos útvonallal helyes tartalmat és canonicalt adott, miközben az apex válasz már a PHP elérése előtt elveszítette az országot és a szerb írásmódot.
 
 **How to apply:** A működő www országoldalt és az apex átirányítását külön ellenőrizd. A teljes javításhoz szolgáltatói, útvonalat és queryt megtartó átirányítás kell; ne állítsd késznek az apex javítását egy sikeres FTP-feltöltés után.
+
+## Az apex viselkedése hostonként eltér
+
+A fenti két testvérdomain mérése nem általános Loopia-korlát. A magyar oldalon az alkalmazás gyökerében kezelt, nyilvános GET/HEAD átirányítás a www-célra az eredeti útvonalat és queryt is megőrizte.
+
+**Why:** A magyar éles HTTP- és böngészős ellenőrzés működő útvonalmegőrzést igazolt; a korábbi testvéroldali tapasztalat alapján téves lett volna ezt eleve szolgáltatói javítást igénylőnek nyilvánítani.
+
+**How to apply:** Előbb az érintett konkrét host teljes átirányítási láncát mérd. A dokumentumok kanonizálását különítsd el az API-, admin- és POST-kérésektől, mert a hostváltás a munkameneti sütiket vagy a beküldést is érintheti. Más ország szabályát és feltételezett korlátját ne másold át automatikusan.
 
 ## Relatív átirányítás HTTPS-kérésnél
 

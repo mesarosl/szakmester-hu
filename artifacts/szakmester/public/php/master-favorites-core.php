@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Per-account, private, locked storage alongside the existing account store. No public profile snapshots. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function smFavoritesStore(string $directory, string $accountId, callable $operation): array {
     if ($accountId === '' || !is_dir($directory) || is_link($directory)) throw new RuntimeException('A kedvencek tárolója nem elérhető.');
     $path = $directory.'/master-favorites-'.hash('sha256', $accountId).'.json';

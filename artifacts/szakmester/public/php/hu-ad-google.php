@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /** Official Places data only. Consent and current publication are checked before this is called. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huAdGoogleRating(string $url): array {
     $empty=['rating'=>null,'ratingCount'=>null,'ratingState'=>'listing-required'];
     if($url==='')return $empty;

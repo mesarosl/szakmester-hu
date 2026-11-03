@@ -15,6 +15,15 @@
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 body { margin: 0; background: #102b57; }
+/* The SOS service uses the approved public frame, not its former duplicate menu. */
+.sos-shared-site-frame > .sos-app { flex: 1; min-height: 0; background: #fff; font-family: Inter, sans-serif; }
+.sos-service-access { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; color: #0f1f4a; font-weight: 700; }
+.sos-service-access .sos-master-login { background: #0f1f4a; color: #fff; border: 1px solid #0f1f4a; padding: 10px 16px; }
+.sos-service-notes { padding: 20px 0; color: #425674; font-size: 13px; }
+.sos-service-notes a { display: inline-block; margin: 8px 20px 8px 0; text-decoration: underline; }
+.sos-master-embedded .market-site-page > :not(#sos-app) { display: none !important; }
+@font-face { font-family: "Szakmester Slogan Reference"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/DancingScript-Bold.ttf") format("truetype"); }
+.sos-shared-site-frame [data-platform-slogan-font] { font-family: "Szakmester Slogan Reference", cursive !important; font-weight: 700 !important; font-size: 20px !important; line-height: 28px !important; letter-spacing: normal !important; font-synthesis: none !important; }
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
 .sos-master-embedded .sos-shell > :not(.sos-main-grid),

@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Included after the real country admin authentication; never accepts a client role. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function adr_native_invoice_api(string $root, string $country): void
 {
     if (!isset($_GET['billing_api'])) return;

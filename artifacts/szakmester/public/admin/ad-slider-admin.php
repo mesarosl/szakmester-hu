@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /* Included only inside the existing, authenticated banners tab. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('getAuthUser') || !function_exists('canDo') || !getAuthUser() || !canDo('banners')) return;
 require_once dirname(__DIR__).'/php/ad-slider.php';
 $networkRoot = dirname(__DIR__);

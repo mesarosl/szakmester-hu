@@ -3,6 +3,9 @@ declare(strict_types=1);
 namespace Szakmester\Video;
 
 /** Rasterizes each platform's existing text wordmark, never another market's name. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class BrandLogo
 {
     public static function write(DomainContext $context, string $font, string $destination): void

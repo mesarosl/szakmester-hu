@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('isAdmin') || !isAdmin()) return;
 $huOverviewHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '', 2)[0]);
 if (!in_array($huOverviewHost, ['szakmester.hu','www.szakmester.hu'], true)) return;

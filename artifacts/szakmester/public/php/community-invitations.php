@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 // HU only. Existing foreign recommendation endpoints do not load this module.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function communityInvitationValidate(array $fields, array $input): array {
     if ($fields['name'] === '' || $fields['email'] === '') {
         throw new InvalidArgumentException('invitation recipient');

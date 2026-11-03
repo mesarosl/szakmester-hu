@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Included only inside an authenticated native admin branch; never a second login.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $marketPublic = defined('ONLINE_MARKET_REFERENCE_PUBLIC') && ONLINE_MARKET_REFERENCE_PUBLIC === true;
 if (!$marketPublic && (!function_exists('isAdmin') || !isAdmin())) { http_response_code(403); return; }
 $marketNames = ['hu'=>'Online piac és bérlés','pl'=>'Rynek online i wynajem','ro'=>'Piață online și închirieri','de'=>'Online-Marktplatz und Vermietung','at'=>'Online-Marktplatz und Vermietung','nl'=>'Online marktplaats en verhuur','rs'=>'Online pijaca i iznajmljivanje','sr'=>'Online pijaca i iznajmljivanje','hr'=>'Online tržište i najam'];

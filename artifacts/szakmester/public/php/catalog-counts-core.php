@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Read current public catalogue records; never mutate or seed managed data. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function catalogCountReadList(string $file, bool $optional = false): array {
     if(!is_file($file)){
         if($optional)return [];

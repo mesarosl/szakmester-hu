@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Only the home/search SEO text changes; other pages retain their own metadata.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huOwnerHomeHead(string $html, array $home): string {
     $end=stripos($html,'</head>');
     if($end===false)return $html;

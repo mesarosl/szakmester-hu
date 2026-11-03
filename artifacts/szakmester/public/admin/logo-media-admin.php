@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $logoUser = function_exists('getAuthUser') ? getAuthUser() : null;
 if (!$logoUser || !in_array($logoUser['role'] ?? null, ['admin', 'moderator'], true)) {
     http_response_code(403);

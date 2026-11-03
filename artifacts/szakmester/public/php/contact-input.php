@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 // Pure validation, shared by the existing contact endpoint and callback form.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function contactNormalizeInput(array $input, array $categories = []): array
 {
     foreach (['name', 'email', 'message'] as $key) {

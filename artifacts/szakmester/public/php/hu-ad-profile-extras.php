@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /** Aggregate saved hearts without exposing accounts or copying private profile fields. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huAdFavoriteCount(string $directory,string $id): ?int {
     if(!is_dir($directory)||is_link($directory))return null;
     $files=glob($directory.'/master-favorites-*.json');

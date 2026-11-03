@@ -16,7 +16,7 @@
     },
     {
       "id": 898,
-      "name": "Zárszerelö-lakatos",
+      "name": "Zárszerelő és lakatos",
       "slug": "ajtoszereles-z-rszerel-lakatos",
       "source": "icons/categories/898.svg",
       "src": "/ikonok/szakmak/szakmester-magyarorszag-zarszerelo-lakatos-szakmaikon-898.svg"
@@ -149,7 +149,7 @@
     },
     {
       "id": 20,
-      "name": "Gipszkartonozó-szárazépitő",
+      "name": "Gipszkartonozó és szárazépítő",
       "slug": "gipszkartonozas-szarazepites",
       "source": "icons/categories/20.svg",
       "src": "/ikonok/szakmak/szakmester-magyarorszag-gipszkartonozo-szarazepito-szakmaikon-20.svg"
@@ -233,7 +233,7 @@
     },
     {
       "id": 938,
-      "name": "Kútfúró és kúttisztitó",
+      "name": "Kútfúró és kúttisztító",
       "slug": "kutfuro-k-ttisztit-",
       "source": "icons/categories/938.svg",
       "src": "/ikonok/szakmak/szakmester-magyarorszag-kutfuro-es-kuttisztito-szakmaikon-938.svg"
@@ -254,7 +254,7 @@
     },
     {
       "id": 941,
-      "name": "Lomtalanítás és szemét elszállitás",
+      "name": "Lomtalanítás és szemétszállítás",
       "slug": "lomtalanitas-szem-t-elsz-llit-sittsz-ll-t-s",
       "source": "icons/categories/941.svg",
       "src": "/ikonok/szakmak/szakmester-magyarorszag-lomtalanitas-es-szemet-elszallitas-szakmaikon-941.svg"
@@ -324,7 +324,7 @@
     },
     {
       "id": 953,
-      "name": "Ház és lakás takaritás",
+      "name": "Ház- és lakástakarítás",
       "slug": "takaritas-es-haztartasi-segitseg",
       "source": "icons/categories/953.svg",
       "src": "/ikonok/szakmak/szakmester-magyarorszag-haz-es-lakas-takaritas-szakmaikon-953.svg"

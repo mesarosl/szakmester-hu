@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('isAdmin') || !isAdmin()) {http_response_code(403);return;}
 $ownerInvites=registrationWithStore(static fn(array &$state):array=>[array_reverse(array_values($state['ownerInvitations']??[])),false]);
 $oe=static fn($value)=>htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8');

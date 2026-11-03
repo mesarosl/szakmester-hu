@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/../php/article-media.php';
 
 /** Shared public projection: SEO must use the same schedule and page rules as the UI. */

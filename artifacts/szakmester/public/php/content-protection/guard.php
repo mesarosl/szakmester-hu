@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 namespace Szakmester\Security;
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
     http_response_code(404);
     exit;

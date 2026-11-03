@@ -37,7 +37,7 @@ const DEFAULT_CONFIG: SiteConfig = {
   phoneHref: "tel:+36306547123",
   email: "info@szakmester.hu",
   insuranceEmail: "info@szakmester.hu",
-  address: "1111 Budapest, Szakmester utca 1.",
+  address: "8101 Gratkorn",
   facebook: "",
   instagram: "",
   tiktok: "",

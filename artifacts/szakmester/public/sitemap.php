@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Preserve the existing sitemap and add the public category-search entry points. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huCategorySearchSitemap(string $baseline,array $categories):string
 {
     $ns='http://www.sitemaps.org/schemas/sitemap/0.9';

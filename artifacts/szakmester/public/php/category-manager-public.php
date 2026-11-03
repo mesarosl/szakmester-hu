@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once dirname(__DIR__) . '/admin/category-manager/CategoryUpdateController.php';
 header('Cache-Control: no-store, max-age=0');
 header('X-Content-Type-Options: nosniff');

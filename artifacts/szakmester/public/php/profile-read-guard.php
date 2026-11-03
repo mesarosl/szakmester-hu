@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Resource limits only. Never authorizes a profile or substitutes stale private data. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class ProfileReadGuard {
     public static function budget(int $bytes): void {
         $limit = trim((string)ini_get('memory_limit'));

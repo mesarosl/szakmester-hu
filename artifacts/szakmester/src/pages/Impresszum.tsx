@@ -1,4 +1,5 @@
 import { useSeo } from "@/hooks/useSeo";
+import { SiteAddress } from "@/components/shared/SiteAddress";
 import { Link } from "wouter";
 import { ChevronRight, Building2 } from "lucide-react";
 
@@ -33,7 +34,7 @@ export function Impresszum() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3 text-sm">
                 <div className="flex gap-3"><span className="font-bold w-32 shrink-0 text-gray-500">Cégnév:</span><span>Szakmester.hu</span></div>
-                <div className="flex gap-3"><span className="font-bold w-32 shrink-0 text-gray-500">Székhely:</span><span>1111 Budapest,<br/>Szakmester utca 1.</span></div>
+                <div className="flex gap-3"><span className="font-bold w-32 shrink-0 text-gray-500">Nyilvános postacím:</span><SiteAddress /></div>
                 <div className="flex gap-3"><span className="font-bold w-32 shrink-0 text-gray-500">Telefon:</span><a href="tel:+36306547123" className="text-[#f97316] hover:underline">+36 30 654 7123</a></div>
                 <div className="flex gap-3"><span className="font-bold w-32 shrink-0 text-gray-500">E-mail:</span><a href="mailto:info@szakmester.hu" className="text-[#f97316] hover:underline">info@szakmester.hu</a></div>
                 <div className="flex gap-3"><span className="font-bold w-32 shrink-0 text-gray-500">Weboldal:</span><a href="https://www.szakmester.hu" target="_blank" rel="noopener noreferrer" className="text-[#f97316] hover:underline">www.szakmester.hu</a></div>

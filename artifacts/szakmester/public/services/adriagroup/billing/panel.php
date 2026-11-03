@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('isAdmin') || !isAdmin()) return;
 $invoiceCountry = strtolower(defined('ADRIA_INVOICE_COUNTRY') ? (string)ADRIA_INVOICE_COUNTRY : (defined('COUNTRY') ? (string)COUNTRY : 'hu'));
 $invoiceCountries = [$invoiceCountry];

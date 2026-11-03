@@ -4,6 +4,7 @@ import net from 'node:net';
 import http from 'node:http';
 import path from 'node:path';
 import os from 'node:os';
+import {isNativePreviewPath,previewHtml,previewHeaders,preventPhpSource} from '../public-launch/native-preview.mjs';
 
 export function sosPreviewBridge() {
   return {
@@ -45,13 +46,14 @@ export function sosPreviewBridge() {
       child.on('error',()=>server.config.logger.error('SOS PHP preview could not start.'));
       server.httpServer?.once('close',()=>child.kill());
       process.once('exit',()=>child.kill());
+      server.middlewares.use((req,res,next)=>preventPhpSource(req,res,next,()=>true));
       server.middlewares.use((req,res,next)=>{
         const target=(req.url||'').slice(base.length);
          if (/^\/php\/master-ads\.php(?:\?|$)/.test(target) && req.method === 'GET'
            && !['categories','context'].includes(new URL(target,'http://preview').searchParams.get('action'))) return next();
           if (/^\/php\/hu-employment-search\.php(?:\?|$)/.test(target)
             && new URL(target,'http://preview').searchParams.get('mode') !== 'offers') return next();
-          if (!/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|master-ads|hu-employment-search|hu-employment-offers)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
+           if (!isNativePreviewPath(target) && !/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|master-ads|hu-employment-search|hu-employment-offers)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
         // Preserve origin validation at the public proxy boundary.
         if (req.method==='POST' && req.headers.origin) {
           const originHost=new URL(req.headers.origin).hostname;
@@ -62,8 +64,22 @@ export function sosPreviewBridge() {
         const headers={...req.headers};
         delete headers.host;
         const upstream=http.request({host:'127.0.0.1',port,path:target,method:req.method,headers},response=>{
-          res.writeHead(response.statusCode||500,response.headers);
-          response.pipe(res);
+           const responseHeaders=previewHeaders(response.headers,base);
+           if(String(response.headers['content-type']||'').includes('text/html')){
+             const chunks=[];
+             response.on('data',chunk=>chunks.push(chunk));
+             response.on('end',()=>{
+               const body=Buffer.from(previewHtml(Buffer.concat(chunks).toString(),base));
+               delete responseHeaders['content-length'];
+               delete responseHeaders['transfer-encoding'];
+               responseHeaders['content-length']=body.length;
+               res.writeHead(response.statusCode||500,responseHeaders);
+               res.end(body);
+             });
+           }else{
+             res.writeHead(response.statusCode||500,responseHeaders);
+             response.pipe(res);
+           }
         });
         upstream.on('error',()=>{if(!res.headersSent)res.statusCode=503;res.end('SOS preview unavailable');});
         req.pipe(upstream);

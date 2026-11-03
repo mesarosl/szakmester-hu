@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Aggregate only already-public ads; never join or export private accounts. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huMasterMapStatistics(array $ads, array $counties, array $population, int $now): array {
     $normalize = static function(string $value): string {
         $value = mb_strtolower(trim($value), 'UTF-8');

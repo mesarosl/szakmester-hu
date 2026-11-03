@@ -2925,3 +2925,87 @@ mtime_ms = 1793614433260
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e963af35-1cb8-4bc7-b2c3-9c9b707f9d5c/786e8c11-920a-4e38-be1c-42ca355d099f"
 storage_version_token = "1793614467711992"
 content_type = "text/plain"
+
+[[outputs]]
+id = "efXGOm1X8N6qMMaQDuRWg"
+uri = "file://generated-artifacts/hu-critical-repair/delivery/szakmester-javitasi-jelentes.html"
+type = "html"
+title = "Szakmester.hu – végleges javítási jelentés"
+description = "Lezárt privát mester-regisztráció, valódi levélkézbesítés, törölt próbafiók és ideiglenes cím. 1248 URL, 864 hivatkozott fájl, 194 megőrzött kategória; hat teljes CSV-melléklet és egyértelmű bizonyítási korlátok."
+logical_id = "2106ad8b-5a6e-42cc-9477-f591053d6070"
+content_hash = "sha256:2b2c02f96af52326aa9facdc4e666ab2dd88ee2c0a6d4081ad5511fce42f6f7f"
+size = 2013682
+mtime_ms = 1793624773270
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/2106ad8b-5a6e-42cc-9477-f591053d6070/9f257842-29de-4810-8fb0-542fe392ce7f"
+storage_version_token = "1793624955160196"
+content_type = "text/html"
+
+[[outputs]]
+id = "huQktc1lFw5RzSDK4eQNN"
+uri = "file://generated-artifacts/hu-critical-repair/delivery/szakmester-url-es-metaadat-lista.csv"
+type = "table"
+title = "Teljes URL- és metaadatlista"
+description = "1248 URL HTTP-státusszal, canonical, H1, title, leírás, OG és strukturált adatok ellenőrzésével."
+logical_id = "2b2711ba-0b5b-4e26-b277-c6ef37ade327"
+content_hash = "sha256:d57117eec9af70c6196e565505bff449b18b322838500aae7f7e66e86c33a07f"
+size = 1183426
+mtime_ms = 1793622338370
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/2b2711ba-0b5b-4e26-b277-c6ef37ade327/8d9f45bd-c72f-477e-a36e-d3ac4414454b"
+storage_version_token = "1793622468761155"
+content_type = "text/csv"
+
+[[outputs]]
+id = "K8-WWJwN-SswTw5kFfwoC"
+uri = "file://generated-artifacts/hu-critical-repair/delivery/szakmester-kategoria-atfedesek.csv"
+type = "table"
+title = "Kategória-átfedések vizsgálata"
+description = "Hat vizsgált témakör és a megőrzött kategóriák. Nem történt összevonás vagy törlés."
+logical_id = "e0d187a4-05ce-4b32-b30a-5383a484da1f"
+content_hash = "sha256:7bafdd5816c4f8ea4444bc58b9516b2248f2ef8f0489fb9d3b483b4c8979c076"
+size = 1715
+mtime_ms = 1793622338378
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e0d187a4-05ce-4b32-b30a-5383a484da1f/b6920ed4-7d16-4716-9e21-c6ecd443c4d5"
+storage_version_token = "1793622469508837"
+content_type = "text/csv"
+
+[[outputs]]
+id = "UxDzusleO-dwU2JFU5kCp"
+uri = "file://generated-artifacts/hu-critical-repair/delivery/szakmester-ellenorzesi-eredmenyek.csv"
+type = "table"
+title = "Végleges működési próbák"
+description = "A valós regisztráció, aktiválás, be- és kijelentkezés, hibás jelszó, biztosítási továbbítás és szelektív takarítás igazolt eredményei."
+logical_id = "288c0524-889e-46a7-861e-b6eac6ca4ed4"
+content_hash = "sha256:334338c35e24ed62e93fa64f789b6312e6b800cc80cf6e42eb55c610f89f0d10"
+size = 4472
+mtime_ms = 1793624775562
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/288c0524-889e-46a7-861e-b6eac6ca4ed4/54fe0853-2fcf-4d8b-b4c7-18da58d2e16f"
+storage_version_token = "1793624955882111"
+content_type = "text/csv"
+
+[[outputs]]
+id = "wsl-zfxPmJtGaxF7zA6JX"
+uri = "file://generated-artifacts/hu-critical-repair/delivery/szakmester-javitasi-naplo.csv"
+type = "table"
+title = "Végleges éles javítási napló"
+description = "16 nyilvános fájl és 2 célzott biztosítási beállítás módosítása, SHA-256 és FTP-visszaolvasási igazolással; titkos konfigurációs értékek nélkül."
+logical_id = "a31a496b-9b22-4460-9091-3419654b8744"
+content_hash = "sha256:9771fe20fcd23d159f4f13a3fa7a5a9ba9b58216cd069e8ae35feceab620b454"
+size = 3058
+mtime_ms = 1793624773133
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a31a496b-9b22-4460-9091-3419654b8744/d57fc197-d581-41a6-816a-c8e99ec8c726"
+storage_version_token = "1793624956668993"
+content_type = "text/csv"
+
+[[outputs]]
+id = "_HvdNNsGz9eVH9d2tVY_J"
+uri = "file://generated-artifacts/hu-practice-test-audit/gyakorlo-tesztek-hibajegyzek.html"
+type = "html"
+title = "Gyakorló tesztek — részletes hibajegyzék"
+description = "Mind a 20 tesztkör áttekintése, konkrét hibák kérdésazonosítókkal, érintettségi számokkal és mobilos képernyőképekkel. Az éles oldal változatlan maradt."
+logical_id = "61c50a43-38e5-4da3-b96c-cb5b2e0b9e08"
+content_hash = "sha256:54a330346de4c2ac90b65afb3ea0f1b37ee846f064ac8cf850aba635729f25f2"
+size = 344311
+mtime_ms = 1793625628453
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/61c50a43-38e5-4da3-b96c-cb5b2e0b9e08/df1f6d42-df14-4c4a-8c65-8064e6912f54"
+storage_version_token = "1793625666457743"
+content_type = "text/html"

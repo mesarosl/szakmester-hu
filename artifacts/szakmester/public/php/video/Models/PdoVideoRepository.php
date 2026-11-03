@@ -3,6 +3,9 @@ declare(strict_types=1);
 namespace Szakmester\Video;
 
 /** Optional future SQL projection. Not wired over the existing file-based accounts. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class PdoVideoRepository
 {
     public function __construct(private readonly \PDO $pdo) {}

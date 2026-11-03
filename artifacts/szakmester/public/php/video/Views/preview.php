@@ -1,5 +1,8 @@
 <?php
 /** Owner-only video workspace view. The controller enforces authentication and ownership. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $labels = $context->labels();
 $styles = $context->styles();
 $translations = require __DIR__ . '/preview_translations.php';

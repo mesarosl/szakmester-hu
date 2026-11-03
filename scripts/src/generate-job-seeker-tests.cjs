@@ -45,11 +45,13 @@ async function generate() {
     banks.push({id,title,questions});
   }
   const mixedQuestions=[];
+  const foreignIds=new Set(["english","german","italian","romanian","dutch","french","spanish","portuguese"]);
   for (const level of ["basic","intermediate","advanced"]) {
     const mixed = builder();
     for (let i = 0; i < 60; i++) for (const bank of banks) {
       const q=bank.questions.filter(q=>q.difficulty===level)[i];
-      mixed.add(bank.id+"-"+q.family,q.prompt,q.answer,q.options.filter(x=>x!==q.answer),q.explanation);
+      const prompt=foreignIds.has(bank.id)?`${bank.title} nyelvi feladat. ${q.prompt}`:q.prompt;
+      mixed.add(bank.id+"-"+q.family,prompt,q.answer,q.options.filter(x=>x!==q.answer),q.explanation);
     }
     mixedQuestions.push(...mixed.finish("mixed","Vegyes tudás",333).questions.map(q=>({...q,difficulty:level})));
   }

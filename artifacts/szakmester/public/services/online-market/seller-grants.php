@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if(!function_exists('isAdmin')||!isAdmin()||!function_exists('adminToken')){http_response_code(403);return;}
 require_once dirname(__DIR__,2).'/php/market-commerce-core.php';
 $grantEsc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');

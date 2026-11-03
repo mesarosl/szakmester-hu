@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Private partial only: preserve the application's existing Field-Sales gate.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('canDo') || !canDo('field-sales')) {
     http_response_code(404);
     exit;

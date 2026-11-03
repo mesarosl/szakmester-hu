@@ -49,3 +49,12 @@ Ha a szakmester.hu-n javítást alkalmazunk, ugyanazt a javítást automatikusan
 A javítás csak az összes érintett platform Loopia-éles átvezetése és ellenőrzése után tekinthető késznek. Akadály esetén külön jelezd, mely országon maradt el és miért.
 
 A helyi nyelv, márka, országadatok, jóváhagyott tartalom és jogosultságok maradjanak elkülönítve. A meglévő kategóriajóváhagyási, tartalommegőrzési és élesadat-védelmi szabályokat a központi `replit.md` tartalmazza; az automatikus hibajavítás nem írja felül ezeket.
+
+## Központi rendszervédelem és tulajdonosi kiadás
+
+A tulajdonos a magyar oldal megjelenésének/szerkezetének módosítását saját
+jóváhagyásához kötötte. A központi vezérlő: `../../scripts/platform-heart/README.md`.
+Az első élő referencia jóváhagyása után a védett PHP/JS/CSS/HTML fájlok változását
+`heart.py propose` készíti elő privát módon; kiadás csak a Rendszervédelem
+főadminnézetben történő tulajdonosi elfogadással történhet. Közvetlen régi FTPS-kiadás
+nem kerülheti meg ezt. A szerkeszthető tartalmak és fiókadatok külön maradnak.

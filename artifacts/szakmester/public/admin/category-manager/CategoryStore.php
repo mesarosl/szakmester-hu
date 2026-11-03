@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Category files only. This store never writes accounts, profiles, credentials or tokens. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class CategoryStore {
     public function __construct(public readonly string $root, private readonly string $admin = 'admin-data') {
         if (!preg_match('/^admin-data(?:-[a-z]{2})?$/D', $admin)) throw new RuntimeException('Hibás országtároló.');

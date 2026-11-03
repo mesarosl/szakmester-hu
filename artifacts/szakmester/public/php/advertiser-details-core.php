@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 const ADVERTISER_LANGUAGE_CODES = ['hu','de','ro','pl','nl','hr','sr','sl','bs','cnr','mk','it','en','tr','fr','es','pt','bg','el','da','uk','ru','ar'];
 const ADVERTISER_CONTACT_COUNTRIES = ['HU','AT','DE','SI','HR','RS','BA','ME','MK','NL','RO','PL','IT'];
 const ADVERTISER_LANGUAGE_LEVELS = ['', 'none','A1','A2','B1','B2','C1','C2'];

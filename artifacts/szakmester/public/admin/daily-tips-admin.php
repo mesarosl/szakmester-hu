@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /* Included only INSIDE the existing authenticated Articles tab. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('loggedIn') || !loggedIn() || !function_exists('canDo') || !canDo('articles')) return;
 require_once dirname(__DIR__) . '/php/daily-tips-store.php';
 $dtHost = preg_replace('/^www\./', '', strtolower(explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]));

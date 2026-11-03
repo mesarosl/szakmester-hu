@@ -21,6 +21,12 @@ automatikus hívást vagy garantált kiérkezést.
 
 Az SOS felső és alsó logójának azonos betűformát kell mutatnia.
 
+Az SOS is a már elfogadott közös oldalsablont használja, nem külön kézzel újraírt fejlécet, menüt és láblécet. Az átnevezett piactér neve „Online piac és bérlés”; a hivatkozása a működő piactérre vezessen, ne a korábbi Webshop bemutatóra.
+
+**Why:** A tulajdonos ismételten kifogásolta, hogy az SOS nem a sablon szerint készült, továbbra is megjelenik a régi „Webshop” név, és rossz az útvonal.
+
+**How to apply:** Az asztali és mobilmenüt, valamint a teljes láblécet azonos közös forrásból vedd át. Mind a feliratot, mind a tényleges céloldalt ellenőrizd; egy utólagos szövegcsere nem elegendő. Az SOS saját képeit, kérelmeit, készenléti és riasztási funkcióit közben őrizd meg.
+
 **Why:** A tulajdonos jelezte: „a felso logo es az also logo ket kulombozo betubil all”.
 
 **How to apply:** Ne kezeld az SOS lábléclogóját külön tipográfiai változatként; a felső logó a referencia.

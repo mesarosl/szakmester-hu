@@ -1,6 +1,9 @@
 <?php
 // Szakmester.hu Analytics Tracker
 // React frontend hívja JS beacon-nel — látogatási adatokat rögzít
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: https://www.szakmester.hu');
 header('Access-Control-Allow-Methods: POST, OPTIONS');

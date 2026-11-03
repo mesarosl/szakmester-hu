@@ -1,5 +1,8 @@
 <?php
 // Existing authenticated admin views include this only with their submission snapshot.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/advertiser-details-core.php';
 function advertiserDetailsReview(mixed $snapshot): void {
     if(!is_array($snapshot))return;

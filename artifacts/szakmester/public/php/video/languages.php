@@ -4,6 +4,9 @@ declare(strict_types=1);
 namespace Szakmester\Video;
 
 /** Domain selection does not depend on an application subdirectory or client locale. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 const MARKETS = [
     'szakmester.hu' => ['brand' => 'SZAKMESTER.hu', 'language' => 'hu', 'countries' => ['HU']],
     'fachmeister.eu' => ['brand' => 'FACHMEISTER.eu', 'language' => 'de', 'countries' => ['DE', 'AT']],

@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huAdText(mixed $value,int $limit=3000): string {
     return is_string($value) ? mb_substr(trim(strip_tags($value)),0,$limit,'UTF-8') : '';
 }

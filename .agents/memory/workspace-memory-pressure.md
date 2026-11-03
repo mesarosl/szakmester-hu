@@ -9,6 +9,12 @@ Ebben a sokalkalmazásos munkaterületben a nyelvi indexelő nagy memóriaigény
 
 **How to apply:** Több, egymástól független egyszerű parancs kimenet nélküli elakadása esetén előbb ellenőrizd a memóriahelyzetet és a legnagyobb fogyasztókat. Ne módosíts alkalmazáskódot vagy feltöltési beállításokat pusztán ilyen időtúllépés miatt; ne állíts le kapcsolódó termékeket találomra.
 
+A képernyőkészítés erőforráshiánynál az egész munkatér kapcsolatát is megszakíthatja, nem csak a böngészőt.
+
+**Why:** Kevés szabad memória mellett a képernyőkészítő szerver levált, és az összes munkafolyamat nem indított állapotba került, miközben a külön Loopia-oldal működött.
+
+**How to apply:** Ilyenkor ne jelentsd az éles oldalt leálltnak és ne indíts újabb böngészőt változatlan feltételekkel. A szükséges helyi előnézeti szolgáltatásokat állítsd helyre, a vizuális próba korlátját pedig külön jelezd.
+
 A böngészős ellenőrzés környezeti megszakadásakor a képernyőszerver és
 a videórögzítő memóriaigényét is vizsgáld, ne csak az alkalmazást.
 
@@ -20,3 +26,9 @@ megszakadt, miközben a külső éles oldal helyes HTTP-válaszokat adott.
 Ha a megszakadt teszt nem folytatható megbízhatóan, használj egyszerűbb,
 videórögzítés nélküli fej nélküli böngészőt és olvasási HTTP-próbákat;
 a sikeres és a nem lefedett lépéseket külön dokumentáld.
+
+Ha a videórögzítés nélküli Chromium is összeomlik, ellenőrizd a szabad RAM-ot, mielőtt újabb teljes oldalas böngészőt indítasz.
+
+**Why:** A gyakorlóteszt-javítás előnézeti próbái sikeresek voltak, majd a későbbi éles böngészős ellenőrzésnél a sima Chromium is összeomlott; a munkatérben néhány száz MB szabad memória maradt, miközben az éles fájlok HTTP-ellenőrzése sikeres volt.
+
+**How to apply:** Ne ismételd a nehéz böngészőindítást változatlan erőforráshelyzetben. A pontos éles fájlegyezést és a korábban sikeres megjelenítési próbát külön bizonyítékként kezeld; a befejezetlen teljes éles böngészős kört ne állítsd sikeresnek.

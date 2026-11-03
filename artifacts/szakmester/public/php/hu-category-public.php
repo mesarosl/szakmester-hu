@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Initial, visible HTML for crawlers/no-JS visitors; React keeps its existing UI.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/hu-route-integrity.php';
 ob_start(static function(string $html):string {
     if(stripos($html,'</head>')===false||http_response_code()>=400)return $html;

@@ -1,6 +1,9 @@
 <?php
 /** A mesterfiók admin által tárolt csomagadatának közös, szerveroldali ellenőrzése. */
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function masterAdsDate($value): bool
 {
     if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) return false;

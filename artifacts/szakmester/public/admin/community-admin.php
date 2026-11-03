@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('getAuthUser') || !function_exists('canDo') || !getAuthUser() || !canDo('masters')) return;
 require_once dirname(__DIR__).'/php/community-store.php';
 $communityOwn=defined('COUNTRY')?(string)COUNTRY:'hu';

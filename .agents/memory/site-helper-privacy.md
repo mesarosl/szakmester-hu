@@ -1,0 +1,16 @@
+---
+name: Nyilvános segítő és privát admin szétválasztása
+description: A feltöltött segítőpélda adminmintája és kérdésnaplója nem nyilvános weboldali funkció.
+---
+
+A nyilvános weboldali segítő és a tudásbázis adminisztrációja maradjon külön jogosultsági határ mögött. A beszélgetések szerveroldali naplózását ne kapcsold be hallgatólagosan.
+
+**Why:** A tulajdonos jobb oldali, bezárható segítőhöz adott HTML-példája egy nyilvános adminmintát és kérdésnaplót is tartalmazott. Ezek változatlan beillesztése jogosulatlan szerkesztést és adatvédelmi félreértést okozna.
+
+**How to apply:** A látogató csak a beszélgetőfelületet kapja meg. A valódi tudásbázis-szerkesztéshez védett adminfelület és tartós, jogosultságellenőrzött mentés kell; a kérdésgyűjtéshez előbb külön cél és adatkezelési szabály szükséges.
+
+A kulcsszavas válaszkeresést ne nevezd generatív AI-nak vagy tartós tanulásnak.
+
+**Why:** A feltöltött példa „ingyenes AI/RAG” leírása ellenére csak kulcsszavas böngészős szövegkeresést végzett. Ennek beépítése nem volt külső AI-szolgáltatás vagy beszélgetésküldés engedélyezése.
+
+**How to apply:** A tényleges képességet egyértelműen jelezd, a biztos válasz nélküli kérdést ne válaszold meg kitalált információval. Külső AI-ra váltáskor külön tisztázd az adatküldést és a működési feltételeket.

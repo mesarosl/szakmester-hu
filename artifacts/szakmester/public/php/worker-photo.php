@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/worker-photo-core.php';
 require_once __DIR__ . '/image-upload-context.php';
 

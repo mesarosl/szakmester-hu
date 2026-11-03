@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Shared by the authenticated owner editor and the actual public request sender. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huInsuranceRoutingState(string $root): array {
     $values=[]; $raw=[];
     foreach (['site-config.json','settings.json'] as $name) {

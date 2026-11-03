@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function categoryManagerWorkerScope(): string {
     $host = preg_replace('/:\d+$/', '', preg_replace('/^www\./', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? ''))));
     $families = ['szakmester.hu'=>['hu'],'fachmeister.eu'=>['de','at'],'mojmajstor.eu'=>['hr','si','ba','me','mk','rs'],'werkbijons.eu'=>['nl'],'masterbun.ro'=>['ro'],'dobrymistrz.pl'=>['pl'],'mastrolavoro.it'=>['it']];

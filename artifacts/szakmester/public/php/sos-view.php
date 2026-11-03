@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $sosEsc = static function ($value): string {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 };
@@ -7,6 +10,22 @@ $sosEndpoint = $sosBasePath . '/php/sos.php';
 $sosLogin = '#sos-master-area';
 $sosBrandName = (string) (($sosContext['brand'] ?? '') ?: 'Szakmester.hu');
 $sosCategoryList = is_array($sosCategories ?? null) ? $sosCategories : [];
+$sosCssVersion = (string) filemtime(__DIR__.'/../css/sos.css');
+require_once __DIR__.'/market-site-shell.php';
+$sosRenderSitePart = static function (string $part) use ($sosBasePath): void {
+    ob_start();
+    marketSiteRenderSnapshot($part);
+    $markup = (string) ob_get_clean();
+    // The production snapshots are authoritative. Only preview base paths vary.
+    if ($sosBasePath !== '.') {
+        $markup = preg_replace_callback(
+            '~\b(href|src)="(?:https://www\.szakmester\.hu)?(/[^"]*)"~',
+            static fn(array $m): string => $m[1].'="'.htmlspecialchars($sosBasePath.htmlspecialchars_decode($m[2], ENT_QUOTES), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"',
+            $markup
+        );
+    }
+    echo $markup;
+};
 $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): string {
     // The static main site uses hash routes; PHP services keep their real paths.
     $suffix = str_contains($route, '.php') || $sosBasePath !== '.' ? $route : '/#' . $route;
@@ -16,22 +35,24 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <!doctype html>
 <html lang="hu">
 <head>
-<link id="master-finder-slider-style" rel="stylesheet" href="/css/master-finder-slider.css?v=master-finder-4">
-<script async src="/js/master-finder-slider.js?v=master-finder-trades-40-5-complete" data-master-finder-slider data-master-finder-art="{&quot;home&quot;:{&quot;image&quot;:&quot;szakmester-magyarorszag-haz-es-lakas-tiz-gyakori-munka-1536.webp&quot;,&quot;width&quot;:1024,&quot;height&quot;:1024,&quot;small&quot;:&quot;szakmester-magyarorszag-haz-es-lakas-tiz-gyakori-munka-640.webp&quot;},&quot;auto&quot;:{&quot;image&quot;:&quot;szakmester-magyarorszag-autodiagnosztika-szelvedo-karosszeria-1536.webp&quot;,&quot;width&quot;:1024,&quot;height&quot;:476,&quot;small&quot;:&quot;szakmester-magyarorszag-autodiagnosztika-szelvedo-karosszeria-640.webp&quot;},&quot;services&quot;:{&quot;image&quot;:&quot;szakmester-magyarorszag-viragbolt-festekbolt-apolas-1536.webp&quot;,&quot;width&quot;:1021,&quot;height&quot;:582,&quot;small&quot;:&quot;szakmester-magyarorszag-viragbolt-festekbolt-apolas-640.webp&quot;},&quot;trades&quot;:{&quot;home&quot;:[{&quot;key&quot;:&quot;electrician&quot;,&quot;label&quot;:&quot;Villanyszerelő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-villanyszerelo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-villanyszerelo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/villanyszerelo-szakemberek&quot;},{&quot;key&quot;:&quot;plumber&quot;,&quot;label&quot;:&quot;Víz-, gáz-, fűtésszerelő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-viz-gaz-futesszerelo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-viz-gaz-futesszerelo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viz-gaz-futes-szerelo-szakemberek&quot;},{&quot;key&quot;:&quot;painter&quot;,&quot;label&quot;:&quot;Festő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-festo-mester-kereso-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-festo-mester-kereso-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/festo-mazolo-tapetazo&quot;},{&quot;key&quot;:&quot;tiler&quot;,&quot;label&quot;:&quot;Burkoló&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-burkolo-mester-kereso-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-burkolo-mester-kereso-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/burkolo-es-csempezo&quot;},{&quot;key&quot;:&quot;mason&quot;,&quot;label&quot;:&quot;Kőműves&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-komuves-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-komuves-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/komuves&quot;},{&quot;key&quot;:&quot;carpenter&quot;,&quot;label&quot;:&quot;Asztalos&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-asztalos-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-asztalos-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/asztalos-beepitett-butor&quot;},{&quot;key&quot;:&quot;air-conditioning&quot;,&quot;label&quot;:&quot;Klímaszerelő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-klimaszerelo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-klimaszerelo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/klimaszereles-es-legtechnika&quot;},{&quot;key&quot;:&quot;roofer&quot;,&quot;label&quot;:&quot;Tetőfedő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-tetofedo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-tetofedo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/tetofedo&quot;}],&quot;auto&quot;:[{&quot;key&quot;:&quot;auto-mechanic&quot;,&quot;label&quot;:&quot;Autószerelő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-autoszerelo-mester-kereso-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-autoszerelo-mester-kereso-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoszerelo&quot;},{&quot;key&quot;:&quot;tyre-technician&quot;,&quot;label&quot;:&quot;Gumiszerelő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-gumiszerelo-mester-kereso-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-gumiszerelo-mester-kereso-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gumiszerelo&quot;},{&quot;key&quot;:&quot;car-painter&quot;,&quot;label&quot;:&quot;Autófényező&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-autofenyezo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-autofenyezo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autofenyezo&quot;},{&quot;key&quot;:&quot;car-polishing&quot;,&quot;label&quot;:&quot;Autópolírozás&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-autopolirozas-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-autopolirozas-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autokozmetika-es-automoso&quot;},{&quot;key&quot;:&quot;exhaust-repair&quot;,&quot;label&quot;:&quot;Kipufogójavítás&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-kipufogojavitas-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-kipufogojavitas-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autoszerelo&quot;},{&quot;key&quot;:&quot;bodywork&quot;,&quot;label&quot;:&quot;Karosszérialakatos&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-karosszerialakatos-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-karosszerialakatos-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/karosszerialakatos&quot;},{&quot;key&quot;:&quot;auto-electrician&quot;,&quot;label&quot;:&quot;Autóvillamossági szakember&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-autovillamossagi-szakember-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-autovillamossagi-szakember-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autovillamossagi-szerelo&quot;},{&quot;key&quot;:&quot;windscreen&quot;,&quot;label&quot;:&quot;Autóüveg-javító&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-autouveg-javito-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-autouveg-javito-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/autouveg-es-szelvedojavito&quot;}],&quot;services&quot;:[{&quot;key&quot;:&quot;nurse&quot;,&quot;label&quot;:&quot;Ápoló&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-apolo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-apolo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/gondozo-es-apolo&quot;},{&quot;key&quot;:&quot;accountant&quot;,&quot;label&quot;:&quot;Könyvelő&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-konyvelo-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-konyvelo-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/konyvelo-es-adotanacsado&quot;},{&quot;key&quot;:&quot;babysitter&quot;,&quot;label&quot;:&quot;Bébiszitter&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-bebiszitter-mester-kereso-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-bebiszitter-mester-kereso-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/babysitter-es-gyermekfelugyelet&quot;},{&quot;key&quot;:&quot;dog-sitter&quot;,&quot;label&quot;:&quot;Kutyaszitter&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-kutyaszitter-mester-kereso-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-kutyaszitter-mester-kereso-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/allatsetaltato-es-allatszitter&quot;},{&quot;key&quot;:&quot;paint-shop&quot;,&quot;label&quot;:&quot;Festékbolt&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-festekbolt-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-festekbolt-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kisuzlet-es-kiskereskedelem&quot;},{&quot;key&quot;:&quot;florist&quot;,&quot;label&quot;:&quot;Virágbolt&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-viragbolt-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-viragbolt-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/viragkoto-es-viraguzlet&quot;},{&quot;key&quot;:&quot;hairdresser&quot;,&quot;label&quot;:&quot;Fodrász&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-fodrasz-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-fodrasz-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/fodrasz-hajvagas-barber-shop&quot;},{&quot;key&quot;:&quot;manicurist&quot;,&quot;label&quot;:&quot;Körmös&quot;,&quot;image&quot;:&quot;szakmester-magyarorszag-kormos-1024.webp&quot;,&quot;small&quot;:&quot;szakmester-magyarorszag-kormos-320.webp&quot;,&quot;href&quot;:&quot;/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/kormos-es-manikuros&quot;}]},&quot;rotationSeconds&quot;:{&quot;trade&quot;:5,&quot;group&quot;:40},&quot;freshAssets&quot;:[&quot;szakmester-magyarorszag-autoszerelo-mester-kereso-1024.webp&quot;,&quot;szakmester-magyarorszag-autoszerelo-mester-kereso-320.webp&quot;,&quot;szakmester-magyarorszag-bebiszitter-mester-kereso-1024.webp&quot;,&quot;szakmester-magyarorszag-bebiszitter-mester-kereso-320.webp&quot;,&quot;szakmester-magyarorszag-burkolo-mester-kereso-1024.webp&quot;,&quot;szakmester-magyarorszag-burkolo-mester-kereso-320.webp&quot;,&quot;szakmester-magyarorszag-festo-mester-kereso-1024.webp&quot;,&quot;szakmester-magyarorszag-festo-mester-kereso-320.webp&quot;,&quot;szakmester-magyarorszag-gumiszerelo-mester-kereso-1024.webp&quot;,&quot;szakmester-magyarorszag-gumiszerelo-mester-kereso-320.webp&quot;,&quot;szakmester-magyarorszag-kutyaszitter-mester-kereso-1024.webp&quot;,&quot;szakmester-magyarorszag-kutyaszitter-mester-kereso-320.webp&quot;]}"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SOS szakipari segítség – Szakmester.hu</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="hu_HU"><meta property="og:site_name" content="Szakmester.hu">
-<meta property="og:title" content="SOS szakipari segítség – Szakmester.hu"><meta property="og:description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
-<meta property="og:url" content="https://www.szakmester.hu/sos-mentoszolgalat.php"><meta property="og:image" content="https://www.szakmester.hu/opengraph.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SOS szakipari segítség – Szakmester.hu"><meta name="twitter:description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére."><meta name="twitter:image" content="https://www.szakmester.hu/opengraph.jpg">
 <meta name="description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
 <link rel="canonical" href="https://www.szakmester.hu/sos-mentoszolgalat.php">
-<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=public-frame-1360-2">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/assets/index-DZWKaadK.css">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/platform-shell-v1.css?v=public-frame-1360-1">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/hu-audit-fixes.css?v=20261017-1">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/sos.css?v=<?= $sosEsc($sosCssVersion) ?>">
 <link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/master-suite-integration.css?v=footer-final">
+<link rel="stylesheet" href="<?= $sosEsc($sosBasePath) ?>/css/market-site-shell.css?v=sos-shared-20261102">
 <script defer src="<?= $sosEsc($sosBasePath) ?>/js/platform-shell-v1.js?v=public-frame-1360-1"></script>
-<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script></head>
-<body<?= ($_GET['view'] ?? '')==='master' ? ' class="sos-master-embedded"' : '' ?>>
+<script defer src="<?= $sosEsc($sosBasePath) ?>/js/master-finder-slider.js?v=master-finder-montage-3" data-master-finder-slider></script>
+</head>
+<body class="market-site-body<?= ($_GET['view'] ?? '')==='master' ? ' sos-master-embedded' : '' ?>">
+<div class="market-site-page sos-shared-site-frame">
+<?php $sosRenderSitePart('header'); ?>
+<?php $sosRenderSitePart('notice'); ?>
 <main
   class="sos-app"
   id="sos-app"
@@ -41,52 +62,10 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
   lang="hu"
 >
   <div class="sos-shell">
-    <header class="sos-header">
-      <a class="sos-brand" href="<?= $sosEsc($sosBasePath) ?>/" aria-label="<?= $sosEsc($sosBrandName) ?> főoldal">
-        <span class="sos-brand-name"><span class="sos-brand-first">SZAK</span><b>MESTER</b><small>.HU</small></span>
-      </a>
-      <div class="sos-header-note"><span class="sos-header-mark" aria-hidden="true"></span> Sürgős szakipari segítség</div>
-      <a class="sos-site-login" href="<?= $sosSiteHref('/belepés') ?>">Belépés</a>
-      <details class="sos-register-menu">
-        <summary>Regisztráció <span aria-hidden="true">⌄</span></summary>
-        <div class="sos-register-options">
-          <a href="<?= $sosSiteHref('/regisztracio/mester') ?>"><b>Szakember vagyok</b><small>Hirdetem a szolgáltatásaimat</small></a>
-          <a href="<?= $sosSiteHref('/regisztracio/munkas') ?>"><b>Munkát keresek</b><small>Elhelyezkedem vagy állást váltok</small></a>
-          <a href="<?= $sosSiteHref('/regisztracio/megrendelo') ?>"><b>Munkát adok fel</b><small>Hirdetést teszek a munkabörze oldalra</small></a>
-        </div>
-      </details>
+    <div class="sos-service-access">
+      <span>SOS 0–24 · Sürgős szakipari segítség</span>
       <a class="sos-master-login" href="<?= $sosEsc($sosLogin) ?>">Mester belépés <span aria-hidden="true">↗</span></a>
-    </header>
-    <nav class="sos-site-navigation" aria-label="Fő navigáció">
-      <a href="<?= $sosSiteHref('/') ?>">Főoldal</a>
-      <a href="<?= $sosSiteHref('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>">Szakmester kereső</a>
-      <a href="<?= $sosSiteHref('/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>">Munkabörze</a>
-      <a href="<?= $sosSiteHref('/munkat-keresok') ?>">Munkát keresők</a>
-      <a href="<?= $sosSiteHref('/tippek-trukkok') ?>">Tippek és trükkök</a>
-      <a href="<?= $sosSiteHref('/kontakt') ?>">Kontakt</a>
-      <a href="<?= $sosSiteHref('/mesterek-hirdetesei') ?>">Mesterek hirdetései</a>
-      <a href="<?= $sosSiteHref('/webshop') ?>">Webshop</a>
-      <a class="sos-site-navigation-current" href="<?= $sosSiteHref('/sos-mentoszolgalat.php') ?>" aria-current="page">SOS 0–24</a>
-    </nav>
-    <details class="sos-mobile-navigation">
-      <summary aria-controls="sos-mobile-menu">Menü <span aria-hidden="true">+</span></summary>
-      <nav id="sos-mobile-menu" aria-label="Mobil fő navigáció">
-        <a href="<?= $sosSiteHref('/') ?>">Főoldal</a>
-        <a href="<?= $sosSiteHref('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>">Szakmester kereső</a>
-        <a href="<?= $sosSiteHref('/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>">Munkabörze</a>
-        <a href="<?= $sosSiteHref('/munkat-keresok') ?>">Munkát keresők</a>
-        <a href="<?= $sosSiteHref('/tippek-trukkok') ?>">Tippek és trükkök</a>
-        <a href="<?= $sosSiteHref('/kontakt') ?>">Kontakt</a>
-        <a href="<?= $sosSiteHref('/mesterek-hirdetesei') ?>">Mesterek hirdetései</a>
-        <a href="<?= $sosSiteHref('/webshop') ?>">Webshop</a>
-        <a href="<?= $sosSiteHref('/sos-mentoszolgalat.php') ?>" aria-current="page">SOS 0–24</a>
-        <a href="<?= $sosSiteHref('/belepés') ?>">Belépés</a>
-        <a href="<?= $sosSiteHref('/regisztracio/mester') ?>">Szakember vagyok · regisztráció</a>
-        <a href="<?= $sosSiteHref('/regisztracio/munkas') ?>">Munkát keresek · regisztráció</a>
-        <a href="<?= $sosSiteHref('/regisztracio/megrendelo') ?>">Munkát adok fel · regisztráció</a>
-        <a href="#sos-master-area">Mester belépés</a>
-      </nav>
-    </details>
+    </div>
 
     <section class="sos-hero" aria-labelledby="sos-title">
       <div class="sos-hero-copy">
@@ -238,50 +217,17 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
     </div>
 
     <?php require __DIR__.'/master-suite-footer-view.php'; ?>
-    <footer class="sos-footer">
-      <div class="sos-footer-grid">
-        <div class="sos-footer-about">
-          <a class="sos-footer-brand" href="<?= $sosSiteHref('/') ?>" aria-label="Szakmester.hu főoldal"><span class="sos-brand-name"><span class="sos-brand-first">SZAK</span><b>MESTER</b><small>.HU</small></span></a>
+    <div class="sos-service-notes">
           <p>Magyarország szakemberkeresője. Találja meg a megfelelő mestert, vagy jelentkezzen kivitelezőnek!</p>
           <p class="sos-footer-sos-tagline">Helyi szakipari segítségkérés, egyértelműen.</p>
-        </div>
-        <div class="sos-footer-column">
-          <h2>Navigáció</h2>
-          <a href="<?= $sosSiteHref('/') ?>">Főoldal</a>
-          <a href="<?= $sosSiteHref('/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester') ?>">Szakmester kereső</a>
-          <a href="<?= $sosSiteHref('/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok') ?>">Munkabörze</a>
-          <a href="<?= $sosSiteHref('/munkat-keresok') ?>">Munkát keresők</a>
-          <a href="<?= $sosSiteHref('/tippek-trukkok') ?>">Tippek és trükkök</a>
-          <a href="<?= $sosSiteHref('/szakember-kategoria-mester-kategoriak-mestersegek-leirasai') ?>">Mesterségek leírása</a>
-          <a href="<?= $sosSiteHref('/hirdetes-feladasa') ?>">Hirdetés feladása</a>
-          <a href="<?= $sosSiteHref('/mesterek-hirdetesei') ?>">Mesterek hirdetései</a>
-          <a href="<?= $sosSiteHref('/webshop') ?>">Webshop</a>
-          <a href="<?= $sosSiteHref('/kontakt') ?>">Kontakt</a>
-          <a href="<?= $sosSiteHref('/master/dashboard.php') ?>">Mesteri felület</a>
-        </div>
-        <div class="sos-footer-column">
-          <h2>Jogi információk</h2>
-          <a href="<?= $sosSiteHref('/aszf') ?>">ÁSZF</a>
-          <a href="<?= $sosSiteHref('/adatvedelem') ?>">Adatvédelem (GDPR)</a>
-          <a href="<?= $sosSiteHref('/cookie-kezeles') ?>">Cookie kezelés</a>
-          <a href="<?= $sosSiteHref('/arjegyzek') ?>">Árjegyzék</a>
-          <a href="<?= $sosSiteHref('/impresszum') ?>">Impresszum</a>
-          <a href="<?= $sosSiteHref('/rolunk') ?>">Rólunk</a>
-          <a href="<?= $sosSiteHref('/szabalyzat') ?>">Szabályzat</a>
-        </div>
-        <div class="sos-footer-column sos-footer-contact">
-          <h2>Elérhetőség</h2>
           <a href="<?= $sosSiteHref('/kontakt') ?>">Kapcsolatfelvétel a Szakmester.hu-val</a>
-        </div>
-      </div>
-      <div class="sos-footer-bottom">
-        <span>© <?= date('Y') ?> SZAKMESTER.HU — Minden jog fenntartva.</span>
-        <span>Megbízható Magyar Szolgáltatói Platform</span>
-        <span class="sos-footer-domain"><?= $sosEsc($sosContext['domain'] ?? 'szakmester.hu') ?></span>
-      </div>
-    </footer>
+          <a href="<?= $sosSiteHref('/master/dashboard.php') ?>">Mesteri felület</a>
+    </div>
   </div>
 </main>
+<?php $sosRenderSitePart('footer'); ?>
+</div>
+<script src="<?= $sosEsc($sosBasePath) ?>/js/market-site-shell.js?v=sos-shared-20261102" defer></script>
 <script src="<?= $sosEsc($sosBasePath) ?>/js/sos.js?v=sos-20261009" defer></script>
 </body>
 </html>

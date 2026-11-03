@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 /* Protected, isolated article files: never replace the existing articles.json. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function dt_root(): string { return dirname(__DIR__); }
 function dt_private(): string { return dt_root() . '/admin-data/daily-tips-private'; }
 function dt_markets(): array {
@@ -15,7 +18,7 @@ function dt_market(string $country): array {
     throw new RuntimeException('INVALID_COUNTRY');
 }
 function dt_id(string $id): string {
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}-(?:[1-3]|extra-[1-4])$/D', $id)) throw new RuntimeException('INVALID_SLOT');
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}-(?:[1-3]|extra-[1-7])$/D', $id)) throw new RuntimeException('INVALID_SLOT');
     return $id;
 }
 function dt_key(): string {
@@ -57,7 +60,7 @@ function dt_all(string $country, bool $public = false): array {
     dt_market($country); $out = [];
     foreach (glob(dt_private() . '/' . $country . '/*.json') ?: [] as $path) {
         $id = basename($path, '.json');
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}-(?:[1-3]|extra-[1-4])$/D', $id)) continue;
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}-(?:[1-3]|extra-[1-7])$/D', $id)) continue;
         $a = dt_read($country, $id);
         if (!$public || (!empty($a['published']) && empty($a['deleted']))) $out[] = $a;
     }

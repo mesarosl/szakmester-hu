@@ -1,5 +1,8 @@
 <?php
 // Country lookup only: never infer a visitor's country from language or the site.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function szAnalyticsGeo(string $ip, string $admDir, ?callable $lookup = null): array {
     $unknown = ['countryCode'=>'unknown', 'country'=>'Ismeretlen', 'city'=>''];
     if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {

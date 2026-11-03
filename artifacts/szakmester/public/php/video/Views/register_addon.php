@@ -1,5 +1,8 @@
 <?php
 /** Private-video preference block. Include with $context and $preferences. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $labels = $context->labels();
 $styles = $context->styles();
 $preferences = is_array($preferences ?? null) ? $preferences : [];

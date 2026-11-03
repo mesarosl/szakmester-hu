@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/../php/worker-professions-core.php';
 function workerProfessionAdminFields(array $worker): void {
     $selected = is_array($worker['categorySlugs'] ?? null) ? $worker['categorySlugs'] : [];

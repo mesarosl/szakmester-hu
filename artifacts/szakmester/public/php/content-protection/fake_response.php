@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (($contentProtectionDecoyAllowed ?? false) !== true) {
     http_response_code(404);
     exit;

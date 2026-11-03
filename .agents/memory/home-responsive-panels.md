@@ -5,6 +5,14 @@ description: A tippek és a reklám feletti próbahirdetési sor tulajdonosi ké
 
 ## Tulajdonosi elrendezési elvárások
 
+### Tippek és trükkök darabszáma
+
+A tulajdonos képernyőmérethez igazodó megjelenítést kér, a legnagyobb monitoron legfeljebb 20 tippel. A képes tippek két vagy három teljes sorban töltsék ki a rendelkezésre álló szélességet; a hiányzó tartalom új, képes tanácsokkal pótolható.
+
+**Why:** Kifejezetten kérte a nagy monitoros 20-as maximumot és a teljes sorokat, fűtési és padlófűtési példákkal.
+
+**How to apply:** A megjelenített mennyiség a képernyőmérettel együtt változzon, ne legyen mindenhol fix 20. Ne ismételt kártyákkal vagy üres helyőrzőkkel töltsd fel a sorokat; az összes többi tipp lapozva maradjon elérhető.
+
 A szakmester.hu főoldalának és többi nyilvános oldalának szakaszai és hirdetései nagy monitoron is teljes rendelkezésre álló szélességben jelenjenek meg. A tulajdonos az 1.269-es hirdetést külön kifogásolta, és jelezte, hogy ezt már az elején így beszéltük meg. Egy darabig minden más maradjon úgy, ahogy elkészült.
 
 **Why:** Ismételt tulajdonosi utasítás: „a tobbi oldalon is telejs hosszusagokat kerek es minden maradjon egy darabig ugy ahogy kesziteetted”. Újra hangsúlyozta, hogy sem nagy, sem kis monitoron nem megfelelő, és az oldal minden tartalmának a rendelkezésre álló szélességhez kell igazodnia.

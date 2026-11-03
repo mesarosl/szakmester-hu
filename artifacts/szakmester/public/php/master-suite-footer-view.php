@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $suiteFooterBase=rtrim((string)($suiteBasePath ?? $sosBasePath ?? '.'),'/');
 $suiteFooterEsc=static fn($s):string=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 ?>

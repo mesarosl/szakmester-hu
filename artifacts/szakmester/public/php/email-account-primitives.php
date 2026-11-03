@@ -11,6 +11,9 @@ declare(strict_types=1);
  * storage fails closed.
  */
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 const WORKER_ACCOUNT_SESSION_NAME = 'szakmester_worker_session';
 const WORKER_ACCOUNT_VERIFY_TTL = 172800; // 48 hours
 const WORKER_ACCOUNT_RESET_TTL = 3600;    // 1 hour

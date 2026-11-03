@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $suiteEsc = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $suiteBasePath = rtrim((string)($suiteBase ?? '..'), '/');
 $suiteEndpoint = $suiteBasePath . '/php/master-suite.php';

@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function emailRegistrationConfiguration(): array {
     $file=dirname(__DIR__,2).'/private-data/email-registration-config.php';
     if(!is_file($file)||is_link($file))return [];

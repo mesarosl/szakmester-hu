@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 // Owner-approved HU launch. Publication remains a separate moderated transition.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huLiveLaunchEnabled(): bool {
     return in_array(strtolower((string)($_SERVER['HTTP_HOST'] ?? '')), ['szakmester.hu','www.szakmester.hu'], true);
 }

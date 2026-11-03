@@ -19,7 +19,7 @@ function make(id,title,level){
       n("work-rates",`${y} ember ${x*z} perc alatt végez azonos munkával. ${y*z} egyforma teljesítményű embernek mennyi idő kell?`,x,`A létszám ${z}-szoros, az idő ${z}-ed részére csökken.`, " perc");
       n("unit-price",`${y} termék és ${x} Ft szállítás összesen ${y*z*100+x} Ft. Mennyi egy termék ára?`,z*100,`Először levonjuk a szállítást, majd osztunk a darabszámmal.`, " Ft");
       if(hard){
-        n("two-unknowns",`Két szám összege ${x+y}; a nagyobb mínusz a kisebb ${Math.abs(y-x)}. Mennyi a kisebb?`,Math.min(x,y),`Kisebb = (összeg − nemnegatív különbség)/2.`);
+         n("two-unknowns",x===y?`Két egyenlő szám összege ${x+y}. Mennyi az egyik szám?`:`Két szám összege ${x+y}; a nagyobb mínusz a kisebb ${Math.abs(y-x)}. Mennyi a kisebb?`,Math.min(x,y),x===y?"Két egyenlő szám egyikét az összeg felével kapjuk.":`Kisebb = (összeg − nemnegatív különbség)/2.`);
         n("compound-fractions",`Egy ${base*6} Ft-os keret harmadát, majd a maradék felét elköltik. Mennyi marad?`,base*2,`Előbb az eredeti kétharmada, majd ennek fele marad.`, " Ft");
         n("average-replacement",`${y} adat átlaga ${x}. Egy adatot ${z*y}-nal nagyobbra cserélnek. Mennyi az új átlag?`,x+z,`Az összeg ${z*y}-nal nő; az átlag ${z}-val.`);
       }else n("brackets",`Mennyi (${x}+${z})×${y}−${x*y}?`,z*y,`A zárójel felbontása után az ${x*y} tagok kiesnek.`);

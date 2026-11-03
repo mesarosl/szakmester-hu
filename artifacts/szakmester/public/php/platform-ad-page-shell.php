@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 
 /* HU_AD_CARD_PRESENTATION_LOADER */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 ob_start(static function(string $html):string {
  if(stripos($html,'</body>')===false||str_contains($html,'data-hu-ad-card-presentation'))return $html;
  return str_ireplace('</body>',"<script defer data-hu-ad-card-presentation src=\"/js/ad-card-presentation.js?v=profile-3d6b34842128\"></script></body>",$html);

@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Public projection: private owner/contact/consent fields never leave PHP. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huPublicJobProjection(array $rows, int $now, bool $master, ?string $ownerId, bool $includeRestricted=false): array {
     require_once __DIR__.'/hu-owner-rules.php';
     require_once __DIR__.'/hu-job-board-core.php';

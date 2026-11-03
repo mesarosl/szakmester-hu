@@ -2,6 +2,7 @@
 - [Munkabörze reklámhelye](job-board-ad-placement.md) — a meglévő 4.4-es reklám közvetlenül a 4.27-es rész fölé tartozik, nem az oldal elejére.
 - [Munkabörze keresése](job-board-search-behavior.md) — megye, kategória, alkategória, település; azonnali találatok, 20-as oldalak és Tovább gomb.
 - [Loopia SMTP futtatókörnyezet](loopia-smtp-runtime.md) — Node 465 működhet, miközben az éles PHP nem éri el; PHP-ban 587/STARTTLS és külön kézbesítési bizonyíték kell.
+- [Loopia ügyfélbelépés](loopia-customer-login.md) — előbb a tényleges országos belépőcímet igazold; rejtett űrlap vagy visszatérő URL nem bizonyít hibás jelszót.
 - [Workflow port monitoring requires .replit [[ports]]](port-mapping-fix.md) — workflows fail if localPort not listed in .replit [[ports]]; reuse existing mapped ports as workaround
 - [Loopia PHP cookie auth](loopia-php-cookie-auth.md) — use explicit cookie headers and canonicalize www/apex before login; host-only cookies vanish across host redirects.
 - [Fagyi dark espresso theme](fagyi-dark-theme.md) — site-wide dark theme applied; coral primary kept for CTAs, gold accent for decorative elements.
@@ -15,7 +16,7 @@
 - [Várakozó testvéroldalak](sister-platforms-plan.md) — nincs automatikus országos átvezetés; a korábbi tervek csak külön parancsra hajthatók végre.
 - [Központi országadmin és üzenetküldés](central-country-admin.md) — az ADRIAGROUP jóváhagyott fájlos módban működjön; országjogosultság és visszavont hozzáférés maradjon elkülönített.
 - [Országos adminválaszok méretkorlátja](country-admin-response-limits.md) — azonos külföldi hibánál ellenőrizd a csonkolt JSON-t; a teljes szöveges napló nagyobb átviteli keretet igényelhet.
-- [Loopia routing és statikus cache](loopia-htaccess-limits.md) — alap RewriteRule; az apex→www útvonalvesztés szolgáltatói javítást igényel; régi belépőket és asseteket külön ellenőrizz.
+- [Loopia routing és statikus cache](loopia-htaccess-limits.md) — apex-szabály hostonként ellenőrzendő; HU útvonal/query megőrzése működik, más hostokra ne általánosíts.
 - [QR-kódos profilpublikáció](qr-code-profile-publishing.md) — QR-kód csak admin által jóváhagyott, aktív országos profil után jelenhet meg és nyithatja meg a nyilvános adatlapot
 - [Loopia FTP inventory](loopia-ftp-inventory.md) — környezeti kulcsok meglétét is ellenőrizd; az üres LIST nem bizonyít könyvtárlétezést, ehhez CWD kell.
 - [Loopia FTPS adatátvitel](loopia-ftps-passive-mode.md) — adatcsatorna-időtúllépésnél az explicit IPv4/PASV megoldhatja az EPSV hibáját; TLS és mentésellenőrzés maradjon.
@@ -48,6 +49,8 @@
 - [Országos térképes keresési egyezés](national-map-parity.md) — főoldali térkép és kompakt szakmaválasztó; HU szakmaleírások csak a lábléc menüjében, térkép nélkül.
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Napi új tippek készítése](daily-tips-schedule.md) — első három nap napi 3 új tipp, utána automatikusan napi 1 új tipp minden működő oldalra.
+- [Tippek és hírek közös csoportja](tips-news-grouping.md) — minden korábbi publikált cikk a közös gyűjtőbe tartozik; saját SEO és keresők számára olvasható tartalom kell.
+- [Weboldali segítő adatvédelme](site-helper-privacy.md) — a csatolt adminminta nem nyilvános kezelőfelület; a kulcsszavas keresés nem generatív AI.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.
@@ -127,3 +130,7 @@
 - [Főoldali reklámhiba](optional-ad-errors.md) — a hirdetés hálózati hibája ne okozzon felugró oldalhibát; javítás és ellenőrzés előnézetben és Loopia-élesben.
 - [Álláskeresők és állásajánlatok térképe](employment-map-scope.md) — HU: két képes mód, 200 pixeles közös sáv, külön munkáltatói állások, azonos szűrésű térkép és húszas lista.
 - [Analitikai országok értelmezése](analytics-country-coverage.md) — minden rögzített ország kell; a geo-cache nem látogatási napló, és az ismeretlen múlt nem pótolható találgatással.
+- [Nyilvános audit bizonyítékai](public-audit-evidence.md) — rejtett hibaüzenet nem látható hiba; a láthatóságot és a böngészőkontextust igazold módosítás előtt.
+- [Gyakorló tesztek auditja](practice-audit-evidence.md) — a minták ismétlődése nem bankduplikáció; a szemantikai hibajelzést tényleges éles kérdéssel igazold.
+- [Központi Python-vezérlő](platform-core-direction.md) — a hivatalos HU megjelenés védelme; másoláskor a részek, fordítások, adminok és kapcsolatok közös vezérlése.
+- [Loopia privát alkönyvtárak](loopia-private-access-rules.md) — a régi Deny szabály modern szülő alatt 500-at okozhat; a saját tiltást éles HTTP-válasszal igazold.

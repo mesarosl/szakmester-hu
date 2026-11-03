@@ -143,13 +143,13 @@ const frames={
  ["@ ___ a tervet, mielőtt benyújtotta.","ellenőrizte","ellenőrizné|ellenőrizni|ellenőrizzen","A lezajlott cselekvés kijelentő múlt; határozott tárgy mellett tárgyas ragozás."],
  ["@ holnap ___ a dokumentumot. (határozott tárgy)","elküldi","elküld|elküldeni|elküldj","A dokumentumot határozott tárgy: elküldi."],
  ["@ ___ három éve dolgozik itt.","már","majd|soha|éppen nem","A fennálló időtartamot ebben a mondatban már vezeti be."],
- ["@ jobb megoldást keresett, ___ az eredeti.","mint","mert|hogy|ezért","Összehasonlító kötőszó: mint."],
+  ["@ jobb megoldást keresett, ___ amilyen az eredeti volt.","mint","mert|hogy|ezért","Összehasonlító kötőszó: mint."],
  ["@ szerint a döntés ___ tényeken alapuljon.","ellenőrzött","ellenőrzés|ellenőriz|ellenőrizni","A főnév előtt befejezett melléknévi igenév áll."]
  ],
  advanced:[
  ["Ha @ tudta volna, ___ volna.","segített","segít|segíteni|segítsen","Múltbeli feltételes szerkezet: segített volna."],
  ["@ azt javasolta, hogy a tervet ___ .","vizsgáljuk felül","felülvizsgáljuk|felülvizsgáltuk|felülvizsgálni","A hogy utáni felszólító módnál az igekötő hátra kerül: vizsgáljuk felül."],
- ["@ szerint ez ___ lehetne. (rövidebb, szabályos feltételes alak)","jobb","legjobbikabb|jobbab|legjobbab","A jó középfoka rendhagyó: jobb."],
+  ["@ szerint ez ___ lehetne. (a jó melléknév középfokát keresd)","jobb","legjobbikabb|jobbab|legjobbab","A jó középfoka rendhagyó: jobb."],
  ["@ nem azért késett, ___ figyelmetlen volt, hanem mert elromlott a busz.","mert","hogy|mint|tehát","A tagadott okot az azért…mert szerkezet fejezi ki."],
  ["@ arra kérte a kollégát, hogy ne ___ a gépet.","indítsa el","elindítja|elindította|elindítani","Tiltó felszólítás: ne indítsa el; az igekötő az ige mögé kerül."],
  ["@ azt mondta: „___ kérem a választ.” (szabályos határozószó)","Mindenképpen","Mindenkép|Minden képen|Mindenképpeni","A szándékot jelölő határozószó: mindenképpen."]
@@ -159,7 +159,11 @@ const names=["Anna","Emma","Nóra","Lili","Mária","Klára","Éva","Júlia","Lau
 function make(id,title,level){
   const b=builder();
   frames[id][level].forEach((frame,index)=>{
-    names.forEach(name=>b.add(`grammar-${level}-${index+1}`,`Egészítsd ki: ${frame[0].replace(/@/g,name)}`,frame[1],frame[2].split("|"),frame[3]));
+     names.forEach(name=>{
+       let sentence=frame[0].replace(/@/g,name);
+       if(id==="french")sentence=sentence.replace(/\bque (?=[AÀÂÁEÉÈÊIÎÍOÔÓÖŐUÚÙÛÜŰ])/gu,"qu'");
+       b.add(`grammar-${level}-${index+1}`,`Egészítsd ki: ${sentence}`,frame[1],frame[2].split("|"),frame[3]);
+     });
   });
   return b.finish(id,title,333).questions.map(q=>({...q,difficulty:level}));
 }

@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 // This service is callable from PHP/CLI, never an unauthenticated HTTP generator.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
     http_response_code(404);
     exit;

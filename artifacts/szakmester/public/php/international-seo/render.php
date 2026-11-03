@@ -2,6 +2,9 @@
 declare(strict_types=1);
 namespace Szakmester\InternationalSeo;
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function escape(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function normalizedPath(string $s): string {
     $s = rawurldecode($s);

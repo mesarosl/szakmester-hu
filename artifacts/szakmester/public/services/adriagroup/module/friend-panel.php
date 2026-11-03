@@ -1,5 +1,8 @@
 <?php
 /** Owner-only, manually shared invitation composer. No data is submitted from this partial. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!defined('ADRIAGROUP_FRIEND_EMBED')) { http_response_code(403); exit; }
 $friendAssetPrefix = isset($assetPrefix) ? (string) $assetPrefix : '../services/adriagroup/';
 $escapedFriendAssetPrefix = htmlspecialchars($friendAssetPrefix, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

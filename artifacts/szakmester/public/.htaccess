@@ -1,3 +1,10 @@
+# BEGIN HU CANONICAL WWW
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^szakmester\.hu(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{REQUEST_URI} !^/(?:api|php|admin|adriagroup)(?:/|$) [NC]
+RewriteRule ^ https://www.szakmester.hu%{REQUEST_URI} [R=301,L,NE]
+# END HU CANONICAL WWW
 # BEGIN MANAGED SECURITY BASELINE
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -39,14 +46,22 @@ RewriteRule ^test[.]php$ - [R=404,L]
 RewriteRule ^index[.]php[.]ad-stage-e8221c55a7cd8dad3509807a[.]php$ - [R=404,L]
 </IfModule>
 # END HU LEGACY ENTRY RETIREMENT
-# BEGIN SITE CONTENT PROTECTION
+# Approved own ads on independently served native public HTML pages
+<IfModule mod_rewrite.c>
 RewriteEngine On
 # Moderated jobs: first 24h and private contacts are enforced server-side.
 RewriteRule ^data/jobs-munkaborze[.]json$ php/hu-public-jobs.php [L]
-RewriteRule ^data/stats\.json$ php/public-stats.php [L]
-RewriteRule ^regisztracio/mester/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=302,L,QSA]
-RewriteRule ^regisztracio/munkas/?$ https://www.szakmester.hu/registration.php?country=hu&role=worker [R=302,L,QSA]
-RewriteRule ^munkaborze/?$ https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok [R=301,L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(?:(?:hu|ro|pl|nl|at|de|hr|rs|si|ba|me|mk)/)?(?:szakmesterek[^/]*|mesterek[^/]*|mesteri|meseriasi|handwerker[^/]*|fachleute[^/]*|fachowcy[^/]*|mistrzowie[^/]*|vakmensen[^/]*|majstori[^/]*|mojstri[^/]*|maistori[^/]*|mestori[^/]*|kategoria[^/]*|categorie[^/]*|categorii[^/]*|category|categories|kategorie[^/]*|kategorien|categorieen|beroepen|kategorije|struke|zawody|fachbereiche|profesii|szakmak[^/]*)(?:/.*)?/?$ php/platform-ad-page-shell.php [L]
+</IfModule>
+RewriteEngine On
+# Additive admin-managed category URLs; untouched nodes retain the legacy site.
+RewriteRule ^kategoria/.+/?$ php/category-manager-public.php?catalogue=master [QSA,L]
+RewriteRule ^munkas-szakma/.+/?$ php/category-manager-public.php?catalogue=worker [QSA,L]
+RewriteEngine On
+RewriteRule ^admin/field-sales-templates\.json$ - [F,L]
+# BEGIN SITE CONTENT PROTECTION
+RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule \.html$ php/content-protection/document.php [L]
@@ -56,6 +71,12 @@ RewriteCond %{REQUEST_FILENAME}/index.php !-f
 RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^ php/content-protection/document.php [L]
 # END SITE CONTENT PROTECTION
+# HU audit: retain source data; route only the computed public summary and legacy entries.
+RewriteEngine On
+RewriteRule ^data/stats\.json$ php/public-stats.php [L]
+RewriteRule ^regisztracio/mester/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=302,L,QSA]
+RewriteRule ^regisztracio/munkas/?$ https://www.szakmester.hu/registration.php?country=hu&role=worker [R=302,L,QSA]
+RewriteRule ^munkaborze/?$ https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok [R=301,L]
 DirectoryIndex index.php index.html
 RewriteEngine On
 RewriteRule ^admin(/.*)?$ - [L]

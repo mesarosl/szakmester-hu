@@ -33,6 +33,12 @@ A főoldalra jóváhagyott új SEO-minta nem írja át a szűretlen szakemberker
 
 **How to apply:** A közös szerveroldali és böngészős fejlécvezérlők ugyanabból a főoldali konfigurációból dolgozzanak. A külön Open Graph-leírást is közösen kezeljék, különben egymást folyamatosan felülírhatják. A főoldalra történő belső visszanavigáláskor a strukturált adatokat is frissítsd.
 
+A közös gyűjtőoldalon megnyitott cikk egyedi metaadatai a meglévő fejlécvezérlőben is kapjanak elsőbbséget a gyűjtő általános adataival szemben; ne új, egymással versengő fejlécfigyelőkkel próbáld ezt kikényszeríteni.
+
+**Why:** A napi tipp helyes szerveroldali címe és canonicalja az alkalmazás indulása után visszaállt a Tippek és trükkök gyűjtő adataira. A látható cikk közben rendesen megnyílt, így a helyes tartalom és HTTP-válasz nem bizonyította a kész SEO-állapotot.
+
+**How to apply:** A végső böngészős címet, canonicalt és Open Graph-adatokat is ellenőrizd a cikk megnyitása után. A többi útvonal saját metadata-kezelése maradjon érintetlen.
+
 Több WebSite JSON-LD-blokk önmagában nem bizonyít kétszer lefutó PHP-megjelenítést: külön márkaleírás és oldalszerkezeti gráf is lehet.
 
 **Why:** A korábbi éles HTML két külön WebSite-blokkot tartalmazott; a másodikban megőrzendő `hasPart` oldalhivatkozások voltak.

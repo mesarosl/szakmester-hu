@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Do not remove existing private login. New registration has no issued codes.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (($_GET['mode'] ?? '') === 'login') return;
 require_once __DIR__.'/hu-live-launch.php';
 if (huLiveLaunchEnabled()) {

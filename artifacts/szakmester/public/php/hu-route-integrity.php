@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 // HU-only document correction. No account, catalogue or admin data is written.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huAuditKnownRoute(string $path): bool
 {
     $static = ['/', '/kontakt', '/arjegyzek', '/impresszum', '/aszf', '/adatvedelem',

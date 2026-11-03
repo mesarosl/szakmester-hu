@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (!function_exists('marketSiteRenderSnapshot')) {
     function marketSiteRenderSnapshot(string $name): void
     {

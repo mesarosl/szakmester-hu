@@ -112,3 +112,15 @@
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
 - Fejlesztési spec: `.agents/memory/szakmester-spec.md`
+
+## Szakmester központi rendszervédelem
+
+A tulajdonos a megjelenés és szerkezet változtatását saját jóváhagyásához kötötte.
+A központi Python-vezérlő használata: `scripts/platform-heart/README.md`.
+Az élő főadminban a **Rendszervédelem** menü kezeli a referenciát és a kiadásokat.
+Amint az első referencia jóváhagyott, a magyar oldal program- és elrendezésfájljainak
+frissítését a `heart.py propose` privát előkészítési folyamatán keresztül kell végezni,
+majd tulajdonosi adminjóváhagyás szükséges. Régi FTPS-publisherrel ezt nem szabad megkerülni.
+Az `install.cjs` kizárólag az első telepítésre való, aktív referencia mellett elutasít.
+Adat-, fiók-, cikk- és hirdetéstárakat nem szabad a programfájl-referenciába tenni.
+Az országmásolat-konfiguráció nem engedély országindításra vagy automatikus teljes fordításra.

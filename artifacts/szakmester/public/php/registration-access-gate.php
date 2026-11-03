@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 // Outside the owner-approved HU launch, no access codes have been issued.
 // Run before account modules, email delivery or stores are opened.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function registrationAccessDeny(): never
 {
     header('Content-Type: application/json; charset=utf-8');

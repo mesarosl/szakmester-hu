@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/hu-live-launch.php';
 require_once __DIR__.'/hu-job-board-core.php';
 require_once __DIR__.'/hu-public-jobs.php';

@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /** Shared presentation tokens only. Never an auth, DNS or tenant-activation router. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class SloganEngine
 {
     public static function config(): array

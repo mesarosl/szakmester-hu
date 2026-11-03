@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class AdriaInvoiceNotSent extends RuntimeException {}
 
 /** SQL only. Country/table/column mappings are private, owner-controlled configuration. */

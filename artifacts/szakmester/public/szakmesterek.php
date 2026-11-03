@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 // Compatibility entry for /szakmesterek/{category}; renders the existing live search.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 $base='/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester';
 $requested=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/';
 $slug=preg_match('~^/szakmesterek/([a-zA-Z0-9-]+)/?$~D',$requested,$match)

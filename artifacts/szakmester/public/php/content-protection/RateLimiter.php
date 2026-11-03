@@ -3,6 +3,9 @@ declare(strict_types=1);
 namespace Szakmester\Security;
 
 /** Atomic, rolling-window document limiter; no cookies or forwarded-IP trust. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class RateLimiter
 {
     public function __construct(

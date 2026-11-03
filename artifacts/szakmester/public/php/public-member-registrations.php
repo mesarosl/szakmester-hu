@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/hu-ad-profile-core.php';
 function pmp_registration_text($value,int $limit): ?string {
     if(!is_string($value))return null;

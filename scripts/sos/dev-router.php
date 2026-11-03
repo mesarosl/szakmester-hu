@@ -32,4 +32,15 @@ if ($path==='/premium-shop/index.php') {require __DIR__.'/../../artifacts/szakme
 if ($path==='/premium-shop/product.php') {require __DIR__.'/../../artifacts/szakmester/public/premium-shop/product.php';exit;}
 if ($path==='/premium-shop/image.php') {require __DIR__.'/../../artifacts/szakmester/public/premium-shop/image.php';exit;}
 if ($path==='/admin/logo-media-preview.php') {require __DIR__.'/../logo-factory/preview.php';exit;}
+$nativePages=[
+    '/registration.php','/munkakereso-jelentkezes.php','/mester-adatlap-feladas.php',
+    '/munka-feladas.php','/advertiser-details.php','/advertiser-language-profile.php',
+    '/teszteredmenyek.php','/php/email-registration-api.php','/php/worker-account.php',
+    '/php/hu-ad-lifecycle.php','/php/advertiser-details.php',
+];
+if(in_array($path,$nativePages,true)){
+    $file=__DIR__.'/../../artifacts/szakmester/public'.$path;
+    if(!is_file($file)){http_response_code(404);exit('Not found');}
+    require $file;exit;
+}
 http_response_code(404); echo 'Not found';

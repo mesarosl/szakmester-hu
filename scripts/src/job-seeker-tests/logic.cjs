@@ -15,7 +15,8 @@ function make(title){
         n("alternating-rule",`A sorozat váltakozva +${x}, majd ×2 szabályt követ, +${x}-szel kezdve. ${i}, ${i+x}, ${(i+x)*2}, … Mi következik?`,(i+x)*2+x,`A következő művelet ismét +${x}.`);
         a("contrapositive",`A ${i}. ellenőrzési szabály: ha P igaz, Q is igaz. Q hamis. Mi következik biztosan?`,"P hamis.",["P igaz.","Q mégis igaz.","P-ről semmi nem tudható."],"A P→Q implikáció kontrapozíciója: nemQ→nemP.");
         a("invalid-converse",`Az ${i}. szabály szerint minden A elem B. Egy elem B. Biztosan A is?`,"Nem következik a megadott adatokból.",["Igen, minden B biztosan A.","Biztosan nem A.","A és B nem lehet egyszerre igaz."],"Az A⊆B állításból B⊆A nem következik.");
-        n("inclusion-exclusion",`${i+50} résztvevőből ${x+10} A-t, ${y+10} B-t tud, ${x} mindkettőt. Hányan egyikhez sem értenek?`,i+50-((x+10)+(y+10)-x),`Összes−(A+B−közös).`);
+        const common=Math.min(x,y+10);
+        n("inclusion-exclusion",`${i+50} résztvevőből ${x+10} A-t, ${y+10} B-t tud, ${common} mindkettőt. Hányan egyikhez sem értenek?`,i+50-((x+10)+(y+10)-common),`Összes − (A + B − közös).`);
         n("chained-operation",`A ${i}. gép előbb ${x}-szel szoroz, majd ${y}-t hozzáad. Az eredmény ${i*x+y}. Mi volt a bemenet?`,i,`A műveleteket fordított sorrendben visszavonjuk.`);
       }else{
         a("quantifier-chain",`Az ${i}. halmazmodellben minden A B, egyetlen B sem C, és létezik A. Mi biztos?`,"Létezik B, amely nem C.",["Minden C A.","Minden B A.","Létezik A, amely C."],"A létező A egyben B, és egy B sem C; ez az elem B és nemC.");

@@ -3,6 +3,9 @@ declare(strict_types=1);
 namespace Szakmester\Video;
 
 /** Pure PHP/FFmpeg renderer. No shell interpolation, uploads or social API adapters. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 final class VideoGeneratorService
 {
     public const DURATION = 45;

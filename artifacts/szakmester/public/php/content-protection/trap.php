@@ -2,6 +2,9 @@
 declare(strict_types=1);
 // The trap affects ONLY this non-content endpoint, not visitors sharing an IP.
 // No User-Agent-based allowlist, permanent ban, contact data or crawler exclusion.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 http_response_code(429);
 header('Content-Type: text/html; charset=UTF-8');
 header('Retry-After: 60');

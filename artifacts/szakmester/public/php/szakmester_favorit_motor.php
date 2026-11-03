@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/worker-account-core.php';
 require_once __DIR__.'/master-favorites-core.php';
 header('Content-Type: application/json; charset=utf-8');

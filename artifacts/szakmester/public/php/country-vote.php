@@ -3,6 +3,9 @@
  * Shared country poll: one vote per visitor IP per destination country.
  * Stored separately from the static build so releases never reset the tally.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store, max-age=0');
 header('Access-Control-Allow-Origin: *');

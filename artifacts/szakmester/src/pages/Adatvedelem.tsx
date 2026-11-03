@@ -1,4 +1,5 @@
 import { useSeo } from "@/hooks/useSeo";
+import { SiteAddress } from "@/components/shared/SiteAddress";
 import { Link } from "wouter";
 import { ChevronRight, Shield } from "lucide-react";
 
@@ -37,7 +38,7 @@ export function Adatvedelem() {
             <h2 className="text-xl font-black text-[#0f1f4a] mb-4 pb-2 border-b border-gray-100">1. Adatkezelő adatai</h2>
             <div className="bg-gray-50 rounded-xl p-5 space-y-2 text-sm">
               <p><strong>Adatkezelő neve:</strong> Szakmester.hu</p>
-              <p><strong>Székhely:</strong> 1111 Budapest, Szakmester utca 1.</p>
+              <p><strong>Nyilvános postacím:</strong> <SiteAddress /></p>
               <p><strong>Telefon:</strong> +36 30 654 7123</p>
               <p><strong>E-mail:</strong> info@szakmester.hu</p>
               <p><strong>Weboldal:</strong> www.szakmester.hu</p>

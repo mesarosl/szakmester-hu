@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huOwnerRulesEnabled(): bool {
     return in_array(strtolower((string)($_SERVER['HTTP_HOST'] ?? '')), ['szakmester.hu','www.szakmester.hu'], true);
 }

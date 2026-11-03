@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huAdminModerationToken(string $cookie): string {
     return hash_hmac('sha256','hu-admin-person-moderation-v1',$cookie);
 }

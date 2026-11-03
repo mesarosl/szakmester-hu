@@ -46,6 +46,16 @@
     if(owner?.home&&["/","/index.php"].includes(route)&&!query.get("category")&&!query.get("kategoria"))ownerHome=owner.home;
    } catch {}
    if(ownerHome){title=ownerHome.title;desc=ownerHome.description;c.canonical=ownerHome.website.url;}
+   // HU article metadata is supplied by the same public projection as its SSR text.
+   try {
+    const article=JSON.parse(document.getElementById("hu-tips-document")?.textContent||"null");
+    const route=(location.hash.startsWith("#/")?location.hash.slice(1):location.pathname).split("?")[0].replace(/\/$/,"");
+    if(article&&route===article.path){
+     title=article.title;desc=article.description;c.canonical=article.canonical;
+     if(article.selected)c.alternates=[];
+     if(article.image){meta("property","og:image",article.image);meta("name","twitter:image",article.image);}
+    }
+   } catch {}
    if(document.title!==title)document.title=title;
    meta("name","description",desc);meta("property","og:title",title);meta("property","og:description",ownerHome?ownerHome.ogDescription:desc);meta("property","og:url",c.canonical);
   meta("name","twitter:title",title);meta("name","twitter:description",desc);
