@@ -2,7 +2,7 @@
 // Publish only the HU visitor widget and its additive public-document loader.
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert/strict"),{Readable}=require("stream");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const version="hu-helper-sound-scenes-20261103";
+const version="hu-helper-open-sound-20261103";
 const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox/"+version;
 async function main(){
  fs.mkdirSync(out,{recursive:true});const c=await connect(),receipt=[];

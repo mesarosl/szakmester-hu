@@ -3,11 +3,11 @@ name: A segítő háttérhangjai és rövid társalgása
 description: A tulajdonos által kért időzített hangok, szalonképes viccek, önkéntes város, időjárás és névnap.
 ---
 
-A szakmester.hu segítőjében nyitott chatnél egy perc után halk hang szóljon, majd véletlenszerűen 1, 2 vagy 5 percenként. A fiatal és az idősebb párosnak külön hangkészlete legyen, legfeljebb 3 másodperces bejátszásokkal.
+A szakmester.hu segítője a látogató megnyitó kattintására rögtön játsszon egy hallható, rövid hangot, utána egy perc múlva, majd véletlenszerűen 1, 2 vagy 5 percenként. A fiatal és az idősebb párosnak külön hangkészlete legyen, legfeljebb 3 másodperces bejátszásokkal.
 
-**Why:** A tulajdonos a mai párosnál hiányolta a hangokat és sokféle mai zajt kért, az idősebbeknél pedig korabeli háztáji hangokat. A böngésző csak látogatói hangengedélyező kattintás után indíthat megbízhatóan hangot.
+**Why:** A tulajdonos ismét jelezte: „nem hallom kinyitott chat nel a hangokat”. A külön hangengedélyező gomb és az utána következő hosszú várakozás nem teljesítette a megnyitott chathez várt hangot. A megnyitó kattintás legyen a böngészőben szükséges felhasználói művelet; lapbetöltésre ne szóljon hang.
 
-**How to apply:** Legyen kikapcsolható és kézzel azonnal kipróbálható; bezáráskor, kicsinyítéskor és háttérbe tett lapnál ne szóljon. Párosváltáskor az előző hang álljon le, a kiválasztott páros hangkészlete szóljon. Ne kerüld meg az automatikus lejátszás böngészős korlátját.
+**How to apply:** A chat megnyitását ellenőrizd külön hanggomb megnyomása nélkül, az előnézetben is. A hangerő legyen halk, de ténylegesen hallható. Legyen kikapcsolható és kézzel azonnal kipróbálható; a kézi némítás maradjon meg újranyitáskor. Bezáráskor, kicsinyítéskor és háttérbe tett lapnál ne szóljon. Párosváltáskor az előző hang álljon le, a kiválasztott páros hangkészlete szóljon. Ne kerüld meg az automatikus lejátszás böngészős korlátját.
 
 A fiatalokhoz kért hangok: fúró, ütvefúró, betonkeverő, porszívózás, kerékcsere, mosógép csikorgása, ajtónyitás, rolló lehúzása/felhúzása, suttogás, nevetés, kacaj, fütty, autófékezés, lift, „halló”, „helló”, „szervusz” és rövid dallam. Az időseknél söprögetés, ajtócsikorgás, kutya, macska és szék reccsenése; a korábbi halk üvegkopogás és madárfütty is megmarad.
 

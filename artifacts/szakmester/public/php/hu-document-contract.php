@@ -100,7 +100,7 @@ HTML;
         $html = str_ireplace('</body>', '<script defer data-hu-postal-loader src="/js/hu-contact-address.js?v=2"></script></body>', $html);
     }
     if (!str_contains($html, 'data-hu-ibox-loader')) {
-        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=hu-helper-sound-scenes-20261103"></script></body>', $html);
+        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=hu-helper-open-sound-20261103"></script></body>', $html);
     }
     return preg_replace_callback('~(\b(?:href|src|action)\s*=\s*["\'])https?://szakmester\.hu(?=[/"\'?#])~i',
         static fn(array $match): string => $match[1].'https://www.szakmester.hu', $html);

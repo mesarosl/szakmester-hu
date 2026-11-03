@@ -125,8 +125,8 @@
   launcher.append(launcherMark, launcherLabel);
   launcher.id = "i-box-launcher";
   launcher.type = "button";
-  launcher.title = "Segítő megnyitása";
-  launcher.setAttribute("aria-label", "Szakmester.hu segítőablak megnyitása");
+  launcher.title = "Segítő megnyitása rövid hanggal";
+  launcher.setAttribute("aria-label", "Szakmester.hu segítőablak megnyitása rövid hanggal");
   launcher.setAttribute("aria-controls", panel.id);
   root.append(panel, launcher);
   document.body.append(host);
@@ -136,7 +136,7 @@
   let motionEnabled = true;
   let social = null;
   let socialStatusTimer;
-  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-sound-scenes-20261103", base).href).then(module => {
+  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-open-sound-20261103", base).href).then(module => {
     social = module.createSocialHelper({
       base, soundButton, soundPreviewButton,
       isOpen: () => !closed,
@@ -185,7 +185,23 @@
   visibility(true, false, false);
   close.addEventListener("click", () => visibility(true, true));
   minimize.addEventListener("click", () => visibility(true, true));
-  launcher.addEventListener("click", () => visibility(false, true));
+  launcher.addEventListener("click", () => {
+    visibility(false, true);
+    if (social) { social.openWithSound(); return; }
+    // Unlock inside the real opening click, even if the sound module is still loading.
+    const NativeAudio = window.AudioContext || window.webkitAudioContext;
+    let unlocked;
+    try {
+      if (NativeAudio) {
+        unlocked = new NativeAudio();
+        unlocked.resume().catch(() => { /* The sound controller exposes a retry control if blocked. */ });
+      }
+    } catch { /* Chat remains usable; the sound controller provides the retry state. */ }
+    socialReady.then(helper => {
+      if (!closed && helper) helper.openWithSound(unlocked);
+      else unlocked?.close();
+    });
+  });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || closed) return;
     // Do not consume Escape intended for the site's existing modal dialogs.

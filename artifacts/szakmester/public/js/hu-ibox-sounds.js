@@ -1,4 +1,4 @@
-/* Decorative sound only after explicit activation. No microphone or audio upload. */
+/* Sound starts only from a visitor click, including opening the chat. No microphone or audio upload. */
 export const intervals = [60000, 120000, 300000];
 export const soundSets = {
   modern: [
@@ -20,6 +20,7 @@ export const soundSets = {
 };
 export function createAmbientSounds({ button, previewButton, base, style: initialStyle = "modern", onSound = () => {}, env = window, doc = document }) {
   let context, gain, enabled = false, open = false, loading = false, errorMessage = "";
+  let manuallyMuted = false;
   let style = initialStyle === "folk" ? "folk" : "modern", loadId = 0;
   const decoded = new Map(), pending = new Map();
   let timer = null, due = 0, remaining = 60000, bag = [], last = -1;
@@ -28,7 +29,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
   function label() {
     button.textContent = loading ? "Hangok betöltése…" : enabled ? "Hang kikapcsolása" : errorMessage ? "Hang újrapróbálása" : "Hang bekapcsolása";
     button.setAttribute("aria-pressed", String(enabled));
-    button.title = errorMessage || "Halk, legfeljebb 3 másodperces hangok a választott pároshoz. Automatikusan 1 perc után, majd 1, 2 vagy 5 percenként; a Hangpróba azonnal lejátszik egy mintát.";
+    button.title = errorMessage || "Megnyitáskor egy legfeljebb 3 másodperces hang, utána 1 perc múlva, majd 1, 2 vagy 5 percenként. A kézi kikapcsolást újranyitáskor is megőrizzük.";
     button.disabled = loading;
     if (previewButton) {
       previewButton.disabled = loading;
@@ -90,13 +91,14 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     pending.set(which, promise);
     return promise;
   }
-  async function activate() {
+  async function activate(unlockedContext) {
     const AudioContext = env.AudioContext || env.webkitAudioContext;
     if (!AudioContext) throw new Error("unsupported");
+    if (context && unlockedContext && unlockedContext !== context) unlockedContext.close();
     if (!context) {
-      context = new AudioContext();
+      context = unlockedContext || new AudioContext();
       gain = context.createGain();
-      gain.gain.value = .22;
+      gain.gain.value = .6;
       gain.connect(context.destination);
       context.addEventListener("statechange", () => {
         if (enabled && context.state !== "running") { enabled = false; pause(); label(); }
@@ -112,17 +114,16 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     schedule();
   }
   button.type = "button";
-  async function enableOrPreview(preview) {
-    if (loading) return;
-    if (enabled && !preview) { enabled = false; pause(); label(); return; }
+  async function enableOrPreview(preview, unlockedContext) {
+    if (loading) { unlockedContext?.close(); return; }
+    if (enabled && !preview) { manuallyMuted = true; enabled = false; pause(); label(); return; }
+    manuallyMuted = false;
     errorMessage = ""; loading = true; label();
     try {
-      if (!enabled) await activate();
-      if (preview) {
-        pause();
-        playOne();
-        remaining = 60000;
-      }
+      if (!enabled) await activate(unlockedContext);
+      pause();
+      playOne();
+      remaining = 60000;
     }
     catch {
       enabled = false; pause();
@@ -139,6 +140,13 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
   env.addEventListener("pageshow", () => { remaining = 60000; schedule(); });
   label();
   return {
+    openWithSound(unlockedContext) {
+      if (!open || manuallyMuted || loading) {
+        unlockedContext?.close();
+        return Promise.resolve();
+      }
+      return enableOrPreview(true, unlockedContext);
+    },
     setOpen(value) {
       if (open === value) return;
       pause(); open = value; remaining = 60000; openedAt = Date.now(); firstPending = true; schedule();

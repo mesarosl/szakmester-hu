@@ -1,4 +1,4 @@
-import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-sound-scenes-20261103";
+import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-open-sound-20261103";
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const jokes = [
   "– Mit mond az egyik fal a másiknak?\n– Találkozunk a sarkon!",
@@ -95,6 +95,7 @@ export function createSocialHelper({ base, soundButton, soundPreviewButton, isOp
   }
   return {
     setOpen: value => ambient.setOpen(value),
+    openWithSound: context => ambient.openWithSound(context),
     setStyle: value => ambient.setStyle(value),
     async respond(text, { known = false } = {}) {
       const n = norm(text);
