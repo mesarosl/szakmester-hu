@@ -20,3 +20,9 @@ A mondatok pontozásán alapuló kereséshez is csak nyilvános, ellenőrzött t
 **Why:** A segítő belépés után is elérhető lehet; az automatikus oldalszöveg-gyűjtés így privát fiókadatot emelhetne a válaszok közé. A csatolt alapminta tájékoztatása sem mindenben felelt meg a tényleges oldal működésének.
 
 **How to apply:** A meglévő, ellenőrzött tájékoztatómondatokat használd. A csatolt minta „tanulási anyagát” ne kezeld bizonyított termékszabályként.
+
+A tulajdonos később a külső, ingyenes keretes AI-megoldást választotta a böngészőben futó modell helyett, az adatküldés és a használati korlátok ismertetése után. Automatikus fizetős átváltás nem része a jóváhagyásnak.
+
+**Why:** Az ingyenes külső AI és a helyben futó modell közötti választásra kifejezetten a külső szolgáltatást kérte.
+
+**How to apply:** A külső AI csak a kérdést és az aktív, jóváhagyott tudásanyagot kaphatja meg; a privát DOM, fiókadatok és piszkozatok nem kerülhetnek a kérésbe. A látogatót tájékoztasd és kérj külön engedélyt a továbbításhoz. Kulcs, hozzájárulás vagy rendelkezésre álló keret hiányában a saját tudásbázis maradjon használható. A tudásbázis bővítése nem automatikus modellbetanítás.

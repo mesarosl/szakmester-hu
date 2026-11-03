@@ -23,6 +23,10 @@ if (!function_exists('marketSiteRenderSnapshot')) {
                     throw new RuntimeException('A főmenü nem olvasható.');
                 }
             }
+            if ($name === 'footer') {
+                require_once __DIR__.'/hu-public-postal-address.php';
+                $markup = huFooterPostalAddress($markup);
+            }
             echo $markup;
         } else {
             throw new RuntimeException('A közös oldalkeret nem olvasható.');

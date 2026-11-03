@@ -158,15 +158,6 @@
       return;
     }
     const jobRoute = route() === "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" || route() === "/munkaborze";
-    if (jobRoute && !document.querySelector("[data-hu-live-job-entry]")) {
-      const main = document.querySelector("main") || document.getElementById("root");
-      if (main) {
-        const p=document.createElement("p");p.dataset.huLiveJobEntry="";p.className="px-6 py-4";
-        const a=document.createElement("a");a.href=new URL("munka-feladas.php",base).href;
-        a.textContent="Munka feladása – beküldés adminisztrátori ellenőrzésre";a.className="font-bold underline";
-        p.append(a);main.prepend(p);
-      }
-    }
     if (jobRoute) for (const button of document.querySelectorAll("main button")) {
       if (/^(?:Munka meghirdetése|Munkafeladás|Hirdetés feladása|Munkát hirdetek most|Munkát adok fel)$/.test(button.textContent.trim())) {
         button.disabled=false;button.dataset.huLiveJobButton="";

@@ -140,7 +140,7 @@ function huAuditDocument(string $html, array $page): string
         }
     }
     if (!str_contains($html, 'hu-function-repairs-v2.js')) {
-        $html = str_replace('</body>', '<script defer src="/js/hu-function-repairs-v2.js?v=hu-live-launch-1"></script></body>', $html);
+        $html = str_replace('</body>', '<script defer src="/js/hu-function-repairs-v2.js?v=hu-layout-20261103"></script></body>', $html);
     }
     if (!str_contains($html, 'hu-content-completion.js')) {
         $html = str_replace('</body>', '<script defer src="/js/hu-content-completion.js?v=hu-content-3"></script></body>', $html);

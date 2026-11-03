@@ -46,3 +46,11 @@ A szakmester.hu javításakor és tisztításakor az ellenőrzötten nem haszná
 **Why:** A tulajdonos kifejezetten ezt kérte, és a törlést előzetes ellenőrzéshez kötötte.
 
 **How to apply:** A fenti magyar javítási határt és a működő felület megőrzését a tisztítás során is tartsd meg. A közös országos használatot is vizsgáld, mielőtt bármit feleslegesnek minősítesz.
+
+## Egyetlen magyar nyilvános oldal
+
+A tulajdonos szerint „nem létezik más magyar nyelvű Szakmester lap, csak ez”: a jelenlegi szakmester.hu az egyetlen magyar nyilvános változat. Az igazoltan nem használt régi oldalmásolatokat törölni kell, és a régi linkeket a jelenlegi megfelelő oldalakra kell átirányítani.
+
+**Why:** A tulajdonos ezt kifejezetten kérte a széteső, elavult lapváltozatok után.
+
+**How to apply:** Régi statikus regisztrációs másolatot vagy korábbi HTML-látványtervet ne publikálj újra az éles magyar webhelyen. Törlés előtt legyen ellenőrzött, nem nyilvános mentés; az átirányítás működjön a fájl eltávolítása előtt. A működő natív űrlap, fiók, admin, SEO-részletoldal és API a jelenlegi webhely része, nem külön magyar webhely.

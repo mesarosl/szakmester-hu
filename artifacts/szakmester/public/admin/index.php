@@ -692,6 +692,7 @@ if ($tab === 'category-manager') {
     require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
 }
 $tabPerms = [
+    'ai' => 'admin_only',
     'master-registration' => 'admin_only',
     'online-market' => 'admin_only',
     'brand-logos' => 'brand-logos',
@@ -722,6 +723,7 @@ if (isset($tabPerms[$tab])) {
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
 }
 
+if ($tab === 'ai' && isAdmin()) require __DIR__.'/ai-controller.php';
 if ($tab === 'owner-overview') {
     require __DIR__.'/owner-overview-controller.php';
 }
@@ -3056,6 +3058,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="adriagroup-nexus.php?view=owner-overview">Nexus – minden ország áttekintése</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Adminisztráció</div>
+    <a href="?tab=ai" class="<?= $tab==='ai'?'active':'' ?>">AI</a>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
     <a href="?tab=settings#header-social" class="<?= $tab==='settings'?'active':'' ?>">📱 Fejléc és közösségi linkek</a>
@@ -3083,6 +3086,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // ══════════════════════════════════════════════════════════════════════════════
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
+if ($tab === 'ai' && isAdmin()) { require __DIR__.'/ai-panel.php'; }
 if ($tab === 'brand-logos' && canDo('brand-logos')) { require __DIR__ . '/logo-media-admin.php'; }
 if ($tab === 'field-sales' && canDo('field-sales')) { require __DIR__ . '/field-sales.php'; }
 if ($tab === 'dashboard'): ?>

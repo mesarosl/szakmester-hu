@@ -1,4 +1,4 @@
-/* Visitor-only I-Box, adapted from the owner's supplied example. No network chat or logs. */
+/* HU helper: approved public knowledge; external AI only with visitor consent. No conversation logs. */
 (() => {
   "use strict";
   if (document.getElementById("szakmester-ibox")) return;
@@ -7,15 +7,15 @@
   const base = new URL("../", source.src);
   if (!/(^|\.)szakmester\.hu$/i.test(location.hostname) && base.pathname !== "/szakmester/") return;
   if (/^\/(?:admin|moderator|private|account)(?:\/|$)/i.test(location.pathname)) return;
-  const key = "szakmester-ibox-closed";
+  const styleKey = "szakmester-ibox-style";
   const host = document.createElement("aside");
   host.id = "szakmester-ibox";
   host.hidden = true;
-  host.setAttribute("aria-label", "Illés bátyja és Anna néne weboldali segítő");
+  host.setAttribute("aria-label", "Szakmester.hu weboldali segítő");
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=4", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-helper-click-20261103-final", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -29,7 +29,7 @@
   panel.setAttribute("aria-modal", "false");
   panel.setAttribute("aria-labelledby", "ibox-title");
   const top = make("header", null, "box-header");
-  const title = make("h2", "Illés bátyja és Anna néne");
+  const title = make("h2", "Mester és segítő");
   title.id = "ibox-title";
   const close = make("button", "×", "close-btn");
   close.type = "button";
@@ -40,25 +40,45 @@
   const controls = make("div", null, "window-controls");
   controls.append(minimize, close);
   top.append(title, controls);
+  let characterStyle = "modern";
+  try {
+    if (localStorage.getItem(styleKey) === "folk") characterStyle = "folk";
+  } catch { /* Style preference is optional. */ }
   const figures = make("div", null, "characters");
-  const portraits = {};
-  for (const [id, name, file] of [
-    ["illes", "Illés bátyja", "illes-batyja-szakmester-segito.svg"],
-    ["anna", "Anna néne", "anna-nene-szakmester-segito.svg"]
-  ]) {
-    const wrapper = make("div", null, "character");
-    const image = make("img", null, "character-image");
-    image.id = "img-" + id;
-    image.src = new URL("media/ibox/" + file, base).href;
-    image.alt = name + " fekete-fehér rajzfigurája";
-    image.width = 88;
-    image.height = 68;
-    image.decoding = "async";
-    portraits[id] = image;
-    wrapper.append(image, make("span", name, "character-name"));
-    figures.append(wrapper);
+  const portrait = make("img", null, "character-image");
+  portrait.id = "helper-portrait";
+  portrait.width = 260;
+  portrait.height = 112;
+  portrait.decoding = "async";
+  portrait.alt = "Mai segítők: egy szakember és egy segítő";
+  const figureCaption = make("span", "Mester és segítő", "character-name");
+  figures.append(portrait, figureCaption);
+  const characterTools = make("div", null, "character-tools");
+  const styleLabel = make("span", "Megjelenés", "style-label");
+  const styleChoices = make("div", null, "style-choices");
+  styleChoices.setAttribute("role", "group");
+  styleChoices.setAttribute("aria-label", "Segítők megjelenése");
+  const styleButtons = {};
+  for (const [id, text] of [["modern", "Mai segítők"], ["folk", "Illés és Anna"]]) {
+    const button = make("button", text);
+    button.type = "button";
+    button.dataset.style = id;
+    styleButtons[id] = button;
+    styleChoices.append(button);
   }
-  const note = make("p", "Kulcsszavas weboldali segítő · nem élő ügyfélszolgálat", "helper-note");
+  const motionButton = make("button", "Mozgás kikapcsolása", "motion-toggle");
+  motionButton.type = "button";
+  motionButton.setAttribute("aria-pressed", "true");
+  characterTools.append(styleLabel, styleChoices, motionButton);
+  const note = make("p", "Jóváhagyott weboldali tudás · nem élő ügyfélszolgálat", "helper-note");
+  const aiChoice = make("label", null, "ai-choice");
+  aiChoice.hidden = true;
+  const aiConsent = make("input");
+  aiConsent.type = "checkbox";
+  aiChoice.append(aiConsent, document.createTextNode("Külső AI: a kérdésemet a Groq feldolgozhatja."));
+  const aiStatus = make("p", "", "ai-status");
+  aiStatus.setAttribute("role", "status");
+  aiStatus.hidden = true;
   const messages = make("div", null, "chat-area");
   messages.id = "chat-messages";
   messages.setAttribute("role", "log");
@@ -77,30 +97,55 @@
   send.id = "send-btn";
   send.type = "submit";
   form.append(input, send);
-  const privacy = make("p", "A beszélgetés csak ebben a böngészőlapon él. Jelszót vagy személyes adatot ne írjon ide.", "privacy-note");
-  panel.append(top, figures, note, messages, quick, form, privacy);
-  const launcher = make("button", "A", "launcher");
+  const socialControls = make("div", null, "social-controls");
+  const soundButton = make("button", "Hang bekapcsolása");
+  soundButton.type = "button";
+  soundButton.disabled = true;
+  socialControls.append(soundButton);
+  const privacy = make("p", "A beszélgetés csak ebben a böngészőlapon él. Jelszót, pontos címet vagy bizalmas adatot ne írjon ide. A város megadása önkéntes.", "privacy-note");
+  panel.append(top, figures, characterTools, note, aiChoice, messages, quick, form, aiStatus, socialControls, privacy);
+  const launcher = make("button", null, "launcher");
+  const launcherMark = make("span", "AI", "launcher-mark");
+  const launcherLabel = make("span", "Segítő", "launcher-label");
+  launcher.append(launcherMark, launcherLabel);
   launcher.id = "i-box-launcher";
   launcher.type = "button";
-  launcher.setAttribute("aria-label", "Illés bátyja és Anna néne segítőablak megnyitása");
+  launcher.setAttribute("aria-label", "Szakmester.hu Segítő megnyitása");
   launcher.setAttribute("aria-controls", panel.id);
   root.append(panel, launcher);
   document.body.append(host);
   let closed = true;
-  let dismissed = false;
-  let autoOpenTimer;
-  try { dismissed = sessionStorage.getItem(key) === "1"; } catch { /* Storage is optional. */ }
+  let greeted = false;
+  let welcomeSpeaker = "modern";
+  let motionEnabled = true;
+  let social = null;
+  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-click-20261103-final", base).href).then(module => {
+    social = module.createSocialHelper({ base, soundButton, isOpen: () => !closed });
+    return social;
+  }).catch(() => {
+    soundButton.textContent = "A hang és az időjárás most nem tölthető be";
+    return null;
+  });
   function visibility(next, focus = false, remember = true) {
-    clearTimeout(autoOpenTimer);
     closed = next;
+    social?.setOpen(!closed);
     panel.hidden = closed;
     launcher.hidden = !closed;
     host.toggleAttribute("data-closed", closed);
     launcher.setAttribute("aria-expanded", String(!closed));
-    if (remember) {
-      try { sessionStorage.setItem(key, closed ? "1" : "0"); } catch { /* No messages are persisted. */ }
-    }
     if (focus) (closed ? launcher : input).focus();
+    if (!closed) {
+      loadKnowledge(true);
+      if (!greeted) {
+        greeted = true;
+         animateFigures(welcomeSpeaker, "state-koszon", 1900);
+        // Initial messages were added while hidden, when scrollHeight was zero.
+        requestAnimationFrame(() => { messages.scrollTop = messages.scrollHeight; });
+      }
+    } else if (greeted) {
+      clearTimeout(animationTimer);
+      resetFigures();
+    }
   }
   visibility(true, false, false);
   close.addEventListener("click", () => visibility(true, true));
@@ -113,36 +158,98 @@
     visibility(true, host.contains(document.activeElement));
   });
   const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  function route(label, fallback) {
-    const anchor = [...document.querySelectorAll("header a[href], nav a[href]")].find(a => normalize(a.textContent).includes(normalize(label)));
-    if (anchor) {
-      const url = new URL(anchor.getAttribute("href"), location.href);
-      if (url.origin === location.origin && ["http:", "https:"].includes(url.protocol)) return url.href;
-    }
-    return new URL(fallback, base).href;
+  // BEGIN MENU NAVIGATION
+  const navigationLinks = new WeakMap();
+  const menuText = value => normalize(value).replace(/\s+/g, " ").trim();
+  function menuAnchor(label, fallback) {
+    const labels = [menuText(label)];
+    if (fallback === "regisztracio") labels.push("szakember vagyok");
+    if (fallback === "kontakt") labels.push("kontakt");
+    const candidates = [...document.querySelectorAll("header a[href], footer a[href]")].filter(anchor => {
+      if (!labels.includes(menuText(anchor.textContent))) return false;
+      const href = anchor.getAttribute("href")?.trim();
+      if (!href || href === "#") return false;
+      try {
+        const url = new URL(href, location.href);
+        return url.origin === location.origin && ["http:", "https:"].includes(url.protocol);
+      } catch { return false; }
+    });
+    return candidates.find(anchor => anchor.getClientRects?.().length) || candidates[0] || null;
   }
-  const rules = [
-    { keys: ["regisztr", "fiok", "belep"], who: "illes", label: "Regisztráció", path: "regisztracio",
-      text: "Adjon az Isten jó napot! A fejléc Regisztráció menüjében választhatja ki a megfelelő szerepkört. Ha már van fiókja, a Belépés menüpontot használja. A nyilvános adatlap és hirdetés megjelenése jóváhagyáshoz, illetve az adott csomag feltételeihez kötött." },
-    { keys: ["berles", "kolcson", "berel", "gepet"], who: "anna", label: "Online piac és bérlés", path: "webshop",
-      text: "Békességes jó napot kívánok! Gépet az Online piac és bérlés menüpontban kereshet. Az elérhetőséget, díjat, kauciót, átadást és használati feltételeket a bérbeadóval egyeztesse; az érdeklődés még nem visszaigazolt foglalás." },
-    { keys: ["webshop", "bolt", "vasar", "piacter", "szerszam"], who: "illes", label: "Online piac és bérlés", path: "webshop",
-      text: "A boltunkat keresi? Az Online piac és bérlés menüpontban nézheti meg az aktuális ajánlatokat. Vásárlás előtt az eladót, a termék állapotát, a teljes árat és a szállítás feltételeit is ellenőrizze." },
-    { keys: ["allast", "allasker", "allashird", "munkat keres", "munkakeres", "turizmus", "allasborze"], who: "anna", label: "Állásbörze", path: "munkat-keresok",
-      text: "Az Állásbörzén az aktuális munkáltatói ajánlatokat és a munkakeresés lehetőségeit érdemes megnézni. A tapasztalat, nyelvtudás és vállalt helyszín pontos megadása segíti az egyeztetést. A hirdetés nem garantál elhelyezkedést." },
-    { keys: ["munkaborze", "megbizas", "munkafeladat", "munkat ad", "munkafeladas"], who: "illes", label: "Munkabörze",
-      path: "munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
-      text: "A Munkabörze a javítási, szerelési és más szakmai feladatokhoz való. A helyszínt és a feladatot pontosan írja le; a munka részleteiről és az árról a felek egyeztetnek. Ez nem ugyanaz, mint a munkaviszonyra szóló álláshirdetés." },
-    { keys: ["mester", "szakember", "szaki", "vizszerel", "villanyszerel", "burkolo", "acs", "teto"], who: "illes", label: "Szakmesterek",
-      path: "szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",
-      text: "No, szakembert keres? A Szakmesterek menüpontban a szakma és a helyszín alapján kereshet. A hirdető adatlapján a közzétett referenciákat és az általa engedélyezett elérhetőségeket találja." },
-    { keys: ["tipp", "trukk", "hirek", "cikk", "teli", "szelved"], who: "anna", label: "Tippek és trükkök", path: "tippek-trukkok",
-      text: "A Tippek és trükkök közös gyűjtőjében a napi tanácsokat és a közzétett híreket is megtalálja. A cikkek teljes leírással nyithatók meg; a téli autózásról is készült külön útmutató." },
-    { keys: ["telefon", "elerhetoseg", "kapcsolat", "email"], who: "anna", label: "Kapcsolat", path: "kontakt",
-      text: "A Kapcsolat oldalon érheti el a Szakmester csapatát. A hirdetők adatlapján csak az általuk nyilvánosságra engedett kapcsolati adatok jelennek meg; privát adatot ez a segítő nem ad ki." },
-    { keys: ["koszon", "szia", "jo napot", "hello", "udvoz"], who: "anna",
-      text: "Adjon az Isten szerencsés jó napot! Illés bátyjával a portán segítünk eligazodni. Kérdezzen a regisztrációról, szakemberkeresésről, munkalehetőségekről, a piactérről vagy a gépbérlésről." }
-  ];
+  function appRoute(fallback) {
+    const path = fallback === "regisztracio" ? "regisztracio/mester" : fallback;
+    const destination = new URL(path, base);
+    if (destination.origin !== location.origin || !["http:", "https:"].includes(destination.protocol)) return base.href;
+    // The preview uses paths; the published application uses its root hash router.
+    // Never fall back to a separately served legacy HTML page.
+    if (base.pathname !== "/") return destination.href;
+    const app = new URL(base);
+    app.hash = destination.pathname + destination.search;
+    return app.href;
+  }
+  function route(label, fallback) {
+    const anchor = menuAnchor(label, fallback);
+    return anchor ? new URL(anchor.getAttribute("href"), location.href).href : appRoute(fallback);
+  }
+  function followMenu(event, label, fallback, link = event.currentTarget) {
+    // Menus can be updated after the answer appeared. Resolve again at activation.
+    link.href = route(label, fallback);
+    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    visibility(true);
+    const anchor = menuAnchor(label, fallback);
+    // Shadow DOM retargets clicks to the helper host. Clicking the real menu
+    // anchor preserves its existing router and site-specific navigation handlers.
+    if (anchor) anchor.click();
+    else location.assign(appRoute(fallback));
+  }
+  function captureMenu(event) {
+    const link = event.composedPath().find(node => navigationLinks.has(node));
+    if (!link) return;
+    // Some existing document capture handlers inspect composedPath() and would
+    // redirect this shadow-root link before its target listener could run.
+    // Intercept only our own navigation links, then forward to the real menu.
+    event.stopPropagation();
+    const rule = navigationLinks.get(link);
+    if (event.type === "auxclick") link.href = route(rule.label, rule.path);
+    else followMenu(event, rule.label, rule.path, link);
+  }
+  // END MENU NAVIGATION
+  window.addEventListener("click", captureMenu, true);
+  window.addEventListener("auxclick", captureMenu, true);
+  let rules = [];
+  let aiEnabled = false;
+  let knowledgeRequest = null;
+  let knowledgeAt = 0;
+  let busy = false;
+  function loadKnowledge(force = false) {
+    if (knowledgeRequest) return knowledgeRequest;
+    if (!force && Date.now() - knowledgeAt < 15000) return Promise.resolve();
+    knowledgeRequest = fetch(new URL("php/ibox-knowledge.php", base), { cache: "no-store", signal: AbortSignal.timeout(7000) })
+      .then(async response => {
+        if (!response.ok) throw new Error("knowledge");
+        const data = await response.json();
+        if (!Array.isArray(data.rules)) throw new Error("knowledge");
+        rules = data.rules;
+        aiEnabled = data.aiEnabled === true;
+        aiChoice.hidden = !aiEnabled;
+        if (!aiEnabled) aiConsent.checked = false;
+        note.textContent = aiEnabled ? "Jóváhagyott weboldali tudás · választható külső AI" : "Jóváhagyott weboldali tudás · nem élő ügyfélszolgálat";
+        knowledgeAt = Date.now();
+      }).catch(() => {
+        rules = [];
+        aiEnabled = false;
+        aiConsent.checked = false;
+        aiChoice.hidden = true;
+        note.textContent = "A tudásanyag most nem érhető el. Próbálja újra később.";
+      }).finally(() => { knowledgeRequest = null; });
+    return knowledgeRequest;
+  }
+  const turns = ["Nézzük meg.", "Ezt érdemes tudni.", "Vegyük sorra.", "Íme a tudnivaló.", "Mutatjuk a választ."];
+  let turn = Math.floor(Math.random() * turns.length);
+  function withoutGreeting(text) {
+     return text.replace(/^(?:(?:Illés|Anna|Mester|Segítő|Mester és segítő):\s*)?(?:(?:Adjon az Isten|Békességes|Jó napot|Üdvözlöm)[^.!?\n]*[.!?]\s*)?/iu, "").trim();
+  }
   // BEGIN CONTEXT SEARCH: pure sentence scoring, also exercised by Node tests.
   function bestContextAnswer(question, articles) {
     const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -169,49 +276,149 @@
   }
   // END CONTEXT SEARCH
   let animationTimer;
-  const resetFigures = () => Object.values(portraits).forEach(image => {
-    image.className = "character-image";
-  });
-  function animateFigures(active, state) {
-    clearTimeout(animationTimer);
-    resetFigures();
-    if (active) {
-      portraits[active].classList.add(state);
-      portraits[active === "illes" ? "anna" : "illes"].classList.add("state-figyel");
-    } else {
-      Object.values(portraits).forEach(image => image.classList.add(state));
+  const figurePoses = {
+    "state-koszon": "idle",
+    "state-fulel": "listen",
+    "state-beszel": "speak",
+    "state-figyel": "listen",
+    "state-nemtudja": "idle"
+  };
+  function figureAsset(pose) {
+    const prefix = characterStyle === "folk" ? "illes-anna" : "mai-segitok";
+    const suffix = pose === "listen" ? "figyel" : pose === "speak" ? "beszel" : "piheno";
+    const version = "hu-helper-click-20261103-final";
+    return new URL("media/ibox/szakmester-magyarorszag-" + prefix + "-" + suffix + ".webp?v=" + version, base).href;
+  }
+  function updateCharacterStyle() {
+    title.textContent = characterStyle === "folk" ? "Illés és Anna" : "Mester és segítő";
+    figureCaption.textContent = title.textContent;
+    portrait.alt = characterStyle === "folk"
+      ? "Illés és Anna, régi magyar viseletben ábrázolt segítők"
+      : "Mai segítők: egy szakember és egy segítő";
+    for (const [id, button] of Object.entries(styleButtons)) {
+      button.setAttribute("aria-pressed", String(characterStyle === id));
     }
-    animationTimer = setTimeout(resetFigures, state === "state-fulel" ? 800 : 4000);
+    portrait.src = figureAsset("idle");
+  }
+  updateCharacterStyle();
+  for (const [id, button] of Object.entries(styleButtons)) {
+    button.addEventListener("click", () => {
+      characterStyle = id;
+      try { localStorage.setItem(styleKey, characterStyle); } catch { /* Preference is optional. */ }
+      clearTimeout(animationTimer);
+      updateCharacterStyle();
+      resetFigures();
+    });
+  }
+  motionButton.addEventListener("click", () => {
+    motionEnabled = !motionEnabled;
+    motionButton.textContent = motionEnabled ? "Mozgás kikapcsolása" : "Mozgás bekapcsolása";
+    motionButton.setAttribute("aria-pressed", String(motionEnabled));
+    figures.classList.toggle("motion-enabled", motionEnabled);
+    if (!motionEnabled) resetFigures();
+  });
+  figures.classList.add("motion-enabled");
+  function setFigurePose(pose, state = "") {
+    const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+    const activePose = motionEnabled && !reducedMotion ? pose : "idle";
+    portrait.className = "character-image" + (activePose !== "idle" && state ? " " + state : "");
+    const src = figureAsset(activePose);
+    if (portrait.src !== src) portrait.src = src;
+  }
+  const resetFigures = () => setFigurePose("idle");
+  const reducedMotionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  reducedMotionQuery?.addEventListener?.("change", event => {
+    if (event.matches) resetFigures();
+  });
+  function animateFigures(active, state, duration = state === "state-fulel" ? 1400 : 4500) {
+    clearTimeout(animationTimer);
+    setFigurePose(figurePoses[state] || "idle", state);
+    animationTimer = setTimeout(resetFigures, duration);
   }
   input.addEventListener("input", () => animateFigures(null, "state-fulel"));
   function message(text, type, rule) {
     const line = make("div", null, "msg " + type);
-    if (type === "bot") line.append(make("strong", (rule?.who === "illes" ? "Illés bátyja" : "Anna néne") + ": "));
+     if (type === "bot") line.append(make("strong", characterStyle === "folk" ? (rule?.who === "illes" ? "Illés: " : "Anna: ") : "Mester és segítő: "));
     line.append(document.createTextNode(text));
     if (rule?.label) {
       const link = make("a", rule.label + " megnyitása");
       link.href = route(rule.label, rule.path);
-      // Keep the destination usable on small screens, including hash navigation.
-      link.addEventListener("click", () => visibility(true));
+      navigationLinks.set(link, rule);
+      link.addEventListener("pointerdown", () => { link.href = route(rule.label, rule.path); });
+      link.addEventListener("click", event => followMenu(event, rule.label, rule.path));
       line.append(link);
+    }
+    if (rule?.sources) {
+      const attribution = make("small", null, "message-sources");
+      for (const [label, href] of rule.sources) {
+        const link = make("a", label);
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        if (attribution.childNodes.length) attribution.append(document.createTextNode(" · "));
+        attribution.append(link);
+      }
+      line.append(attribution);
     }
     messages.append(line);
     while (messages.children.length > 41) messages.firstElementChild.remove();
     messages.scrollTop = messages.scrollHeight;
   }
-  function ask(raw) {
+  async function ask(raw) {
     const text = raw.trim().slice(0, 600);
-    if (!text) return;
+    if (!text || busy) return;
+    busy = true;
+    form.setAttribute("aria-busy", "true");
+    const submit = form.querySelector("button");
+    submit.disabled = true;
     message(text, "user");
     input.value = "";
-    const normalized = normalize(text);
-    // Keep explicit answers first; otherwise rank sentences from the same
-    // public, curated knowledge. Never scrape private/account page contents.
-    const rule = rules.find(r => r.keys.some(k => normalized.includes(k)))
-      || bestContextAnswer(text, rules.filter(r => r.label));
-    animateFigures(rule?.who || null, rule ? "state-beszel" : "state-nemtudja");
-    message(rule?.text || "Erről nem találok biztos tájékoztatást. Próbálja meg más szavakkal, vagy keresse a Kapcsolat oldalt. Ez a segítő csak a weboldal használatában ad előre összeállított tájékoztatást.", "bot",
-      rule || { who: "anna", label: "Kapcsolat", path: "kontakt" });
+    aiStatus.hidden = true;
+    try {
+      await loadKnowledge();
+      const normalized = normalize(text);
+      const rule = rules.find(r => r.keys.some(k => normalized.includes(k)))
+        || bestContextAnswer(text, rules);
+      const styleIndex = turn++ % turns.length;
+      let answer = rule ? turns[styleIndex] + " " + withoutGreeting(rule.text) : "";
+     const who = rule?.who || (turn % 2 ? "anna" : "illes");
+      const extras = await socialReady;
+      if (extras) {
+        const smallTalk = await extras.respond(text, { known: Boolean(rule) });
+        if (smallTalk) {
+          animateFigures(smallTalk.uncertain ? null : who, smallTalk.uncertain ? "state-nemtudja" : "state-beszel");
+          message(smallTalk.text, "bot", { who, sources: smallTalk.sources });
+          return;
+        }
+      }
+      if (aiEnabled && aiConsent.checked) {
+        aiStatus.hidden = false;
+        aiStatus.textContent = "A Groq AI megfogalmazza a választ…";
+        animateFigures(who, "state-fulel", 24000);
+        try {
+          const response = await fetch(new URL("php/ibox-chat.php", base), { method: "POST",
+            headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(22000),
+            body: JSON.stringify({ question: text, who, styleIndex, consent: true }) });
+          const data = await response.json();
+          if (!response.ok || typeof data.answer !== "string" || !data.answer.trim()) throw new Error("AI");
+          answer = withoutGreeting(data.answer);
+          aiStatus.textContent = "AI által megfogalmazott válasz · Groq";
+        } catch {
+          aiStatus.textContent = "Az AI most nem adott választ. A saját tudásbázist használjuk.";
+        }
+      }
+       if (!answer && /^(?:szia|hello|jo napot|koszon|udvoz)/.test(normalized)) {
+         answer = "Jó napot kívánok! Kérdezzen bátran a regisztrációról, szakemberkeresésről, állásokról vagy a gépbérlésről.";
+      }
+      animateFigures(answer ? who : null, answer ? "state-beszel" : "state-nemtudja",
+        answer ? Math.min(9000, Math.max(3000, answer.length * 20)) : 4500);
+      message(answer || "Erről nincs biztos, jóváhagyott tájékoztatásunk. Próbálja más szavakkal, vagy keresse a Kapcsolat oldalt.", "bot",
+        rule || { who, label: "Kapcsolat", path: "kontakt" });
+    } finally {
+      busy = false;
+      form.removeAttribute("aria-busy");
+      submit.disabled = false;
+    }
   }
   form.addEventListener("submit", event => { event.preventDefault(); ask(input.value); });
   for (const text of ["Regisztráció", "Munkát keresek", "Gépbérlés"]) {
@@ -220,11 +427,15 @@
     button.addEventListener("click", () => ask(text));
     quick.append(button);
   }
-  message("Adjon az Isten szerencsés jó napot! Illés bátyjával tanulmányozzuk a portát. Miben segíthetünk?", "bot", { who: "anna" });
+   const welcomeText = characterStyle === "folk"
+     ? "Jó napot kívánok! Illés és Anna vagyunk, és segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; a város megadása önkéntes. Miben segíthetünk?"
+     : "Jó napot kívánok! Mester és segítő vagyunk, és segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; a város megadása önkéntes. Miben segíthetünk?";
+   message(welcomeText, "bot", { who: welcomeSpeaker });
+  loadKnowledge();
   css.addEventListener("load", () => {
     host.hidden = false;
-    // Initially show only the A mark; never reopen a dismissed window.
-    if (!dismissed) autoOpenTimer = setTimeout(() => visibility(false, false, false), 3000);
+    // The helper is always closed on page load and opens only on launcher activation.
+    visibility(true, false, false);
   });
   css.addEventListener("error", () => { host.remove(); console.warn("A Szakmester segítő stílusa nem tölthető be."); });
 })();

@@ -2,14 +2,15 @@
 // Publish only the HU visitor widget and its additive public-document loader.
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert/strict"),{Readable}=require("stream");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox";
+const version="hu-helper-click-20261103-final";
+const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox/"+version;
 async function main(){
  fs.mkdirSync(out,{recursive:true});const c=await connect(),receipt=[];
  async function put(name,after){
   const before=await read(c,root+"/"+name);
   if(before?.equals(after))return;
   if(before){const dest=out+"/before/"+name;fs.mkdirSync(path.dirname(dest),{recursive:true});if(!fs.existsSync(dest))fs.writeFileSync(dest,before);}
-  const stage=root+"/"+name+".ibox-"+crypto.randomBytes(8).toString("hex")+".php";
+  const stage=root+"/"+name+".ibox-"+crypto.randomBytes(8).toString("hex")+".bak";
   try {
    await c.uploadFrom(Readable.from([after]),stage);assert.equal(sha(await read(c,stage)),sha(after));
    const current=await read(c,root+"/"+name);
@@ -19,8 +20,17 @@ async function main(){
   }finally{await c.remove(stage,true).catch(()=>{});}
  }
  try {
-  const drawings=["media/ibox/illes-batyja-szakmester-segito.svg","media/ibox/anna-nene-szakmester-segito.svg"];
+  const drawings=fs.readdirSync(local+"/media/ibox")
+   .filter(n=>/^szakmester-magyarorszag-(?:illes-anna|mai-segitok)-(?:piheno|beszel|figyel)[.]webp$/.test(n))
+   .map(n=>"media/ibox/"+n);
+  assert.equal(drawings.length,6,"Both complete character gesture sets are required");
+  const sounds=["halk-uvegkopogas.mp3","tavoli-kutyaugatas.mp3","halk-macskanyavogas.mp3","kerti-madarfutty.mp3"].map(n=>"media/ibox/"+n);
+  const socialFiles=["data/ibox-places.json.gz","data/ibox-namedays.json","data/ibox-social-data-LICENSE.txt",
+    "php/ibox-hu-data.php","php/ibox-weather-lib.php","php/ibox-weather.php","js/hu-ibox-sounds.js","js/hu-ibox-social.js"];
+  for(const name of socialFiles.filter(n=>n.endsWith(".php")))
+    require("child_process").execFileSync("php",["-l",local+"/"+name]);
   await c.ensureDir(root+"/media/ibox");
+  for(const name of [...sounds,...socialFiles])await put(name,fs.readFileSync(local+"/"+name));
   for(const name of drawings)await put(name,fs.readFileSync(local+"/"+name));
   await put("css/hu-ibox.css",fs.readFileSync(local+"/css/hu-ibox.css"));
   await put("js/hu-ibox.js",fs.readFileSync(local+"/js/hu-ibox.js"));
@@ -28,21 +38,22 @@ async function main(){
   let code=before.toString();
   if(!code.includes("data-hu-ibox-loader")){
    const marker="    return preg_replace_callback('~(\\b(?:href|src|action)";
-   const block=`    if (!str_contains($html, 'data-hu-ibox-loader')) {\n        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=4"></script></body>', $html);\n    }\n`;
+    const block=`    if (!str_contains($html, 'data-hu-ibox-loader')) {\n        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=12"></script></body>', $html);\n    }\n`;
    assert.equal(code.split(marker).length,2,"Unknown public wrapper");
    code=code.replace(marker,block+marker);
   }
-  code=code.replace(/(data-hu-ibox-loader src="\/js\/hu-ibox\.js\?v=)\d+/g,(_,prefix)=>prefix+"4");
-  assert(code.includes('data-hu-ibox-loader src="/js/hu-ibox.js?v=4"'),"Widget version not updated");
+   code=code.replace(/(data-hu-ibox-loader src="\/js\/hu-ibox\.js\?v=)[^"]+/g,(_,prefix)=>prefix+version);
+   assert(code.includes('data-hu-ibox-loader src="/js/hu-ibox.js?v='+version+'"'),"Widget version not updated");
   const candidate=out+"/checked-wrapper.php";fs.writeFileSync(candidate,code);
   require("child_process").execFileSync("php",["-l",candidate]);
   await put("php/hu-document-contract.php",Buffer.from(code));
   for(const p of ["/","/tippek-trukkok","/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"]){
    const r=await fetch("https://www.szakmester.hu"+p),html=await r.text();
-   assert.equal(r.status,200);assert.equal((html.match(/data-hu-ibox-loader/g)||[]).length,1);
+    assert.equal(r.status,200);assert.equal((html.match(/data-hu-ibox-loader/g)||[]).length,1);
+    assert(html.includes('/js/hu-ibox.js?v='+version),"Stale widget loader: "+p);
    assert(!html.includes('id="admin-panel"'));console.log("Live loader verified",p);
   }
-  for(const name of ["css/hu-ibox.css","js/hu-ibox.js",...drawings]){
+  for(const name of ["css/hu-ibox.css","js/hu-ibox.js",...drawings,...sounds,"js/hu-ibox-sounds.js","js/hu-ibox-social.js"]){
    const r=await fetch("https://www.szakmester.hu/"+name);assert.equal(r.status,200);
    assert(Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(local+"/"+name)));
   }

@@ -3009,3 +3009,31 @@ mtime_ms = 1793625628453
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/61c50a43-38e5-4da3-b96c-cb5b2e0b9e08/df1f6d42-df14-4c4a-8c65-8064e6912f54"
 storage_version_token = "1793625666457743"
 content_type = "text/html"
+
+[[outputs]]
+id = "5m0cMBJHOl4gL3RNJT8hQ"
+uri = "file://artifacts/szakmester/public/media/ibox/halk-uvegkopogas.mp3"
+type = "audio"
+title = "sound_effect"
+description = "Generated sound effect: Three gentle realistic fingertip taps on a glass window, friendly quiet indoor porch ambience, isolated close glass knocking, no speech, no music, no scary or loud impact."
+
+[[outputs]]
+id = "HuWH8M47D3RioNXW4XmhA"
+uri = "file://artifacts/szakmester/public/media/ibox/tavoli-kutyaugatas.mp3"
+type = "audio"
+title = "sound_effect"
+description = "Generated sound effect: One small friendly dog barking twice softly in the distance outside a village house. Quiet natural background sound, no aggressive growl, no speech, no music, gentle not start…"
+
+[[outputs]]
+id = "0iiVc7wY822QuB9aR3rFC"
+uri = "file://artifacts/szakmester/public/media/ibox/kerti-madarfutty.mp3"
+type = "audio"
+title = "sound_effect"
+description = "Generated sound effect: A small garden songbird gives two clear pleasant short whistles in the distance, natural quiet Hungarian garden sound, no music, no speech, no harsh squawks."
+
+[[outputs]]
+id = "dGp767mc4OcNzoePkiDTp"
+uri = "file://artifacts/szakmester/public/media/ibox/halk-macskanyavogas.mp3"
+type = "audio"
+title = "sound_effect"
+description = "Generated sound effect: One short soft friendly cat meow from a little distance, natural outdoor village ambience, isolated gentle meowing, no speech, no music, not loud or distressed."

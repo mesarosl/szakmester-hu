@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const script = document.currentScript;
-  if (!script || window.HuPublicPostalAddress) return;
+  if (!script || window.HuPublicPostalAddress?.version === 2) return;
   const base = new URL("../", script.src);
   if (!/^(www\.)?szakmester\.hu$/.test(location.hostname) && base.pathname !== "/szakmester/") return;
   let address = "8101 Gratkorn", scheduled = false;
@@ -10,6 +10,19 @@
   function scan() {
     scheduled = false;
     const roots = [...document.querySelectorAll("footer")];
+    // React can update the address as a text mutation without replacing the footer.
+    // Enforce the configured postal address, not merely one historical placeholder.
+    for (const footer of roots) {
+      for (const icon of footer.querySelectorAll("li .lucide-map-pin")) {
+        const holder = icon.closest("li")?.querySelector("span");
+        if (!holder) continue;
+        const node = [...holder.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
+        if (!node) continue;
+        if (node.nodeValue.trim() !== address) node.nodeValue = address;
+        managed.add(node);
+        holder.querySelectorAll("[data-hu-address-note]").forEach(note => note.remove());
+      }
+    }
     const path = (location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname).split("?")[0];
     if (/\/(kontakt|aszf|adatvedelem|impresszum)\/?$/.test(path)) {
       const main = document.querySelector("main, #root");
@@ -45,8 +58,8 @@
     scheduled = true;
     setTimeout(scan, 80);
   }
-  window.HuPublicPostalAddress = { refresh: scan };
-  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  window.HuPublicPostalAddress = { refresh: scan, version: 2 };
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
   addEventListener("hashchange", schedule);
   addEventListener("popstate", schedule);
   fetch(new URL("api/content.php", base), { credentials: "omit", cache: "no-store" })

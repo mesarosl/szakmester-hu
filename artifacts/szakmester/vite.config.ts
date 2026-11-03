@@ -76,6 +76,26 @@ export default defineConfig({
     allowedHosts: true,
     // The Loopia-admin catalogue is authoritative; do not preview an older local JSON snapshot.
     proxy: {
+      [`${previewPrefix}/php/ibox-weather.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/ibox-knowledge.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+      },
+      [`${previewPrefix}/php/ibox-chat.php`]: {
+        target: "https://www.szakmester.hu",
+        changeOrigin: true,
+        rewrite: (url) => url.slice(previewPrefix.length),
+        configure: (proxy) => {
+          proxy.on("proxyReq", (request) => {
+            request.setHeader("origin", "https://www.szakmester.hu");
+          });
+        },
+      },
       [`${previewPrefix}/php/platform-heart.php`]: {
         target: "https://www.szakmester.hu",
         changeOrigin: true,

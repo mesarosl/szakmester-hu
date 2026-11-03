@@ -43,6 +43,8 @@
 - [Offline lokalizációk](offline-localization.md) — reasoning-tokenkeret és biztonságos checkpoint: külön tartalomtípusok azonosítói átfedhetnek.
 - [Országos írásmód egységessége](country-script-consistency.md) — az URL-ben választott szerb írásmód a teljes felületre vonatkozzon, ne csak a törzsre és a SEO-ra.
 - [Footer tartalmának megőrzése](footer-content-preservation.md) — a működő link és cím mellett az oldalszakaszokat is ellenőrizd; a szünet ne helyettesítse a tájékoztatót.
+- [Segítő és menünavigáció](site-helper-navigation.md) — minden belső chatlink a működő menü megnyitását kövesse; az azonos href nem igazolja a kattintás azonos kezelését.
+- [Fejlécstílusok és betöltés](header-style-boundaries.md) — belső cím nem főfejléc; nincs külön adminellenőrzéses munkafeladási sor; hash-váltás nem tölti újra a kiadást.
 - [PL/RO teljes nyilvános másolat](masterbun-prelaunch.md) — a magyar mintájú lengyel/román publikáció engedélyezett; olasz bemutató-korlát és beküldési szünet megmarad.
 - [Megvett olasz domain](italian-domain.md) — a tulajdonos az olasz testvéroldalhoz a mastrolavoro.it domaint vette meg.
 - [Élő adminhéj ellenőrzése](live-admin-shell.md) — az izolált szerkesztőteszt nem bizonyítja a valódi mobilos szülőelrendezést vagy a PHP-munkamenet működését.
@@ -51,7 +53,8 @@
 - [Napi új tippek készítése](daily-tips-schedule.md) — első három nap napi 3 új tipp, utána automatikusan napi 1 új tipp minden működő oldalra.
 - [Tippek és hírek közös csoportja](tips-news-grouping.md) — minden korábbi publikált cikk a közös gyűjtőbe tartozik; saját SEO és keresők számára olvasható tartalom kell.
 - [Weboldali segítő adatvédelme](site-helper-privacy.md) — a csatolt adminminta nem nyilvános kezelőfelület; a kulcsszavas keresés nem generatív AI.
-- [Weboldali segítő megjelenése](site-helper-appearance.md) — kompakt sötétkék-fehér panel, emojik helyett márkaszínű A jel és 3 másodperces késleltetés.
+- [Weboldali segítő megjelenése](site-helper-appearance.md) — csak kattintásra nyíljon; választható mai és népi figurapár, hétköznapi „jó napot” köszönés.
+- [Segítő hangjai és társalgása](site-helper-smalltalk.md) — halk 1/2/5 perces hangok, szalonképes viccek, önkéntes város, valódi időjárás és névnap.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.

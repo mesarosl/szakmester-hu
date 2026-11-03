@@ -5,7 +5,7 @@
   --brand-orange: #f97316;
 }
 html, body, #root, #root > div { background-color: var(--brand-blue); }
-header { background-color: var(--brand-blue-deep) !important; }
+header:not(main header):not(article header):not(dialog header) { background-color: var(--brand-blue-deep) !important; }
 header nav > a, header nav > div > a, header nav > div > button { color: #fff; }
 [data-brand-part] { font-weight: 800; }
 [data-brand-part="first"] { color: #fff !important; font-weight: 900; }

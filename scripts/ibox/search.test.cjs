@@ -5,8 +5,8 @@ const start=source.indexOf("  function bestContextAnswer("),end=source.indexOf("
 assert(start>0&&end>start);
 const search=vm.runInNewContext("("+source.slice(start,end)+")");
 // Use the actual visitor knowledge, not a separately invented test corpus.
-const begin=source.indexOf("  const rules = ["),finish=source.indexOf("  // BEGIN CONTEXT SEARCH",begin);
-const knowledge=vm.runInNewContext("(()=>{"+source.slice(begin,finish)+"return rules.filter(r=>r.label);})()");
+const knowledge=JSON.parse(fs.readFileSync("artifacts/szakmester/public/php/ibox-seed.json","utf8"))
+ .filter(r=>r.active).map(r=>({...r,text:r.answer}));
 const cases=[
  ["Milyen szállítási feltételek érvényesek?","webshop","szállítás"],
  ["Hogyan adjam meg a tapasztalataimat és a nyelvtudásomat?","munkat-keresok","nyelvtudás"],

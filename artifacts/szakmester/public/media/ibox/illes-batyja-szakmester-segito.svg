@@ -1,14 +1,161 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <title>Illés bátyja kalappal, bajusszal és görbe bottal</title>
-  <path d="M25 75C25 100 35 100 35 100H85C85 100 95 100 95 75C95 65 85 60 85 60H35S25 65 25 75Z" fill="#fff"/>
-  <path d="M45 60V100M75 60V100" stroke-width="1.5"/>
-  <path d="M40 35C40 60 80 60 80 35" fill="#fff"/>
-  <path d="M15 35Q60 15 105 35Z" fill="#fff" stroke-width="2.5"/>
-  <path d="M35 35Q60 5 85 35" fill="#fff" stroke-width="2.5"/>
-  <path d="M33 31H87"/>
-  <circle cx="50" cy="45" r="2.5" fill="#000"/>
-  <circle cx="70" cy="45" r="2.5" fill="#000"/>
-  <path d="M45 40Q50 38 55 40M65 40Q70 38 75 40" stroke-width="1.5"/>
-  <path d="M60 52Q40 45 30 58Q45 64 60 55Q75 64 90 58Q80 45 60 52Z" fill="#fff"/>
-  <path d="M90 100V55C90 35 110 35 105 50" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 136" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Illés bátyja — a bajszos, kalapos magyar betyár segítő</title>
+  <view id="idle" viewBox="0 0 176 136"/>
+  <view id="greet" viewBox="0 0 176 136"/>
+  <view id="listen" viewBox="0 0 176 136"/>
+  <view id="speak" viewBox="0 0 176 136"/>
+  <view id="attend" viewBox="0 0 176 136"/>
+  <view id="uncertain" viewBox="0 0 176 136"/>
+  <style>
+    #scene .hat, #scene .head, #scene .brow, #scene .pupil, #scene .mouth, #scene .upper-arm, #scene .forearm, #scene .hand, #scene .crook { transform-box:fill-box; }
+    #scene .hat { transform-origin:50% 100%; }
+    #scene .head { transform-origin:50% 62%; }
+    #scene .brow { transform-origin:center; }
+    #scene .mouth { transform-origin:center; }
+    #scene .upper-arm, #scene .forearm { transform-origin:top center; }
+    #scene .hand { transform-origin:50% 50%; }
+    #scene .listen-fingers, #scene .nose-rub { transform-box:fill-box; transform-origin:center; }
+    #scene .listen-pose { display:none; }
+    #scene .uncertain-pose { display:none; }
+    #listen:target ~ #scene .default-arm { display:none; }
+    #listen:target ~ #scene .listen-pose { display:block; }
+    #listen:target ~ #scene .listen-fingers { animation:ear-cup .8s ease-in-out infinite alternate; }
+    #uncertain:target ~ #scene .default-arm { display:none; }
+    #uncertain:target ~ #scene .uncertain-pose { display:block; }
+    #uncertain:target ~ #scene .nose-rub { animation:nose-rub .55s ease-in-out infinite alternate; }
+    #scene .crook { transform-origin:50% 0; }
+    #scene .eye-line { transition:transform .24s ease; }
+    #greet:target ~ #scene .hat { animation:hat-tip .78s ease-in-out 2 alternate; }
+    #greet:target ~ #scene .upper-arm { animation:arm-tip .8s ease-in-out 2 alternate; }
+    #greet:target ~ #scene .forearm { animation:forearm-tip .8s ease-in-out 2 alternate; }
+    #greet:target ~ #scene .hand { animation:hand-tip .8s ease-in-out 2 alternate; }
+    #listen:target ~ #scene .upper-arm { animation:listen-upper .5s ease-out forwards; }
+    #listen:target ~ #scene .forearm { animation:listen-fore .5s ease-out forwards; }
+    #listen:target ~ #scene .hand { animation:listen-hand .5s ease-out forwards; }
+    #listen:target ~ #scene .brow { animation:brow-listen .65s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .mouth { animation:talk-mouth .32s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .head { animation:talk-head .55s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .upper-arm { animation:speak-upper .55s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .forearm { animation:speak-fore .55s ease-in-out infinite alternate; }
+    #attend:target ~ #scene .head { animation:attend-head .8s ease-in-out infinite alternate; }
+    #attend:target ~ #scene .pupil { animation:look-right .8s ease-in-out infinite alternate; }
+    #attend:target ~ #scene .upper-arm { animation:attend-upper .7s ease-out forwards; }
+    #attend:target ~ #scene .forearm { animation:attend-fore .7s ease-out forwards; }
+    #uncertain:target ~ #scene .brow { animation:brow-worry .5s ease-in-out infinite alternate; }
+    #uncertain:target ~ #scene .mouth { animation:grimace .55s ease-in-out infinite alternate; }
+    #uncertain:target ~ #scene .upper-arm { animation:think-upper .6s ease-out forwards; }
+    #uncertain:target ~ #scene .forearm { animation:think-fore .6s ease-out forwards; }
+    #uncertain:target ~ #scene .hand { animation:think-hand .6s ease-out forwards; }
+    @keyframes hat-tip { to { transform:rotate(-15deg) translateY(-2px); } }
+    @keyframes arm-tip { to { transform:rotate(-38deg); } }
+    @keyframes forearm-tip { to { transform:rotate(-25deg); } }
+    @keyframes hand-tip { to { transform:rotate(-12deg) translateY(-2px); } }
+    @keyframes listen-upper { to { transform:rotate(-48deg); } }
+    @keyframes listen-fore { to { transform:rotate(58deg); } }
+    @keyframes listen-hand { to { transform:rotate(-12deg) translate(-2px,-3px); } }
+    @keyframes brow-listen { to { transform:translateY(-1.5px) rotate(-3deg); } }
+    @keyframes talk-mouth { to { transform:scaleY(1.75) scaleX(.82); } }
+    @keyframes talk-head { to { transform:translateY(-1px) rotate(1deg); } }
+    @keyframes speak-upper { to { transform:rotate(-10deg); } }
+    @keyframes speak-fore { to { transform:rotate(15deg); } }
+    @keyframes attend-head { to { transform:translate(3px,2px) rotate(4deg); } }
+    @keyframes look-right { to { transform:translateX(2px); } }
+    @keyframes attend-upper { to { transform:rotate(-24deg); } }
+    @keyframes attend-fore { to { transform:rotate(32deg); } }
+    @keyframes brow-worry { to { transform:translateY(2px) rotate(8deg); } }
+    @keyframes grimace { to { transform:scaleY(.65) rotate(-5deg); } }
+    @keyframes think-upper { to { transform:rotate(-42deg); } }
+    @keyframes think-fore { to { transform:rotate(72deg); } }
+    @keyframes think-hand { to { transform:translate(-3px,-5px) rotate(-18deg); } }
+    @keyframes ear-cup { to { transform:translate(-1px,-1px) rotate(-3deg); } }
+    @keyframes nose-rub { to { transform:translate(0,-1px) rotate(2deg); } }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none!important; transition:none!important; }
+      #greet:target ~ #scene .hat { transform:rotate(-12deg) translateY(-2px); }
+      #greet:target ~ #scene .upper-arm { transform:rotate(-34deg); }
+      #greet:target ~ #scene .forearm { transform:rotate(-22deg); }
+      #listen:target ~ #scene .upper-arm { transform:rotate(-48deg); }
+      #listen:target ~ #scene .forearm { transform:rotate(58deg); }
+      #listen:target ~ #scene .hand { transform:translate(-2px,-3px); }
+      #listen:target ~ #scene .listen-fingers { animation:none!important; transform:translate(-1px,-1px) rotate(-3deg); }
+      #uncertain:target ~ #scene .nose-rub { animation:none!important; transform:translate(0,-1px) rotate(2deg); }
+      #listen:target ~ #scene .brow { transform:translateY(-2px); }
+      #speak:target ~ #scene .mouth { transform:scaleY(1.55); }
+      #attend:target ~ #scene .head { transform:translate(3px,2px) rotate(4deg); }
+      #attend:target ~ #scene .pupil { transform:translateX(2px); }
+      #attend:target ~ #scene .upper-arm { transform:rotate(-24deg); }
+      #attend:target ~ #scene .forearm { transform:rotate(32deg); }
+      #uncertain:target ~ #scene .brow { transform:translateY(2px) rotate(8deg); }
+      #uncertain:target ~ #scene .mouth { transform:scaleY(.7) rotate(-5deg); }
+      #uncertain:target ~ #scene .upper-arm { transform:rotate(-42deg); }
+      #uncertain:target ~ #scene .forearm { transform:rotate(72deg); }
+      #uncertain:target ~ #scene .hand { transform:translate(-3px,-5px) rotate(-18deg); }
+    }
+  </style>
+  <g id="scene">
+    <!-- shepherd's crook and a broad-shouldered, embroidered cloak -->
+    <path class="crook" d="M151 132V61C151 45 169 42 169 55C169 61 165 64 161 64" stroke-width="3"/>
+    <path d="M33 103Q38 87 57 83H119Q137 88 143 105L149 136H26Z" fill="#fff" stroke-width="2.8"/>
+    <path d="M47 97L64 110L84 98L104 110L126 96M64 110L61 136M105 110L110 136" stroke-width="1.45"/>
+    <path d="M68 83L87 101L106 83M87 101V135" stroke-width="1.7"/>
+    <path d="M76 110l4 4m-4 5 4 4m-4 5 4 4M95 110l-4 4m4 5-4 4m4 5-4 4" stroke-width="1.1"/>
+    <!-- head incl. ears and human, lined face -->
+    <g class="head">
+      <path d="M47 51Q45 34 58 28Q70 21 88 24Q108 26 119 40Q126 49 124 68Q122 92 107 101Q96 108 80 105Q61 102 52 89Q45 77 47 51Z" fill="#fff" stroke-width="2.7"/>
+      <path d="M49 57Q40 51 40 62Q41 72 49 73M122 56Q132 51 132 62Q131 72 122 73" fill="#fff"/>
+      <path d="M54 48Q60 43 68 47M101 47Q110 42 117 47" stroke-width="1.15"/>
+      <path class="brow" d="M57 53Q65 49 73 53M99 53Q108 49 116 53" stroke-width="2.5"/>
+      <path d="M58 61Q65 66 72 61M101 61Q108 66 115 61" stroke-width="1.4"/>
+      <g class="pupil">
+        <ellipse cx="66" cy="61.5" rx="2.4" ry="3.3" fill="#111" stroke="none"/>
+        <ellipse cx="108" cy="61.5" rx="2.4" ry="3.3" fill="#111" stroke="none"/>
+      </g>
+      <path d="M87 58Q82 70 83 75Q87 78 91 75" stroke-width="1.8"/>
+      <path d="M79 79Q87 76 95 80M58 73q3 2 6 0m47 0q-3 2-6 0" stroke-width="1.2"/>
+      <path d="M86 80Q77 74 68 76Q63 77 59 81Q65 82 69 87Q77 93 86 85Q88 83 89 83Q90 83 92 85Q101 93 109 87Q113 82 119 81Q114 77 109 76Q99 74 90 80Q88 77 86 80Z" fill="#000" stroke="#000" stroke-width="2.1"/>
+      <path d="M66 80Q73 80 78 84M110 80Q103 80 98 84" stroke="#fff" stroke-width="1.05"/>
+      <path class="mouth" d="M79 99Q88 96 97 99" stroke-width="1.6"/>
+      <path d="M52 78l5 2m60-2-5 2M61 91l5 2m41-2-5 2" stroke-width="1"/>
+    </g>
+    <!-- traditional felt hat, cocked only when greeting -->
+    <g class="hat">
+      <path d="M37 42Q84 29 134 42Q139 47 131 49Q85 43 39 50Q32 48 37 42Z" fill="#fff" stroke-width="2.8"/>
+      <path d="M55 39Q55 18 74 12Q91 7 108 17Q118 23 119 40Z" fill="#fff" stroke-width="2.8"/>
+      <path d="M62 31Q85 24 112 31M58 37Q85 30 117 37" stroke-width="1.3"/>
+      <path d="M69 18Q86 13 103 19" stroke-width="1.1"/>
+      <path d="M88 16Q97 3 107 10Q101 11 90 20M90 18Q97 13 103 11" stroke-width="1.4"/>
+    </g>
+    <!-- arm layers: sleeve, forearm and separately articulated hand -->
+    <g class="upper-arm default-arm">
+      <path d="M126 91Q139 89 144 99L139 116Q129 117 122 109Z" fill="#fff" stroke-width="2.5"/>
+      <path d="M129 97l10 3m-12 2 10 3" stroke-width="1.1"/>
+      <g class="forearm">
+        <path d="M137 108Q144 112 144 122L135 128Q128 123 130 113Z" fill="#fff" stroke-width="2.2"/>
+        <g class="hand">
+          <path d="M134 122Q130 122 128 118L124 111Q123 108 125 107Q128 106 131 112L128 104Q128 101 131 101Q134 101 135 108L134 102Q135 99 138 101L140 109L140 106Q143 104 145 108L145 117Q144 124 138 126Z" fill="#fff" stroke-width="2"/>
+          <path d="M131 115l5 4m2-7-1 5" stroke-width="1.1"/>
+        </g>
+      </g>
+    </g>
+    <!-- alternate arm pose: elbow bends inward and the palm cups the actual ear -->
+    <g class="listen-pose">
+      <path d="M126 91Q135 87 141 92L146 79Q142 74 137 76Q130 79 126 91Z" fill="#fff" stroke-width="2.5"/>
+      <path d="M141 84Q147 79 143 73L135 63Q132 59 129 61Q127 64 131 68L134 75" fill="#fff" stroke-width="2.3"/>
+      <path d="M138 77Q134 72 130 70" stroke-width="1.25"/>
+      <g class="listen-fingers">
+        <path d="M134 75Q130 76 127 72L122 66Q120 63 122 61Q125 59 128 64L125 59Q124 55 127 54Q130 54 132 60L131 55Q132 52 135 54L138 61Q138 57 141 58L143 64Q144 70 139 75L136 78Z" fill="#fff" stroke-width="2.1"/>
+        <path d="M128 67Q132 67 134 71M133 63l3 5" stroke-width="1.1"/>
+      </g>
+    </g>
+    <!-- direct bent-arm pose: Illés rubs the bridge/tip of his own nose -->
+    <g class="uncertain-pose">
+      <path d="M126 91Q117 88 111 95L104 103Q110 111 120 112L132 104Q134 98 126 91Z" fill="#fff" stroke-width="2.5"/>
+      <path d="M113 105Q107 106 103 100L91 86Q88 82 90 79L94 77L105 89Q112 94 117 102Q117 108 113 105Z" fill="#fff" stroke-width="2.3"/>
+      <path d="M109 104l-5 2" stroke-width="1.2"/>
+      <g class="nose-rub">
+        <path d="M96 88Q99 85 96 82L91 75Q89 72 87 74Q85 76 89 81L85 78Q82 78 82 81L87 87Q90 91 95 91Z" fill="#fff" stroke-width="2.1"/>
+        <path d="M91 79l-3 2m-1 1-2 1" stroke-width="1.05"/>
+      </g>
+    </g>
+  </g>
 </svg>

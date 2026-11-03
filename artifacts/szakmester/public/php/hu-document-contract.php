@@ -96,8 +96,11 @@ HTML;
                 static fn(array $match): string => $match[0].$startup, $html, 1);
         }
     }
+    if (!str_contains($html, 'data-hu-postal-loader')) {
+        $html = str_ireplace('</body>', '<script defer data-hu-postal-loader src="/js/hu-contact-address.js?v=2"></script></body>', $html);
+    }
     if (!str_contains($html, 'data-hu-ibox-loader')) {
-        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=4"></script></body>', $html);
+        $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=hu-helper-click-20261103-final"></script></body>', $html);
     }
     return preg_replace_callback('~(\b(?:href|src|action)\s*=\s*["\'])https?://szakmester\.hu(?=[/"\'?#])~i',
         static fn(array $match): string => $match[1].'https://www.szakmester.hu', $html);

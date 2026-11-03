@@ -18,6 +18,43 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 # END MANAGED SECURITY BASELINE
+# BEGIN HU SINGLE PUBLIC EDITION
+# Only obsolete public entry points; native services and SEO/detail routes remain intact.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} "\s/+index[.](?:php|html)(?:[/\s?])" [NC]
+RewriteRule ^index[.](?:php|html)/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^index[.](?:htm|static[.]html)/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio/mester(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio/munkas(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=worker [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio/megrendelo(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=megrendelo [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/mester-fiok-[^/]+(?:/(?:fiok|fiok-attekintes|index)[.]html?)?/?$ https://www.szakmester.hu/master/dashboard.php [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/mester-premium-csomag-[^/]+(?:/index[.]html?)?/?$ https://www.szakmester.hu/arjegyzek [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/(?:mester-megjelenes|mester-felugro)-[^/]+(?:/(?:index|kartya|adatlap)[.]html?)?/?$ https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek(?:/.*[.]html?)?/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/[^.]+/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^szakmesterek(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^munkaborze(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^webshop(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/premium-shop/index.php [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^(kontakt|tippek-trukkok|rolunk|aszf|adatvedelem|cookie-kezeles|arjegyzek|impresszum|szabalyzat|mesterek-hirdetesei|hirdetes-feladasa|munkat-keresok|szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester|munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok|szakember-kategoria-mester-kategoriak-mestersegek-leirasai)(?:[.]html?|/(?:index[.]html?)?)/?$ https://www.szakmester.hu/$1 [R=301,L,NE]
+</IfModule>
+# END HU SINGLE PUBLIC EDITION
 # BEGIN HU MASTER CATEGORY ROUTE
 RewriteEngine On
 

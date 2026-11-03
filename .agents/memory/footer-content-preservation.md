@@ -19,3 +19,9 @@ a láblécbe tartozik, nem kell visszatenni a felső főmenübe.
 **How to apply:** A látható elnevezést és a valódi kattintás utáni
 szakmaleírásokat együtt ellenőrizd. Ne feltételezz kötelező `main` szülőt:
 a működő régi leírásoldal h1 címe és kategórialinkjei nélküle is megjelenhetnek.
+
+A lábléc kapcsolati adatai minden oldalon a központi admin jóváhagyott nyilvános adatait kövessék; statikus beállításmásolat vagy HTML-sablon ne adjon eltérő címet.
+
+**Why:** A tulajdonos ismételten eltérő címeket jelzett. A főoldali régi beállításmásolat és a külön kiszolgált oldalak lábléc-sablonja mintaadatot is tartalmazott, miközben a központi adat más volt.
+
+**How to apply:** A főoldalt, a menüből megnyitott aloldalt és a külön PHP-oldalt is ellenőrizd. Csak a hibás mezőt javítsd; a többi adminbeállítás és a lábléc összes hivatkozása maradjon meg. Postacímet ne minősíts automatikusan jogi székhelynek.
