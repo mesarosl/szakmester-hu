@@ -20,3 +20,9 @@ Az ablak ne azonnal nyíljon meg; 3 másodperces késleltetéssel jelenjen meg, 
 **Why:** A tulajdonos ezt külön kérte, hogy a segítő ne azonnal és ne túl nagy felületen jelenjen meg.
 
 **How to apply:** A késleltetést és a kézi visszanyitást is őrizd meg; a már kicsinyített ablakot az automatikus időzítő ne nyissa újra.
+
+Illés bátyja és Anna néne csak a beszélgetés elején köszönjön, változatosan, ne minden válasz előtt. Használjanak jó öreg szavakat, például: „Huncut kérdés, de megadom a választ!”
+
+**Why:** A tulajdonos kifejezetten változatosabb, nem unalmas válaszokat és régies szóhasználatot kért.
+
+**How to apply:** A köszönést a beszélgetés kezdetéhez kösd, ne a kérdésenkénti válaszgeneráláshoz. A stílusbeli változatosság ne változtassa meg a tényszerű tájékoztatást.
