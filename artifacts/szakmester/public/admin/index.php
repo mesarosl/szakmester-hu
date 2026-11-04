@@ -52,6 +52,7 @@ define('SUBCATEGORIES_FILE',      ADM_DIR . 'subcategories.json');
 define('PRICING_FILE',           ADM_DIR . 'pricing.json');
 define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
 define('DELETED_CATEGORIES_FILE', ADM_DIR . 'deleted-categories.json');
+require_once __DIR__ . '/../php/text-sync-core.php';
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -227,20 +228,36 @@ if (!loggedIn()) {
 // JSON HELPERS
 // ═══════════════════════════════════════════════════════════════════════════════
 function readJson(string $f): array {
-    if (!file_exists($f)) return [];
-    $d = json_decode(file_get_contents($f), true);
+    if (!file_exists($f)) {
+        huTextSyncRememberRead($f, null);
+        return [];
+    }
+    $raw = file_get_contents($f);
+    huTextSyncRememberRead($f, is_string($raw) ? $raw : null);
+    $d = json_decode((string)$raw, true);
     return is_array($d) ? $d : [];
 }
 function readCategoryPages(): array {
     // A régi leírásokat az első mentésig is megőrizzük; az üres védett fájl már szándékos állapot.
-    return readJson(file_exists(CATEGORY_PAGES_FILE) ? CATEGORY_PAGES_FILE : DATA_DIR . 'category-pages.json');
+    if (file_exists(CATEGORY_PAGES_FILE)) return readJson(CATEGORY_PAGES_FILE);
+    huTextSyncRememberRead(CATEGORY_PAGES_FILE, null);
+    return readJson(DATA_DIR . 'category-pages.json');
 }
 function readSubcategories(): ?array {
-    if (!file_exists(SUBCATEGORIES_FILE)) return [];
-    $data = json_decode((string)@file_get_contents(SUBCATEGORIES_FILE), true);
+    if (!file_exists(SUBCATEGORIES_FILE)) {
+        huTextSyncRememberRead(SUBCATEGORIES_FILE, null);
+        return [];
+    }
+    $raw = (string)@file_get_contents(SUBCATEGORIES_FILE);
+    huTextSyncRememberRead(SUBCATEGORIES_FILE, $raw);
+    $data = json_decode($raw, true);
     return is_array($data) && array_is_list($data) ? $data : null;
 }
 function writeSubcategories(array $items): bool {
+    if (function_exists('huTextSyncWriteLegacy')) {
+        $tracked = huTextSyncWriteLegacy(SUBCATEGORIES_FILE, $items);
+        if ($tracked !== null) return $tracked;
+    }
     $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     if ($json === false) return false;
     $temp = @tempnam(ADM_DIR, 'subcategories-');
@@ -250,6 +267,10 @@ function writeSubcategories(array $items): bool {
     return $saved;
 }
 function writeJson(string $f, array $d): bool {
+    if (function_exists('huTextSyncWriteLegacy')) {
+        $tracked = huTextSyncWriteLegacy($f, $d);
+        if ($tracked !== null) return $tracked;
+    }
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     return $json !== false && file_put_contents($f, $json, LOCK_EX) === strlen($json);
 }
@@ -339,6 +360,10 @@ function homeHeroValidateUpload(?array $file, string $kind): ?array {
     return ['tmpName' => $tmpName, 'extension' => $extension, 'kind' => $kind];
 }
 function writeCategoryJson(string $file, array $items): bool {
+    if (function_exists('huTextSyncWriteLegacy')) {
+        $tracked = huTextSyncWriteLegacy($file, $items);
+        if ($tracked !== null) return $tracked;
+    }
     $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     if ($json === false) return false;
     $tmp = @tempnam(dirname($file), 'category-');
@@ -975,6 +1000,9 @@ if ($tab === 'info-strip' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' 
 }
 
 // ── ÁRJEGYZÉK (a publikus PHP végpont ugyanazt a védett fájlt olvassa) ────────
+if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_pricing'])) {
+    readJson(PRICING_FILE);
+}
 if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_pricing'])) {
     $expectedCsrf = hash_hmac('sha256', 'szakmester-pricing', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
     if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
@@ -1780,6 +1808,14 @@ if ($tab === 'banners') {
             if (!is_array($current)) return false;
             $updated = $change($current);
             if (!is_array($updated)) return false;
+            if (function_exists('huTextSyncWriteLegacy')) {
+                $tracked = huTextSyncWriteLegacy(BANNERS_FILE, $updated);
+                if ($tracked !== null) {
+                    if (!$tracked) return false;
+                    $banners = $updated;
+                    return true;
+                }
+            }
             $json = json_encode($updated, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             if ($json === false) return false;
             $tmp = tempnam(ADM_DIR, '.banners-');
@@ -2741,6 +2777,7 @@ if ($tab === 'pending' && canDo('masters')) {
 // ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
 if ($tab === 'settings' && isAdmin()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
+        readJson(SETTINGS_FILE); // Capture a per-request CAS baseline before the admin form writes.
         $settings = [
             'site_name'       => trim($_POST['site_name'] ?? ''),
             'tagline'         => trim($_POST['tagline'] ?? ''),
@@ -3061,6 +3098,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=ai" class="<?= $tab==='ai'?'active':'' ?>">AI</a>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
+    <?php if (isAdmin()): ?><a href="/php/text-sync-admin.php">🕘 Szövegelőzmények és visszaállítás</a><?php endif; ?>
     <a href="?tab=settings#header-social" class="<?= $tab==='settings'?'active':'' ?>">📱 Fejléc és közösségi linkek</a>
     <?php endif; ?>
     <a data-logo-media-nav="true" href="?tab=brand-logos" class="<?= $tab==='brand-logos'?'active':'' ?>">Arculati logók és nyomdai fájlok</a>

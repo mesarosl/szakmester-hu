@@ -8,6 +8,7 @@ import router from "./routes/index.js";
 import palacsintaRouter from "./routes/palacsinta.js";
 import szakmesterRouter from "./routes/szakmester.js";
 import szakmesterAdminRouter from "./routes/szakmester-admin.js";
+import szakmesterTextSyncRouter from "./routes/szakmester-text-sync.js";
 import szakmesterAuthRouter from "./routes/szakmester-auth.js";
 import fachmeisterAdminAuthRouter from "./routes/fachmeister-admin-auth.js";
 import { logger } from "./lib/logger.js";
@@ -55,6 +56,9 @@ app.use("/api", router);
 app.use("/palacsinta-api", palacsintaRouter);
 app.use("/api/szakmester", szakmesterRouter);
 app.use("/api/szakmester/auth", szakmesterAuthRouter);
+// Isolated HU native-admin pass-through; intentionally bypasses the shared-token
+// requireAuth middleware and delegates all authority checks to the PHP admin.
+app.use("/api/admin/szakmester/text-sync", szakmesterTextSyncRouter);
 app.use("/api/admin/szakmester", szakmesterAdminRouter);
 app.use("/api/admin/fachmeister", fachmeisterAdminAuthRouter);
 

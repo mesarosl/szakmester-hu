@@ -135,6 +135,7 @@
 - [Álláskeresők és állásajánlatok térképe](employment-map-scope.md) — HU: két képes mód, 200 pixeles közös sáv, külön munkáltatói állások, azonos szűrésű térkép és húszas lista.
 - [Analitikai országok értelmezése](analytics-country-coverage.md) — minden rögzített ország kell; a geo-cache nem látogatási napló, és az ismeretlen múlt nem pótolható találgatással.
 - [Nyilvános audit bizonyítékai](public-audit-evidence.md) — rejtett hibaüzenet nem látható hiba; a láthatóságot és a böngészőkontextust igazold módosítás előtt.
+- [Szövegelőzmények bizalmi határa](text-sync-authority.md) — minden magyar adminszerkesztő szövege a cél; a natív PHP-jogosultságot nem helyettesítheti közös Node-adminjog.
 - [Gyakorló tesztek auditja](practice-audit-evidence.md) — a minták ismétlődése nem bankduplikáció; a szemantikai hibajelzést tényleges éles kérdéssel igazold.
 - [Központi Python-vezérlő](platform-core-direction.md) — a hivatalos HU megjelenés védelme; másoláskor a részek, fordítások, adminok és kapcsolatok közös vezérlése.
 - [Loopia privát alkönyvtárak](loopia-private-access-rules.md) — a régi Deny szabály modern szülő alatt 500-at okozhat; a saját tiltást éles HTTP-válasszal igazold.
