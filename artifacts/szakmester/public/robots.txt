@@ -4,6 +4,23 @@ Disallow: /admin
 Disallow: /moderator
 Disallow: /api
 Disallow: /php
+# Public read-only resources needed to render the public pages.
+# All other PHP/API, account and administration paths remain disallowed.
+Allow: /php/subcategories.php
+Allow: /php/public-catalog-summary.php
+Allow: /php/hu-public-masters.php
+Allow: /php/map-activity.php
+Allow: /php/ad-slider.php
+Allow: /php/hu-public-jobs.php
+Allow: /php/hu-job-board.php
+Allow: /php/master-ads.php$
+Allow: /php/master-ads.php?action=categories
+Allow: /php/master-suite.php?action=products
+Allow: /php/pricing.php
+Allow: /php/daily-tips.php?country=hu
+Allow: /php/articles.php
+Allow: /api/content.php
+Allow: /api/banners.php
 Allow: /php/platform-category-ad-image.php?id=
 Allow: /php/hu-master-media.php
 Allow: /php/worker-photo.php?id=

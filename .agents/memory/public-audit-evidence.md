@@ -15,3 +15,9 @@ A Loopia tiltóoldalának tartalmát ne értékeld az eredeti weboldal SEO-jaké
 
 **How to apply:** Először ellenőrizd a státuszt és a válasz tényleges azonosságát. A tiltóoldal hiányzó canonical vagy robots címkéje nem bizonyít SEO-hiányt az eredeti oldalon; kliensfüggő tiltásból ne következtess általános leállásra.
 
+A tulajdonos a szakmester.hu SEO- és robotproblémáit javításra adja át, nem pusztán újabb jelentés készítésére.
+
+**Why:** Kifejezetten pontosította: „seo hibak es a robot hibat nem azert adom meg hogy ne modositsd hanem hoigy javitsd ki”.
+
+**How to apply:** A javításra adott felhatalmazást kövesd a helyi és a Loopia-éles változatban is. Egy korábbi, kizárólag ellenőrzésre szóló kérés nem korlátozza a később kifejezetten kért javítást.
+

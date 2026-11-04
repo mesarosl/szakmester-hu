@@ -44,6 +44,13 @@
     let route=location.pathname.replace(/\/+$/,"")||"/",query=new URLSearchParams(location.search);
     if(route==="/"&&location.hash.startsWith("#/")){const parts=location.hash.slice(1).split("?");route=parts[0].replace(/\/+$/,"")||"/";new URLSearchParams(parts[1]||"").forEach((v,k)=>query.set(k,v));}
     if(owner?.home&&["/","/index.php"].includes(route)&&!query.get("category")&&!query.get("kategoria"))ownerHome=owner.home;
+    if(owner&&route===owner.masterPath){
+     const raw=query.get("kategoria")||query.get("category"),name=raw&&owner.names[raw.toLowerCase()];
+     if(!raw||name){
+      title=name?"Megbízható "+name+" szakemberek | Szakmester.hu":owner.defaultTitle;
+      desc=name?"Böngésszen az ellenőrzött "+name+" profilok és hirdetések között. Találja meg a legjobb mestert!":owner.defaultDescription;
+     }
+    }
    } catch {}
    if(ownerHome){title=ownerHome.title;desc=ownerHome.description;c.canonical=ownerHome.website.url;}
    // HU article metadata is supplied by the same public projection as its SSR text.

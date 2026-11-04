@@ -48,7 +48,7 @@ function huTipsDocument(string $html): string
     // The existing head observer must honor article metadata, not replace it
     // with the collection's generic title/canonical after React mounts.
     $html = preg_replace('~(js/international-seo-6f12ed2316e6\.js)(?:\?[^"\'\s<>]*)?~',
-        '$1?hu-tips=20261103-1', $html);
+        '$1?hu-tips=20261104-1', $html);
     $all = huTipsPublished();
     $id = isset($m[1]) ? 'hir-'.$m[1] : (is_string($_GET['tip'] ?? null) ? $_GET['tip'] : '');
     $selected = null;
@@ -63,6 +63,11 @@ function huTipsDocument(string $html): string
     $head = preg_replace('~<title\b[^>]*>[\s\S]*?</title>~i', '', $head);
     $head = preg_replace('~<meta\b(?=[^>]*(?:name|property)=["\'](?:description|robots|og:(?:title|description|url|image|type)|twitter:(?:card|title|description|image))["\'])[^>]*>~i', '', $head);
     $head = preg_replace('~<link\b(?=[^>]*rel=["\']canonical["\'])[^>]*>~i', '', $head);
+    // Collection alternates are not translations of an individual article.
+    // Keep the collection's language cluster, but do not invent article equivalents.
+    if ($selected || $missing) {
+        $head = preg_replace('~<link\b(?=[^>]*\bhreflang\s*=)[^>]*>~i', '', $head);
+    }
     $e = 'huTipsEscape';
     $image = $selected['image'] ?? '';
     if ($image !== '' && !preg_match('~^https://~i', $image)) $image = 'https://www.szakmester.hu/'.ltrim($image, '/');

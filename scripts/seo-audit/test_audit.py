@@ -4,6 +4,18 @@ from html_checks import inspect_html
 
 
 class AuditTests(unittest.TestCase):
+    def test_hu_public_resources_and_private_boundaries(self):
+        from pathlib import Path
+        robots = Robots((Path(__file__).resolve().parents[2] / "artifacts/szakmester/public/robots.txt").read_text())
+        for agent in ["Googlebot", "Bingbot", "OAI-SearchBot"]:
+            for path in ["/", "/js/owner-requested-seo.js", "/tippek-trukkok?tip=example",
+                         "/php/subcategories.php?all=1", "/php/hu-public-masters.php?view=cards&ids=1",
+                         "/php/master-suite.php?action=products&type=all&q=", "/api/content.php"]:
+                self.assertTrue(robots.allowed("https://www.szakmester.hu" + path, agent), (agent, path))
+            for path in ["/admin/", "/account/", "/private/", "/tmp/", "/data/",
+                         "/php/master-suite.php?action=account", "/api/private.php"]:
+                self.assertFalse(robots.allowed("https://www.szakmester.hu" + path, agent), (agent, path))
+
     def test_robots_longest_and_specific_agent(self):
         r = Robots("User-agent: *\nAllow: /\nDisallow: /php\nAllow: /php/photo.php?id=\nDisallow: /tmp/\nUser-agent: PrivateBot\nDisallow: /\n")
         self.assertTrue(r.allowed("https://www.szakmester.hu/php/photo.php?id=3"))

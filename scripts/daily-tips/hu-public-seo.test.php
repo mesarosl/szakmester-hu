@@ -12,7 +12,7 @@ file_put_contents($dir.'/admin-data/articles.json',json_encode([
 require $dir.'/php/hu-tips-public.php';
 $count=0;
 function check($ok,$message){global $count;$count++;if(!$ok)throw new RuntimeException($message);}
-$input='<html><head><title>Régi</title><meta name="description" content="Régi"><link rel="canonical" href="https://www.szakmester.hu/"><meta property="og:title" content="Régi"></head><body><div id="root"></div><script>window.location.replace(\'/#\' + path + window.location.search);</script></body></html>';
+$input='<html><head><title>Régi</title><meta name="description" content="Régi"><link rel="canonical" href="https://www.szakmester.hu/"><link rel="alternate" hreflang="hu-HU" href="https://www.szakmester.hu/tippek-trukkok"><link href="https://example.test/tipps" HREFLANG="de-DE" rel="alternate"><meta property="og:title" content="Régi"></head><body><div id="root"></div><script>window.location.replace(\'/#\' + path + window.location.search);</script></body></html>';
 try {
  $_SERVER['REQUEST_URI']='/tippek-trukkok';$_GET=[];
  $all=huTipsPublished();check(count($all)===2,'Only published non-deleted items');
@@ -21,6 +21,7 @@ try {
  check(str_contains($index,'/tippek-trukkok/23'),'Legacy link crawlable');
  check(!str_contains($index,'Privát piszkozat'),'Draft absent');
  check(str_contains($index,'"CollectionPage"'),'Collection schema');
+ check(substr_count(strtolower($index),'hreflang=')===2,'Collection language alternates preserved');
  check(substr_count($index,'<h1>')===1,'Single SSR heading');
  check(huTipsDocument($index)===$index,'Idempotent');
  $_GET=['tip'=>'2026-11-03-extra-6'];$_SERVER['REQUEST_URI']='/tippek-trukkok?tip=2026-11-03-extra-6';
@@ -32,6 +33,7 @@ try {
  check(str_contains($page,"'/' + window.location.search + '#' + path"),'Query survives hash initialization');
  check(substr_count($page,'rel="canonical"')===1,'One canonical');
  check(substr_count($page,'property="og:title"')===1,'No duplicate OG title');
+ check(!str_contains(strtolower($page),'hreflang='),'Individual article has no collection language alternates');
  $_GET=['tip'=>'missing'];check(str_contains(huTipsDocument($input),'noindex, follow')&&http_response_code()===404,'Unknown article 404/noindex');
  $_GET=[];$_SERVER['REQUEST_URI']='/tippek-trukkok/23';
  $legacy=huTipsDocument($input);check(str_contains($legacy,'Korábbi cikk szövege.')&&http_response_code()===200,'Published legacy rendered');

@@ -79,8 +79,8 @@ if(in_array($ownerSeoPath,['/','/index.php',$ownerSeoMaster],true)){
             if(count($matches)===1)$names[$key]=array_values($matches)[0];
         }
         $ownerSeoConfig=['masterPath'=>$ownerSeoMaster,'names'=>$names,
-            'defaultTitle'=>'Szakmester.hu – Szakemberek és szakmai megbízások',
-            'defaultDescription'=>'Találjon megbízható szakembert vagy munkát az ország egész területén.'];
+            'defaultTitle'=>'Szakemberkereső Magyarországon | Szakmester.hu',
+            'defaultDescription'=>'Keressen szakembert szakma és település szerint Magyarországon. Böngésszen a villanyszerelők, burkolók, festők és más mesterek nyilvános hirdetései között.'];
         $ownerSeoConfig['home']=[
             'title'=>'Szakmester.hu – Szakemberek és szolgáltatások',
             'description'=>'Keressen szakembereket, mestereket és szolgáltatásokat Magyarországon a Szakmester.hu segítségével.',

@@ -23,7 +23,7 @@ try{
  assert.equal(schema.filter(x=>x["@type"]==="WebSite").length,1);
  assert.equal(schema[0].url,"https://www.szakmester.hu/");
  assert.ok(!schema[0].potentialAction);
- assert.match(run("/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",{}),/<title>Szakmester.hu – Szakemberek és szakmai megbízások<\/title>/);
+ assert.match(run("/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",{}),/<title>Szakemberkereső Magyarországon \| Szakmester.hu<\/title>/);
  const selected=run("/?kategoria=villanyszerelo",{kategoria:"villanyszerelo"});
  assert.match(selected,/<title>Megbízható Villanyszerelő szakemberek \| Szakmester.hu<\/title>/);
  assert.match(selected,/Böngésszen az ellenőrzött Villanyszerelő profilok és hirdetések között\. Találja meg a legjobb mestert!/);
