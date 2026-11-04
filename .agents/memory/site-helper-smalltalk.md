@@ -9,6 +9,12 @@ A szakmester.hu segítője a látogató megnyitó kattintására kizárólag hal
 
 **How to apply:** A chat megnyitását ellenőrizd külön hanggomb megnyomása nélkül, az előnézetben is. A hangerő legyen halk, de ténylegesen hallható. Legyen kikapcsolható és kézzel azonnal kipróbálható; a kézi némítás maradjon meg újranyitáskor. Bezáráskor, kicsinyítéskor és háttérbe tett lapnál ne szóljon. Párosváltáskor az előző hang álljon le, a kiválasztott páros hangkészlete szóljon. Ne kerüld meg az automatikus lejátszás böngészős korlátját.
 
+A beszéd kifejezetten magyar nyelvű hanggal készüljön, ne csupán magyarra emlékeztető hangutánzás legyen. A köszönés és a háttérhangok egyaránt nagyon halkak legyenek.
+
+**Why:** A tulajdonos a korábbi köszönést így utasította el: „ez a beszéd nem magyar, hanem csak hasonlít rá”, és továbbra is túl hangosnak találta.
+
+**How to apply:** A magyar szöveg megadása önmagában nem nyelvi minőségellenőrzés; magyar lokálú beszédhangot használj. A teljes mondat maradjon hallható: a hosszú szüneteket rövidítsd, ne a szó végét vágd le a hárommásodperces korláthoz.
+
 A látható és kimondott köszönés a látogató helyi idejét kövesse: reggel „Jó reggelt! Legyen szép napja!”, napközben „Jó napot!”, délután kellemes délutánt, este „Jó estét!” és szép estét kívánjon. Fiataloknál „szervusz” vagy „helló”, időseknél „Isten hozta” is elfogadott, de ne helyettesítsen téves napszakú köszönést.
 
 **Why:** A tulajdonos külön felsorolta a megfelelő napszakokat és jókívánságokat, mert a téves köszönés megsértheti a látogatót.

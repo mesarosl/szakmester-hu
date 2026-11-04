@@ -11,7 +11,7 @@ class AudioContext {
  addEventListener(){}
  createGain(){return {gain:{value:1},connect(){}};}
  decodeAudioData(data){return Promise.resolve({id:new Uint8Array(data)[0]});}
- createBufferSource(){return {connect(){},start(){played.push({time:now,id:this.buffer.id});},stop(){stops++;}};}
+ createBufferSource(){return {connect(gain){this.gain=gain;},start(){played.push({time:now,id:this.buffer.id,volume:this.gain.gain.value});},stop(){stops++;}};}
 }
 let downloads=0;
 const env={AudioContext,addEventListener:(n,f)=>events[n]=f,fetch:async()=>({ok:true,arrayBuffer:async()=>new Uint8Array([++downloads]).buffer}),
@@ -70,6 +70,7 @@ function ok(value,message){assert(value,message);checks++;}
  await fromOpening.openWithSound(unlocked);
  ok(played.length===initialCount+1&&openButton.attrs["aria-pressed"]==="true","The chat-opening user gesture immediately starts one sound, including a pre-unlocked context");
  ok(openingNotices[0].isGreeting===true&&openingNotices[0].label===api.currentGreeting().text,"Opening sound is always the current daypart greeting, never a random machine noise");
+ ok(played.at(-1).volume===.16,"Opening voice is substantially quieter than the rejected greeting");
  await openButton.handlers.click();
  fromOpening.setOpen(false);fromOpening.setOpen(true);
  await fromOpening.openWithSound();

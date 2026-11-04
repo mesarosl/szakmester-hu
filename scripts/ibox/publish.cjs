@@ -2,7 +2,8 @@
 // Publish only the HU visitor widget and its additive public-document loader.
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert/strict"),{Readable}=require("stream");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const version="hu-helper-gentle-greeting-20261104";
+const version="hu-helper-native-hu-quiet-20261104";
+const greetingOnly=process.argv.includes("--greeting-only");
 const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox/"+version;
 async function main(){
  fs.mkdirSync(out,{recursive:true});const c=await connect(),receipt=[];
@@ -33,13 +34,13 @@ async function main(){
    sounds.push(...greetings.map(n=>"media/ibox/"+n));
   const socialFiles=["data/ibox-places.json.gz","data/ibox-namedays.json","data/ibox-social-data-LICENSE.txt",
      "php/ibox-hu-data.php","php/ibox-weather-lib.php","php/ibox-weather.php","js/hu-ibox-greeting.js","js/hu-ibox-viewport.js","js/hu-ibox-sounds.js","js/hu-ibox-social.js"];
-  for(const name of socialFiles.filter(n=>n.endsWith(".php")))
+  for(const name of socialFiles.filter(n=>!greetingOnly&&n.endsWith(".php")))
     require("child_process").execFileSync("php",["-l",local+"/"+name]);
   await c.ensureDir(root+"/media/ibox");
-  for(const name of [...sounds,...socialFiles])await put(name,fs.readFileSync(local+"/"+name));
-  for(const name of drawings)await put(name,fs.readFileSync(local+"/"+name));
-  await put("css/hu-ibox.css",fs.readFileSync(local+"/css/hu-ibox.css"));
-  await put("js/hu-ibox.js",fs.readFileSync(local+"/js/hu-ibox.js"));
+  const assets=greetingOnly
+   ? [...greetings.map(n=>"media/ibox/"+n),"js/hu-ibox-greeting.js","js/hu-ibox-sounds.js","js/hu-ibox-social.js","js/hu-ibox.js"]
+   : [...sounds,...socialFiles,...drawings,"css/hu-ibox.css","js/hu-ibox.js"];
+  for(const name of assets)await put(name,fs.readFileSync(local+"/"+name));
   const before=await read(c,root+"/php/hu-document-contract.php");assert(before);
   let code=before.toString();
   if(!code.includes("data-hu-ibox-loader")){
@@ -59,7 +60,7 @@ async function main(){
     assert(html.includes('/js/hu-ibox.js?v='+version),"Stale widget loader: "+p);
    assert(!html.includes('id="admin-panel"'));console.log("Live loader verified",p);
   }
-   for(const name of ["css/hu-ibox.css","js/hu-ibox.js",...drawings,...sounds,...socialFiles.filter(n=>n.endsWith(".js"))]){
+   for(const name of assets.filter(n=>!n.endsWith(".php"))){
    const r=await fetch("https://www.szakmester.hu/"+name);assert.equal(r.status,200);
    assert(Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(local+"/"+name)));
   }

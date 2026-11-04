@@ -1,5 +1,5 @@
-import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-gentle-greeting-20261104";
-import { currentGreeting } from "./hu-ibox-greeting.js?v=hu-helper-gentle-greeting-20261104";
+import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-native-hu-quiet-20261104";
+import { currentGreeting } from "./hu-ibox-greeting.js?v=hu-helper-native-hu-quiet-20261104";
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const jokes = [
   "– Mit mond az egyik fal a másiknak?\n– Találkozunk a sarkon!",

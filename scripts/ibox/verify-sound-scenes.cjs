@@ -44,7 +44,7 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await shot("closed-ring-mobile");
   await click(".launcher");
   await wait("return window.__audioEvidence.starts.length>=1");
-  assert(await evaluate("return window.__audioEvidence.gains[0].gain.value>=.4&&window.__audioEvidence.gains[0].gain.value<=.5"),"Soft but audible opening voice, not the louder ambient setting");
+  assert(await evaluate("return window.__audioEvidence.gains[0].gain.value===.16"),"Native Hungarian opening voice uses the reduced gain");
   assert(await evaluate("return /Jó (reggelt|napot|estét)/.test(s.querySelector('.social-status').textContent)&&/Jó (reggelt|napot|estét)/.test(s.querySelector('.chat-area').textContent)"),"Opening sound and visible greeting agree on the daypart");
   assert(await evaluate("return s.activeElement?.id!=='user-input'"),"Opening on a phone does not automatically raise the keyboard");
   const poses=new Set();

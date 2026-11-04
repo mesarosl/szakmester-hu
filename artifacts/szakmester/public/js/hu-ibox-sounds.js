@@ -1,4 +1,4 @@
-import { currentGreeting, greetingFiles } from "./hu-ibox-greeting.js?v=hu-helper-gentle-greeting-20261104";
+import { currentGreeting, greetingFiles } from "./hu-ibox-greeting.js?v=hu-helper-native-hu-quiet-20261104";
 /* Sound starts only from a visitor click, including opening the chat. No microphone or audio upload. */
 export const intervals = [60000, 120000, 300000];
 export const soundSets = {
@@ -69,7 +69,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     firstPending = false;
     const source = context.createBufferSource();
     source.buffer = welcome ? greetings.get(greeting.key) : buffers[last];
-    gain.gain.value = welcome ? .45 : .24;
+    gain.gain.value = welcome ? .16 : .10;
     source.connect(gain);
     playing.add(source);
     source.onended = () => playing.delete(source);
@@ -98,7 +98,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
   async function ensureGreetings() {
     await Promise.all(greetingFiles.map(async key => {
       if (greetings.has(key)) return;
-      const response = await env.fetch(new URL("media/ibox/szakmester-magyarorszag-koszones-" + key + ".mp3?v=hu-helper-gentle-greeting-20261104", base));
+      const response = await env.fetch(new URL("media/ibox/szakmester-magyarorszag-koszones-" + key + ".mp3?v=hu-helper-native-hu-quiet-20261104", base));
       if (!response.ok) throw new Error("greeting");
       greetings.set(key, await context.decodeAudioData(await response.arrayBuffer()));
     }));
@@ -110,7 +110,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     if (!context) {
       context = unlockedContext || new AudioContext();
       gain = context.createGain();
-      gain.gain.value = .24;
+      gain.gain.value = .10;
       gain.connect(context.destination);
       context.addEventListener("statechange", () => {
         if (enabled && context.state !== "running") { enabled = false; pause(); label(); }

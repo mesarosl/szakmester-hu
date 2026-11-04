@@ -15,7 +15,7 @@
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=hu-helper-gentle-greeting-20261104", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-helper-native-hu-quiet-20261104", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -137,11 +137,11 @@
   let social = null;
   let socialStatusTimer;
   let viewportHelper = null, welcomeLine = null;
-  import(new URL("js/hu-ibox-viewport.js?v=hu-helper-gentle-greeting-20261104", base).href).then(module => {
+  import(new URL("js/hu-ibox-viewport.js?v=hu-helper-native-hu-quiet-20261104", base).href).then(module => {
     viewportHelper = module.installHelperViewport({ host, panel, input, root });
     viewportHelper.update();
   }).catch(() => { /* CSS viewport sizing remains available if the optional enhancement fails. */ });
-  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-gentle-greeting-20261104", base).href).then(module => {
+  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-native-hu-quiet-20261104", base).href).then(module => {
     social = module.createSocialHelper({
       base, soundButton, soundPreviewButton,
       isOpen: () => !closed,
