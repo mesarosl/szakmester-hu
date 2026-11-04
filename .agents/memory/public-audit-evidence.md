@@ -9,3 +9,9 @@ Hibaüzenet puszta jelenléte a DOM-ban nem bizonyít látható hibát. Ellenőr
 
 **How to apply:** Vitás eredménynél kérj célzott pontosítást ugyanattól a tesztelőtől; ne indíts új teljes auditot. Az általános TrustedHTML-hibát ne tulajdonítsd bizonyíték nélkül a főoldalnak: iframe vagy tesztelői segédkód is kibocsáthatja.
 
+A Loopia tiltóoldalának tartalmát ne értékeld az eredeti weboldal SEO-jaként. A hozzáférés HTTP-kliensenként eltérhet.
+
+**Why:** Egy ellenőrzésnél a Python HTTP-kliens ugyanazokra a nyilvános címekre Loopia 403-as tiltóoldalt kapott, miközben a szokásos curl és a valódi böngésző rendes 200-as tartalmat ért el.
+
+**How to apply:** Először ellenőrizd a státuszt és a válasz tényleges azonosságát. A tiltóoldal hiányzó canonical vagy robots címkéje nem bizonyít SEO-hiányt az eredeti oldalon; kliensfüggő tiltásból ne következtess általános leállásra.
+
