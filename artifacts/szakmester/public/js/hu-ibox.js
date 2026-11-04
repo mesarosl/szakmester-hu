@@ -15,7 +15,7 @@
   const root = host.attachShadow({ mode: "open" });
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("css/hu-ibox.css?v=hu-helper-sound-scenes-20261103", base).href;
+  css.href = new URL("css/hu-ibox.css?v=hu-helper-gentle-greeting-20261104", base).href;
   root.append(css);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -136,7 +136,12 @@
   let motionEnabled = true;
   let social = null;
   let socialStatusTimer;
-  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-open-sound-20261103", base).href).then(module => {
+  let viewportHelper = null, welcomeLine = null;
+  import(new URL("js/hu-ibox-viewport.js?v=hu-helper-gentle-greeting-20261104", base).href).then(module => {
+    viewportHelper = module.installHelperViewport({ host, panel, input, root });
+    viewportHelper.update();
+  }).catch(() => { /* CSS viewport sizing remains available if the optional enhancement fails. */ });
+  const socialReady = import(new URL("js/hu-ibox-social.js?v=hu-helper-gentle-greeting-20261104", base).href).then(module => {
     social = module.createSocialHelper({
       base, soundButton, soundPreviewButton,
       isOpen: () => !closed,
@@ -152,6 +157,7 @@
     });
     social?.setStyle(characterStyle);
     social?.setOpen(!closed);
+    refreshWelcome();
     return social;
   }).catch(() => {
     soundButton.textContent = "A hang és az időjárás most nem tölthető be";
@@ -166,8 +172,14 @@
     launcher.hidden = !closed;
     host.toggleAttribute("data-closed", closed);
     launcher.setAttribute("aria-expanded", String(!closed));
-    if (focus) (closed ? launcher : input).focus();
+    if (focus) {
+      // Opening the helper must not immediately raise the phone keyboard over the faces.
+      const target = closed ? launcher : window.matchMedia("(max-width:600px)").matches ? close : input;
+      target.focus({ preventScroll: true });
+    }
+    viewportHelper?.update();
     if (!closed) {
+      refreshWelcome();
       loadKnowledge(true);
       if (!greeted) {
         greeted = true;
@@ -299,7 +311,7 @@
   const turns = ["Nézzük meg.", "Ezt érdemes tudni.", "Vegyük sorra.", "Íme a tudnivaló.", "Mutatjuk a választ."];
   let turn = Math.floor(Math.random() * turns.length);
   function withoutGreeting(text) {
-     return text.replace(/^(?:(?:Illés|Anna|Max|Lea|Mester|Segítő|Mester és segítő|Max és Lea):\s*)?(?:(?:Adjon az Isten|Békességes|Jó napot|Üdvözlöm)[^.!?\n]*[.!?]\s*)?/iu, "").trim();
+     return text.replace(/^(?:(?:Illés|Anna|Max|Lea|Mester|Segítő|Mester és segítő|Max és Lea):\s*)?(?:(?:Adjon az Isten|Békességes|Jó napot|Jó reggelt|Jó estét|Üdvözlöm)[^.!?\n]*[.!?]\s*)?/iu, "").trim();
   }
   // BEGIN CONTEXT SEARCH: pure sentence scoring, also exercised by Node tests.
   function bestContextAnswer(question, articles) {
@@ -360,6 +372,7 @@
       updateCharacterStyle();
       resetFigures();
       social?.setStyle(characterStyle);
+      refreshWelcome();
     });
   }
   motionButton.addEventListener("click", () => {
@@ -461,6 +474,7 @@
     messages.append(line);
     while (messages.children.length > 41) messages.firstElementChild.remove();
     messages.scrollTop = messages.scrollHeight;
+    return line;
   }
   async function ask(raw) {
     const text = raw.trim().slice(0, 600);
@@ -504,7 +518,7 @@
         }
       }
        if (!answer && /^(?:szia|hello|jo napot|koszon|udvoz)/.test(normalized)) {
-         answer = "Jó napot kívánok! Kérdezzen bátran a regisztrációról, szakemberkeresésről, állásokról vagy a gépbérlésről.";
+         answer = "Kérdezzen bátran a regisztrációról, szakemberkeresésről, állásokról vagy a gépbérlésről.";
       }
       animateFigures(answer ? who : null, answer ? "state-beszel" : "state-nemtudja",
         answer ? Math.min(9000, Math.max(3000, answer.length * 20)) : 4500);
@@ -523,10 +537,16 @@
     button.addEventListener("click", () => ask(text));
     quick.append(button);
   }
-    const welcomeText = characterStyle === "folk"
-      ? "Jó napot kívánok! Illés és Anna vagyunk, a Szakmester.hu virtuális segítői. Segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; ez önkéntes. Miben segíthetünk?"
-      : "Jó napot kívánok! Max és Lea vagyunk, a Szakmester.hu virtuális segítői. Segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; ez önkéntes. Miben segíthetünk?";
-   message(welcomeText, "bot", { who: welcomeSpeaker, pair: true });
+  function refreshWelcome() {
+    if (!welcomeLine?.isConnected) return;
+    const pair = characterStyle === "folk" ? "Illés és Anna" : "Max és Lea";
+    const greeting = social?.currentGreeting().text || "Üdvözöljük!";
+    const speaker = make("strong", pair + ": ");
+    welcomeLine.replaceChildren(speaker, document.createTextNode(greeting + " " + pair +
+      " vagyunk, a Szakmester.hu virtuális segítői. Segítünk eligazodni az oldalon. Ha szeretné, írja meg a városát az időjáráshoz és a névnaphoz; ez önkéntes. Miben segíthetünk?"));
+  }
+  welcomeLine = message("Üdvözöljük!", "bot", { who: welcomeSpeaker, pair: true });
+  refreshWelcome();
   loadKnowledge();
   css.addEventListener("load", () => {
     host.hidden = false;

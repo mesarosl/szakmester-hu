@@ -45,9 +45,9 @@ Az ablak kizárólag akkor nyíljon meg, ha rákattintanak az indítójára. Új
 
 **How to apply:** Nincs automatikus megnyitási időzítő; a tárolt stílusválasztás vagy régi munkamenet sem nyithatja ki a panelt.
 
-Mindkét figuraváltozat normálisan köszönjön: „Jó napot kívánok!” Ne használjon „Adjon az Isten” köszöntést, és ne köszönjön újra minden válasz előtt.
+Mindkét figuraváltozat normálisan és napszakhelyesen köszönjön: „Jó reggelt!”, „Jó napot!” vagy „Jó estét!”. Ne használjon „Adjon az Isten” köszöntést, és ne köszönjön újra minden válasz előtt. Az időseknél az „Isten hozta” külön elfogadott lehetőség.
 
-**Why:** A tulajdonos a vallásos-régies köszönés helyett kifejezetten hétköznapi „jó napot” köszöntést kért.
+**Why:** A tulajdonos először hétköznapi „jó napot” köszöntést kért, később hangsúlyozta a napszakot és az időseknél az „Isten hozta” lehetőséget is megengedte.
 
 **How to apply:** A köszönést a beszélgetés kezdetéhez kösd, ne a kérdésenkénti válaszgeneráláshoz. A stílusváltás sem hozhatja vissza az elutasított köszönést.
 
@@ -62,3 +62,15 @@ A figurák legyenek jól láthatók, de a körülöttük lévő kereten belüli 
 **Why:** A túl nagy képek korábban eltakarták a beszélgetést; az ezután lekicsinyített képeket viszont nem látta megfelelően. Nagyobb, egységes méretű rajzolt és fotószerű képeket kért.
 
 **How to apply:** Ne csak a külső képfájl vagy képsáv mérete legyen azonos: a fejek tényleges látható méretét és képkivágását is igazítsd egymáshoz. Mobilon se álljon vissza az oszlopot elfoglaló nagy portré vagy magas üres sáv; a kérdés, válasz és beviteli mező maradjon használható.
+
+A tulajdonos az elkészült AI-jelet és az összműködést „valami fantasztikus”-nak nevezte; a következő javítások a hangra és a telefonos láthatóságra vonatkoztak, nem új vizuális irányra.
+
+**Why:** A tulajdonos ezt kifejezetten megerősítette.
+
+**How to apply:** A jóváhagyott AI-jel megjelenését ne tervezd újra ezekhez a hibajavításokhoz.
+
+Telefonon a megnyitás ne hívja elő magától a billentyűzetet. A billentyűzet mellett is látszódjon a páros és a beviteli mező; hosszú hibaüzenet se tolja ki őket a látható területről.
+
+**Why:** A tulajdonos szerint a telefonos chat eltakarta a fejeket, és egy piros felirat további helyet vett el az animációtól.
+
+**How to apply:** A vizuális viewportot és a billentyűzet miatti eltolást is mérd, ne csak az ablak külső méretét. A középső tartalom legyen görgethető, a fej és a bevitel maradjon látható. A valódi hibát vagy hozzájárulást ne rejtsd el.

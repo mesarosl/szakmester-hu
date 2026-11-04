@@ -3191,3 +3191,31 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-szekr
 type = "audio"
 title = "regi-szekreccsenes"
 description = "Generated sound effect: An old wooden chair gently creaking as someone sits, short natural wood crackle not breaking, traditional country kitchen, no voices no music."
+
+[[outputs]]
+id = "6s36KoE5e48Qu1skgsttq"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-reggel.mp3"
+type = "audio"
+title = "Magyar halk reggel köszönés"
+description = "Text-to-speech audio: Jó reggelt! Legyen szép napja!"
+
+[[outputs]]
+id = "rW3rhEL8mAQFmlB4X68Wk"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-nap.mp3"
+type = "audio"
+title = "Magyar halk nap köszönés"
+description = "Text-to-speech audio: Jó napot! Kellemes délutánt!"
+
+[[outputs]]
+id = "VrjufG8SPlqSWHi_fEHMF"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-este.mp3"
+type = "audio"
+title = "Magyar halk este köszönés"
+description = "Text-to-speech audio: Jó estét! Szép estét kívánok!"
+
+[[outputs]]
+id = "LSKMK_8E3D_SczNni_6mz"
+uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-napelo.mp3"
+type = "audio"
+title = "Magyar halk déli köszönés"
+description = "Text-to-speech audio: Jó napot! Legyen szép napja!"

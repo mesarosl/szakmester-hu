@@ -24,12 +24,17 @@ function advance(ms){
 }
 function ok(value,message){assert(value,message);checks++;}
 (async()=>{
- const source=fs.readFileSync("artifacts/szakmester/public/js/hu-ibox-sounds.js","utf8").replace(/export /g,"");
- const api=vm.runInNewContext("(()=>{"+source+";return {createAmbientSounds,intervals};})()",{URL,Math,Date:{now:()=>now}});
+ const source=fs.readFileSync("artifacts/szakmester/public/js/hu-ibox-greeting.js","utf8").replace(/export /g,"")+
+ fs.readFileSync("artifacts/szakmester/public/js/hu-ibox-sounds.js","utf8").replace(/^import .*;$/mg,"").replace(/export /g,"");
+ class TestDate extends Date { constructor(...args){super(...(args.length?args:[now]));} static now(){return now;} }
+ const api=vm.runInNewContext("(()=>{"+source+";return {createAmbientSounds,intervals,currentGreeting};})()",{URL,Math,Date:TestDate});
+ for(const [hour,key] of [[0,"este"],[4,"este"],[5,"reggel"],[10,"reggel"],[11,"napelo"],[12,"nap"],[13,"nap"],[17,"nap"],[18,"este"],[23,"este"]]){
+   ok(api.currentGreeting(new Date(2026,0,1,hour)).key===key,"Greeting matches visitor-local hour "+hour);
+ }
  const button=element(),ambient=api.createAmbientSounds({button,base:new URL("https://www.szakmester.hu/"),env,doc});
  ambient.setOpen(true);advance(60000);ok(!played.length&&downloads===0,"No autoplay or downloads before explicit activation");
  ambient.setOpen(false);ambient.setOpen(true);advance(10000);
- await button.handlers.click();ok(downloads===19&&button.attrs["aria-pressed"]==="true","Modern sound catalog unlocked only by explicit click");
+ await button.handlers.click();await new Promise(setImmediate);ok(downloads===23&&button.attrs["aria-pressed"]==="true","Modern sound catalog follows the gentle greeting, only after an explicit click");
  ok(played.length===1,"Enabling sound gives immediate audible confirmation");
  advance(59999);ok(played.length===1,"Recurring sound waits a full minute after the immediate sample");
  advance(1);ok(played.length===2,"Next sound after one minute");
@@ -49,21 +54,22 @@ function ok(value,message){assert(value,message);checks++;}
  ok(played.length===beforePreview+1&&notices.at(-1).style==="modern","Explicit preview immediately unlocks and plays the young pair");
  ok(notices.at(-1).durationMs===3000&&notices.at(-1).label,"Sound name and three-second visual response are provided");
  styled.setStyle("folk");await new Promise(setImmediate);
- ok(downloads===beforeDownloads+26,"Style switch loads only the nineteen modern and seven elderly clips");
+ ok(downloads===beforeDownloads+30,"Style switch loads nineteen modern, seven elderly and four greeting clips");
  await preview.handlers.click();
  ok(notices.at(-1).style==="folk"&&["Söprögetés","Régi ajtó csikorgása","Kutyaugatás","Macskanyávogás","Szék reccsenése","Halk üvegkopogás","Kerti madárfütty"].includes(notices.at(-1).label),"Elderly style plays only its own period sound");
  styled.setStyle("modern");await new Promise(setImmediate);
  await preview.handlers.click();
- ok(notices.at(-1).style==="modern"&&downloads===beforeDownloads+26,"Switching back uses the cached modern catalog");
+ ok(notices.at(-1).style==="modern"&&downloads===beforeDownloads+30,"Switching back uses the cached modern catalog");
  await toggle.handlers.click();const mutedCount=played.length;advance(900000);
  ok(played.length===mutedCount,"Mute also cancels preview-enabled automatic playback");
  styled.destroy();
- const openButton=element(),fromOpening=api.createAmbientSounds({button:openButton,base:new URL("https://www.szakmester.hu/"),env,doc});
+ const openButton=element(),openingNotices=[],fromOpening=api.createAmbientSounds({button:openButton,base:new URL("https://www.szakmester.hu/"),env,doc,onSound:e=>openingNotices.push(e)});
  const initialCount=played.length,unlocked=new AudioContext();
  await unlocked.resume();
  fromOpening.setOpen(true);
  await fromOpening.openWithSound(unlocked);
  ok(played.length===initialCount+1&&openButton.attrs["aria-pressed"]==="true","The chat-opening user gesture immediately starts one sound, including a pre-unlocked context");
+ ok(openingNotices[0].isGreeting===true&&openingNotices[0].label===api.currentGreeting().text,"Opening sound is always the current daypart greeting, never a random machine noise");
  await openButton.handlers.click();
  fromOpening.setOpen(false);fromOpening.setOpen(true);
  await fromOpening.openWithSound();
@@ -105,7 +111,7 @@ function ok(value,message){assert(value,message);checks++;}
  ok(new Set(collection).size===10&&calls.length===0,"Ten clean curated jokes, no external AI or weather call");
  ok((await helper.respond("Még egyet")).text.includes("szalonképeset")&&calls.length===0,"Another joke follows naturally");
   const greeting=(await helper.respond("Szia")).text;
-  ok(greeting.includes("melyik városból")&&greeting.startsWith("Jó napot kívánok!")&&!greeting.includes("Isten"),"Normal greeting asks optional city");
+   ok(greeting.includes("melyik városból")&&/Jó (reggelt|napot|estét)!/.test(greeting)&&!greeting.includes("Isten"),"Daypart-aware greeting asks optional city");
  ok((await helper.respond("Budapestről jöttem")).text.includes("Budapest"),"City reply produces weather");
  ok(calls.at(-1).get("city")==="Budapest","Only extracted city sent to own server");
  ok(await helper.respond("Profi csomag",{known:true})===null,"Approved site answer not swallowed by city lookup");

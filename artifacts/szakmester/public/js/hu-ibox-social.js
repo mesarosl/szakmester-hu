@@ -1,4 +1,5 @@
-import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-open-sound-20261103";
+import { createAmbientSounds } from "./hu-ibox-sounds.js?v=hu-helper-gentle-greeting-20261104";
+import { currentGreeting } from "./hu-ibox-greeting.js?v=hu-helper-gentle-greeting-20261104";
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const jokes = [
   "– Mit mond az egyik fal a másiknak?\n– Találkozunk a sarkon!",
@@ -96,6 +97,7 @@ export function createSocialHelper({ base, soundButton, soundPreviewButton, isOp
   return {
     setOpen: value => ambient.setOpen(value),
     openWithSound: context => ambient.openWithSound(context),
+    currentGreeting,
     setStyle: value => ambient.setStyle(value),
     async respond(text, { known = false } = {}) {
       const n = norm(text);
@@ -109,8 +111,8 @@ export function createSocialHelper({ base, soundButton, soundPreviewButton, isOp
         return { text: "No, egy szalonképeset!\n" + jokes[lastJoke] };
       }
       lastWasJoke = false;
-      if (/\b(?:szia|hello|udvoz|koszont|jo napot)\b/.test(n))
-        return { text: "Jó napot kívánok! Ön melyik városból érkezett? Ha szeretné, megírhatja a település nevét: megnézzük a friss időjárási adatot és a magyar névnapot is." };
+      if (/\b(?:szia|hello|szervusz|udvoz|koszont|jo napot|jo reggelt|jo estet)\b/.test(n))
+        return { text: currentGreeting().text + " Ön melyik városból érkezett? Ha szeretné, megírhatja a település nevét: megnézzük a friss időjárási adatot és a magyar névnapot is." };
       if (/\b(?:nevnap|nevnapja|nevnapot)\b/.test(n) && !/idojaras|fok/.test(n)) {
         try { const data = await request({ action: "nameday" }); return { text: nameDayText(data.nameday), sources: [sources[2]] }; }
         catch { return { text: "A névnaptár most nem érhető el; találgatni nem szeretnénk.", uncertain: true }; }

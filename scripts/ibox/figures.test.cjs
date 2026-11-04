@@ -21,7 +21,7 @@ check(src.includes('let characterStyle = "modern"'),"Unobtrusive contemporary pa
 check(src.includes('localStorage.setItem(styleKey, characterStyle)'),"Only character preference is persisted");
 check(src.includes('"folk"')&&src.includes('"modern"'),"Both requested styles available");
 check(/characterStyle = id;[\s\S]*?updateCharacterStyle\(\);[\s\S]*?resetFigures\(\);/.test(src),"Style change updates header, caption and selected button, not only the image");
-check(src.includes('Jó napot kívánok!'),"Ordinary polite greeting");
+check(src.includes('social?.currentGreeting().text')&&src.includes('refreshWelcome();'),"Visible welcome uses the same current-daypart greeting as the voice");
 check(!/["']Adjon az Isten|["']Békességes/.test(src),"No religious initial greeting");
 check(src.includes('prefers-reduced-motion')&&css.includes('prefers-reduced-motion'),"Reduced motion honored in both controller and styles");
 check(src.includes('if (!greeted)')&&src.includes('greeted = true;'),"Welcome animation occurs once");

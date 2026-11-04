@@ -1,3 +1,4 @@
+import { currentGreeting, greetingFiles } from "./hu-ibox-greeting.js?v=hu-helper-gentle-greeting-20261104";
 /* Sound starts only from a visitor click, including opening the chat. No microphone or audio upload. */
 export const intervals = [60000, 120000, 300000];
 export const soundSets = {
@@ -22,7 +23,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
   let context, gain, enabled = false, open = false, loading = false, errorMessage = "";
   let manuallyMuted = false;
   let style = initialStyle === "folk" ? "folk" : "modern", loadId = 0;
-  const decoded = new Map(), pending = new Map();
+  const decoded = new Map(), pending = new Map(), greetings = new Map();
   let timer = null, due = 0, remaining = 60000, bag = [], last = -1;
   let openedAt = 0, firstPending = true;
   const playing = new Set();
@@ -50,11 +51,13 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     due = Date.now() + remaining;
     timer = env.setTimeout(tick, remaining);
   }
-  function playOne() {
+  function playOne(welcome = false) {
     if (!enabled || !open || doc.hidden || context.state !== "running") return false;
     const buffers = decoded.get(style);
-    if (!buffers) return false;
-    if (!bag.length) {
+    if (!welcome && !buffers) return false;
+    const greeting = welcome ? currentGreeting() : null;
+    if (welcome && !greetings.has(greeting.key)) return false;
+    if (!welcome && !bag.length) {
       bag = Array.from({ length: buffers.length }, (_, i) => i);
       for (let i = bag.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -62,15 +65,16 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
       }
       if (bag.length > 1 && bag.at(-1) === last) [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
     }
-    last = bag.pop();
+    if (!welcome) last = bag.pop();
     firstPending = false;
     const source = context.createBufferSource();
-    source.buffer = buffers[last];
+    source.buffer = welcome ? greetings.get(greeting.key) : buffers[last];
+    gain.gain.value = welcome ? .45 : .24;
     source.connect(gain);
     playing.add(source);
     source.onended = () => playing.delete(source);
     source.start(0, 0, 3);
-    try { onSound({ style, label: soundSets[style][last][1], durationMs: 3000 }); } catch { /* Decorative UI must not stop sound scheduling. */ }
+    try { onSound({ style, label: welcome ? greeting.text : soundSets[style][last][1], durationMs: 3000, isGreeting: welcome }); } catch { /* Decorative UI must not stop sound scheduling. */ }
     return true;
   }
   function tick() {
@@ -91,6 +95,14 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     pending.set(which, promise);
     return promise;
   }
+  async function ensureGreetings() {
+    await Promise.all(greetingFiles.map(async key => {
+      if (greetings.has(key)) return;
+      const response = await env.fetch(new URL("media/ibox/szakmester-magyarorszag-koszones-" + key + ".mp3?v=hu-helper-gentle-greeting-20261104", base));
+      if (!response.ok) throw new Error("greeting");
+      greetings.set(key, await context.decodeAudioData(await response.arrayBuffer()));
+    }));
+  }
   async function activate(unlockedContext) {
     const AudioContext = env.AudioContext || env.webkitAudioContext;
     if (!AudioContext) throw new Error("unsupported");
@@ -98,7 +110,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     if (!context) {
       context = unlockedContext || new AudioContext();
       gain = context.createGain();
-      gain.gain.value = .6;
+      gain.gain.value = .24;
       gain.connect(context.destination);
       context.addEventListener("statechange", () => {
         if (enabled && context.state !== "running") { enabled = false; pause(); label(); }
@@ -107,30 +119,38 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
     // Called directly by the click handler, before fetching/decoding any files.
     await context.resume();
     if (context.state !== "running") throw new Error("gesture");
-    let requested;
-    do { requested = style; await ensureBuffers(requested); } while (requested !== style);
+    await ensureGreetings();
     enabled = true;
     remaining = firstPending ? Math.max(0, 60000 - (Date.now() - openedAt)) : 60000;
     schedule();
   }
   button.type = "button";
-  async function enableOrPreview(preview, unlockedContext) {
+  async function enableOrPreview(preview, unlockedContext, welcome = false) {
     if (loading) { unlockedContext?.close(); return; }
     if (enabled && !preview) { manuallyMuted = true; enabled = false; pause(); label(); return; }
     manuallyMuted = false;
     errorMessage = ""; loading = true; label();
     try {
       if (!enabled) await activate(unlockedContext);
+      if (!welcome) await ensureBuffers(style);
       pause();
-      playOne();
+      if (!playOne(welcome)) throw new Error("sound unavailable");
       remaining = 60000;
     }
     catch {
       enabled = false; pause();
       errorMessage = "A hang most nem indítható. Újabb kattintással próbálhatja meg; hang nélkül is működik a segítő.";
     } finally { loading = false; label(); schedule(); }
+    if (enabled && welcome) {
+      // Load the later ambience after the gentle greeting, never instead of it.
+      const requested = style;
+      ensureBuffers(requested).then(() => schedule()).catch(() => {
+        errorMessage = "A további háttérhangok most nem érhetők el; a segítő továbbra is használható.";
+        label();
+      });
+    }
   }
-  button.addEventListener("click", () => enableOrPreview(false));
+  button.addEventListener("click", () => enableOrPreview(false, undefined, true));
   if (previewButton) {
     previewButton.type = "button";
     previewButton.addEventListener("click", () => enableOrPreview(true));
@@ -145,7 +165,7 @@ export function createAmbientSounds({ button, previewButton, base, style: initia
         unlockedContext?.close();
         return Promise.resolve();
       }
-      return enableOrPreview(true, unlockedContext);
+      return enableOrPreview(true, unlockedContext, true);
     },
     setOpen(value) {
       if (open === value) return;

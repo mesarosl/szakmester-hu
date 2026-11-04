@@ -2,7 +2,7 @@
 // Publish only the HU visitor widget and its additive public-document loader.
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert/strict"),{Readable}=require("stream");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const version="hu-helper-open-sound-20261103";
+const version="hu-helper-gentle-greeting-20261104";
 const local="artifacts/szakmester/public",root="/szakmester.hu/public_html",out="generated-artifacts/ibox/"+version;
 async function main(){
  fs.mkdirSync(out,{recursive:true});const c=await connect(),receipt=[];
@@ -28,8 +28,11 @@ async function main(){
   const sounds=fs.readdirSync(local+"/media/ibox")
    .filter(n=>/^szakmester-magyarorszag-(?:mai|regi)-[a-z-]+[.]mp3$/.test(n)).map(n=>"media/ibox/"+n);
   assert.equal(sounds.length,26,"Both complete style-specific sound sets and retained traditional sounds are required");
+   const greetings=fs.readdirSync(local+"/media/ibox").filter(n=>/^szakmester-magyarorszag-koszones-(?:reggel|napelo|nap|este)[.]mp3$/.test(n));
+   assert.equal(greetings.length,4,"Every daypart must have a complete gentle greeting");
+   sounds.push(...greetings.map(n=>"media/ibox/"+n));
   const socialFiles=["data/ibox-places.json.gz","data/ibox-namedays.json","data/ibox-social-data-LICENSE.txt",
-    "php/ibox-hu-data.php","php/ibox-weather-lib.php","php/ibox-weather.php","js/hu-ibox-sounds.js","js/hu-ibox-social.js"];
+     "php/ibox-hu-data.php","php/ibox-weather-lib.php","php/ibox-weather.php","js/hu-ibox-greeting.js","js/hu-ibox-viewport.js","js/hu-ibox-sounds.js","js/hu-ibox-social.js"];
   for(const name of socialFiles.filter(n=>n.endsWith(".php")))
     require("child_process").execFileSync("php",["-l",local+"/"+name]);
   await c.ensureDir(root+"/media/ibox");
@@ -56,7 +59,7 @@ async function main(){
     assert(html.includes('/js/hu-ibox.js?v='+version),"Stale widget loader: "+p);
    assert(!html.includes('id="admin-panel"'));console.log("Live loader verified",p);
   }
-  for(const name of ["css/hu-ibox.css","js/hu-ibox.js",...drawings,...sounds,"js/hu-ibox-sounds.js","js/hu-ibox-social.js"]){
+   for(const name of ["css/hu-ibox.css","js/hu-ibox.js",...drawings,...sounds,...socialFiles.filter(n=>n.endsWith(".js"))]){
    const r=await fetch("https://www.szakmester.hu/"+name);assert.equal(r.status,200);
    assert(Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(local+"/"+name)));
   }

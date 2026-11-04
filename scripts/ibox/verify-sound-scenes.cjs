@@ -4,7 +4,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs");
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 (async()=>{
  const target=process.argv[2]||"https://www.szakmester.hu/#/tippek-trukkok";
- const browser=await connect(),out="generated-artifacts/ibox/open-sound-verification/"+(new URL(target).hostname.includes("replit.dev")?"preview":"live");
+ const browser=await connect(),out="generated-artifacts/ibox/gentle-greeting-verification/"+(new URL(target).hostname.includes("replit.dev")?"preview":"live");
  fs.mkdirSync(out,{recursive:true});
  const evaluate=code=>browser.evaluate("(()=>{const s=document.querySelector('#szakmester-ibox')?.shadowRoot;"+code+"})()");
  async function wait(code){
@@ -44,12 +44,14 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await shot("closed-ring-mobile");
   await click(".launcher");
   await wait("return window.__audioEvidence.starts.length>=1");
-  assert(await evaluate("return window.__audioEvidence.gains[0].gain.value>=.5"),"Clearly audible gain instead of the old near-silent setting");
+  assert(await evaluate("return window.__audioEvidence.gains[0].gain.value>=.4&&window.__audioEvidence.gains[0].gain.value<=.5"),"Soft but audible opening voice, not the louder ambient setting");
+  assert(await evaluate("return /Jó (reggelt|napot|estét)/.test(s.querySelector('.social-status').textContent)&&/Jó (reggelt|napot|estét)/.test(s.querySelector('.chat-area').textContent)"),"Opening sound and visible greeting agree on the daypart");
+  assert(await evaluate("return s.activeElement?.id!=='user-input'"),"Opening on a phone does not automatically raise the keyboard");
   const poses=new Set();
   for(let i=0;i<8;i++){poses.add(await evaluate("return s.querySelector('.character-image').src"));await pause(250);}
   assert(poses.size>=2,"Greeting should show multiple actual character poses");
   assert(await evaluate("return window.__audioEvidence.starts[0].state==='running'&&window.__audioEvidence.starts[0].args[2]===3"),"Real running WebAudio, capped at three seconds");
-  assert(await evaluate("return performance.getEntriesByType('resource').some(r=>r.name.includes('mai-furo.mp3'))"));
+  await wait("return performance.getEntriesByType('resource').some(r=>r.name.includes('mai-furo.mp3'))");
   await shot("young-sound-mobile");
   const previewCount=await evaluate("return window.__audioEvidence.starts.length");
   await click(".sound-preview");
@@ -64,6 +66,14 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert(await evaluate("return performance.getEntriesByType('resource').some(r=>r.name.includes('regi-soprogetes.mp3'))"));
   assert(await evaluate("return s.querySelector('.chat-area').getBoundingClientRect().height>=190&&s.querySelector('form').getBoundingClientRect().bottom<=innerHeight"),"Reply and input keep usable space");
   await shot("elderly-sound-mobile");
+  // Preserve the layout viewport while simulating the smaller visual viewport
+  // left by the phone keyboard, including its vertical pan.
+  await evaluate("Object.defineProperties(window.visualViewport,{height:{configurable:true,value:360},offsetTop:{configurable:true,value:80}});s.querySelector('.ai-choice').hidden=false;const e=s.querySelector('.ai-status');e.hidden=false;e.textContent='A külső AI most nem érhető el. A weboldali keresés továbbra is használható.';s.querySelector('#user-input').focus({preventScroll:true});window.visualViewport.dispatchEvent(new Event('resize'));return true");
+  await pause(300);
+  assert(await evaluate("const p=s.querySelector('.character-image').getBoundingClientRect(),f=s.querySelector('form').getBoundingClientRect();return p.height>=49&&p.top>=80&&p.bottom<=440&&f.bottom<=440"),"Faces and input stay inside the 360px visible viewport, including visible error text");
+  await shot("short-screen-error-visible");
+  await evaluate("delete window.visualViewport.height;delete window.visualViewport.offsetTop;s.querySelector('#user-input').blur();window.visualViewport.dispatchEvent(new Event('resize'));return true");
+  await pause(200);
   await click(".social-controls button:not(.sound-preview)");
   const muted=await evaluate("return window.__audioEvidence.starts.length");
   await click(".close-btn");await pause(500);
@@ -76,6 +86,6 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await pause(800);assert.equal(await evaluate("return s.querySelector('.character-image').src"),fixed);
   const evidence=await evaluate("return{starts:window.__audioEvidence.starts,stops:window.__audioEvidence.stops,poses:"+poses.size+"}");
   fs.writeFileSync(out+"/result.json",JSON.stringify({passed:true,...evidence},null,2));
-  console.log("PASS "+target+": chat-opening click alone starts real WebAudio at audible gain; no page-load audio, manual mute preserved, separate catalogs, 3-second cap and mobile layout.");
+  console.log("PASS "+target+": gentle daypart greeting, no automatic phone keyboard, faces/input on short screens with visible errors, mute preserved, separate catalogs and 3-second cap.");
  }finally{browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

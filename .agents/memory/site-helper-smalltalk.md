@@ -3,11 +3,17 @@ name: A segítő háttérhangjai és rövid társalgása
 description: A tulajdonos által kért időzített hangok, szalonképes viccek, önkéntes város, időjárás és névnap.
 ---
 
-A szakmester.hu segítője a látogató megnyitó kattintására rögtön játsszon egy hallható, rövid hangot, utána egy perc múlva, majd véletlenszerűen 1, 2 vagy 5 percenként. A fiatal és az idősebb párosnak külön hangkészlete legyen, legfeljebb 3 másodperces bejátszásokkal.
+A szakmester.hu segítője a látogató megnyitó kattintására kizárólag halk, napszakhoz illő köszönést játsszon, soha véletlen gépzajt. A többi halk háttérhang egy perc múlva, majd véletlenszerűen 1, 2 vagy 5 percenként szólhat. A fiatal és az idősebb párosnak külön háttérhangkészlete legyen, legfeljebb 3 másodperces bejátszásokkal.
 
-**Why:** A tulajdonos ismét jelezte: „nem hallom kinyitott chat nel a hangokat”. A külön hangengedélyező gomb és az utána következő hosszú várakozás nem teljesítette a megnyitott chathez várt hangot. A megnyitó kattintás legyen a böngészőben szükséges felhasználói művelet; lapbetöltésre ne szóljon hang.
+**Why:** A külön hanggomb és a várakozás után a tulajdonos megnyitáskor várt hangot, de az ezután beállított véletlen első hangot „ijesztő és hangos” jelzéssel korrigálta. Az első hang köszönés legyen; a napszak tévesztése különösen fontos kerülendő hiba.
 
 **How to apply:** A chat megnyitását ellenőrizd külön hanggomb megnyomása nélkül, az előnézetben is. A hangerő legyen halk, de ténylegesen hallható. Legyen kikapcsolható és kézzel azonnal kipróbálható; a kézi némítás maradjon meg újranyitáskor. Bezáráskor, kicsinyítéskor és háttérbe tett lapnál ne szóljon. Párosváltáskor az előző hang álljon le, a kiválasztott páros hangkészlete szóljon. Ne kerüld meg az automatikus lejátszás böngészős korlátját.
+
+A látható és kimondott köszönés a látogató helyi idejét kövesse: reggel „Jó reggelt! Legyen szép napja!”, napközben „Jó napot!”, délután kellemes délutánt, este „Jó estét!” és szép estét kívánjon. Fiataloknál „szervusz” vagy „helló”, időseknél „Isten hozta” is elfogadott, de ne helyettesítsen téves napszakú köszönést.
+
+**Why:** A tulajdonos külön felsorolta a megfelelő napszakokat és jókívánságokat, mert a téves köszönés megsértheti a látogatót.
+
+**How to apply:** Ugyanaz a napszakválasztás vezérelje a feliratot és a hangot, megnyitáskor friss idővel, ne a lap korábbi betöltési idejével. Későbbi változtatás se tegye újra véletlen gépzajjá a nyitóhangot.
 
 A fiatalokhoz kért hangok: fúró, ütvefúró, betonkeverő, porszívózás, kerékcsere, mosógép csikorgása, ajtónyitás, rolló lehúzása/felhúzása, suttogás, nevetés, kacaj, fütty, autófékezés, lift, „halló”, „helló”, „szervusz” és rövid dallam. Az időseknél söprögetés, ajtócsikorgás, kutya, macska és szék reccsenése; a korábbi halk üvegkopogás és madárfütty is megmarad.
 
