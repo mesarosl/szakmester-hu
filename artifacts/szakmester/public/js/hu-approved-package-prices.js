@@ -73,7 +73,7 @@
      note.setAttribute("data-package-information", "");
      note.setAttribute("data-hu-plan-entitlement", slug);
      var label = document.createElement("strong");
-     label.textContent = "Külön jogosultság · Mesterhirdetések";
+     label.textContent = "Külön jogosultság · Szakember hirdetések";
      note.appendChild(label);
      note.appendChild(document.createTextNode(slug === "profi"
        ? "Legfeljebb 3 aktív mesterhirdetés egyszerre."

@@ -46,6 +46,7 @@ export function PausedPublicRouter() {
         <Route path={`${JOB_BASE_PATH}/:id`} component={PublicContentPaused} />
         <Route path="/munkaborze"><Redirect to={JOB_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
         <Route path="/munkaborze/:id">{p => <Redirect to={jobPath(p.id)} />}</Route>
+        <Route path="/szakember-hirdetesek" component={MesterekHirdetesei} />
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
          <Route path="/hirdetes-feladasa"><HirdetesFeladasa paused /></Route>
         <Route path="/webshop" component={Webshop} />

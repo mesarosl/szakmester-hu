@@ -110,10 +110,10 @@ export function MesterekHirdetesei() {
   }, []);
 
   useSeo({
-    title: "Mesterek hirdetései – Munkák és szakmai lehetőségek",
-    description: "Böngésszen a mesterek hirdetései között: csapatok, szállás, események, eszközök és üzleti lehetőségek. Profi csomaggal legfeljebb 3, Maximalista csomaggal legfeljebb 15 aktív hirdetés adható fel.",
-    keywords: "mesterek hirdetései, szakmai apróhirdetés, szerszám, szakember, szállás, szakmai esemény",
-    canonical: "/mesterek-hirdetesei",
+    title: "Szakember hirdetések – Munkák és szakmai lehetőségek",
+    description: "Böngésszen a szakember hirdetések között: csapatok, szállás, események, eszközök és üzleti lehetőségek. Profi csomaggal legfeljebb 3, Maximalista csomaggal legfeljebb 15 aktív hirdetés adható fel.",
+    keywords: "szakember hirdetések, szakmai apróhirdetés, szerszám, szakember, szállás, szakmai esemény",
+    canonical: "/szakember-hirdetesek",
   });
 
   const [ads, setAds] = useState<MasterAd[]>([]);
@@ -169,7 +169,7 @@ export function MesterekHirdetesei() {
               Egy jó munka <span className="font-serif font-normal italic text-[#aa624a]">kapcsolatokkal</span> kezdődik.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-8 text-[#53625b] sm:mt-8 sm:text-lg">
-              Böngésszen a mesterek hirdetései között: jelentkezzen munkára, csatlakozzon egy csapathoz, vagy találjon segítséget és új szakmai lehetőségeket. Érdeklődjön közvetlenül a hirdetőnél.
+              Böngésszen a szakember hirdetések között: jelentkezzen munkára, csatlakozzon egy csapathoz, vagy találjon segítséget és új szakmai lehetőségeket. Érdeklődjön közvetlenül a hirdetőnél.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 sm:mt-9 sm:gap-3">
               <button data-testid="button-browse-ads" type="button" onClick={() => document.getElementById("temak")?.scrollIntoView({ behavior: "smooth" })}
@@ -188,7 +188,7 @@ export function MesterekHirdetesei() {
             <div className="absolute inset-4 rotate-[5deg] border border-[#708173]/50 bg-[#cfdbcf] shadow-[14px_18px_0_#b6bcae]" />
             <div className="absolute left-0 top-7 flex h-[262px] w-[260px] -rotate-[8deg] flex-col bg-[#f9f2e0] p-7 shadow-[4px_12px_28px_rgba(35,45,35,0.16)]">
               <span className="absolute left-1/2 top-3 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#b5654f] shadow-[0_2px_2px_rgba(0,0,0,.2)]" />
-              <span className="mt-5 text-[10px] font-black uppercase tracking-[0.23em] text-[#a65f49]">Mesterek hirdetései</span>
+              <span className="mt-5 text-[10px] font-black uppercase tracking-[0.23em] text-[#a65f49]">Szakember hirdetések</span>
               <span className="mt-7 font-serif text-[37px] italic leading-[1.08] text-[#244d45]">Van helye<br />a jó hírnek.</span>
               <span className="mt-auto h-px w-full bg-[#bbb7a6]" />
               <span className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#726f5d]">Szakmabeliektől · szakmabelieknek</span>
@@ -298,7 +298,7 @@ export function MesterekHirdetesei() {
         <div className="flex flex-col gap-6 border-b border-[#cccbbd] pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a45b43]">A hirdetőtábla</span>
-            <h2 id="ads-heading" className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#1c3835] sm:text-4xl">A mesterek hirdetései</h2>
+            <h2 id="ads-heading" className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#1c3835] sm:text-4xl">Szakember hirdetések</h2>
              <p className="mt-3 text-sm leading-6 text-[#66746b]">Itt az adminisztrátor által jóváhagyott hirdetések jelennek meg. A hirdető elérhetőségeinél közvetlenül érdeklődhet.</p>
           </div>
           {!loading && !loadError && <p data-testid="text-results-count" className="shrink-0 border-l-2 border-[#b5654f] pl-3 text-sm font-bold text-[#405a50]" aria-live="polite">{filteredAds.length} hirdetés</p>}

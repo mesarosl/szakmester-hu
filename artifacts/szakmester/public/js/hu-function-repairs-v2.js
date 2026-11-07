@@ -18,7 +18,7 @@
   };
   const knownClientRoute = path => [
     "/", "/kontakt", "/arjegyzek", "/impresszum", "/aszf", "/adatvedelem", "/cookie-kezeles",
-    "/szabalyzat", "/rolunk", "/hirdetes-feladasa", "/webshop", "/mesterek-hirdetesei",
+    "/szabalyzat", "/rolunk", "/hirdetes-feladasa", "/webshop", "/szakember-hirdetesek", "/mesterek-hirdetesei",
     "/munkat-keresok", "/tippek-trukkok", "/szakmestereknak", "/regisztracio",
     "/regisztracio/mester", "/regisztracio/megrendelo", "/regisztracio/munkas",
     "/belepés", "/belépés", "/belepes", "/biztositas", "/reklamanyagok"

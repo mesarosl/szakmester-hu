@@ -21,7 +21,7 @@ const navigation = [
   { href: "/tippek-trukkok", label: "Tippek és trükkök" },
   { href: "/rolunk", label: "Rólunk" },
   { href: "/kontakt", label: "Kapcsolat" },
-  { href: "/mesterek-hirdetesei", label: "Mesterek hirdetései" },
+  { href: "/szakember-hirdetesek", label: "Szakember hirdetések" },
   { href: "/webshop", label: "Online piac és bérlés" },
 ];
 

@@ -27,7 +27,7 @@
     ["/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "jobs"], ["/munkaborze", "jobs"], ["/munka-feladas.php", "jobs"],
     ["/munkat-keresok", "workers"], ["/tippek-trukkok", "tips"],
     ["/rolunk", "about"], ["/kontakt", "contact"], ["/kapcsolat", "contact"],
-    ["/mesterek-hirdetesei", "ads"], ["/webshop", "shop"], ["/premium-shop", "shop"],
+    ["/szakember-hirdetesek", "ads"], ["/mesterek-hirdetesei", "ads"], ["/webshop", "shop"], ["/premium-shop", "shop"],
     ["/sos-mentoszolgalat.php", "sos"]
   ].sort((a, b) => b[0].length - a[0].length);
   function group(value) {

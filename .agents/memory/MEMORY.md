@@ -30,7 +30,7 @@
 - [Éles vizuális referencia](live-visual-reference.md) — azonos megjelenés előtt a renderelt éles DOM legyen a közös referencia; a betöltött overlay még nem bizonyítja, hogy aktív.
 - [Közös országos UI ellenőrzése](shared-ui-verification.md) — újraépített deklarációk, valódi lapozóállapot és közvetlen régi regisztrációs útvonalak is kellenek.
 - [Asset card metadata validation](asset-card-metadata.md) — asset presentation checks all older metadata; valid TOML alone may still fail schema validation.
-- [Mesterhirdetőtábla iránya](master-ads-direction.md) — a papírlapos, négy témás vizuális tábla tetszik a tulajdonosnak; a szöveg az érdeklődők jelentkezésére és a Maximalista-jogosultságra fókuszáljon.
+- [Szakember hirdetések](master-ads-direction.md) — új nyilvános név a korábbi Mesterhirdetések helyett; az elfogadott papírlapos hirdetőtábla és a meglévő működés megmarad.
 - [Munkabörze működése és képei](munkaborze-release.md) — öt munkakép, 60 km-es értesítés, választható 24/48 órás elsőbbség; kapcsolatok és üzenetek a feladó engedélyével.
 - [Mesterhirdetések csomagjogosultsága](master-ads-entitlement.md) — a hirdetés közzététele tárolt mesterfiók-csomagszinttől függjön, ne hirdetésenkénti kézi igazolástól.
 - [Loopia adminjelszó forgatása](loopia-admin-rotation.md) — korábbi admin PHP-verzió visszatöltése újra érvényessé teheti a régi, nyilvánossá vált jelszót; éles visszaállításnál külön ellenőrzés kell.

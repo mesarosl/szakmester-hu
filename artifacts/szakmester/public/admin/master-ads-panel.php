@@ -274,8 +274,8 @@ function renderMasterAdsPanel(string $csrf): void
     catch (Throwable $error) { $b2bCategories = []; }
 ?>
 <div class="topbar">
-  <h5 class="mb-0 fw-black" style="color:var(--navy)">📌 Mesterek hirdetései</h5>
-  <a href="/mesterek-hirdetesei" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">Nyilvános hirdetőtábla ↗</a>
+  <h5 class="mb-0 fw-black" style="color:var(--navy)">📌 Szakember hirdetések</h5>
+  <a href="/szakember-hirdetesek" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">Nyilvános hirdetőtábla ↗</a>
 </div>
 <div class="alert alert-info">Profi csomagban 3, Maximalista csomagban 15 hirdetés foglalhat helyet; a moderálásra váró és nyilvános hirdetés együtt számít. A csomagjogosultságot feladáskor, jóváhagyáskor és nyilvános lekéréskor ellenőrizzük. A mesterek saját hirdetéseiket kezelhetik; a főadmin továbbra is szerkeszthet és moderálhat.</div>
 <?php if (isAdmin()): ?>

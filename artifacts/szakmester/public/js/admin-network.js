@@ -50,7 +50,7 @@
     if (!nav || nav.closest(".network-admin-menu")) return;
     var ordered = ["dashboard","analytics","categories","subcategories","category-seo","master-ads","masters","workers","jobs","pending","articles","banners","news","pricing","mods","content","info-strip","settings"];
     var links = Array.from(nav.children);
-    var groups = {"Kategóriák":1.5,"Mesterek hirdetései":4.5,"Tartalom":5.5,"Adminisztráció":12.5,"Oldal":100};
+    var groups = {"Kategóriák":1.5,"Szakember hirdetések":4.5,"Tartalom":5.5,"Adminisztráció":12.5,"Oldal":100};
     function rank(element) {
       var match = (element.getAttribute("href") || "").match(/[?&]tab=([a-z-]+)/);
       if (match) { var index = ordered.indexOf(match[1]); return index < 0 ? 90 : index; }

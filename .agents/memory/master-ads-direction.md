@@ -3,6 +3,14 @@ name: Mesterhirdetőtábla elfogadott iránya
 description: A tulajdonos visszajelzése a mesterek hirdetései oldal koncepciójáról és célközönségéről.
 ---
 
+## Nyilvános elnevezés
+
+A magyar oldalon a tulajdonos a korábbi „Mesterhirdetések” / „Mesterek hirdetései” helyett pontosan a „Szakember hirdetések” nevet kérte, a kategóriarészben, a feliratokban és a nyilvános hivatkozásokban egyaránt.
+
+**Why:** Kifejezett utasítása: „a mester hirdetesek helyett ... csereld le a nevet a linkben is mega a kategoriaknal is mindehoil”.
+
+**How to apply:** Az új név legyen egységes. Az átnevezés nem új funkció vagy kategóriaátalakítás; a meglévő hirdetések, hozzáférések és a régi hivatkozások működése maradjon meg.
+
 A tulajdonosnak tetszik a modern, papírlapszerű, témakártyás hirdetőtábla elképzelése. A szöveg ne azt sugallja, hogy minden látogató feladhat hirdetést: az olvasók mesterek ajánlatait böngészik és a hirdetőnél érdeklődnek munkáról, segítségről vagy szakmai lehetőségről. Hirdető csak Maximalista csomaggal rendelkező mester lehet.
 
 **Why:** A tulajdonos kifejezetten jóváhagyta a látványt, de kijavította a korábbi, mindenki számára nyitott feladást sugalló szöveget és folyamatot.

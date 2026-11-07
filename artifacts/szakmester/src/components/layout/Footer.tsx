@@ -49,7 +49,7 @@ export function Footer({ paused = false }: { paused?: boolean }) {
                 <li><Link href="/tippek-trukkok" className="hover:text-white">Tippek és trükkök</Link></li>
                 <li><Link href={CATEGORY_BASE_PATH} className="hover:text-white">Kategóriák – mesterségek leírása</Link></li>
                 <li><Link href="/hirdetes-feladasa" className="hover:text-white">Hirdetés feladása</Link></li>
-                <li><Link href="/mesterek-hirdetesei" className="hover:text-white">Mesterek hirdetései</Link></li>
+                <li><Link href="/szakember-hirdetesek" className="hover:text-white">Szakember hirdetések</Link></li>
                 <li><Link href="/webshop" className="hover:text-white">Online piac és bérlés</Link></li>
                 <li><Link href="/kontakt" className="hover:text-white">Kontakt</Link></li>
                 <li><a href={`${import.meta.env.BASE_URL}master/dashboard.php`} className="hover:text-white">Mesteri felület</a></li>

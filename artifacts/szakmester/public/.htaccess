@@ -5,6 +5,10 @@ RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
 RewriteCond %{REQUEST_URI} !^/(?:api|php|admin|adriagroup)(?:/|$) [NC]
 RewriteRule ^ https://www.szakmester.hu%{REQUEST_URI} [R=301,L,NE]
 # END HU CANONICAL WWW
+# BEGIN HU ADVERTISING NAME
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^mesterek-hirdetesei(?:[.]html?|/(?:index[.]html?)?)?/?$ https://www.szakmester.hu/szakember-hirdetesek [R=301,L,NE]
+# END HU ADVERTISING NAME
 # BEGIN MANAGED SECURITY BASELINE
 <IfModule mod_rewrite.c>
 RewriteEngine On

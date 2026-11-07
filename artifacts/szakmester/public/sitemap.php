@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+ob_start(static fn(string $xml):string=>str_replace('/mesterek-hirdetesei','/szakember-hirdetesek',$xml));
 
 /** Preserve the existing sitemap and add the public category-search entry points. */
 

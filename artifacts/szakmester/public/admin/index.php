@@ -3057,9 +3057,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Leírások és Google-metaadatok <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <?php endif; ?>
     <?php if (canDo('jobs')): ?>
-    <div class="nav-sep">Mesterek hirdetései</div>
+    <div class="nav-sep">Szakember hirdetések</div>
     <?php if (isAdmin()): ?><a href="?tab=master-registration" class="<?= $tab==='master-registration'?'active':'' ?>">Mesterregisztrációk és csomagok</a><?php endif; ?>
-    <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">📌 Mesterek hirdetései</a>
+    <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">📌 Szakember hirdetések</a>
     <?php endif; ?>
     <div class="nav-sep">Tartalom</div>
     <?php if (canDo('masters')): ?>

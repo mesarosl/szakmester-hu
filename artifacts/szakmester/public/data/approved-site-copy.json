@@ -19,7 +19,7 @@
         "Ne korlátozza lehetőségeit egyetlen országra! Használja ki a nemzetközi megjelenés előnyeit, mutassa be szakmai tevékenységét, és tegye közzé hirdetését az adott ország működő Szakmester platformján is!",
         "Szakmester.hu – Több ország, több lehetőség, több szakmai kapcsolat!"
       ],
-      "links": [["Szakemberkereső", "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"], ["Munkafeladatok és megbízások", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"], ["Álláshirdetők", "/munkat-keresok?nezet=allashirdetok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"], ["Szakemberek hirdetései", "/mesterek-hirdetesei"], ["Webshop és eszközbérlés", "/premium-shop/index.php"], ["Álláskeresők", "/munkat-keresok"]]
+      "links": [["Szakemberkereső", "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"], ["Munkafeladatok és megbízások", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"], ["Álláshirdetők", "/munkat-keresok?nezet=allashirdetok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"], ["Szakember hirdetések", "/szakember-hirdetesek"], ["Webshop és eszközbérlés", "/premium-shop/index.php"], ["Álláskeresők", "/munkat-keresok"]]
     },
     "masters": {
       "path": "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",
@@ -81,10 +81,10 @@
       "links": [["Álláshirdetés feladása", "/munkat-keresok?nezet=allashirdetok"], ["Álláskeresők", "/munkat-keresok"]]
     },
     "ads": {
-      "path": "/mesterek-hirdetesei",
-      "title": "Szakemberek hirdetései – Szakmai lehetőségek | SzakMester.hu",
+      "path": "/szakember-hirdetesek",
+      "title": "Szakember hirdetések – Szakmai lehetőségek | SzakMester.hu",
       "description": "Szakemberek és vállalkozók hirdetései egy helyen. Keressen szakmai partnert, alvállalkozót, munkatársat, szerszámot vagy szakmai lehetőséget.",
-      "h1": "Szakemberek hirdetései és szakmai lehetőségek",
+      "h1": "Szakember hirdetések és szakmai lehetőségek",
       "heading": "Szakmai kapcsolatok és hirdetések",
       "paragraphs": ["A SzakMester.hu szakemberek és vállalkozók számára is lehetőséget biztosít szakmai hirdetéseik közzétételére.", "Keressen szakmai partnert, alvállalkozót, munkatársat, szállást vagy szakmájához kapcsolódó eszközöket. Tegye közzé saját hirdetését, és mutassa be, milyen lehetőséget kínál a szakmai közösség számára.", "A hirdetési felület különböző szakmai kategóriákat foglal magában, hogy az érdeklődők könnyebben megtalálják a számukra fontos információkat."],
       "links": [["Hirdetések böngészése", "#hu-master-ad-list"], ["Hirdetés feladása – mesterfiók", "/master/dashboard.php"]]

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 function huApprovedCopySelect(array $config, string $uri): ?array {
+    $uri=str_replace('/mesterek-hirdetesei','/szakember-hirdetesek',$uri);
     $parts=parse_url($uri);$path=rtrim($parts['path'] ?? '/','/') ?: '/';
     if ($path==='/index.php') $path='/';
     parse_str($parts['query'] ?? '',$query);
@@ -39,6 +40,10 @@ function huApprovedCopyHomeSlider(array $page): string {
 }
 function huApprovedCopyDocument(string $html): string {
     if (http_response_code()>=400 || stripos($html,'</head>')===false || str_contains($html,'id="hu-approved-copy-config"')) return $html;
+    // Public legacy templates use the same approved feature name and clean URL.
+    $html=str_replace(
+        ['/mesterek-hirdetesei','Mesterek hirdetései','Mesterhirdetések','Mester hirdetések','Szakemberek hirdetései'],
+        ['/szakember-hirdetesek','Szakember hirdetések','Szakember hirdetések','Szakember hirdetések','Szakember hirdetések'],$html);
     $config=json_decode((string)file_get_contents(dirname(__DIR__).'/data/approved-site-copy.json'),true,64,JSON_THROW_ON_ERROR);
     $slider=json_decode((string)file_get_contents(dirname(__DIR__).'/data/home-hero-defaults.json'),true,64,JSON_THROW_ON_ERROR);
     // Preserve subsequent edits made through the existing slider admin.
@@ -108,6 +113,7 @@ function huApprovedCopyDocument(string $html): string {
     $html=preg_replace('~(src=["\'][^"\']*/(?:owner-requested-seo|international-seo-6f12ed2316e6|hu-public-repair(?:\.category-ebf93d095712)?)\.js)(?:\?[^"\']*)?(["\'])~i','$1?approved-copy=hu-copy-20261106$2',$html);
     $html=preg_replace('~(src=["\'][^"\']*/online-market-identity\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-slider-copy-20261107$2',$html);
     $html=preg_replace('~(src=["\'][^"\']*/banner-studio-live\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-slider-placement-20261107$2',$html);
+    $html=preg_replace('~(src=["\'][^"\']*/(?:master-b2b|platform-shell-v1|hu-function-repairs-v2|hu-content-completion|hu-approved-package-prices|hu-masters-admin|admin-network)\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-ads-name-20261107$2',$html);
     $nonce='';
     if (preg_match('~<script\b[^>]*\bnonce=["\']([^"\']+)["\']~i',$html,$match)) $nonce=' nonce="'.htmlspecialchars($match[1],ENT_QUOTES,'UTF-8').'"';
     $tags=$css.'<script type="application/json" id="hu-approved-copy-config">'.$json.'</script><script defer'.$nonce.' src="/js/hu-approved-copy.js?v='.substr(hash_file('sha256',dirname(__DIR__).'/js/hu-approved-copy.js'),0,16).'"></script>';

@@ -102,7 +102,7 @@ export function PricingOverview({ heading = "Szakmester csomagok", paused: _paus
                 </ul>
                 {(plan.slug === "profi" || plan.slug === "maximalista") && (
                   <p data-package-information="" className="hu-plan-entitlement">
-                    <strong>Külön jogosultság · Mesterhirdetések</strong>
+                    <strong>Külön jogosultság · Szakember hirdetések</strong>
                     {plan.slug === "profi" ? "Legfeljebb 3 aktív mesterhirdetés egyszerre." : "Legfeljebb 15 aktív mesterhirdetés egyszerre."}
                   </p>
                 )}

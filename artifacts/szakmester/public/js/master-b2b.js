@@ -4,7 +4,7 @@
   const SCRIPT_TAG = document.currentScript;
   const BASE = (SCRIPT_TAG?.dataset.base || "").replace(/\/+$/, "");
   const ENDPOINT = `${BASE}/php/master-ads.php`;
-  const ROUTE = "/mesterek-hirdetesei";
+  const ROUTE = "/szakember-hirdetesek";
   const MOUNT_ID = "master-b2b-enhancement";
   const STYLE_ID = "master-b2b-styles";
   let activeHost = null;

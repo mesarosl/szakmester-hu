@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { label: "Állásbörze", path: "/munkat-keresok" },
   { label: "Tippek és trükkök", path: "/tippek-trukkok" },
   { label: "Kontakt", path: "/kontakt" },
-  { label: "Mesterek hirdetései", path: "/mesterek-hirdetesei" },
+  { label: "Szakember hirdetések", path: "/szakember-hirdetesek" },
   { label: "Online piac és bérlés", path: "/webshop" },
 ];
 

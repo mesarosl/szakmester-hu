@@ -234,7 +234,7 @@
   function makeHeader() {
     const header = el("header", "", "hu-admin-header");
     const title = el("div", "", "hu-admin-heading");
-    title.append(el("p", "SZAKMESTER.HU · MAGYARORSZÁG", "hu-admin-kicker"), el("h2", "Mesterhirdetések kezelése"));
+    title.append(el("p", "SZAKMESTER.HU · MAGYARORSZÁG", "hu-admin-kicker"), el("h2", "Szakember hirdetések kezelése"));
     const refresh = makeAction(state.loading ? "Frissítés…" : "Frissítés", "hu-admin-button hu-admin-button--quiet", () => load());
     refresh.disabled = state.loading;
     header.append(title, refresh);

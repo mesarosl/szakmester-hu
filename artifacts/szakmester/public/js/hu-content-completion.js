@@ -46,7 +46,7 @@
       ],
       link: ["SOS szakipari segítségkérés", "sos-mentoszolgalat.php"]
     },
-    "/mesterek-hirdetesei": {
+    "/szakember-hirdetesek": {
       heading: "Hirdetés és kapcsolatfelvétel",
       items: [
         ["Mi a különbség az adatlap és a saját hirdetés között?", "A mester adatlapja a szakember bemutatkozása. A saját hirdetés egy külön szolgáltatás, termék vagy ajánlat megjelenítése. A hirdetés feladásának lehetősége a fiókban rögzített csomagjogosultságtól függ; egyik megjelenés sem helyettesíti a másikat."],

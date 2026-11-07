@@ -4,6 +4,15 @@
   if (window.HuApprovedCopyHead) return;
   const script=document.currentScript;
   const base=new URL("../",script?.src || location.href);
+  function normalizeOldAdsHash(){
+    if(!/^#\/mesterek-hirdetesei(?:[/?]|$)/.test(location.hash))return;
+    const url=new URL(location.href);
+    url.hash=url.hash.replace(/^#\/mesterek-hirdetesei/,"#/szakember-hirdetesek");
+    history.replaceState(null,"",url.href);
+    window.dispatchEvent(new Event("hashchange"));
+  }
+  normalizeOldAdsHash();
+  window.addEventListener("hashchange",normalizeOldAdsHash);
    let config=null,scheduled=false,modeKey="",postOpened=false;
   function route() {
     let path=location.pathname,params=new URLSearchParams(location.search);
@@ -153,7 +162,7 @@
     if(key==="home") {
       homeSlider(page);
     }
-    const adsHeading=[...main.querySelectorAll("h2")].find(h=>h.textContent.trim()==="A mesterek hirdetései");
+    const adsHeading=[...main.querySelectorAll("h2")].find(h=>["Szakember hirdetések","A mesterek hirdetései"].includes(h.textContent.trim()));
     if(adsHeading && !document.getElementById("hu-master-ad-list")) {
       const target=element("span");target.id="hu-master-ad-list";adsHeading.before(target);
     }
