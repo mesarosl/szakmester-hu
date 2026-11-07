@@ -15,7 +15,7 @@ a korábbi tízmunkás, egyetlen montázsra vonatkozó irányt: a Munkabörze
 sliderének megjelenése legyen a Szakmesterek részen, alatta három képes,
 feliratos főcsoporttal. A főcsoport 40 másodpercenként változik, az adott
 csoport nyolc szakmaképe 5 másodpercenként. Kattintás az adott szakma
-meglévő kategóriaoldalára vezet. A három alsó felirat: „Ház és lakás
+meglévő kategóriájára szűrt szakemberhirdetésekhez vezet, nem a szakmaleíró oldalra. A három alsó felirat: „Ház és lakás
 szakemberek”, „Autó szakemberek”, „Egyéb kategória”.
 Az új képek ne ismételjék a többi oldalon már használt képeket.
 Az Egyéb csoportban a tulajdonos virágosokat, festékboltokat és ápolókat is kért.
@@ -41,13 +41,15 @@ A tulajdonos elfogadta mindhárom nyolcas válogatást:
   virágbolt, fodrász, körmös.
 
 A polírozás az Autókozmetika, a kipufogójavítás az Autószerelő, a festékbolt
-a Kisüzlet és kiskereskedelem meglévő kategóriaoldalára vezet.
+a Kisüzlet és kiskereskedelem meglévő kategóriájának hirdetéseihez vezet.
 
 **Why:** A tulajdonos kifejezetten jóváhagyta a bemutató válogatását és ezeket
 a tágabb kategóriákra mutató kapcsolatokat; nem rendelt el kategóriabővítést.
 
 **How to apply:** A nagy és a kis szakmaképek közvetlenül a megfelelő meglévő
-kategóriához vezessenek. A válogatás ne szerepeljen igazolt keresési rangsorként.
+kategóriára szűrt hirdetésekhez vezessenek, ne a szakmaleírásra. A válogatás ne szerepeljen igazolt keresési rangsorként.
+
+**Why:** A tulajdonos a Tetőfedő kép szakmaleíró linkjét külön hibaként jelezte: a sliderből választva a hirdetéseknek kell megnyílniuk. Ez nem engedély a szakmaleíró oldalak törlésére.
 
 A garancia szakemberrel egyeztetendő feltétel, nem automatikus platformgarancia
 vagy minden profilra kiterjedő minőségi tanúsítás.

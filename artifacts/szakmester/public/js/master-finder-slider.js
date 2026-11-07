@@ -134,7 +134,14 @@
     return groups;
   }
   function imageUrl(filename) { var url = new URL(filename, assetRoot); url.searchParams.set('v', 'master-finder-1'); return url.href; }
-  function categoryUrl(href, base) { return (base === undefined ? (artifactBase || '') : base).replace(/\/$/, '') + href; }
+  function categoryUrl(href, base) {
+    var prefix='/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/';
+    if(typeof document!=='undefined' && languageKey(document,location.hostname,location.pathname)==='hu' && href.indexOf(prefix)===0){
+      var slug=href.slice(prefix.length).split(/[/?#]/)[0];
+      href='/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester?category='+encodeURIComponent(slug);
+    }
+    return (base === undefined ? (artifactBase || '') : base).replace(/\/$/, '') + href;
+  }
   function esc(value) { return String(value).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function brandMarkup(key) {
     var live = window.PlatformSlogan, brands = { hu: ['SZAK', 'MESTER', '.HU'], de: ['FACH', 'MEISTER', '.EU'], ro: ['MASTER', 'BUN', '.RO'], pl: ['DOBRY', 'MISTRZ', '.PL'], nl: ['WERK', 'BIJONS', '.EU'], it: ['MASTRO', 'LAVORO', '.IT'], srLatn: ['MOJ', 'MAJSTOR', '.EU'], srCyrl: ['MOJ', 'MAJSTOR', '.EU'], hr: ['MOJ', 'MAJSTOR', '.EU'] };
@@ -152,7 +159,7 @@
       groupNames.map(function (name, index) { var groupScene = groups[name].scene || groups[name][0]; return '<button type="button" class="master-finder-slider__group' + (state.group === index ? ' is-active' : '') + '" data-group-index="' + index + '" aria-pressed="' + (state.group === index) + '"><img src="' + imageUrl(groupScene.small || groupScene.image) + '" alt="" aria-hidden="true" loading="lazy"><span>' + esc(text.labels[index]) + '</span><i aria-hidden="true">↗</i></button>'; }).join('') +
       '</nav><span class="master-finder-slider__progress" aria-hidden="true"></span>';
     var link = mount.querySelector('.master-finder-slider__feature-link');
-    var actions = { hu: 'Megnézem a kategóriát', de: 'Kategorie ansehen', ro: 'Vezi categoria',
+    var actions = { hu: 'Hirdetések megtekintése', de: 'Kategorie ansehen', ro: 'Vezi categoria',
       pl: 'Zobacz kategorię', nl: 'Bekijk de categorie', it: 'Vedi la categoria',
       srLatn: 'Pogledaj kategoriju', srCyrl: 'Погледај категорију', hr: 'Pogledaj kategoriju' };
     mount.querySelector('.master-finder-slider__feature-caption small').firstChild.nodeValue = (actions[key] || actions.hu) + ' ';
