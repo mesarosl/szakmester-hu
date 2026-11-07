@@ -9,6 +9,12 @@ A főoldali slider felső címének és leírásának az aktív képet és annak
 
 **How to apply:** A két szövegrész külön kezelhető legyen, de automatikus, egérrel és billentyűzettel történő képváltáskor ugyanazt az aktív kategóriát kövesse. Ne találj ki helyettük új marketingtartalmat, és ne változtasd meg emiatt a képeket vagy a menük célját.
 
+A főoldali slider képeinek és képsávjának mérete váltáskor maradjon állandó; a különböző hosszúságú szövegek ne növeljék meg a képeket vagy ugráltassák az oldalt.
+
+**Why:** A tulajdonos a hosszú Munkabörze-szöveg után kifejezetten kifogásolta a képek ugrálását és nagyobbodását, és rövidebb jobb oldali címet, leírást kért.
+
+**How to apply:** Új szöveg beillesztésekor mind az öt aktív állapot méretét ellenőrizd asztali és mobilnézetben; a tartalmat ne vágd le az állandó méret érdekében.
+
 A Szakemberkereső bal oldali oszlopához küldött új szöveg és az ahhoz később adott SEO-/meta-szöveg csak arra a bal oldali blokkra vonatkozik, nem a jobb oldali képes szövegre vagy az egész főoldalra.
 
 **Why:** A tulajdonos külön hangsúlyozta: „ez a seo es meta csak erre az oszlopban szereplo bal felere vonatkozik nem az egeszre”.

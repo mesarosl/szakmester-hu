@@ -44,6 +44,47 @@
     if (path.startsWith("#")) return path;
     return new URL(path.replace(/^\//,""),base).href;
   }
+  const heroSizes=new WeakMap();
+  function stabilizeHero(hero,entries) {
+    const intro=hero.querySelector(".direction-hero__intro"),story=hero.querySelector(".direction-hero__story");
+    if(!intro || !story)return;
+    const widths=[intro.offsetWidth,story.offsetWidth];
+    if(widths.some(w=>!w))return;
+    const key=JSON.stringify([widths,document.fonts?.status,entries]);
+    if(heroSizes.get(hero)===key)return;
+    const measure=element("div");
+    measure.className="direction-hero hu-home-slider-copy";
+    measure.setAttribute("aria-hidden","true");measure.inert=true;
+    measure.style.cssText="position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none;display:block;height:auto;min-height:0";
+    measure.style.setProperty("width",hero.offsetWidth+"px","important");
+    measure.style.setProperty("max-width",hero.offsetWidth+"px","important");
+    measure.style.setProperty("min-width","0","important");
+    const clones=[intro.cloneNode(true),story.cloneNode(true)];
+    clones.forEach((clone,i)=>{
+      clone.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
+      clone.style.cssText=`width:${widths[i]}px;min-height:0;height:auto;flex:none;animation:none;transform:none`;
+      clone.style.setProperty("width",widths[i]+"px","important");
+      clone.style.setProperty("max-width",widths[i]+"px","important");
+      clone.style.setProperty("min-width","0","important");
+      measure.append(clone);
+    });
+    document.body.append(measure);
+    const heights=[0,0];
+    try{
+      for(const entry of entries){
+        for(const [selector,text] of [["h1",entry.introHeading??entry.heading],[".direction-hero__lead",entry.introDescription??entry.description]])
+          if(clones[0].querySelector(selector))clones[0].querySelector(selector).textContent=text;
+        for(const [selector,text] of [["h2",entry.heading],[".direction-hero__eyebrow",entry.eyebrow],["p:not(.direction-hero__eyebrow)",entry.description]])
+          if(clones[1].querySelector(selector))clones[1].querySelector(selector).textContent=text;
+        const ctaText=[...(clones[1].querySelector(".direction-hero__cta")?.childNodes||[])].find(n=>n.nodeType===3);
+        if(ctaText)ctaText.textContent=entry.cta;
+        clones.forEach((clone,i)=>{heights[i]=Math.max(heights[i],Math.ceil(clone.getBoundingClientRect().height));});
+      }
+    }finally{measure.remove();}
+    hero.style.setProperty("--hu-intro-height",heights[0]+"px");
+    hero.style.setProperty("--hu-story-height",heights[1]+"px");
+    heroSizes.set(hero,key);
+  }
   function homeSlider(page) {
     const hero=document.querySelector("#root .direction-hero");
     if(!hero || !page.slider?.length)return;
@@ -90,6 +131,7 @@
     hero.querySelectorAll(".direction-hero__image").forEach((img,i)=>{
       const alt=page.slider[i]?.alt;if(alt && img.alt!==alt)img.alt=alt;
     });
+    stabilizeHero(hero,page.slider);
   }
   // Touch browsers synthesize mouse/focus events but may never send mouseleave.
   // Release only touch-created pauses; preserve real keyboard focus and reduced motion.
@@ -229,7 +271,9 @@
   for(const event of ["hashchange","popstate"])window.addEventListener(event,schedule);
   const load=configNode=>{
     config=configNode;
-    if(!document.querySelector("[data-hu-approved-copy-style]")){const css=element("link");css.rel="stylesheet";css.href=new URL("css/hu-approved-copy.css?v=hu-slider-copy-20261107",base).href;css.dataset.huApprovedCopyStyle="";document.head.append(css);}
+    if(!document.querySelector("[data-hu-approved-copy-style]")){const css=element("link");css.rel="stylesheet";css.href=new URL("css/hu-approved-copy.css?v=hu-slider-stable-20261107",base).href;css.dataset.huApprovedCopyStyle="";css.addEventListener("load",()=>{heroSizes.delete(document.querySelector("#root .direction-hero"));schedule();});document.head.append(css);}
+    window.addEventListener("resize",schedule);
+    document.fonts?.ready.then(()=>{heroSizes.delete(document.querySelector("#root .direction-hero"));schedule();});
     new MutationObserver(mutations=>{
       if(mutations.some(m=>{
         const target=m.target.nodeType===1?m.target:m.target.parentElement;

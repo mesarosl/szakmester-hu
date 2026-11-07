@@ -14,3 +14,9 @@ Slider-szövegek befoglaló méretét a belépő animáció lezárulta után mé
 **Why:** A belépés közbeni függőleges transzformáció átmenetileg a képpanel alá viheti a mért szövegdobozt, és téves végleges levágási hibát jelezhet.
 
 **How to apply:** Az aktív kép váltása után várd meg az animáció végét; az átmeneti és a nyugalmi állapotot külön értékeld.
+
+A képernyőn kívüli szövegmérésnél a mérőszülő és a klón tényleges szélességét is igazold, ne csak a beállított CSS-szélességet.
+
+**Why:** A közös oldalszabályok a rejtett sliderklónt több ezer pixel szélesre nyújthatták a kért mobilos szélesség helyett; ettől a mért szövegmagasság hamisan alacsony lett.
+
+**How to apply:** Az elkülönített mérőelem szélességét és min/max korlátait is rögzítsd; a mért keret egyezzen a valódi szövegpanelével.
