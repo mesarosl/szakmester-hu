@@ -538,8 +538,13 @@
 }
 
 /* Keep the original orange handwritten advertising label above this slot. */
+#hirdetes-1[data-hu-home-platform-promo] {
+  margin-top: 0;
+  background: var(--trial-navy);
+  overflow: hidden;
+}
 [data-hu-home-platform-promo] > .sza-trial {
-  padding-top: 0.25rem;
+  padding-top: 0.75rem;
   background: var(--trial-navy);
 }
 body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) {

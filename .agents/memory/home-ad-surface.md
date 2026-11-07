@@ -101,4 +101,4 @@ A „Hirdetés” felirat maradjon az eredeti narancssárga, kézírásos betűt
 
 **Why:** A tulajdonos javította a korábbi félreértést: „a dolgozzunk egyutt szoveget nem kertem hogy valtoztasd az mindig sarga szinu mint a fejlecen”, és a „Hirdetés” felirat mögötti fehér hátteret kérte sötétkékre.
 
-**How to apply:** A kompakt sötét reklámpanelek és a váltakozó képek maradjanak. A narancssárga kézírásos reklámcím sötétkék sávon jelenjen meg; a külön szlogensávot ne alakítsd világosra vagy a szlogenjét sötét szövegűre.
+**How to apply:** A kompakt sötét reklámpanelek és a váltakozó képek maradjanak. A narancssárga kézírásos reklámcím egyszer, teljes egészében sötétkék sávon jelenjen meg: ne legyen fölötte fehér csík vagy azon ismétlődő/kilógó felirat. A külön szlogensávot ne alakítsd világosra vagy a szlogenjét sötét szövegűre.
