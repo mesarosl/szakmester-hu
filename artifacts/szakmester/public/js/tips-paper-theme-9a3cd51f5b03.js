@@ -267,7 +267,10 @@
       section.dataset[current.list ? "countryTipsCreated" : "countryHomeCreated"] = "true";
       section.dataset.notesRoute = current.route;
       if (current.list) section.dataset.tipsShortGuide = "true";
-      section.append(element("h2", data[0]), element("p", data[1], "tips-home-description"));
+      const hasPageTitle = current.list && current.locale === "hu"
+        && main.querySelector("h1")?.textContent.trim() === data[0];
+      if (!hasPageTitle) section.append(element("h2", data[0]));
+      section.append(element("p", data[1], "tips-home-description"));
       const news = [...main.querySelectorAll("h2")].find(node => /nieuws|neuigkeiten|vijesti|новости|știri|wiadomości|notizie/i.test(node.textContent));
       const anchor = news?.closest("section");
       if (current.list) {
