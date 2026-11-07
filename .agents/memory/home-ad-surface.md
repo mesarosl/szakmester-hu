@@ -96,3 +96,9 @@ A bemutató hirdetése legyen kisebb és modernebb, a saját oldalra jellemző s
 **Why:** A tulajdonos túl nagynak találta a világos, minden dián bal oldali képet használó változatot, és ezt a pontosítást kérte.
 
 **How to apply:** Sötétkék–narancssárga felület, jól látható önálló fotók, diánként váltakozó képelhelyezés; ne hozd vissza a nagy világos paneleket vagy a felesleges üres mobilos magasságot. A teljes szöveg és a korábban elfogadott képek maradjanak.
+
+A „Hirdetés” felirat maradjon az eredeti narancssárga, kézírásos betűtípusú; a modernizálás nem engedély annak kis nyomtatott címkére cserélésére. A két blokk közti „Dolgozzunk együtt!” szlogen sötét színű legyen.
+
+**Why:** A tulajdonos külön kérte a korábbi felirat visszaállítását, és kérdésre pontosította, hogy a sötét színt nem a hirdetés belső szövegére, hanem a két blokk közti szlogenre kéri.
+
+**How to apply:** A kompakt sötét reklámpanelek és a váltakozó képek maradjanak. Csak a fölöttük lévő felirat és a külön köztes szlogensáv stílusát érinti ez a pontosítás; a sötét szöveg mögött legyen olvasható, világos felület.
