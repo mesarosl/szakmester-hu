@@ -538,13 +538,17 @@
 }
 
 /* Keep the original orange handwritten advertising label above this slot. */
+[data-hu-home-platform-promo] > .sza-trial {
+  padding-top: 0.25rem;
+  background: var(--trial-navy);
+}
 body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) {
-  background: #f5f1e9 !important;
-  color: #102047 !important;
+  background: #0f1f4a !important;
+  color: #fbbf24 !important;
 }
 body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) > [data-finder-slogan],
 body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) > span {
-  color: #102047 !important;
+  color: #fbbf24 !important;
 }
 
 [data-hu-home-platform-promo] .sza-trial__controls,
