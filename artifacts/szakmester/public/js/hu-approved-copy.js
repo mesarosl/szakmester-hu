@@ -48,12 +48,6 @@
     const hero=document.querySelector("#root .direction-hero");
     if(!hero || !page.slider?.length)return;
     if(!hero.classList.contains("hu-home-slider-copy"))hero.classList.add("hu-home-slider-copy");
-    const intro=hero.querySelector(".direction-hero__intro h1");
-    if(intro){
-      let lead=hero.querySelector(".direction-hero__lead");
-      if(!lead){lead=element("p");lead.className="direction-hero__lead";intro.after(lead);}
-      if(lead.textContent!==page.intro)lead.textContent=page.intro;
-    }
     const columns=[...hero.querySelectorAll(".direction-hero__column")];
     columns.forEach((column,i)=>{
       const entry=page.slider[i];if(!entry)return;
@@ -68,6 +62,16 @@
     });
     const index=Math.max(0,columns.findIndex(column=>column.classList.contains("is-active")));
     const entry=page.slider[index],story=hero.querySelector(".direction-hero__story");
+    const intro=hero.querySelector(".direction-hero__intro h1");
+    if(intro && entry){
+      if(intro.textContent!==entry.heading)intro.textContent=entry.heading;
+      let lead=hero.querySelector(".direction-hero__lead");
+      if(!lead){lead=element("p");lead.className="direction-hero__lead";intro.after(lead);}
+      if(lead.textContent!==entry.description)lead.textContent=entry.description;
+      const count=hero.querySelector(".direction-hero__count");
+      const value=`0${index+1} — 05`;
+      if(count && count.textContent!==value)count.textContent=value;
+    }
     if(story && entry){
       for(const [selector,value] of [["h2",entry.heading],[".direction-hero__eyebrow",entry.eyebrow],["p:not(.direction-hero__eyebrow)",entry.description]]){
         const node=story.querySelector(selector);
@@ -132,7 +136,7 @@
     if(!main)return;
     const first=main.querySelector("h1");
     if(first && !first.hasAttribute("data-hu-copy-heading"))first.dataset.huCopyHeading="";
-    if(key!=="masters" && first && first.textContent!==page.h1)first.textContent=page.h1;
+    if(key!=="masters" && key!=="home" && first && first.textContent!==page.h1)first.textContent=page.h1;
     const old=main.querySelector("[data-hu-approved-copy]");
     if(!old || old.dataset.huApprovedCopy!==key) {
       const next=makeArticle(page,key);
@@ -214,7 +218,9 @@
         const target=m.target.nodeType===1?m.target:m.target.parentElement;
         if(!target || !document.body.contains(target) || target.closest("[data-hu-approved-copy],.direction-hero__lead"))return false;
         const heading=target.closest("[data-hu-copy-heading]");
-        return !heading || heading.textContent!==selected()?.page.h1;
+        const current=selected();
+        if(current?.key==="home" && target.closest(".direction-hero__intro"))return false;
+        return !heading || heading.textContent!==current?.page.h1;
       }))schedule();
     }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","disabled"]});
     // React may commit its old SEO effect after the initial copy application.

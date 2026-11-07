@@ -212,10 +212,10 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
         <div className="direction-hero__intro">
           <div>
             <p className="direction-hero__kicker">Szakmester.hu / Fedezze fel</p>
-            <h1>Találja meg a megfelelő szakembert, munkát vagy üzleti lehetőséget!</h1>
-            <p className="direction-hero__lead">A Szakmester.hu egy közös platform, ahol szakemberek, vállalkozások, munkáltatók és megrendelők találkozhatnak. Keressen szakembert, találjon szakmai megbízást, tegyen közzé álláshirdetést, vagy ismerje meg a különböző szakmai lehetőségeket Magyarország egész területén.</p>
+            <h1>{current.heading}</h1>
+            <p className="direction-hero__lead">{current.description}</p>
           </div>
-          <span className="direction-hero__count">01 — 05</span>
+          <span className="direction-hero__count">0{active + 1} — 05</span>
         </div>
         <nav className="direction-hero__columns" aria-label="Válasszon területet">
           {entries.map((direction, index) => {

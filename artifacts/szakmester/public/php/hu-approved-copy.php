@@ -33,7 +33,8 @@ function huApprovedCopyArticle(array $page): string {
 }
 function huApprovedCopyHomeSlider(array $page): string {
     $h=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-    $html='<section data-hu-slider-initial><h1>'.$h($page['h1']).'</h1><p>'.$h($page['intro']).'</p>';
+    $initial=$page['slider'][0] ?? [];
+    $html='<section data-hu-slider-initial><h1>'.$h($initial['heading'] ?? $page['h1']).'</h1><p>'.$h($initial['description'] ?? $page['intro']).'</p>';
     foreach ($page['slider'] as $entry) {
         $html.='<article><h2>'.$h($entry['heading']).'</h2><img width="480" height="320" loading="lazy" src="/'.$h($entry['mediaUrl']).'" alt="'.$h($entry['alt']).'"><p>'.$h($entry['description']).'</p><a href="'.$h($entry['href']).'">'.$h($entry['cta']).'</a></article>';
     }
