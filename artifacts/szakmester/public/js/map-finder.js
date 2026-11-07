@@ -934,7 +934,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       if(r.name==="Csongrád"){r.aliases=(r.aliases||[]).concat(["Csongrád","Csongrád-Csanád"]);r.name="Csongrád-Csanád";}
     });
     var path = route(), home = path === "/";
-    var supported = home || [masterPath,jobPath,"/munkat-keresok","/szakmesterek","/munkaborze","/munka-feladas.php"].includes(path);
+    var supported = home || [masterPath,jobPath,"/allasborze-allashirdetesek-allas-kereses","/szakmesterek","/munkaborze","/munka-feladas.php"].includes(path);
     if (!supported) { cleanup(); return; }
     if (document.querySelector("[data-hu-map-react]")) { cleanup(); return; }
     if (active && (active.path !== path || !active.root.isConnected)) cleanup();
@@ -1127,7 +1127,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       instance.caption=masterCaption;
       masterTable.appendChild(masterCaption);
       instance.masterBody=node("tbody");masterTable.appendChild(instance.masterBody);summary.appendChild(masterTable);
-    } else [["masters","Összes hirdetés",masterPath],["workers","Összes munkakereső","/munkat-keresok"],["jobs","Összes feltett munka",jobPath]].forEach(function (row) {
+    } else [["masters","Összes hirdetés",masterPath],["workers","Összes munkakereső","/allasborze-allashirdetesek-allas-kereses"],["jobs","Összes feltett munka",jobPath]].forEach(function (row) {
       var tr=node("tr"),th=node("th"),a=node("a","",row[1]),td=node("td","","…");
       th.scope="row";th.appendChild(a);tr.append(th,td);tbody.appendChild(tr);
       instance.cells.push({type:row[0],path:row[2],anchor:a,value:td});

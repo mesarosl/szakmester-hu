@@ -41,7 +41,7 @@
       originCountry:worker.originCountry || "",
       originCountryName:worker.originCountryName || "",
       approvedAt:worker.approvedAt || worker.publishedAt || "",
-      publicUrl:id ? `https://www.szakmester.hu/?worker=${encodeURIComponent(id)}` : "https://www.szakmester.hu/#/munkat-keresok",
+      publicUrl:id ? `https://www.szakmester.hu/?worker=${encodeURIComponent(id)}` : "https://www.szakmester.hu/#/allasborze-allashirdetesek-allas-kereses",
     };
   }
   function ensureSection() {
@@ -57,7 +57,7 @@
       const heading = el("h2","Legújabb 8 munkakeresői hirdetés","hu-public-results__title");
       heading.id = "hu-home-workers-title";
       const link = el("a","Összes munkát kereső megtekintése","editorial-link");
-      link.href = preview ? base+"munkat-keresok" : "/#/munkat-keresok";
+      link.href = preview ? base+"allasborze-allashirdetesek-allas-kereses" : "/#/allasborze-allashirdetesek-allas-kereses";
       const content = el("div","","hu-home-workers__content");
       content.dataset.huHomeWorkersContent = "true";
       // Masters may have moved above news; workers keep the original lower slot.

@@ -9,6 +9,10 @@ RewriteRule ^ https://www.szakmester.hu%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
 RewriteRule ^mesterek-hirdetesei(?:[.]html?|/(?:index[.]html?)?)?/?$ https://www.szakmester.hu/szakember-hirdetesek [R=301,L,NE]
 # END HU ADVERTISING NAME
+# BEGIN HU EMPLOYMENT URL
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^munkat-keresok(?:[.]html?|/(?:index[.]html?)?)?/?$ https://www.szakmester.hu/allasborze-allashirdetesek-allas-kereses [R=301,L,NE]
+# END HU EMPLOYMENT URL
 # BEGIN MANAGED SECURITY BASELINE
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -56,7 +60,7 @@ RewriteRule ^munkaborze(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
 RewriteRule ^webshop(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/premium-shop/index.php [R=301,L,NE]
 RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
-RewriteRule ^(kontakt|tippek-trukkok|rolunk|aszf|adatvedelem|cookie-kezeles|arjegyzek|impresszum|szabalyzat|mesterek-hirdetesei|hirdetes-feladasa|munkat-keresok|szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester|munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok|szakember-kategoria-mester-kategoriak-mestersegek-leirasai)(?:[.]html?|/(?:index[.]html?)?)/?$ https://www.szakmester.hu/$1 [R=301,L,NE]
+RewriteRule ^(kontakt|tippek-trukkok|rolunk|aszf|adatvedelem|cookie-kezeles|arjegyzek|impresszum|szabalyzat|mesterek-hirdetesei|hirdetes-feladasa|allasborze-allashirdetesek-allas-kereses|szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester|munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok|szakember-kategoria-mester-kategoriak-mestersegek-leirasai)(?:[.]html?|/(?:index[.]html?)?)/?$ https://www.szakmester.hu/$1 [R=301,L,NE]
 </IfModule>
 # END HU SINGLE PUBLIC EDITION
 # BEGIN HU MASTER CATEGORY ROUTE

@@ -2,6 +2,12 @@
 (() => {
   "use strict";
   if (window.HuApprovedCopyHead) return;
+  function normalizeEmploymentHash(){
+    if(!/^#\/munkat-keresok(?:[/?]|$)/.test(location.hash))return;
+    const url=new URL(location.href);url.hash=url.hash.replace(/^#\/munkat-keresok/,"#/allasborze-allashirdetesek-allas-kereses");
+    history.replaceState(history.state,"",url.href);window.dispatchEvent(new Event("hashchange"));
+  }
+  normalizeEmploymentHash();window.addEventListener("hashchange",normalizeEmploymentHash);
   const script=document.currentScript;
   const base=new URL("../",script?.src || location.href);
   function normalizeOldAdsHash(){
@@ -29,7 +35,7 @@
     if (params.has("category") || params.has("kategoria")) return null;
     if(["id","worker","workerId","profile","master","masterId","job","jobId","ad","adId","listing","article","slug"].some(key=>params.has(key)))return null;
     let key=Object.keys(config.pages).find(id=>config.pages[id].path===(path==="/index.php"?"/":path));
-    if (path==="/munkat-keresok") key=params.get("nezet")==="allashirdetok"?"employers":params.get("nezet")==="allashirdetesek"?"offers":"workers";
+    if (path==="/allasborze-allashirdetesek-allas-kereses") key=params.get("nezet")==="allashirdetok"?"employers":params.get("nezet")==="allashirdetesek"?"offers":"workers";
     return key ? {key,page:config.pages[key]} : null;
   }
   window.HuApprovedCopyHead=()=>selected()?.page || null;
@@ -170,7 +176,7 @@
   function schedule(){if(!scheduled){scheduled=true;setTimeout(apply,180);}}
   window.addEventListener("click",event=>{
     const roleButton=event.target.closest('button[data-mode="seekers"],button[data-mode="offers"]');
-    if(roleButton && route().path==="/munkat-keresok") {
+    if(roleButton && route().path==="/allasborze-allashirdetesek-allas-kereses") {
       const {path,params}=route(),url=new URL(location.href);
       if(roleButton.dataset.mode==="seekers")params.delete("nezet");
       else if(!params.has("nezet"))params.set("nezet","allashirdetok");
@@ -191,7 +197,7 @@
       if(entry){event.preventDefault();event.stopImmediatePropagation();location.assign(href(entry.href));return;}
     }
     const link=event.target.closest("[data-hu-approved-copy] a");
-    if(link && new URL(link.href).pathname===new URL("munkat-keresok",base).pathname){
+    if(link && new URL(link.href).pathname===new URL("allasborze-allashirdetesek-allas-kereses",base).pathname){
       event.preventDefault();event.stopImmediatePropagation();location.assign(link.href);return;
     }
     if(link?.textContent==="Álláshirdetés feladása" && selected()?.key==="employers"){

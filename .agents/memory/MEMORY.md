@@ -1,3 +1,4 @@
+- [Loopia útvonalkiadás](loopia-route-release-safety.md) — a HTTP-dokumentum nem feltétlenül FTP-forrás; a stage JS-végződése és a teljes bájthash is számít.
 - [Loopia fertőzésgyanú](hosting-incident-scope.md) — Frisspiac e-mailes támadás jelentve; a webes alapvédelem nem igazolja a postafiók vagy teljes tárhely megtisztítását.
 - [Munkabörze reklámhelye](job-board-ad-placement.md) — a meglévő 4.4-es reklám közvetlenül a 4.27-es rész fölé tartozik, nem az oldal elejére.
 - [Munkabörze keresése](job-board-search-behavior.md) — megye, kategória, alkategória, település; azonnali találatok, 20-as oldalak és Tovább gomb.

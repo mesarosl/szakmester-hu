@@ -33,7 +33,7 @@ header('X-Content-Type-Options: nosniff');
 <body>
   <header class="register-header">
     <a class="register-brand" href="/">SZAK<span>MESTER</span><small>.HU</small></a>
-    <nav aria-label="Fő navigáció"><a href="/munkat-keresok">Munkát keresők</a><a href="/">Főoldal</a></nav>
+    <nav aria-label="Fő navigáció"><a href="/allasborze-allashirdetesek-allas-kereses">Munkát keresők</a><a href="/">Főoldal</a></nav>
   </header>
   <main class="register-main">
     <section class="register-intro">
@@ -111,7 +111,7 @@ header('X-Content-Type-Options: nosniff');
       <div id="worker-success" class="register-success" role="status" hidden>
         <h2>Jelentkezése beérkezett.</h2>
         <p>Az adatai adminisztrátori jóváhagyásra várnak. Addig nem jelenik meg nyilvános profil.</p>
-        <a href="/munkat-keresok">Vissza a munkát keresőkhöz</a>
+        <a href="/allasborze-allashirdetesek-allas-kereses">Vissza a munkát keresőkhöz</a>
       </div>
     </div>
   <section><p><a href="/advertiser-details.php?country=hu&amp;role=worker">Nyelvtudás és választott nyilvános elérhetőségek a saját fiókban</a></p><div data-advertiser-details data-country="hu" data-role="worker" data-locale="hu"></div></section>

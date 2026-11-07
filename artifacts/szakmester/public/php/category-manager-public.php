@@ -20,7 +20,7 @@ try {
         header('X-Robots-Tag: noindex, follow');
         if (($_GET['feed'] ?? '') !== '1') {
             // Occupations remain usable in public search, not as public category pages.
-            header('Location: /#/munkat-keresok', true, 302);
+            header('Location: /#/allasborze-allashirdetesek-allas-kereses', true, 302);
             exit;
         }
     }

@@ -234,7 +234,7 @@
   }
 
   function scan() {
-    if (routePath() !== "/munkat-keresok") return;
+    if (routePath() !== "/allasborze-allashirdetesek-allas-kereses") return;
     if (document.querySelector("[data-worker-seeker-presentation], .worker-search__panel")) return;
     const host = document.querySelector(".worker-live.job-live");
     if (host) mount(host);

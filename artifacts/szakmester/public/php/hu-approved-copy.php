@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 function huApprovedCopySelect(array $config, string $uri): ?array {
+    $uri=str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',$uri);
     $uri=str_replace('/mesterek-hirdetesei','/szakember-hirdetesek',$uri);
     $parts=parse_url($uri);$path=rtrim($parts['path'] ?? '/','/') ?: '/';
     if ($path==='/index.php') $path='/';
@@ -9,7 +10,7 @@ function huApprovedCopySelect(array $config, string $uri): ?array {
     if (isset($query['category']) || isset($query['kategoria'])) return null;
     if (array_intersect(array_keys($query),['id','worker','workerId','profile','master','masterId','job','jobId','ad','adId','listing','article','slug'])) return null;
     $view=$query['nezet'] ?? '';
-    if ($path==='/munkat-keresok') $key=$view==='allashirdetok'?'employers':($view==='allashirdetesek'?'offers':'workers');
+    if ($path==='/allasborze-allashirdetesek-allas-kereses') $key=$view==='allashirdetok'?'employers':($view==='allashirdetesek'?'offers':'workers');
     else {
         $key=null;
         foreach ($config['pages'] as $id=>$page) if ($page['path']===$path) {$key=$id;break;}
@@ -107,6 +108,7 @@ function huApprovedCopyDocument(string $html): string {
         }
         $html=$head.$tail;
     }
+    $config=json_decode(str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',json_encode($config,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)),true,64,JSON_THROW_ON_ERROR);
     $json=json_encode($config,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     $css='<link rel="stylesheet" data-hu-approved-copy-style href="/css/hu-approved-copy.css?v='.substr(hash_file('sha256',dirname(__DIR__).'/css/hu-approved-copy.css'),0,16).'">';
     // Cache-bust only the two older head owners and the existing HU finder renderer.
@@ -117,5 +119,7 @@ function huApprovedCopyDocument(string $html): string {
     $nonce='';
     if (preg_match('~<script\b[^>]*\bnonce=["\']([^"\']+)["\']~i',$html,$match)) $nonce=' nonce="'.htmlspecialchars($match[1],ENT_QUOTES,'UTF-8').'"';
     $tags=$css.'<script type="application/json" id="hu-approved-copy-config">'.$json.'</script><script defer'.$nonce.' src="/js/hu-approved-copy.js?v='.substr(hash_file('sha256',dirname(__DIR__).'/js/hu-approved-copy.js'),0,16).'"></script>';
+    $html=str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',$html);
+    $html=preg_replace_callback('~(src=["\\\'][^"\\\']+/js/[^"\\\']+\\.js)(?:\\?[^"\\\']*)?(["\\\'])~i',static fn($m)=>$m[1].'?employment-url=20261107'.$m[2],$html);
     return str_ireplace('</head>',$tags.'</head>',$html);
 }

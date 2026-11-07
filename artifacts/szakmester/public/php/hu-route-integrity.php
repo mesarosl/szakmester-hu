@@ -9,7 +9,7 @@ function huAuditKnownRoute(string $path): bool
 {
     $static = ['/', '/kontakt', '/arjegyzek', '/impresszum', '/aszf', '/adatvedelem',
         '/cookie-kezeles', '/szabalyzat', '/rolunk', '/hirdetes-feladasa', '/webshop',
-        '/szakember-hirdetesek', '/mesterek-hirdetesei', '/munkat-keresok', '/tippek-trukkok',
+        '/szakember-hirdetesek', '/mesterek-hirdetesei', '/allasborze-allashirdetesek-allas-kereses', '/munkat-keresok', '/tippek-trukkok',
         '/szakmestereknak', '/regisztracio', '/regisztracio/mester',
         '/regisztracio/megrendelo', '/regisztracio/munkas', '/belepés', '/belépés',
         '/belepes', '/biztositas'];

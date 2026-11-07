@@ -27,7 +27,7 @@ Hungarian (hu-HU)
 
 - [Szakmester.hu](https://www.szakmester.hu/): a szolgáltatás nyilvános főoldala.
 - [Szakemberek, mesterek és szakik](https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester): szakmai hirdetések és települési keresés.
-- [Munkakeresők és álláskeresők](https://www.szakmester.hu/munkat-keresok): munkát kereső személyek nyilvános bemutatkozásai.
+- [Munkakeresők és álláskeresők](https://www.szakmester.hu/allasborze-allashirdetesek-allas-kereses): munkát kereső személyek nyilvános bemutatkozásai.
 - [Szakmai munkafeladatok és megbízások](https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok): megrendelők által feladott feladatok, nem automatikusan munkaviszonyt kínáló álláshirdetések.
 - [Szakmák leírásai](https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai): a meglévő szakmai kategóriák nyilvános tájékoztatói.
 - [Online piac és gépbérlés](https://www.szakmester.hu/premium-shop/index.php): eladó termékek és bérelhető eszközök nyilvános megjelenései.

@@ -48,7 +48,7 @@ $base='';$suiteBasePath='';
 <?php if(in_array($type,['sale','rental'],true)): ?>
 <p><a href="/premium-shop/product.php?id=<?= $e($id) ?>">Teljes <?= $type==='rental'?'bérlési':'termék' ?> adatlap és ajánlat</a></p>
 <?php else:
-$paths=['master'=>'/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester','worker'=>'/munkat-keresok','job'=>'/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'];
+$paths=['master'=>'/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester','worker'=>'/allasborze-allashirdetesek-allas-kereses','job'=>'/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok'];
 $target=($paths[$type]??'/').'?'.($type==='master'?'master':($type==='worker'?'worker':'job')).'='.rawurlencode($id);
 ?>
 <p><a href="<?= $e($target) ?>">Megnyitás a hirdetési felületen</a></p>

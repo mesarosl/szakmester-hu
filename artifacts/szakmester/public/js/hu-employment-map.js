@@ -1,4 +1,4 @@
-/* HU employment search enhancement. Loaded only by the /munkat-keresok renderer. */
+/* HU employment search enhancement. Loaded only by the /allasborze-allashirdetesek-allas-kereses renderer. */
 (() => {
   "use strict";
   if (window.HuEmploymentMap) return;
@@ -12,7 +12,7 @@
     const raw = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
     return raw.split("?")[0].replace(/\/+$/, "") || "/";
   };
-  const isRoute = () => /(?:^|\/)munkat-keresok$/.test(route());
+  const isRoute = () => /(?:^|\/)allasborze-allashirdetesek-allas-kereses$/.test(route());
   const emptyFilters = () => ({ county: "", city: "", category: "", subcategory: "", workType: "",
     professionMode: "desired", workerStatus: "", country: "", workCounty: "", search: "" });
   const state = {

@@ -1,7 +1,7 @@
 /* Narrow worker search for the older Loopia bundle. Only the reviewed public projection is read. */
 (() => {
   "use strict";
-  const route = "/munkat-keresok";
+  const route = "/allasborze-allashirdetesek-allas-kereses";
   const groups = [["haz", "Ház & Lakás"], ["auto", "Autó & Jármű"], ["egyeb", "Egyéb szolgáltatások"]];
   const counties = ["Baranya", "Bács-Kiskun", "Békés", "Borsod-Abaúj-Zemplén", "Budapest", "Csongrád-Csanád", "Fejér", "Győr-Moson-Sopron", "Hajdú-Bihar", "Heves", "Jász-Nagykun-Szolnok", "Komárom-Esztergom", "Nógrád", "Pest", "Somogy", "Szabolcs-Szatmár-Bereg", "Tolna", "Vas", "Veszprém", "Zala"];
   const workTypes = [["full", "Teljes munkaidő"], ["part", "Részmunkaidő"], ["side", "Mellékállás"], ["occasional", "Alkalmi munka"]];
@@ -575,7 +575,7 @@
     const browse=document.querySelector('[data-testid="link-browse-categories"]');
     if(browse&&!browse.dataset.workerSelectionLink){
       browse.dataset.workerSelectionLink="true";
-      browse.setAttribute("href","/#/munkat-keresok");
+      browse.setAttribute("href","/#/allasborze-allashirdetesek-allas-kereses");
       for(const node of browse.childNodes)if(node.nodeType===3&&node.textContent.trim())node.textContent="Szakma választása a keresőben ";
       browse.addEventListener("click",event=>{
         event.preventDefault();event.stopPropagation();

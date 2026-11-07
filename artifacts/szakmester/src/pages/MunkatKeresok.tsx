@@ -37,13 +37,13 @@ export function MunkatKeresok() {
     title: "Állásbörze – szakmester.hu | Ingyenes munkakeresői hirdetések",
     description: "Állásbörze Magyarország minden városából és falujából. Kőműves, villanyszerelő, festő, takarító, segédmunkás és számos más szakma. Regisztrálj ingyen, jelenj meg Budapesten, Debrecenben, Győrben, Pécsen és minden más városban!",
     keywords: "munkát keresők, jó mesterek, top mesterek, ügyes mesterek, olcsó mesterek, jó szaki, jószaki, Magyarország top mesterei, megbízható mesterek, álláskeresők szakemberek, kőműves munkát keres, villanyszerelő állás, festő munkát keres, szakmunka keresés, szakember munkakereső, mesterember állás, olcsó szakember, gyors munkakezdés, szakmester.hu munkakeresők, Magyarország munkakeresők, Budapest munkát keres, Debrecen szakember, Győr munkás, Pécs szakember, Miskolc munkakereső, Szeged munkás, Veszprém szakember, Kecskemét, Nyíregyháza, Szombathely, Eger, Zalaegerszeg munkát keres, mesterember kereső, szakikeresés",
-    canonical: "/munkat-keresok",
+    canonical: "/allasborze-allashirdetesek-allas-kereses",
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Munkát kereső szakemberek – szakmester.hu",
       "description": "Magyarország legtöbb munkakeresői hirdetése: kőművesektől takarítókig, minden városból. Közvetlen kapcsolat munkáltatókkal.",
-      "url": "https://www.szakmester.hu/munkat-keresok",
+      "url": "https://www.szakmester.hu/allasborze-allashirdetesek-allas-kereses",
       "publisher": {
         "@type": "Organization",
         "name": "szakmester.hu",
@@ -414,7 +414,7 @@ export function MunkatKeresok() {
                         title={`${s.name} – ${s.specialty} szakember munkát keres`}
                         text={`${s.specialty} | ${s.city}, ${s.county} | ${s.workHistory.slice(0, 120)}${s.workHistory.length > 120 ? "…" : ""}`}
                         phone={s.phone ?? undefined}
-                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/munkat-keresok` : "https://szakmester.hu/munkat-keresok"}
+                        url={typeof window !== "undefined" ? `${window.location.origin}/szakmester/allasborze-allashirdetesek-allas-kereses` : "https://szakmester.hu/allasborze-allashirdetesek-allas-kereses"}
                       />
                     </div>
                   </div>

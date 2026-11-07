@@ -19,7 +19,7 @@
       ],
       link: ["Regisztráció és belépés", "registration.php?country=hu&role=master"]
     },
-    "/munkat-keresok": {
+    "/allasborze-allashirdetesek-allas-kereses": {
       heading: "Tudnivalók a munkakeresői adatlapról",
       items: [
         ["Hogyan kezdhetem el?", "Hozzon létre munkakeresői fiókot, és igazolja e-mail-címét. Saját fiókjából a teljes jelentkezési űrlapot is megnyithatja. Adja meg a valós tapasztalatait, a keresett munkát és azt, hol tud munkát vállalni."],

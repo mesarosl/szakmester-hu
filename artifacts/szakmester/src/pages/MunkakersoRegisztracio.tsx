@@ -544,7 +544,7 @@ export function MunkakersoRegisztracio() {
               </div>
             </div>
           </div>
-          <Link href="/munkat-keresok">
+          <Link href="/allasborze-allashirdetesek-allas-kereses">
             <button className="w-full py-3 rounded-xl bg-[#0f1f4a] text-white font-bold hover:bg-[#1e3a8a] transition-colors">
               Munkakeresők megtekintése →
             </button>

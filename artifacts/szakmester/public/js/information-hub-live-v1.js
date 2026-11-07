@@ -4,7 +4,7 @@
 
   const CATEGORY_BASE = "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai";
   const MASTER_PATH = "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester";
-  const WORKER_PATH = "/munkat-keresok";
+  const WORKER_PATH = "/allasborze-allashirdetesek-allas-kereses";
   const JOB_PATH = "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok";
   const workerSlides = [
     {

@@ -33,11 +33,11 @@ header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-sr
 <body>
   <main class="wr-shell">
     <header class="wr-topbar">
-      <a class="wr-brand" href="./#/munkat-keresok" aria-label="Szakmester.hu – munkakeresők">
+      <a class="wr-brand" href="./#/allasborze-allashirdetesek-allas-kereses" aria-label="Szakmester.hu – munkakeresők">
         <span class="wr-brand-mark" aria-hidden="true">SZ</span>
         <span>Szakmester<span class="wr-brand-dot">.</span>hu</span>
       </a>
-      <a class="wr-back-link" href="./#/munkat-keresok">Vissza a munkakeresőkhöz <span aria-hidden="true">↗</span></a>
+      <a class="wr-back-link" href="./#/allasborze-allashirdetesek-allas-kereses">Vissza a munkakeresőkhöz <span aria-hidden="true">↗</span></a>
     </header>
 
     <section class="wr-intro" aria-labelledby="page-title">
@@ -60,7 +60,7 @@ header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-sr
             <p class="wr-section-kicker">Saját fiók</p>
             <h2 id="results-title">Eredményeim</h2>
           </div>
-          <a class="wr-practice-link" href="./#/munkat-keresok">Gyakorlás <span aria-hidden="true">↗</span></a>
+          <a class="wr-practice-link" href="./#/allasborze-allashirdetesek-allas-kereses">Gyakorlás <span aria-hidden="true">↗</span></a>
         </div>
 
         <div id="account-summary" class="wr-account-summary" hidden>
@@ -170,7 +170,7 @@ header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-sr
           <div class="wr-privacy-top"><span>02</span><span class="wr-privacy-rule"></span><span>PRIVÁT ALAPÉRTELMEZÉS</span></div>
           <h2 id="privacy-title">Nincs közzététel, nincs hátrány.</h2>
           <p>Az eredményed magánjellegű marad, amíg te magad másként nem döntesz. A tesztek kihagyása vagy az eredmények elrejtése nem jár negatív jelzéssel.</p>
-          <a href="./#/munkat-keresok">Vissza a gyakorláshoz <span aria-hidden="true">↗</span></a>
+          <a href="./#/allasborze-allashirdetesek-allas-kereses">Vissza a gyakorláshoz <span aria-hidden="true">↗</span></a>
         </section>
       </aside>
     </div>

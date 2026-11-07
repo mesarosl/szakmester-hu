@@ -19,7 +19,7 @@
   const knownClientRoute = path => [
     "/", "/kontakt", "/arjegyzek", "/impresszum", "/aszf", "/adatvedelem", "/cookie-kezeles",
     "/szabalyzat", "/rolunk", "/hirdetes-feladasa", "/webshop", "/szakember-hirdetesek", "/mesterek-hirdetesei",
-    "/munkat-keresok", "/tippek-trukkok", "/szakmestereknak", "/regisztracio",
+    "/allasborze-allashirdetesek-allas-kereses", "/tippek-trukkok", "/szakmestereknak", "/regisztracio",
     "/regisztracio/mester", "/regisztracio/megrendelo", "/regisztracio/munkas",
     "/belepés", "/belépés", "/belepes", "/biztositas", "/reklamanyagok"
   ].includes(path) || /^\/(?:szakember-kategoria-mester-kategoriak-mestersegek-leirasai|mesterségek)(?:\/[^/]+){0,2}$/.test(path)

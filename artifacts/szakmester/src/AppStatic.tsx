@@ -103,6 +103,7 @@ function Router() {
         <Route path="/mesterek-hirdetesei" component={MesterekHirdetesei} />
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
+        <Route path="/allasborze-allashirdetesek-allas-kereses" component={MunkatKeresok} />
         <Route path="/munkat-keresok" component={MunkatKeresok} />
         <Route path="/aszf" component={Aszf} />
         <Route path="/adatvedelem" component={Adatvedelem} />

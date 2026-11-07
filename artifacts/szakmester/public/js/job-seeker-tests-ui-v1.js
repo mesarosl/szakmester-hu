@@ -39,7 +39,7 @@
   function routeIsActive() {
     var path = (window.location.pathname || '').replace(/\/+$/, '');
     var hash = (window.location.hash || '').replace(/^#/, '').replace(/\/+$/, '');
-    return /\/munkat-keresok$/i.test(path) || /^\/munkat-keresok(?:\/|$)/i.test(hash);
+    return /\/allasborze-allashirdetesek-allas-kereses$/i.test(path) || /^\/allasborze-allashirdetesek-allas-kereses(?:\/|$)/i.test(hash);
   }
 
   function routeStillMounted() {

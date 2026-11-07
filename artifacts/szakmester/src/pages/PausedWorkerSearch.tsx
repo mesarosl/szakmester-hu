@@ -276,7 +276,7 @@ export function PausedWorkerSearch() {
   useSeo({
     title: "Állásbörze | Szakmester.hu",
     description: "Munkát kereső emberek jóváhagyott profiljai szűrhetők szakma, munkavégzési hely és munkaidő szerint.",
-    canonical: "/munkat-keresok",
+    canonical: "/allasborze-allashirdetesek-allas-kereses",
   });
 
   useEffect(() => {

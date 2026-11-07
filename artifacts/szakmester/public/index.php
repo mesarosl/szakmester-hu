@@ -244,11 +244,11 @@ if ($uri === $masterBasePath) {
   $kw = 'munkahirdetés';
   $canon = $BASE . $uri;
   $robots = 'noindex, follow';
-} elseif ($uri === '/munkat-keresok') {
+} elseif ($uri === '/allasborze-allashirdetesek-allas-kereses') {
   $title = 'Munkat keresok - Szakemberek oneletrajzai | SZAKMESTER.HU';
   $desc  = 'Bongeszd Magyarorszag szakmai munkakeresiket! Villanyszerelok, komuvesek, festok es mas mesterek, akik munkat keresnek. Szakmester.hu';
   $kw    = 'munkat kereso szakember, villanyszerelo munkat keres, komuves munkat keres, festo munkat keres, mester profil';
-  $canon = $BASE . '/munkat-keresok';
+  $canon = $BASE . '/allasborze-allashirdetesek-allas-kereses';
 } elseif ($uri === '/tippek-trukkok') {
   $title = 'Tippek es Trukkök - Szakmai tanacsok haztulajdonosoknak | SZAKMESTER.HU';
   $desc  = 'Hasznos tippek: mikor hivj szakembert, mit csinallj egyedul, hogyan valassz megbizhato mestert. Villanyszerelo, festo, komuves tanacsok. Szakmester.hu.';

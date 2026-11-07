@@ -112,7 +112,7 @@ foreach ($records as $record) {
         '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok',
         '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*',
         '/kontakt', '/tippek-trukkok', '/tippek-trukkok/*', '/hirdetes-feladasa', '/reklamanyagok',
-        '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek',
+        '/allasborze-allashirdetesek-allas-kereses', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek',
         '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester',
         '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés',
         '/szakmestereknak', '/mesterségek', '/mesterségek/*',

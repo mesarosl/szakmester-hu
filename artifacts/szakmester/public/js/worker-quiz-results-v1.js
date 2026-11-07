@@ -7,9 +7,9 @@
   var quizUrl = new URL('php/worker-quiz.php', apiBase).href;
   // The reviewed Loopia build uses hash routes; the workspace preview uses history routes.
   var workerUrl = apiBase.pathname === '/'
-    ? new URL('#/munkat-keresok', apiBase).href
-    : new URL('munkat-keresok', apiBase).href;
-  document.querySelectorAll('a[href="./#/munkat-keresok"]').forEach(function (link) { link.href = workerUrl; });
+    ? new URL('#/allasborze-allashirdetesek-allas-kereses', apiBase).href
+    : new URL('allasborze-allashirdetesek-allas-kereses', apiBase).href;
+  document.querySelectorAll('a[href="./#/allasborze-allashirdetesek-allas-kereses"]').forEach(function (link) { link.href = workerUrl; });
   var state = { csrf: '', account: null, results: [], verifyToken: '', resetToken: '', busy: false };
   var accountSequence = 0, resultsSequence = 0;
   var resultsRegion = document.getElementById('results-region');

@@ -19,7 +19,7 @@
         "Ne korlátozza lehetőségeit egyetlen országra! Használja ki a nemzetközi megjelenés előnyeit, mutassa be szakmai tevékenységét, és tegye közzé hirdetését az adott ország működő Szakmester platformján is!",
         "Szakmester.hu – Több ország, több lehetőség, több szakmai kapcsolat!"
       ],
-      "links": [["Szakemberkereső", "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"], ["Munkafeladatok és megbízások", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"], ["Álláshirdetők", "/munkat-keresok?nezet=allashirdetok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"], ["Szakember hirdetések", "/szakember-hirdetesek"], ["Webshop és eszközbérlés", "/premium-shop/index.php"], ["Álláskeresők", "/munkat-keresok"]]
+      "links": [["Szakemberkereső", "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"], ["Munkafeladatok és megbízások", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"], ["Álláshirdetők", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetok"], ["Álláshirdetések", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek"], ["Szakember hirdetések", "/szakember-hirdetesek"], ["Webshop és eszközbérlés", "/premium-shop/index.php"], ["Álláskeresők", "/allasborze-allashirdetesek-allas-kereses"]]
     },
     "masters": {
       "path": "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",
@@ -38,7 +38,7 @@
       "h1": "Munkafeladatok és megbízások szakembereknek",
       "heading": "Munkabörze – szakmunka és szolgáltatási igények",
       "paragraphs": ["A Munkabörzén megrendelők által közzétett szakmunka- és szolgáltatási igények között kereshet. Ez a felület elvégzendő feladatokról és megbízásokról szól, nem munkáltatói álláshirdetésekről.", "Szakembert, kivitelezőt vagy vállalkozót keres egy elvégzendő feladathoz? A SzakMester.hu munkafeladási felületén bemutathatja, milyen munkára keres szakembert."],
-      "links": [["Munkafeladás", "/munka-feladas.php"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"]]
+      "links": [["Munkafeladás", "/munka-feladas.php"], ["Álláshirdetések", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek"]]
     },
     "post": {
       "path": "/munka-feladas.php",
@@ -51,16 +51,16 @@
       "links": [["Munkafeladás", "#hu-job-form"], ["További munkafeladatok", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"]]
     },
     "workers": {
-      "path": "/munkat-keresok",
+      "path": "/allasborze-allashirdetesek-allas-kereses",
       "title": "Álláskeresők és álláshirdetők – Állásbörze | SzakMester.hu",
       "description": "Álláskeresők és munkáltatók közös állásbörzéje. Keressen szakmai munkalehetőséget, mutassa be tapasztalatait vagy hirdessen meg betölthető állást.",
       "h1": "Álláskeresők és álláshirdetők – szakmai lehetőségek",
       "heading": "Külön felület álláskeresőknek és munkáltatóknak",
       "paragraphs": ["Álláskeresőként bemutathatja tapasztalatait és a keresett munkát. Munkáltatóként betölthető pozíciót hirdethet, vagy a hozzájárulással közzétett, jóváhagyott álláskeresői profilok között böngészhet.", "Az álláshirdető céget vagy vállalkozót jelent, aki munkatársat keres; az álláshirdetés pedig a meghirdetett munkalehetőség."],
-      "links": [["Álláskeresői regisztráció", "/registration.php?country=hu&role=worker"], ["Álláshirdetők", "/munkat-keresok?nezet=allashirdetok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"]]
+      "links": [["Álláskeresői regisztráció", "/registration.php?country=hu&role=worker"], ["Álláshirdetők", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetok"], ["Álláshirdetések", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek"]]
     },
     "employers": {
-      "path": "/munkat-keresok?nezet=allashirdetok",
+      "path": "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetok",
       "title": "Álláshirdetés feladás – Munkaerő keresése | SzakMester.hu",
       "description": "Munkatársat, szakmunkást vagy tapasztalt szakembert keres? Adjon fel álláshirdetést, mutassa be az álláslehetőséget, és érje el a megfelelő jelentkezőket!",
       "h1": "Álláshirdetők – Hirdessen meg álláslehetőséget!",
@@ -69,16 +69,16 @@
       "items": ["Építőipari állások és szakmunkás állások.", "Villanyszerelői és gépészeti munkakörök.", "Festő, burkoló és kőműves állások.", "Asztalos, lakatos és hegesztő állások.", "Szerelői és karbantartói munkakörök.", "Betanított és segédmunkák.", "Teljes munkaidős és részmunkaidős állások.", "Alkalmi és projektalapú munkalehetőségek."],
       "detailsHeading": "Álláshirdetésében adja meg:",
       "details": ["A betöltendő munkakör megnevezését.", "A munkavégzés helyét.", "A szükséges szakmai tapasztalatot.", "Az elvárt végzettséget vagy képesítést.", "A munkavégzés időtartamát és formáját.", "A bérezést vagy fizetési feltételeket.", "A jelentkezés módját és a kapcsolattartási adatokat."],
-      "links": [["Álláshirdetés feladása", "/registration.php?country=hu&role=master&mode=login"], ["Álláskeresők", "/munkat-keresok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"]]
+      "links": [["Álláshirdetés feladása", "/registration.php?country=hu&role=master&mode=login"], ["Álláskeresők", "/allasborze-allashirdetesek-allas-kereses"], ["Álláshirdetések", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek"]]
     },
     "offers": {
-      "path": "/munkat-keresok?nezet=allashirdetesek",
+      "path": "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek",
       "title": "Álláshirdetések – Szakmai munkalehetőségek | SzakMester.hu",
       "description": "Böngésszen a meghirdetett szakmai álláslehetőségek között. Munkavégzési hely, munkakör és munkavégzési forma alapján keresse az Önnek megfelelő állást.",
       "h1": "Álláshirdetések – meghirdetett munkalehetőségek",
       "heading": "Álláslehetőségek és munkaerő keresése",
       "paragraphs": ["Az álláshirdetések munkáltatók által meghirdetett, betölthető pozíciókat jelentenek. A megjelenő hirdetések között a helyszín, a munkakör és a munkavégzés formája szerint kereshet.", "Új munkatársat keres? Az álláshirdetői nézetben bemutathatja az elvárásokat és a munkafeltételeket. Ha nincs találat, nem jelenítünk meg kitalált álláshirdetéseket."],
-      "links": [["Álláshirdetés feladása", "/munkat-keresok?nezet=allashirdetok"], ["Álláskeresők", "/munkat-keresok"]]
+      "links": [["Álláshirdetés feladása", "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetok"], ["Álláskeresők", "/allasborze-allashirdetesek-allas-kereses"]]
     },
     "ads": {
       "path": "/szakember-hirdetesek",

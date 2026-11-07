@@ -40,7 +40,7 @@
   };
 
   const routeAliases = {
-    hu: ["munkat-keresok"], ro: ["caut-loc-de-munca", "caut-de-lucru", "persoane-in-cautarea-unui-loc-de-munca"],
+    hu: ["allasborze-allashirdetesek-allas-kereses"], ro: ["caut-loc-de-munca", "caut-de-lucru", "persoane-in-cautarea-unui-loc-de-munca"],
     pl: ["szukam-pracy"], nl: ["werkzoekenden"], at: ["arbeitssuchende"], de: ["arbeitssuchende"],
     si: ["iscem-delo"], hr: ["trazim-posao"], ba: ["trazim-posao"], rs: ["trazim-posao"],
     me: ["trazim-posao"], mk: ["baram-rabota"]

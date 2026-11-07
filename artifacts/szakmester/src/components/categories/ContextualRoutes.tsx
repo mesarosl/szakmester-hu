@@ -9,7 +9,7 @@ export function ContextualRoutes({ profession, category, subcategory }: { profes
   const query = category ? `?category=${encodeURIComponent(category)}${subcategory ? `&subcategory=${encodeURIComponent(subcategory)}` : ""}` : "";
   const destinations = [
     { title: "Szakembert keresek", eyebrow: "Otthon / feladat", icon: HardHat, href: `${MASTER_BASE_PATH}${query}`, text: `${context} a szakemberkeresőben szakma és helyszín szerint tájékozódhat. A nyilvános mesterprofilok jelenleg nem jelennek meg.`, free: "A megrendelő ajánlatkérése", availability: "A nyilvános profilok most nem elérhetők" },
-    { title: "Munkát keresek", eyebrow: "Szakmai út", icon: UsersRound, href: `/munkat-keresok${query}`, text: `${context} a munkakeresői profil segítene bemutatni a tapasztalatot és a vállalt munkát. Nyilvános megjelenés csak jóváhagyással lehetséges; most szünetel.`, free: "A munkakeresői hirdetés díja", availability: null },
+    { title: "Munkát keresek", eyebrow: "Szakmai út", icon: UsersRound, href: `/allasborze-allashirdetesek-allas-kereses${query}`, text: `${context} a munkakeresői profil segítene bemutatni a tapasztalatot és a vállalt munkát. Nyilvános megjelenés csak jóváhagyással lehetséges; most szünetel.`, free: "A munkakeresői hirdetés díja", availability: null },
     { title: "Feladatot adnék fel", eyebrow: "Munkabörze", icon: BriefcaseBusiness, href: `${JOB_BASE_PATH}${query}`, text: `${context} a tervezett feladatfeladásnál a szakma és település számít, a pontos cím nem lenne nyilvános. A feladás jelenleg szünetel.`, free: "Megrendelőként a feladat meghirdetése és az ajánlatkérés", availability: null },
   ];
   return <section className="context-routes" data-category-information aria-label="Kapcsolódó tájékoztatók">

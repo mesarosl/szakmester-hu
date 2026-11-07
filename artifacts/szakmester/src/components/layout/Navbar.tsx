@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { label: "Főoldal", path: "/" },
   { label: "Szakmester kereső", path: MASTER_BASE_PATH },
   { label: "Munkabörze", path: JOB_BASE_PATH },
-  { label: "Állásbörze", path: "/munkat-keresok" },
+  { label: "Állásbörze", path: "/allasborze-allashirdetesek-allas-kereses" },
   { label: "Tippek és trükkök", path: "/tippek-trukkok" },
   { label: "Kontakt", path: "/kontakt" },
   { label: "Szakember hirdetések", path: "/szakember-hirdetesek" },

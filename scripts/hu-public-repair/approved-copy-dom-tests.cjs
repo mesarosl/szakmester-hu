@@ -6,7 +6,7 @@ config.pages.home.slider=JSON.parse(fs.readFileSync("artifacts/szakmester/public
 const code=fs.readFileSync("artifacts/szakmester/public/js/hu-approved-copy.js","utf8");
 let checks=0;
 function fixture(key){
- const page=config.pages[key],url=new URL(config.origin+(key==="employers"?"/?nezet=allashirdetok#/munkat-keresok":page.path));
+ const page=config.pages[key],url=new URL(config.origin+(key==="employers"?"/?nezet=allashirdetok#/allasborze-allashirdetesek-allas-kereses":page.path));
  const extra=key==="jobs"?'<section data-job-board-hero-copy-compat><div class="direction-hero__intro"><h1>Így halad a munka.</h1></div></section><section class="job-live"><h1 id="job-live-title">Milyen munkát keres?</h1></section>':"";
   const columns=["Szakmesterek","Munkabörze","Munkát keresek","Mesterhirdetések","Webshop"].map((x,i)=>`<a class="direction-hero__column${i===0?" is-active":""}" href="/#/munkat-keresok"><span class="direction-hero__column-label"><span>${x}</span><span></span></span><span class="direction-hero__column-expanded"><strong>${x}</strong></span></a>`).join("");
   const {document}=parseHTML(`<html><head><title>Régi</title><script id="hu-approved-copy-config" type="application/json">${JSON.stringify(config)}</script></head><body><div id="root"><div><header>Menu</header><section class="direction-hero"><div class="direction-hero__intro"><h1>Régi főcím</h1></div>${columns}<div class="direction-hero__story"><p class="direction-hero__eyebrow">Régi</p><h2>Régi</h2><p>Régi leírás</p><a class="direction-hero__cta" href="/">Régi gomb<svg></svg></a></div><img class="direction-hero__image"></section>${extra}<button data-mode="offers">Munkáltatók</button><button data-mode="seekers">Álláskeresők</button><form id="keep-form"><input value="Megőrzött adat"></form><footer>Megőrzött lábléc</footer></div></div></body></html>`);
@@ -65,7 +65,7 @@ for(const key of ["home","jobs","workers","employers","offers","ads"]){
   f.handlers.click({target:d.querySelector('[data-mode="offers"]')});
   while(f.timers.length)f.timers.shift()();
   assert.equal(new URL(f.location.href).searchParams.get("nezet"),"allashirdetok");
-  assert.equal(new URL(f.location.href).hash,"#/munkat-keresok");
+  assert.equal(new URL(f.location.href).hash,"#/allasborze-allashirdetesek-allas-kereses");
   assert.equal(d.title,config.pages.employers.title);checks+=5;
   const h1=d.querySelector("h1");h1.textContent="Régi React-főcím";d.title="Régi React-SEO";
   f.observers[0]([{target:h1}]);f.observers[1]([]);

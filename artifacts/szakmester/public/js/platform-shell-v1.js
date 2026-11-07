@@ -25,7 +25,7 @@
     ["/szakember-kategoria-mester-kategoriak-mestersegek-leirasai", "categories"], ["/mesterségek", "categories"],
     ["/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", "masters"], ["/szakmesterek", "masters"],
     ["/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "jobs"], ["/munkaborze", "jobs"], ["/munka-feladas.php", "jobs"],
-    ["/munkat-keresok", "workers"], ["/tippek-trukkok", "tips"],
+    ["/allasborze-allashirdetesek-allas-kereses", "workers"], ["/tippek-trukkok", "tips"],
     ["/rolunk", "about"], ["/kontakt", "contact"], ["/kapcsolat", "contact"],
     ["/szakember-hirdetesek", "ads"], ["/mesterek-hirdetesei", "ads"], ["/webshop", "shop"], ["/premium-shop", "shop"],
     ["/sos-mentoszolgalat.php", "sos"]

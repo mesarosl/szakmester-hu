@@ -14,7 +14,7 @@
       "terms": ["munkakereső", "álláskereső", "munkát keresek", "munkaerő keresése"],
       "match": ["munka kereso", "allas kereso", "elhelyezkedes"],
       "answer": "Munkakeresőt vagy álláskeresőt keres? Ez a munkát kereső személy bemutatkozása, nem egy munkáltató által meghirdetett állás. A feladó nyilvános adatai alapján tájékozódhat.",
-      "path": "/munkat-keresok"
+      "path": "/allasborze-allashirdetesek-allas-kereses"
     },
     "job": {
       "label": "Munkafeladat, szakmai megbízás",

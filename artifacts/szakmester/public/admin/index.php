@@ -1891,7 +1891,7 @@ if ($tab === 'banners') {
         $studioCta = trim((string)($_POST['studioCta'] ?? ''));
         $studioYoutube = trim((string)($_POST['studioYoutube'] ?? ''));
         $errors = [];
-        $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*', '/munkaborze', '/munkaborze/*', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*', '/kontakt', '/tippek-trukkok', '/tippek-trukkok/*', '/hirdetes-feladasa', '/reklamanyagok', '/munkat-keresok', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*'];
+        $validPages = ['*', '/', '/szakmesterek', '/szakmesterek/*', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester', '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/*', '/munkaborze', '/munkaborze/*', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok', '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok/*', '/kontakt', '/tippek-trukkok', '/tippek-trukkok/*', '/hirdetes-feladasa', '/reklamanyagok', '/allasborze-allashirdetesek-allas-kereses', '/aszf', '/adatvedelem', '/cookie-kezeles', '/arjegyzek', '/impresszum', '/rolunk', '/szabalyzat', '/regisztracio/mester', '/regisztracio/munkas', '/regisztracio/megrendelo', '/belepés', '/szakmestereknak', '/mesterségek', '/mesterségek/*', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai', '/szakember-kategoria-mester-kategoriak-mestersegek-leirasai/*'];
         foreach (readJson(CATEGORIES_DATA_FILE) as $category) {
             if (!empty($category['slug'])) {
                 $validPages[] = '/mesterségek/' . $category['slug'];
@@ -2910,7 +2910,7 @@ $BANNER_PAGES = [
     '/kontakt'          => '✉️ Kapcsolat',
     '/hirdetes-feladasa' => '📣 Hirdetés feladása',
     '/reklamanyagok' => '🖼️ Reklámanyagok',
-    '/munkat-keresok' => '🔧 Munkát keresők',
+    '/allasborze-allashirdetesek-allas-kereses' => '🔧 Munkát keresők',
     '/aszf' => '⚖️ Általános szerződési feltételek',
     '/adatvedelem' => '🔒 Adatvédelem',
     '/cookie-kezeles' => '🍪 Cookie kezelés',
@@ -4680,7 +4680,7 @@ elseif ($tab === 'settings' && isAdmin()): ?>
   $heroDestinations = [
       'master' => '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester',
       'jobs' => '/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok',
-      'worker' => '/munkat-keresok',
+      'worker' => '/allasborze-allashirdetesek-allas-kereses',
       'ads' => '/mesterek-hirdetesei',
       'shop' => '/webshop',
   ];

@@ -34,7 +34,7 @@ final class HuSliderSeo {
         return in_array($path,self::pages(),true)||preg_match('~^/(?:szakember-kategoria-mester-kategoriak-mestersegek-leirasai|tippek-trukkok|mesterek-hirdetesei|szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester)/[\pL\pN_./-]+$~uD',$path)===1;
     }
     public static function pages(): array {
-        $paths=['/',self::MASTERS,self::CATEGORIES,self::JOBS,'/munkat-keresok','/kontakt','/tippek-trukkok','/rolunk','/arjegyzek','/impresszum','/aszf','/adatvedelem','/cookie-kezeles','/mesterek-hirdetesei','/webshop'];
+        $paths=['/',self::MASTERS,self::CATEGORIES,self::JOBS,'/allasborze-allashirdetesek-allas-kereses','/kontakt','/tippek-trukkok','/rolunk','/arjegyzek','/impresszum','/aszf','/adatvedelem','/cookie-kezeles','/mesterek-hirdetesei','/webshop'];
         foreach(self::json('php/international-seo/site.json')['rows']??[] as $row)
             if(($row['site']??'')==='szakmester'&&is_string($row['path']??null))$paths[]=$row['path'];
         return array_values(array_unique($paths));
@@ -54,7 +54,7 @@ final class HuSliderSeo {
             $defaults=self::json('data/home-hero-defaults.json')['entries']??[];
             $stored=self::json('admin-data/site-config.json')['homeHero']['entries']??[];
             $byId=[];foreach($stored as $entry)if(is_array($entry)&&is_string($entry['id']??null))$byId[$entry['id']]=$entry;
-            $links=['master'=>self::MASTERS,'jobs'=>self::JOBS,'worker'=>'/munkat-keresok','ads'=>'/mesterek-hirdetesei','shop'=>'/premium-shop/index.php'];
+            $links=['master'=>self::MASTERS,'jobs'=>self::JOBS,'worker'=>'/allasborze-allashirdetesek-allas-kereses','ads'=>'/mesterek-hirdetesei','shop'=>'/premium-shop/index.php'];
             foreach($defaults as $entry){
                 $entry=array_merge($entry,$byId[$entry['id']]??[]);
                 foreach(['tileImage','mediaUrl'] as $field){
@@ -79,7 +79,7 @@ final class HuSliderSeo {
             foreach(self::json('images/job-board-scenes/assets.json')['scenes']??[] as $scene)
                 foreach(['file','small'] as $key)self::add($out,'images/'.($scene[$key]??''),(string)($scene['alt']??''),self::JOBS);
         }
-        if($path==='/munkat-keresok'){
+        if($path==='/allasborze-allashirdetesek-allas-kereses'){
             foreach([
                 'allaskeresok-nyugdijas-fiatalok-munkasok'=>'Álláskeresők: nyugdíjas, fiatal felnőtt tanulók és munkások – MI-illusztráció, nem valós tagok.',
                 'munkaltatok-sikeres-vallalkozok'=>'Női és férfi munkáltatók, vállalkozók – MI-illusztráció, nem valós hirdetők.',
