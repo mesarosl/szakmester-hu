@@ -86,7 +86,9 @@ function huApprovedCopyDocument(string $html): string {
                 if ($selected['key']==='home') {
                     $part=preg_replace_callback('~(<main\b[^>]*>)([\s\S]*?)(</main>)~i',static function($m)use($page,$article){
                         $remaining=preg_replace('~<h1\b[^>]*>[\s\S]*?</h1>~i','',$m[2],1);
-                        return $m[1].huApprovedCopyHomeSlider($page).$article.$remaining.$m[3];
+                        // The full text moves into the existing Hirdetés carousel.
+                        // Retain a non-script fallback, not a duplicate visible section.
+                        return $m[1].huApprovedCopyHomeSlider($page).'<noscript>'.$article.'</noscript>'.$remaining.$m[3];
                     },$part,1);
                 } else $part=preg_replace_callback('~(<main\b[^>]*>)~i',static fn($m)=>$m[1].$article,$part,1);
                 $inserted=true;
@@ -124,5 +126,12 @@ function huApprovedCopyDocument(string $html): string {
     $html=preg_replace_callback('~(src=["\\\'][^"\\\']+/js/[^"\\\']+\\.js)(?:\\?[^"\\\']*)?(["\\\'])~i',static fn($m)=>$m[1].'?employment-url=20261107'.$m[2],$html);
     $html=preg_replace('~(src=["\'][^"\']*/js/(?:job-seeker-toolkit-v1|job-seeker-tests-ui-v1|job-seeker-layout-v1)\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=employment-resources-20261107$2',$html);
     $html=preg_replace('~(src=["\'][^"\']*/js/hu-approved-copy\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-mobile-slider-20261107$2',$html);
+    foreach (['ad-slider-trial','banner-studio-live'] as $module) {
+        $asset=dirname(__DIR__).'/js/'.$module.'.js';
+        $version=substr(hash_file('sha256',$asset),0,16);
+        $html=preg_replace('~(src=["\'][^"\']*/js/'.preg_quote($module,'~').'\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=home-platform-promo-'.$version.'$2',$html);
+    }
+    $adCssVersion=substr(hash_file('sha256',dirname(__DIR__).'/css/ad-slider-trial.css'),0,16);
+    $html=preg_replace('~(href=["\'][^"\']*/css/ad-slider-trial\.css)(?:\?[^"\']*)?(["\'])~i','$1?v=home-platform-promo-'.$adCssVersion.'$2',$html);
     return str_ireplace('</head>',$tags.'</head>',$html);
 }

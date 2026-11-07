@@ -76,3 +76,11 @@ A reklámfelületek minden országban éles sarkúak legyenek, ne tompítottak. 
 **Why:** A tulajdonos ismételten jelezte, hogy a lekerekített reklámfelület megsérti a korábban megbeszélt egységes megjelenést.
 
 **How to apply:** Módosításkor a teljes reklámkeretet vizsgáld, a szülőelemekkel együtt. Az egységes sarkokkal együtt őrizd meg a jóváhagyott képeket, logókat, feliratokat, térközt és mozgást.
+
+## Nemzetközi szakmai lehetőségek bemutatója
+
+A „Szakmai lehetőségek határok nélkül – egy platform, több ország, nagyobb elérés!” tartalom a meglévő „Hirdetés” forgóba tartozik, több képes diára bontva, a leírásával és blokkhoz kapcsolt SEO-adataival együtt. A korábbi önálló hosszú szövegrész eltávolítása engedélyezett a sikeres áthelyezés után.
+
+**Why:** A tulajdonos a különálló szövegrészt nem találta szépnek, és kifejezetten a meglévő hirdetési blokkba kérte áttenni, nem új szekcióba.
+
+**How to apply:** Ne állítsd vissza külön látható cikként, és ne keverd össze a főoldali felső képes sliderrel vagy annak „Szakember hirdetések” diájával. A meglévő reklámok és videó maradjanak. A terjeszkedés terv; csak működő országos oldalon, külön közzétett és helyileg jóváhagyott hirdetésről beszélj, automatikus országközi publikálás nélkül.

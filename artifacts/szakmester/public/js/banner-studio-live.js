@@ -472,16 +472,19 @@
         record.studioAlign, record.studioWidth, record.studioHeight, record.placement,
         record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords, record._key
       ]);
+      const effectiveKey = home && position === 1 && window.SzakmesterAdTrial
+        ? JSON.stringify([key, window.SzakmesterAdTrial.promoVersion?.() || ""])
+        : key;
       let slot = existing;
       try {
-        if (!slot || slot.dataset.bannerRecordKey !== key) {
+        if (!slot || slot.dataset.bannerRecordKey !== effectiveKey) {
           // Build and place the replacement before retiring a working advert.
           // A bad creative must not remove the existing advert or escape into
           // the application's global error handler.
           slot = position === 1 && window.SzakmesterAdTrial
             ? window.SzakmesterAdTrial.build(record, position)
             : buildBanner(record, position);
-          slot.dataset.bannerRecordKey = key;
+          slot.dataset.bannerRecordKey = effectiveKey;
         }
         const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);
         if (placed && existing && slot !== existing) existing.remove();
@@ -508,6 +511,7 @@
     window.setTimeout(scan, 140);
   }
   window.addEventListener("paid-ads-ready", schedule);
+  window.addEventListener("hu-home-platform-promo-ready", schedule);
 
   function onNavigation() {
     schedule();

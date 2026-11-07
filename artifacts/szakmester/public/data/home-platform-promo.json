@@ -1,0 +1,68 @@
+{
+  "version": "hu-home-platform-promo-1",
+  "seo": {
+    "title": "Szakmai lehetőségek határok nélkül – Szakmester.hu",
+    "description": "Ismerje meg a Szakmester.hu szakmai és üzleti platformját, valamint a működő országos felületeken történő, külön közzétett hirdetési lehetőségeket.",
+    "keywords": "szakmai lehetőségek, szakemberkeresés, munkavállalás, álláshirdetés, kivitelezési megbízás, szakmai platform"
+  },
+  "slides": [
+    {
+      "heading": "Szakmai lehetőségek határok nélkül – egy platform, több ország, nagyobb elérés!",
+      "image": "images/home-platform-promo/szakmester-villanyszerelo-szakmai-lehetosegek-1024.webp",
+      "alt": "Villanyszerelő szakember munkavégzés közben",
+      "paragraphs": [
+        "A Szakmester.hu egy folyamatosan bővülő nemzetközi szakmai és üzleti platform, amely összekapcsolja a szakembereket, vállalkozásokat, munkáltatókat és megrendelőket. Célunk, hogy egyetlen felületen biztosítsunk lehetőséget szakemberkeresésre, munkavállalásra, álláshirdetésre, kivitelezési megbízások közzétételére és új üzleti kapcsolatok kialakítására."
+      ]
+    },
+    {
+      "heading": "Nemzetközi terjeszkedés",
+      "image": "images/home-platform-promo/szakmester-nemzetkozi-szakmai-kapcsolatok-1024.webp",
+      "alt": "Két szakember közösen egyeztet egy tervrajzot a műhelyben",
+      "paragraphs": [
+        "Platformunk nem áll meg Magyarország határainál! A Szakmester.hu nemzetközi terjeszkedésének keretében Hollandia, Németország, Olaszország, a balkáni országok és Törökország piacain is jelen kíván lenni. Ezzel új lehetőségeket teremtünk azoknak a magyar és külföldi szakembereknek, vállalkozásoknak és munkáltatóknak, akik saját országukon kívül is szeretnének munkát vállalni, megbízásokat találni vagy új üzleti partnereket elérni."
+      ]
+    },
+    {
+      "heading": "Hirdetés az adott ország működő oldalán",
+      "image": "images/home-platform-promo/szakmester-asztalos-nemzetkozi-hirdetes-1024.webp",
+      "alt": "Asztalos szakember dolgozik egy faanyaggal",
+      "paragraphs": [
+        "Hirdesse meg szolgáltatását, vállalkozását, állásajánlatát vagy munkafeladatát több országban is! Az adott ország működő, hirdetésfogadásra megnyitott Szakmester oldalán külön is tegye közzé hirdetését: ezzel további érdeklődőket érhet el, növelheti hirdetése láthatóságát, és egy újabb lehetőséget teremthet magának a munkaszerzésre és az üzleti kapcsolatépítésre. A megjelenés az adott ország feltételeihez és jóváhagyásához kötött; a hirdetések nem kerülnek át automatikusan más országok oldalaira."
+      ]
+    },
+    {
+      "heading": "Szakmák és szolgáltatások",
+      "image": "images/home-platform-promo/szakmester-asztalos-szolgaltatasok-1024.webp",
+      "alt": "Asztalos szakember munkája a műhelyben",
+      "paragraphs": [
+        "Legyen szó villanyszerelésről, vízvezeték-szerelésről, festésről, burkolásról, építőipari kivitelezésről, felújításról, gépészeti munkákról vagy más szakmai szolgáltatásról, célunk, hogy a megfelelő szakember és a megfelelő megrendelő egymásra találjon."
+      ]
+    },
+    {
+      "heading": "Munka, megbízás és helyi feltételek",
+      "image": "images/home-platform-promo/szakmester-munka-es-megbizas-1024.webp",
+      "alt": "Álláskereső szakember munkalehetőségeket keres",
+      "paragraphs": [
+        "A munkáltatók új munkatársakat kereshetnek, a szakemberek új álláslehetőségeket és kivitelezési megbízásokat találhatnak, a vállalkozások pedig a működő országos felületeken bemutathatják szolgáltatásaikat. A külföldi munkalehetőség, a szakmunkás állás és az építőipari munka keresésekor mindig tájékozódjon a helyi munkavállalási és vállalkozási feltételekről."
+      ]
+    },
+    {
+      "heading": "Mutassa be szakmai tevékenységét",
+      "image": "images/home-platform-promo/szakmester-festo-szakmai-bemutatkozas-1024.webp",
+      "alt": "Festő szakember felújítási munkát végez",
+      "paragraphs": [
+        "Ne korlátozza lehetőségeit egyetlen országra! Használja ki a nemzetközi megjelenés előnyeit, mutassa be szakmai tevékenységét, és tegye közzé hirdetését az adott ország működő Szakmester platformján is!",
+        "Szakmester.hu – Több ország, több lehetőség, több szakmai kapcsolat!"
+      ]
+    }
+  ],
+  "links": [
+    { "label": "Szakemberkereső", "url": "https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester" },
+    { "label": "Munkafeladatok és megbízások", "url": "https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok" },
+    { "label": "Álláshirdetők", "url": "https://www.szakmester.hu/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetok" },
+    { "label": "Álláshirdetések", "url": "https://www.szakmester.hu/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek" },
+    { "label": "Szakember hirdetések", "url": "https://www.szakmester.hu/szakember-hirdetesek" },
+    { "label": "Webshop és eszközbérlés", "url": "https://www.szakmester.hu/premium-shop/index.php" },
+    { "label": "Álláskeresők", "url": "https://www.szakmester.hu/allasborze-allashirdetesek-allas-kereses" }
+  ]
+}

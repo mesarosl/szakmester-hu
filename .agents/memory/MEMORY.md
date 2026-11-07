@@ -60,7 +60,7 @@
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
 - [Zászlók képi ellenőrzése](flag-visual-verification.md) — a teljes oldalkép lazy zászlókat üresen mutathat; a kis zászlók azonnal töltődjenek.
 - [Mesterek reklámvideója](master-promo-videos.md) — privát regisztrációs videóelőnézet engedélyezett; automatikus közösségi publikálás maradjon kikapcsolva.
-- [Főoldali reklámfelületek](home-ad-surface.md) — kézírásos „Reklám felület”; három külön új mesterkép, valódi márkalogók és váltakozó országos beharangozók.
+- [Főoldali reklámfelületek](home-ad-surface.md) — elkülönített reklámhelyek; a nemzetközi bemutató a meglévő „Hirdetés” forgóba tartozik, nem külön cikkbe.
 - [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.
 - [Csomagrészletek jóváhagyása](package-details-approval.md) — szögletes kártyák és felugró ablak, nem lenyíló panel; új tartalom csak közös átbeszélés után.
 - [Munkaterületi memóriahiány](workspace-memory-pressure.md) — elakadáskor az indexelő mellett a lezárt auditböngészők felhalmozott átmeneti profiljait is ellenőrizd.

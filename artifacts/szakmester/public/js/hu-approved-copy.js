@@ -19,7 +19,14 @@
   }
   normalizeOldAdsHash();
   window.addEventListener("hashchange",normalizeOldAdsHash);
-   let config=null,scheduled=false,modeKey="",postOpened=false;
+   let config=null,scheduled=false,modeKey="",postOpened=false,homePromoMounted=false;
+  window.addEventListener("hu-home-platform-promo-mounted",event=>{
+    const root=event.detail?.root;
+    if(!root?.isConnected || root.id!=="hirdetes-1" || root.dataset.huHomePlatformPromo!==event.detail.version)return;
+    homePromoMounted=true;
+    document.querySelectorAll('[data-hu-approved-copy="home"]').forEach(node=>node.remove());
+    schedule();
+  });
   function route() {
     let path=location.pathname,params=new URLSearchParams(location.search);
     if (base.pathname!=="/" && path.startsWith(base.pathname)) path="/"+path.slice(base.pathname.length);
@@ -170,6 +177,8 @@
     scheduled=false;const current=selected();
     if(!current){document.querySelectorAll("[data-hu-approved-copy]").forEach(n=>n.remove());modeKey="";postOpened=false;return;}
     const {page,key}=current;
+    const mountedHomePromo=document.querySelector('#hirdetes-1[data-hu-home-platform-promo]');
+    homePromoMounted=Boolean(mountedHomePromo?.isConnected && mountedHomePromo.dataset.promoMounted==="true");
     if(key==="jobs"){
       // This compatibility explainer is native-owned, not a React host node.
       const old=document.querySelector("[data-job-board-hero-copy-compat] .direction-hero__intro h1");
@@ -196,19 +205,23 @@
     const first=main.querySelector("h1");
     if(first && !first.hasAttribute("data-hu-copy-heading"))first.dataset.huCopyHeading="";
     if(key!=="masters" && key!=="home" && first && first.textContent!==page.h1)first.textContent=page.h1;
-    const old=main.querySelector("[data-hu-approved-copy]");
-    if(!old || old.dataset.huApprovedCopy!==key) {
-      const next=makeArticle(page,key);
-      if(old)old.replaceWith(next);
-      else {
-        const hero=first?.closest("section");
-        if(hero && hero.parentElement===main)hero.after(next);else main.prepend(next);
+    if(key==="home" && homePromoMounted) {
+      main.querySelectorAll('[data-hu-approved-copy="home"]').forEach(node=>node.remove());
+    } else {
+      const old=main.querySelector("[data-hu-approved-copy]");
+      if(!old || old.dataset.huApprovedCopy!==key) {
+        const next=makeArticle(page,key);
+        if(old)old.replaceWith(next);
+        else {
+          const hero=first?.closest("section");
+          if(hero && hero.parentElement===main)hero.after(next);else main.prepend(next);
+        }
       }
-    }
-    if(key==="home"){
-      const hero=main.querySelector(".direction-hero"),copy=main.querySelector('[data-hu-approved-copy="home"]');
-      // Only our native-owned copy moves; React host elements stay untouched.
-      if(hero && copy && hero.nextElementSibling!==copy)hero.after(copy);
+      if(key==="home"){
+        const hero=main.querySelector(".direction-hero"),copy=main.querySelector('[data-hu-approved-copy="home"]');
+        // Only our native-owned copy moves; React host elements stay untouched.
+        if(hero && copy && hero.nextElementSibling!==copy)hero.after(copy);
+      }
     }
     // Both roles remain available. Query views select the existing employer mode.
     if((key==="employers" || key==="offers") && modeKey!==page.path) {
