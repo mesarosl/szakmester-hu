@@ -23,7 +23,7 @@ async function main(){
   for(const p of plans)if(p.before){
    const dest=backup+"/"+p.name.replaceAll("/","_");await c.uploadFrom(Readable.from(p.before),dest);assert.equal(sha(await read(c,dest)),sha(p.before));
   }
-  const receipt={backup,files:released.files,removed:released.removed||[],scope:"Owner correction: remove the first three old creatives from this HU homepage Hirdetés carousel, show only six matching new people photographs separately from corresponding full text. Keep seven links, block SEO and homepage metadata; other advertising slots unchanged."};
+  const receipt={backup,files:released.files,removed:released.removed||[],scope:"Owner correction: smaller, modern HU homepage Hirdetés carousel in dark navy/orange, with alternating photo sides. Keep all six people photographs, full text, seven links, section SEO and homepage metadata. Other advertising slots unchanged."};
   await fs.mkdir(out,{recursive:true});
   for(const p of plans){
    await c.ensureDir(root+p.name.split("/").slice(0,-1).join("/"));

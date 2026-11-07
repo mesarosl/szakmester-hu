@@ -90,3 +90,9 @@ A tulajdonos utólag kifejezetten eltávolíttatta ebből a forgóból az első 
 **Why:** A tulajdonos jelezte: „az elso 3 hir felesleges” és „ez legyen egy kepes hirdetes a megfelelo szoveghez”, majd új embereket ábrázoló képek keresését vagy készítését kérte.
 
 **How to apply:** Csak ebben a főoldali forgóban vedd ki a három régi kreatívot; más reklámhelyekre ez nem törlési engedély. Ne hozd vissza a korábbi reklámokat vagy videót, és ne helyettesítsd az új képeket meglévő hero-fotók sötétített újrahasznosításával.
+
+A bemutató hirdetése legyen kisebb és modernebb, a saját oldalra jellemző sötét színekkel. A képek ne mind ugyanazon az oldalon legyenek.
+
+**Why:** A tulajdonos túl nagynak találta a világos, minden dián bal oldali képet használó változatot, és ezt a pontosítást kérte.
+
+**How to apply:** Sötétkék–narancssárga felület, jól látható önálló fotók, diánként váltakozó képelhelyezés; ne hozd vissza a nagy világos paneleket vagy a felesleges üres mobilos magasságot. A teljes szöveg és a korábban elfogadott képek maradjanak.
