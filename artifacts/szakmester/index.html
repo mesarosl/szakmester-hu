@@ -275,6 +275,8 @@ a.selectable-contact.contact-intent[data-contact-intent="email"]:hover { backgro
   "use strict";
   if (window.SiteContentProtection) return;
   var started = false;
+  // Temporary owner-requested text review; image and server protections remain.
+  var textCopyPaused = true;
   var observer = null;
   var editable = 'input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"]), [data-allow-copy], [data-content-protection-exempt], .selectable-contact, a[href^="tel:"], a[href^="mailto:"], a[href^="viber:"], a[href^="whatsapp:"], a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"], a[href^="https://invite.viber.com/"]';
   var contactLinks = 'a[href^="tel:"], a[href^="mailto:"], a[href^="viber:"], a[href^="whatsapp:"], a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"], a[href^="https://invite.viber.com/"]';
@@ -327,7 +329,7 @@ a.selectable-contact.contact-intent[data-contact-intent="email"]:hover { backgro
     return excluded.test(route) || document.body?.hasAttribute("data-content-protection-exempt");
   }
   function sync() {
-    document.documentElement.classList.toggle("site-content-protected", started && !exemptRoute());
+    document.documentElement.classList.toggle("site-content-protected", started && !textCopyPaused && !exemptRoute());
     if (started) enhanceContacts();
   }
   function selectionExempt() {
@@ -353,11 +355,11 @@ a.selectable-contact.contact-intent[data-contact-intent="email"]:hover { backgro
     if (!started || exemptRoute()) return;
     var key = String(event.key).toLowerCase();
     if (key === "f12" || ((event.ctrlKey || event.metaKey) && key === "u")
-        || ((event.ctrlKey || event.metaKey) && ["c", "x"].includes(key) && !exemptEvent(event))) {
+        || (!textCopyPaused && (event.ctrlKey || event.metaKey) && ["c", "x"].includes(key) && !exemptEvent(event))) {
       event.preventDefault();
     }
   }
-  function clipboard(event) { if (applies(event)) event.preventDefault(); }
+  function clipboard(event) { if (!textCopyPaused && applies(event)) event.preventDefault(); }
   function contextMenu(event) {
     if (!applies(event)) return;
     if (event.target instanceof Element && event.target.closest("img, picture, canvas, image")) event.preventDefault();
