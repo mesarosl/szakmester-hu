@@ -264,6 +264,24 @@
   }
   window.HuPublicRepair = window.HuPublicRepair || {};
   window.HuPublicRepair.openTip = openTip;
+  // Editorial flags win when supplied; otherwise foreground risk prevention and
+  // currently relevant seasonal advice. No article or publication data is changed.
+  function importantTips(articles, month = new Date().getMonth() + 1) {
+    const winter = month >= 10 || month <= 3;
+    const score = article => {
+      const text = searchable([article.title, article.excerpt].join(" "));
+      let value = article.featured === true ? 10000 : 0;
+      if (Number.isFinite(article.priority)) value += Math.max(-100, Math.min(100, article.priority)) * 100;
+      if (/szen.monoxid|aramutes|gazszivarg|tuzveszely|eletveszely|erintesvedelem/.test(text)) value += 1000;
+      if (/biztonsag|vedelem|szerzodes|garancia|atveres|csalas/.test(text)) value += 100;
+      if (winter && /teli|futes|kazan|fagy|radiator|para|szelloztet/.test(text)) value += 50;
+      if (!winter && /nyari|hoseg|klima|hutes|ontoz/.test(text)) value += 50;
+      return value;
+    };
+    return articles.slice().sort((a,b) => score(b) - score(a) ||
+      (Date.parse(b.date || b.createdAt || "") || 0) - (Date.parse(a.date || a.createdAt || "") || 0));
+  }
+  window.HuPublicRepair.importantTipIds = () => importantTips(publishedTips).map(article => String(article.id));
 
   function updateHomeTips() {
     const section = document.querySelector(".sn-section");
@@ -276,7 +294,7 @@
       const button = buttons[index];
       const card = button.closest("article,.sn-note,.sn-card") || button.parentElement;
       const heading = card.querySelector("h3");
-      const excerpt = card.querySelector(".sn-excerpt,.sn-note-excerpt");
+      const excerpt = card.querySelector(".sn-tip,.sn-excerpt,.sn-note-excerpt");
       if (heading) heading.textContent = article.title;
       if (excerpt) excerpt.textContent = article.excerpt;
       button.dataset.huPublishedTipId = article.id; button.disabled = false;
@@ -296,10 +314,11 @@
       if (!Array.isArray(result.articles)) throw new Error("Invalid tip feed");
       publishedTips = result.articles.filter(article => article.published !== false && !article.deleted)
         .sort((a,b) => (Date.parse(b.date || b.createdAt || "") || 0) - (Date.parse(a.date || a.createdAt || "") || 0));
-      publishedHomeTips = publishedTips.slice(0,6);
+      publishedHomeTips = importantTips(publishedTips).slice(0,6);
       tipFeedState = "ready";
       updateHomeTips();
       updateArchiveSearch();
+      window.dispatchEvent(new Event("hu-tips-feed-ready"));
     })
     .catch(() => {
       tipFeedState = "failed"; updateArchiveSearch();

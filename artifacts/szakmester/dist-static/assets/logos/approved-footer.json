@@ -1,0 +1,14 @@
+{
+    "file": "szakmester_footer_approved.png",
+    "symbol": "®",
+    "sourceUrl": "https:\/\/www.szakmester.hu\/",
+    "width": 4200,
+    "height": 1200,
+    "density": 300,
+    "sha256": "1f8e17b4cdb00b72c21528ee333f84edb478aa41234fd2d284b865e748648c9d",
+    "typography": {
+        "family": "Inter",
+        "firstWeight": 900,
+        "secondWeight": 900
+    }
+}

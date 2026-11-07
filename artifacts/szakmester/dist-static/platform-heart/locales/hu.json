@@ -1,0 +1,12 @@
+{
+  "locale": "hu",
+  "messages": {
+    "heart.title": "Rendszervédelem",
+    "heart.awaiting": "Tulajdonosi jóváhagyásra vár",
+    "heart.healthy": "A védett fájlok egyeznek a jóváhagyott változattal",
+    "heart.drift": "Eltérés a jóváhagyott változattól",
+    "heart.error": "Az ellenőrzés nem fejeződött be",
+    "heart.approve": "Tulajdonosi jóváhagyás",
+    "heart.content": "Az adminból szerkeszthető tartalmak és felhasználói adatok nem tartoznak a fájlzár alá."
+  }
+}

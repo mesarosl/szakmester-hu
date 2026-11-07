@@ -7,7 +7,7 @@ declare(strict_types=1);
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 ob_start(static function(string $html): string {
     /* HU_INSURANCE_COPY_VERSION */
-    $html=preg_replace('~section-review\.js(?:\?[^"\'<>\s]*)?~','section-review.js?v=61f52e185873',$html);
+    $html=preg_replace('~section-review\.js(?:\?[^"\'<>\s]*)?~','section-review.js?v=9bc0e4b24320',$html);
     /* HU_JOB_AD_PLACEMENT_VERSIONS: never force an older cached controller. */
     foreach (['banner-studio-live','ad-slider-trial'] as $name) {
         $file=dirname(__DIR__).'/js/'.$name.'.js';

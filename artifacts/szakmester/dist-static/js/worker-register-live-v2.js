@@ -19,6 +19,7 @@
   const sessionName = document.getElementById("worker-session-name");
   const submitButton = document.getElementById("worker-submit");
   const categoryHost = document.getElementById("worker-desired-categories");
+  const advertiserDetailsHost = document.getElementById("worker-advertiser-details");
   const experienceHost = document.getElementById("worker-experience-categories");
   const countryHost = document.getElementById("worker-countries");
   const countyHost = document.getElementById("worker-counties");
@@ -79,6 +80,45 @@
   let loadingLists = false;
   let submitting = false;
   let uploadingPhoto = false;
+  let advertiserDetailsEditor = null;
+  let advertiserAccountKey = null;
+
+  function clearAccountScopedProfile() {
+    profileForm.reset();
+    profileForm.querySelectorAll('input[name="categorySlugs"], input[name="experienceCategorySlugs"], input[name="workCountries"], input[name="workCounties"], input[name="subcategories"]').forEach((input) => { input.checked = false; });
+    subcategoryHost.replaceChildren();
+    translationHost.replaceChildren();
+    countySection.hidden = true;
+    photoId = "";
+    photoInput.value = "";
+    clearPhotoButton.hidden = true;
+    photoStatus.textContent = "";
+    setIconSelection(icons[0][0]);
+    updateAnonymousMode();
+    updateBioCounter();
+  }
+
+  function notifyAdvertiserAccountChanged(id) {
+    const next = typeof id === "string" && id ? id : "";
+    if (advertiserAccountKey === null) {
+      advertiserAccountKey = next;
+      if (!next) return;
+    } else if (advertiserAccountKey === next) return;
+    if (advertiserAccountKey !== null) clearAccountScopedProfile();
+    advertiserAccountKey = next;
+    window.dispatchEvent(new Event("advertiser-account-changed"));
+  }
+
+  if (advertiserDetailsHost && window.AdvertiserDetails) {
+    advertiserDetailsEditor = window.AdvertiserDetails.mount(advertiserDetailsHost, {
+      locale: "hu",
+      country: "HU",
+      role: "worker",
+      endpoint: "/php/advertiser-details.php?country=hu&role=worker",
+    });
+  } else if (advertiserDetailsHost) {
+    advertiserDetailsHost.textContent = "A nyelvi adatlap nem tölthető be. Frissítsd az oldalt, és próbáld újra.";
+  }
 
   function clearAuthLink(parameter) {
     search.delete(parameter);
@@ -201,6 +241,7 @@
 
   function showAuthenticated(result) {
     identity = result.account && typeof result.account === "object" ? result.account : null;
+    queueMicrotask(() => { loadReferences().catch(() => {}); });
     if (!identity || identity.verified !== true || typeof identity.email !== "string" || !identity.email.trim()) {
       throw new Error("A fiók személyes adatai nem olvashatók be. Jelentkezz be újra.");
     }
@@ -217,7 +258,6 @@
     document.getElementById("worker-account-identity").textContent = name
       ? `Fióknév: ${name} · ${identity.email} (privát adat)`
       : `Fiókhoz tartozó e-mail-cím: ${identity.email} (privát adat)`;
-    if (typeof identity.phone === "string") profileForm.elements.phone.value = identity.phone;
     if (typeof identity.county === "string") profileForm.elements.county.value = identity.county;
     if (typeof identity.city === "string") profileForm.elements.city.value = identity.city;
     profileForm.hidden = false;
@@ -226,6 +266,7 @@
 
   function showSignedOut() {
     identity = null;
+    queueMicrotask(() => { referenceGallery.replaceChildren(); referenceOwner = ""; });
     session.hidden = true;
     profileForm.hidden = true;
     authActions.hidden = false;
@@ -253,6 +294,7 @@
     csrf = typeof result.csrfToken === "string" ? result.csrfToken : "";
     if (search.has("worker_verify") || search.has("worker_reset")) {
       showSignedOut();
+      notifyAdvertiserAccountChanged("");
       return false;
     }
     if (result.authenticated === true) {
@@ -260,12 +302,15 @@
         showSignedOut();
         setAuthMode("verify");
         authNotice("Erősítsd meg az e-mail-címedet a fiók használata előtt.");
+        notifyAdvertiserAccountChanged("");
         return false;
       }
+      notifyAdvertiserAccountChanged(typeof result.account?.id === "string" ? result.account.id : result.account?.email);
       showAuthenticated(result);
       return true;
     }
     showSignedOut();
+    notifyAdvertiserAccountChanged("");
     return false;
   }
 
@@ -400,6 +445,7 @@
       updateBioCounter();
       csrf = "";
       showSignedOut();
+      notifyAdvertiserAccountChanged("");
       authNotice("Kiléptél a fiókból.");
     } catch (error) {
       authFailure(error.message || "Nem sikerült kilépni.");
@@ -458,7 +504,7 @@
 
   buildIcons();
 
-  async function uploadPhoto(file) {
+  async function uploadPhoto(file, reference = false) {
     if (!identity || !csrf) throw new Error("A fénykép feltöltéséhez előbb jelentkezz be.");
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       throw new Error("Csak JPG, PNG vagy WebP kép fogadható el.");
@@ -468,7 +514,15 @@
     }
     const body = new FormData();
     body.append("photo", file, file.name);
-    const response = await fetch("/php/worker-photo.php", {
+    body.append("imageMetadata", JSON.stringify({
+      countryCode: selectedCountryCodes()[0],
+      province: profileForm.elements.county.value,
+      city: profileForm.elements.city.value.trim(),
+      category: checkedValues("categorySlugs")[0] || "",
+      user_name: profileForm.elements.displayName.value.trim(),
+      visibilityMode: profileForm.querySelector('input[name="visibilityMode"]:checked')?.value,
+    }));
+    const response = await fetch("/php/worker-photo.php" + (reference ? "?kind=reference" : ""), {
       method: "POST",
       credentials: "same-origin",
       headers: { "X-CSRF-Token": csrf },
@@ -481,6 +535,62 @@
     }
     return result.photoId;
   }
+
+  // Optional private work references use the same authenticated optimizer and opaque IDs.
+  const referencePanel = document.createElement("section");
+  referencePanel.className = "worker-private-references";
+  referencePanel.innerHTML = '<h3>Referenciaképek — privát tárhely</h3><p>A képek nem kerülnek automatikusan a nyilvános adatlapra. JPG, PNG vagy WebP; képenként legfeljebb 2 MB.</p><input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Privát referenciaképek feltöltése"><div class="worker-reference-gallery"></div><p class="worker-reference-message" role="status"></p>';
+  profileForm.appendChild(referencePanel);
+  const referenceGallery = referencePanel.querySelector(".worker-reference-gallery");
+  const referenceMessage = referencePanel.querySelector(".worker-reference-message");
+  let referenceOwner = "";
+  async function loadReferences() {
+    const owner = identity?.id || "";
+    if (owner !== referenceOwner) { referenceGallery.replaceChildren(); referenceOwner = owner; }
+    if (!owner) return;
+    const response = await fetch("/php/worker-photo.php?references=1", { cache:"no-store" });
+    const result = await readJson(response);
+    if ((identity?.id || "") !== owner) return;
+    referenceGallery.replaceChildren();
+    for (const row of result.items || []) {
+      const image = document.createElement("img");
+      image.src = row.url;
+      image.alt = "Saját privát referenciakép";
+      image.width = 100; image.height = 100;
+      image.style.cssText = "object-fit:cover;border-radius:8px;margin:8px";
+      const item = document.createElement("div");
+      item.appendChild(image);
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.textContent = "Törlés";
+      remove.addEventListener("click",async()=>{
+        if(!confirm("A privát referenciakép törlése nem állítható vissza. Törlöd?"))return;
+        remove.disabled=true;
+        try{
+          const body=new FormData();body.append("photoId",row.photoId);
+          await readJson(await fetch("/php/worker-photo.php?action=remove-reference",{
+            method:"POST",headers:{"X-CSRF-Token":csrf},body,
+          }));
+          await loadReferences();
+        }catch(error){referenceMessage.textContent=error.message;remove.disabled=false;}
+      });
+      item.appendChild(remove);referenceGallery.appendChild(item);
+    }
+  }
+  referencePanel.querySelector("input").addEventListener("change", async (event) => {
+    const input = event.target;
+    const owner = identity?.id;
+    input.disabled = true;
+    try {
+      for (const file of input.files || []) {
+        if (!owner || identity?.id !== owner) throw new Error("A fiók megváltozott. Indítsd újra a feltöltést.");
+        await uploadPhoto(file, true);
+      }
+      referenceMessage.textContent = "A referenciaképeket privát módon elmentettük.";
+      await loadReferences();
+    } catch (error) { referenceMessage.textContent = error.message || "A feltöltés nem sikerült."; }
+    finally { input.value = ""; input.disabled = false; }
+  });
+  referencePanel.addEventListener("pointerenter", () => { loadReferences().catch(() => {}); }, {once:true});
 
   photoInput.addEventListener("change", async () => {
     const file = photoInput.files?.[0];
@@ -546,7 +656,7 @@
   const registrationCountySelect = registerForm.elements.county;
   for (const county of counties) registrationCountySelect.add(new Option(county, county));
   async function loadSubcategories(parent) {
-    const response = await fetch(`/php/subcategories.php?parent=${encodeURIComponent(parent)}`, {
+    const response = await fetch(`/php/worker-profession-specialties.php?parent=${encodeURIComponent(parent)}`, {
       method: "GET",
       credentials: "same-origin",
       cache: "no-store",
@@ -668,7 +778,7 @@
     submitButton.disabled = true;
     try {
       const [categoryResponse, countryResponse] = await Promise.all([
-        fetch("/data/categories.json", { cache: "no-store" }),
+        fetch("/php/worker-professions.php", { cache: "no-store" }),
         fetch("/data/work-countries.json", { cache: "no-store" }),
       ]);
       if (!categoryResponse.ok || !countryResponse.ok) {
@@ -785,6 +895,7 @@
           profileForm.elements[`localizedBio-${code}`].value.trim(),
         ]),
       ),
+      advertiserDetails: advertiserDetailsEditor ? advertiserDetailsEditor.getValue() : { version: 1, languages: [], contacts: [] },
       publicSearchConsent: profileForm.elements.publicSearchConsent.checked,
       website: "",
     };

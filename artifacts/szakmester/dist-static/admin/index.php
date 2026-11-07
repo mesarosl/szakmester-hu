@@ -1,5 +1,8 @@
 <?php
 // Start the new editor's CSRF session before any existing HTML output.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 if (($_GET['tab'] ?? '') === 'banners' && session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params(['path'=>'/admin/','secure'=>!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off','httponly'=>true,'samesite'=>'Lax']);
     if (!session_start()) { http_response_code(503); exit('Admin security session is unavailable.'); }
@@ -11,10 +14,10 @@ if (($_GET['tab'] ?? '') === 'banners' && session_status() !== PHP_SESSION_ACTIV
 
 // ── Konfiguráció ──────────────────────────────────────────────────────────────
 define('AUTH_COOKIE',    'sz_adm4');
-define('SITE_URL',       'https://www.szakmester.hu');
+require_once __DIR__.'/../php/platform-heart/bootstrap.php';
+define('SITE_URL', platformHeartOrigin('https://www.szakmester.hu'));
 require_once __DIR__ . '/../php/worker-approval-security.php';
 require_once __DIR__ . '/../php/article-media.php';
-require_once __DIR__ . '/../php/worker-profile-text-core.php';
 
 // Keep the login form and its host-only session cookie on the same canonical host.
 // 307 preserves an already submitted form from an older cached apex login page.
@@ -49,6 +52,7 @@ define('SUBCATEGORIES_FILE',      ADM_DIR . 'subcategories.json');
 define('PRICING_FILE',           ADM_DIR . 'pricing.json');
 define('PRICING_DEFAULT_FILE',   DATA_DIR . 'pricing-default.json');
 define('DELETED_CATEGORIES_FILE', ADM_DIR . 'deleted-categories.json');
+require_once __DIR__ . '/../php/text-sync-core.php';
 
 // ── Admin-data mappa létrehozása + alapfájlok ─────────────────────────────────
 if (!is_dir(ADM_DIR)) mkdir(ADM_DIR, 0755, true);
@@ -126,7 +130,18 @@ function modToken(string $pw, string $uname): string {
     return $credentials ? 'v2:' . hash_hmac('sha256', $pw . ':mod:' . $uname, $credentials['sessionKey']) : '';
 }
 
+/* ADR_NEXUS_GUARD_V1: owner revocation also invalidates existing cookies. */
 function getAuthUser(): ?array {
+    $user = adr_legacy_getAuthUser();
+    if ($user === null) return null;
+    $root = dirname(__DIR__);
+    if (!is_file($root . '/admin-data/adriagroup-bridge/config.php')) return $user;
+    $guard = $root . '/services/adriagroup/module/native-guard.php';
+    if (!is_file($guard)) return null;
+    require_once $guard;
+    return adr_nexus_filter_auth($user);
+}
+function adr_legacy_getAuthUser(): ?array {
     if (!adminCredentials() || !is_string($_COOKIE[AUTH_COOKIE] ?? null)) return null;
     $tok = $_COOKIE[AUTH_COOKIE];
     if (hash_equals(adminToken(), $tok)) {
@@ -143,9 +158,18 @@ function getAuthUser(): ?array {
 }
 
 function isAdmin(): bool   { $u = getAuthUser(); return $u && $u['role'] === 'admin'; }
+require_once dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/reference.php';
+if (($_GET['tab'] ?? '') === 'category-manager' && isset($_GET['cm_api']) && !isAdmin()) {
+    http_response_code(403); header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store'); echo json_encode(['ok'=>false,'error'=>'Csak a főadmin kezelheti a kategóriákat.']); exit;
+}
+
 function loggedIn(): bool  { return getAuthUser() !== null; }
 function canDo(string $p): bool {
+    // LOGO_FACTORY_ADMIN_V1: both existing authenticated management roles.
+    if ($p === 'brand-logos') { $logoRole = getAuthUser(); return $logoRole && in_array($logoRole['role'], ['admin','moderator'], true); }
     $u = getAuthUser();
+    if ($p === 'field-sales' && ($u = getAuthUser()) && in_array($u['role'], ['admin','moderator'], true)) return true;
     if (!$u) return false;
     if ($p === 'categories' || $p === 'subcategories' || $p === 'articles') return true;
     if ($u['role'] === 'admin') return true;
@@ -204,20 +228,36 @@ if (!loggedIn()) {
 // JSON HELPERS
 // ═══════════════════════════════════════════════════════════════════════════════
 function readJson(string $f): array {
-    if (!file_exists($f)) return [];
-    $d = json_decode(file_get_contents($f), true);
+    if (!file_exists($f)) {
+        huTextSyncRememberRead($f, null);
+        return [];
+    }
+    $raw = file_get_contents($f);
+    huTextSyncRememberRead($f, is_string($raw) ? $raw : null);
+    $d = json_decode((string)$raw, true);
     return is_array($d) ? $d : [];
 }
 function readCategoryPages(): array {
     // A régi leírásokat az első mentésig is megőrizzük; az üres védett fájl már szándékos állapot.
-    return readJson(file_exists(CATEGORY_PAGES_FILE) ? CATEGORY_PAGES_FILE : DATA_DIR . 'category-pages.json');
+    if (file_exists(CATEGORY_PAGES_FILE)) return readJson(CATEGORY_PAGES_FILE);
+    huTextSyncRememberRead(CATEGORY_PAGES_FILE, null);
+    return readJson(DATA_DIR . 'category-pages.json');
 }
 function readSubcategories(): ?array {
-    if (!file_exists(SUBCATEGORIES_FILE)) return [];
-    $data = json_decode((string)@file_get_contents(SUBCATEGORIES_FILE), true);
+    if (!file_exists(SUBCATEGORIES_FILE)) {
+        huTextSyncRememberRead(SUBCATEGORIES_FILE, null);
+        return [];
+    }
+    $raw = (string)@file_get_contents(SUBCATEGORIES_FILE);
+    huTextSyncRememberRead(SUBCATEGORIES_FILE, $raw);
+    $data = json_decode($raw, true);
     return is_array($data) && array_is_list($data) ? $data : null;
 }
 function writeSubcategories(array $items): bool {
+    if (function_exists('huTextSyncWriteLegacy')) {
+        $tracked = huTextSyncWriteLegacy(SUBCATEGORIES_FILE, $items);
+        if ($tracked !== null) return $tracked;
+    }
     $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     if ($json === false) return false;
     $temp = @tempnam(ADM_DIR, 'subcategories-');
@@ -227,6 +267,10 @@ function writeSubcategories(array $items): bool {
     return $saved;
 }
 function writeJson(string $f, array $d): bool {
+    if (function_exists('huTextSyncWriteLegacy')) {
+        $tracked = huTextSyncWriteLegacy($f, $d);
+        if ($tracked !== null) return $tracked;
+    }
     $json = json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     return $json !== false && file_put_contents($f, $json, LOCK_EX) === strlen($json);
 }
@@ -316,6 +360,10 @@ function homeHeroValidateUpload(?array $file, string $kind): ?array {
     return ['tmpName' => $tmpName, 'extension' => $extension, 'kind' => $kind];
 }
 function writeCategoryJson(string $file, array $items): bool {
+    if (function_exists('huTextSyncWriteLegacy')) {
+        $tracked = huTextSyncWriteLegacy($file, $items);
+        if ($tracked !== null) return $tracked;
+    }
     $json = json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     if ($json === false) return false;
     $tmp = @tempnam(dirname($file), 'category-');
@@ -340,7 +388,10 @@ function activeCategorySlug(string $value): ?string {
     }
     return null;
 }
+require_once __DIR__ . '/worker-professions-admin.php';
+
 function categoryLabel(string $value): string {
+    $value = categoryManagerCanonical($value);
     static $labels = null;
     if ($labels === null) {
         $labels = [];
@@ -380,7 +431,7 @@ function workerReviewPreferences(array $worker): array {
         ? array_values(array_filter($worker['subcategories'], 'is_array')) : [];
     return [
         'categories' => $categories
-            ? implode(', ', array_map('categoryLabel', $categories))
+            ? implode(', ', array_map('workerProfessionLabel', $categories))
             : (is_string($worker['specialty'] ?? null) ? $worker['specialty'] : 'Nincs megadva'),
         'subcategories' => $subcategories
             ? implode(', ', array_map(static fn($child) => (string)($child['name'] ?? $child['slug'] ?? ''), $subcategories))
@@ -401,10 +452,6 @@ function workerReviewPreferences(array $worker): array {
 }
 function h(mixed $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function nowStr(): string { return date('Y-m-d H:i:s'); }
-
-function workerModerationTextIsPublicSafe(string $value): bool {
-    return workerProfilePublicTextIsSafe($value);
-}
 function addDays(int $n): string { return date('Y-m-d', strtotime("+{$n} days")); }
 function isExpired(?string $d): bool { return $d && strtotime($d) < time(); }
 
@@ -660,9 +707,21 @@ $action = $_GET['action'] ?? '';
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $msg    = '';
 $msgType = 'success';
+require __DIR__.'/person-moderation-controller.php';
+// PLATFORM_HEART_CONTROLLER_V1: owner-only; no changes to existing admin routes.
+if ($tab === 'platform-heart') require __DIR__.'/platform-heart-controller.php';
 
 // Jogosultság-ellenőrzés
+
+if ($tab === 'category-manager') {
+    require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
+}
 $tabPerms = [
+    'ai' => 'admin_only',
+    'master-registration' => 'admin_only',
+    'online-market' => 'admin_only',
+    'brand-logos' => 'brand-logos',
+    'category-manager' => 'admin_only',
     'pricing'      => 'admin_only',
     'info-strip'   => 'admin_only',
     'news'         => 'news',
@@ -677,6 +736,8 @@ $tabPerms = [
     'settings'     => 'admin_only',
     'content'      => 'admin_only',
     'analytics'    => 'admin_only',
+    'owner-overview' => 'admin_only',
+    'platform-category-ads' => 'admin_only',
     'categories'   => 'categories',
     'subcategories'=> 'subcategories',
     'category-seo' => 'admin_only',
@@ -685,6 +746,23 @@ if (isset($tabPerms[$tab])) {
     $req = $tabPerms[$tab];
     if ($req === 'admin_only' && !isAdmin()) { $tab = 'dashboard'; }
     elseif ($req !== 'admin_only' && !canDo($req)) { $tab = 'dashboard'; }
+}
+
+if ($tab === 'ai' && isAdmin()) require __DIR__.'/ai-controller.php';
+if ($tab === 'owner-overview') {
+    require __DIR__.'/owner-overview-controller.php';
+}
+if ($tab === 'platform-category-ads') {
+    require __DIR__.'/platform-category-ads-controller.php';
+}
+if ($tab === 'master-registration' && isset($_GET['mr-media'])) {
+    if (!isAdmin() || !canDo('masters')) { http_response_code(403); exit; }
+    require_once __DIR__ . '/../php/master-registration-admin-core.php';
+    registrationAdminStreamMedia((string)($_GET['mr-id'] ?? ''),(string)($_GET['mr-media'] ?? ''));
+}
+
+if ($tab === 'master-registration' && isAdmin()) {
+    require __DIR__ . '/master-registration-controller.php';
 }
 
 if ($tab === 'pending' && $action === 'approve-munkas') {
@@ -923,6 +1001,9 @@ if ($tab === 'info-strip' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' 
 
 // ── ÁRJEGYZÉK (a publikus PHP végpont ugyanazt a védett fájlt olvassa) ────────
 if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_pricing'])) {
+    readJson(PRICING_FILE);
+}
+if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_pricing'])) {
     $expectedCsrf = hash_hmac('sha256', 'szakmester-pricing', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
     if (!hash_equals($expectedCsrf, (string)($_POST['csrf_token'] ?? ''))) {
         $msg = 'Érvénytelen űrlap. Frissítse az oldalt, majd próbálja újra.';
@@ -965,6 +1046,9 @@ if ($tab === 'pricing' && isAdmin() && $_SERVER['REQUEST_METHOD'] === 'POST' && 
 
 // ── MESTEREK ──────────────────────────────────────────────────────────────────
 if ($tab === 'masters') {
+    // ADR_INVOICE_SQL_V1: authenticated, SQL-only paid-master billing.
+    require_once dirname(__DIR__) . '/services/adriagroup/billing/native.php';
+    adr_native_invoice_api(dirname(__DIR__), defined('COUNTRY') ? (string)COUNTRY : 'hu');
     $masters = readJson(MASTERS_FILE);
     if ($action === 'delete' && $id && canDo('masters')) {
         $masters = array_values(array_filter($masters, fn($m) => $m['id'] !== $id));
@@ -1438,7 +1522,7 @@ if ($tab === 'subcategories' && canDo('subcategories') && $_SERVER['REQUEST_METH
             $msgType = 'error';
             $msg = 'Válasszon létező szülőt, adjon meg nevet és egyedi, ékezet nélküli slugot. A mentett alkategória szülője és URL-je nem változtatható.';
         } else {
-            $entry = [
+            $entry = array_merge($old ?? [], [
                 'id' => $old['id'] ?? nextId($children),
                 'parentSlug' => $parent,
                 'slug' => $slug,
@@ -1450,7 +1534,7 @@ if ($tab === 'subcategories' && canDo('subcategories') && $_SERVER['REQUEST_METH
                 'keywords' => trim((string)($_POST['keywords'] ?? '')),
                 'sortOrder' => (int)($_POST['sortOrder'] ?? 0),
                 'isActive' => true,
-            ];
+            ]);
             if ($old) {
                 foreach ($children as &$child) { if ((int)$child['id'] === $id2) { $child = $entry; break; } }
                 unset($child);
@@ -1724,6 +1808,14 @@ if ($tab === 'banners') {
             if (!is_array($current)) return false;
             $updated = $change($current);
             if (!is_array($updated)) return false;
+            if (function_exists('huTextSyncWriteLegacy')) {
+                $tracked = huTextSyncWriteLegacy(BANNERS_FILE, $updated);
+                if ($tracked !== null) {
+                    if (!$tracked) return false;
+                    $banners = $updated;
+                    return true;
+                }
+            }
             $json = json_encode($updated, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             if ($json === false) return false;
             $tmp = tempnam(ADM_DIR, '.banners-');
@@ -1816,15 +1908,22 @@ if ($tab === 'banners') {
         if (!in_array($slot, ['top', 'middle', 'bottom', 'floating', 'inline', 'house', 'studio'], true)) $errors[] = 'Válasszon érvényes pozíciót.';
         if ($slot === 'studio') {
             if ($studioPosition === false || $studioPosition < 1 || $studioPosition > 3) $errors[] = 'Válassza ki az 1., 2. vagy 3. számozott bannerhelyet.';
+            $studioOccupants = 0;
+            $studioCapacity = $page === '/' && (int)$studioPosition === 3 ? 3 : 1;
             foreach ($banners as $existingBanner) {
-                if ((string)($existingBanner['id'] ?? '') !== (string)($id ?? '')
-                    && ($existingBanner['slot'] ?? '') === 'studio'
+                $sameStudio = ($existingBanner['slot'] ?? '') === 'studio'
                     && ($existingBanner['page'] ?? '') === $page
-                    && (int)($existingBanner['studioPosition'] ?? 0) === (int)$studioPosition) {
-                    $errors[] = 'Ezen az oldalon ez a számozott bannerhely már foglalt. Szerkessze a meglévő bannert vagy válasszon másik helyet.';
-                    break;
+                    && (int)($existingBanner['studioPosition'] ?? 0) === (int)$studioPosition;
+                $legacyPaid = $studioCapacity === 3 && ($existingBanner['slot'] ?? '') === 'bottom'
+                    && in_array($existingBanner['page'] ?? '', ['/', '*', '/*'], true);
+                if ((string)($existingBanner['id'] ?? '') !== (string)($id ?? '')
+                    && ($sameStudio || $legacyPaid)) {
+                    $studioOccupants++;
                 }
             }
+            if ($studioOccupants >= $studioCapacity) $errors[] = $studioCapacity === 3
+                ? 'A Fizetett hirdetések szekció három céges helye már foglalt. Szerkessze az egyik meglévő hirdetést.'
+                : 'Ezen az oldalon ez a számozott bannerhely már foglalt. Szerkessze a meglévő bannert vagy válasszon másik helyet.';
             if (!in_array($studioDesign, ['editorial', 'cinematic', 'print', 'workshop', 'minimal'], true)) $errors[] = 'Válasszon egyet az öt megjelenés közül.';
             if (!in_array($studioAlign, ['left', 'center', 'right'], true)) $errors[] = 'Válasszon szövegigazítást.';
             if (!in_array($studioExtraAlign, ['left', 'center', 'right'], true)) $errors[] = 'Válassza ki a második szöveg helyét.';
@@ -2400,8 +2499,11 @@ if ($tab === 'pending' && canDo('masters')) {
     }
     if ($action === 'save-munkas-edit' && $_SERVER['REQUEST_METHOD'] === 'POST' && isAdmin()) {
         $pendings = readJson(PENDING_MUNKAS_FILE);
+        $workerProfessionSaveError = null;
         foreach ($pendings as &$p) {
             if ((int)($p['id'] ?? 0) === $id) {
+                try { workerProfessionAdminApply($p, $_POST); }
+                catch (DomainException | RuntimeException $e) { $workerProfessionSaveError = $e->getMessage(); break; }
                 $p['name']        = trim($_POST['name']        ?? $p['name']        ?? '');
                 $p['phone']       = trim($_POST['phone']       ?? $p['phone']       ?? '');
                 $p['email']       = trim($_POST['email']       ?? $p['email']       ?? '');
@@ -2416,8 +2518,9 @@ if ($tab === 'pending' && canDo('masters')) {
             }
         }
         unset($p);
-        writeJson(PENDING_MUNKAS_FILE, $pendings);
-        $msg = 'Munkakereső adatai módosítva.'; $action = '';
+        if ($workerProfessionSaveError === null) writeJson(PENDING_MUNKAS_FILE, $pendings);
+        $msgType = $workerProfessionSaveError === null ? 'success' : 'error';
+        $msg = $workerProfessionSaveError ?? 'Munkakereső adatai módosítva.'; $action = '';
     }
     if ($action === 'reject-mester' && $id) {
         $checks = (array)($_POST['reject_reasons'] ?? []);
@@ -2502,107 +2605,31 @@ if ($tab === 'pending' && canDo('masters')) {
             $msgType = 'error';
             $msg = 'Ez a munkakeresői jelentkezés már feldolgozásra került; a jóváhagyás ismétlése nem engedélyezett.';
         }
-        $workerProfileVersion = $found['publicProfileVersion'] ?? 2;
-        $approvedTranslations = $found['localizedBios'] ?? [];
-        $requiredTranslationsReady = true;
-        if ($workerProfileVersion === 3) {
-            if (!is_array($approvedTranslations)) $requiredTranslationsReady = false;
-            foreach (['AT', 'DE'] as $market) {
-                if (in_array($market, $found['workCountries'] ?? [], true)) {
-                    $translation = is_array($approvedTranslations) ? ($approvedTranslations[$market] ?? null) : null;
-                    if (!is_string($translation) || mb_strlen(trim($translation), 'UTF-8') < 200
-                        || mb_strlen(trim($translation), 'UTF-8') > 800
-                        || !workerModerationTextIsPublicSafe($translation)) {
-                        $requiredTranslationsReady = false;
-                    }
-                } elseif (is_array($approvedTranslations) && isset($approvedTranslations[$market])) {
-                    $requiredTranslationsReady = false;
-                }
-            }
-        }
-        $profileVersionReady = in_array($workerProfileVersion, [2, 3], true);
-        $workerAvatarReady = true;
-        if ($workerProfileVersion === 3) {
-            $hasWorkerPhoto = array_key_exists('photoId', $found ?? []);
-            $hasWorkerIcon = array_key_exists('iconId', $found ?? []);
-            if ($hasWorkerPhoto && !$hasWorkerIcon && is_string($found['photoId'] ?? null)) {
-                require_once __DIR__ . '/../php/worker-photo-core.php';
-                $workerAvatarReady = function_exists('workerPhotoOpaqueIdValid')
-                    && workerPhotoOpaqueIdValid($found['photoId'])
-                    && function_exists('workerPhotoOwnedByAccount')
-                    && is_string($found['workerAccountId'] ?? null)
-                    && workerPhotoOwnedByAccount($found['photoId'], $found['workerAccountId']);
-            } elseif ($hasWorkerIcon && !$hasWorkerPhoto) {
-                $workerAvatarReady = is_string($found['iconId'] ?? null)
-                    && preg_match('/^worker-(?:0[1-9]|1[0-9]|20)$/', $found['iconId']) === 1;
-            } else {
-                $workerAvatarReady = false;
-            }
-        }
-        $workerDisplayNameReady = true;
-        if ($workerProfileVersion === 3) {
-            $publicName = $found['displayName'] ?? null;
-            $privateLastName = $found['lastName'] ?? null;
-            if (($found['visibilityMode'] ?? '') === 'anonymous') {
-                $workerDisplayNameReady = $publicName === 'Munkakereső';
-            } elseif (($found['visibilityMode'] ?? '') === 'named'
-                && is_string($publicName) && trim($publicName) !== ''
-                && mb_strlen(trim($publicName), 'UTF-8') <= 60
-                && workerModerationTextIsPublicSafe($publicName)
-                && is_string($privateLastName) && trim($privateLastName) !== '') {
-                $publicNameParts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($publicName, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
-                $privateLastNameParts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($privateLastName, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
-                $workerDisplayNameReady = is_array($publicNameParts) && is_array($privateLastNameParts)
-                    && !array_intersect($publicNameParts, $privateLastNameParts);
-            } else {
-                $workerDisplayNameReady = false;
-            }
-        }
-        $newProfileReady = $workerProfileVersion !== 3 || (
-            is_int($found['age'] ?? null) && $found['age'] >= 16 && $found['age'] <= 99
-            && in_array($found['visibilityMode'] ?? null, ['anonymous', 'named'], true)
-            && is_bool($found['careerChange'] ?? null)
-            && $workerAvatarReady
-            && ($found['originCountry'] ?? null) === 'HU'
-            && is_string($found['workerAccountId'] ?? null)
-            && $found['workerAccountId'] !== ''
-            && is_array($found['experienceCategorySlugs'] ?? null)
-            && count($found['experienceCategorySlugs']) <= 20
-            && count(array_filter($found['experienceCategorySlugs'], static fn($slug) =>
-                !is_string($slug) || activeCategorySlug($slug) !== $slug
-            )) === 0
-            && $workerDisplayNameReady
-            && is_string($found['bio'] ?? null)
-            && mb_strlen(trim($found['bio']), 'UTF-8') >= 200
-            && mb_strlen(trim($found['bio']), 'UTF-8') <= 800
-            && workerModerationTextIsPublicSafe($found['bio'])
-            && is_array($found['workCountries'] ?? null)
-            && count(array_diff($found['workCountries'], ['HU', 'AT', 'DE'])) === 0
-            && $requiredTranslationsReady
-        );
-        $publicProfileReady = $found !== null && $profileVersionReady && $newProfileReady
+        $publicProfileReady = $found !== null
             && ($found['publicSearchConsent'] ?? null) === true
             && is_string($found['displayName'] ?? null) && trim($found['displayName']) !== ''
-            && workerModerationTextIsPublicSafe(trim($found['displayName']))
             && is_array($found['categorySlugs'] ?? null) && !empty($found['categorySlugs'])
             && is_array($found['workTypes'] ?? null) && !empty($found['workTypes'])
             && is_array($found['workCountries'] ?? null) && !empty($found['workCountries'])
             && in_array($found['workerStatus'] ?? null, ['other', 'student', 'retired'], true);
         if (!$publicProfileReady && $matchingStatus === null) {
             $msgType = 'error';
-            $msg = 'A munkakereső profilja nem hagyható jóvá: hiányzik vagy hibás a nyilvános megjelenéshez szükséges adat, célországi fordítás, biztonságos ikon vagy hozzájárulás.';
+            $msg = 'A munkakereső profilja nem hagyható jóvá: hiányzik a nyilvános megjelenéshez szükséges adat vagy a hozzájárulás.';
             $found = null;
         }
         if ($found) {
             require_once __DIR__ . '/../php/master-specialties.php';
             try {
-                $checked = validatedMasterSpecialties([
+                $checked = validatedWorkerSpecialties([
                     'categorySlugs' => $found['categorySlugs'],
                     'subcategories' => $found['subcategories'] ?? [],
                 ]);
                 $found['categorySlugs'] = $checked['categorySlugs'];
                 $found['subcategories'] = $checked['subcategories'];
-            } catch (DomainException | RuntimeException $e) {
+                require_once __DIR__ . '/../php/advertiser-details-core.php';
+                if(array_key_exists('advertiserDetails',$found))
+                    $found['advertiserDetails']=advertiserDetailsValidate($found['advertiserDetails']);
+            } catch (DomainException | RuntimeException | InvalidArgumentException $e) {
                 $msgType = 'error';
                 $msg = 'A munkakereső profilja nem hagyható jóvá: ' . $e->getMessage();
                 $found = null;
@@ -2611,18 +2638,7 @@ if ($tab === 'pending' && canDo('masters')) {
         if ($found) {
             $found['status'] = 'approved';
             $found['approvedAt'] = nowStr();
-            $workerProfileVersion = $found['publicProfileVersion'] ?? 2;
-            $found['publicProfileVersion'] = $workerProfileVersion;
-            if ($workerProfileVersion === 3) {
-                $found['originCountry'] = 'HU';
-                $found['approvedMarkets'] = array_values($found['workCountries']);
-                $found['approvedLocalizedBios'] = [];
-                foreach (['AT', 'DE'] as $market) {
-                    if (in_array($market, $found['approvedMarkets'], true)) {
-                        $found['approvedLocalizedBios'][$market] = $found['localizedBios'][$market];
-                    }
-                }
-            }
+            $found['publicProfileVersion'] = 2;
             $pendings[$pendingIndex] = $found;
             $approvedFile = ADM_DIR . 'approved-workers.json';
             $approvedContents = is_file($approvedFile) ? @file_get_contents($approvedFile) : '[]';
@@ -2642,6 +2658,7 @@ if ($tab === 'pending' && canDo('masters')) {
                 'id'          => 0,
                 'displayName' => $found['displayName'],
                 'specialty'   => $found['specialty'] ?? '',
+                'experienceCategorySlugs' => $found['experienceCategorySlugs'] ?? [],
                 'categorySlugs' => $found['categorySlugs'] ?? [],
                 'county'      => $publicCounty,
                 'workType'    => $found['workType'] ?? 'full',
@@ -2650,42 +2667,27 @@ if ($tab === 'pending' && canDo('masters')) {
                 'workCountries' => $found['workCountries'],
                 'workCounties' => $found['workCounties'] ?? [],
                 'bio' => $found['bio'] ?? '',
+                'experienceDescription' => $found['experienceDescription'] ?? '',
                 'subcategories' => $found['subcategories'] ?? [],
                 'publicSearchConsent' => true,
-                'publicProfileVersion' => $workerProfileVersion,
+                'publicProfileVersion' => 2,
                 'isApproved'  => true,
                 'approvedAt'  => nowStr(),
                 'createdAt'   => $found['createdAt'] ?? nowStr(),
                 'source'      => 'php-admin',
                 'sourcePendingId' => $id,
+                'advertiserDetails' => $found['advertiserDetails'] ?? advertiserDetailsEmpty(),
+                'birthDate' => $found['birthDate'] ?? ($found['advertiserDetails']['birthDate'] ?? ''),
+                'age' => advertiserDetailsAge($found['birthDate'] ?? ($found['advertiserDetails']['birthDate'] ?? '')) ?? ($found['age'] ?? null),
+                'workerAccountId' => $found['workerAccountId'] ?? null,
             ];
-            if ($workerProfileVersion === 3) {
-                $newWorker = array_merge($newWorker, [
-                    'age' => $found['age'],
-                    'visibilityMode' => $found['visibilityMode'],
-                    'originCountry' => 'HU',
-                    'experienceCategorySlugs' => $found['experienceCategorySlugs'],
-                    'careerChange' => $found['careerChange'],
-                    'approvedMarkets' => $found['approvedMarkets'],
-                    'approvedLocalizedBios' => $found['approvedLocalizedBios'],
-                    'sourceAccountId' => $found['workerAccountId'],
-                ]);
-                if (isset($found['photoId'])) $newWorker['photoId'] = $found['photoId'];
-                else $newWorker['iconId'] = $found['iconId'];
-            } else {
-                $newWorker['experienceDescription'] = $found['experienceDescription'] ?? '';
-            }
             // Private admin data remains authoritative; the public PHP endpoint
             // applies a strict projection. Never copy contact or home-location
             // data into the publicly downloadable workers JSON feed.
             $approvedIndex = null;
             foreach ($approved as $index => $approvedWorker) {
                 if (is_array($approvedWorker)
-                    && (
-                        (is_string($found['workerAccountId'] ?? null)
-                            && ($approvedWorker['sourceAccountId'] ?? null) === $found['workerAccountId'])
-                        || (int)($approvedWorker['sourcePendingId'] ?? 0) === $id
-                    )) {
+                    && (int)($approvedWorker['sourcePendingId'] ?? 0) === $id) {
                     $approvedIndex = $index;
                     break;
                 }
@@ -2706,9 +2708,7 @@ if ($tab === 'pending' && canDo('masters')) {
                 if (!$alreadyPublished) {
                     sendActivationEmail($found['email'] ?? '', $found['name'] ?? 'Kedves Munkakereső', 'munkas');
                 }
-                $msg = $workerProfileVersion === 3
-                    ? 'Munkakereső jóváhagyva. A profil csak a kiválasztott, jóváhagyott országok nyilvános keresőiben jelenik meg.'
-                    : 'Munkakereső jóváhagyva! Az adatvédelmi szűréssel ellátott profil megjelenik a magyar keresőben.';
+                $msg = 'Munkakereső jóváhagyva! Az anonimizált profil megjelenik a keresőben.';
             }
         }
         $action = '';
@@ -2777,6 +2777,7 @@ if ($tab === 'pending' && canDo('masters')) {
 // ── BEÁLLÍTÁSOK ───────────────────────────────────────────────────────────────
 if ($tab === 'settings' && isAdmin()) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
+        readJson(SETTINGS_FILE); // Capture a per-request CAS baseline before the admin form writes.
         $settings = [
             'site_name'       => trim($_POST['site_name'] ?? ''),
             'tagline'         => trim($_POST['tagline'] ?? ''),
@@ -3030,10 +3031,10 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
   .approve-modal.show{display:flex}
   .approve-box{background:#fff;border-radius:1rem;padding:1.8rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 </style>
-<link rel="stylesheet" href="/css/admin-network.css?v=1">
-<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'hu' ?>" src="/js/admin-network.js?v=2"></script>
+<link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
+<script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
-<body>
+<body <?= $tab === 'brand-logos' ? 'data-logo-media-page="true"' : '' ?>>
 
 <!-- ── SIDEBAR ── -->
 <div class="sidebar">
@@ -3042,18 +3043,22 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div style="font-size:.65rem;color:rgba(255,255,255,.35);margin-top:.1rem">Admin Panel v4</div>
   </div>
   <nav class="mt-1">
+    <?php if (isAdmin()): ?><a href="?tab=online-market" class="<?= $tab==='online-market'?'active':'' ?>">Online piac és bérlés</a><?php endif; ?>
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
     <?php if (isAdmin()): ?>
     <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <?php endif; ?>
     <div class="nav-sep">Kategóriák</div>
-    <a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <?php if (isAdmin()): ?><a href="?tab=category-manager">Kategóriakezelő – mesterek és munkások</a><?php endif; ?>
+<a href="?tab=categories" class="<?= $tab==='categories'?'active':'' ?>">📂 Kategóriák <span class="badge-cnt"><?= count($catsData) ?></span></a>
+    <?php if (canDo('field-sales')): ?><a href="?tab=field-sales" class="<?= $tab==='field-sales'?'active':'' ?>">Üzenetsablonok / Field-Sales</a><?php endif; ?>
     <a href="?tab=subcategories" class="<?= $tab==='subcategories'?'active':'' ?>">↳ Alkategóriák <span class="badge-cnt"><?= count(readSubcategories() ?? []) ?></span></a>
     <?php if (isAdmin()): ?>
     <a href="?tab=category-seo" class="<?= $tab==='category-seo'?'active':'' ?>">📄 Leírások és Google-metaadatok <span class="badge-cnt"><?= count($catPages) ?></span></a>
     <?php endif; ?>
     <?php if (canDo('jobs')): ?>
     <div class="nav-sep">Mesterek hirdetései</div>
+    <?php if (isAdmin()): ?><a href="?tab=master-registration" class="<?= $tab==='master-registration'?'active':'' ?>">Mesterregisztrációk és csomagok</a><?php endif; ?>
     <a href="?tab=master-ads" class="<?= $tab==='master-ads'?'active':'' ?>">📌 Mesterek hirdetései</a>
     <?php endif; ?>
     <div class="nav-sep">Tartalom</div>
@@ -3083,14 +3088,20 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <a href="?tab=news" class="<?= $tab==='news'?'active':'' ?>">📰 Hírek és ajánlatok</a>
     <?php endif; ?>
     <?php if (isAdmin()): ?>
-    <a href="?tab=analytics" class="<?= $tab==='analytics'?'active':'' ?>">📈 Analitika</a>
     <a href="?tab=pricing" class="<?= $tab==='pricing'?'active':'' ?>">🏷️ Árjegyzék</a>
+    <a href="?tab=owner-overview" class="<?= $tab==='owner-overview'?'active':'' ?>">Országos főadmin – jelentkezők</a>
+    <a href="?tab=platform-heart" class="<?= $tab==='platform-heart'?'active':'' ?>">Rendszervédelem – központi vezérlő</a>
+    <a href="?tab=platform-category-ads">Platformhirdetések – országok és lépések</a>
+    <a href="adriagroup-nexus.php?view=owner-overview">Nexus – minden ország áttekintése</a>
     <a href="?tab=info-strip" class="<?= $tab==='info-strip'?'active':'' ?>">📣 Infósáv</a>
     <div class="nav-sep">Adminisztráció</div>
+    <a href="?tab=ai" class="<?= $tab==='ai'?'active':'' ?>">AI</a>
     <a href="?tab=mods" class="<?= $tab==='mods'?'active':'' ?>">👤 Moderátorok <span class="badge-cnt"><?= count($mods) ?></span></a>
     <a href="?tab=content" class="<?= $tab==='content'?'active':'' ?>">✏️ Oldaltartalom</a>
+    <?php if (isAdmin()): ?><a href="/php/text-sync-admin.php">🕘 Szövegelőzmények és visszaállítás</a><?php endif; ?>
     <a href="?tab=settings#header-social" class="<?= $tab==='settings'?'active':'' ?>">📱 Fejléc és közösségi linkek</a>
     <?php endif; ?>
+    <a data-logo-media-nav="true" href="?tab=brand-logos" class="<?= $tab==='brand-logos'?'active':'' ?>">Arculati logók és nyomdai fájlok</a>
     <div class="nav-sep">Oldal</div>
     <a href="<?= SITE_URL ?>" target="_blank">🌐 Oldal megnyitása</a>
   </nav>
@@ -3113,6 +3124,9 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
 // ══════════════════════════════════════════════════════════════════════════════
 // DASHBOARD
 // ══════════════════════════════════════════════════════════════════════════════
+if ($tab === 'ai' && isAdmin()) { require __DIR__.'/ai-panel.php'; }
+if ($tab === 'brand-logos' && canDo('brand-logos')) { require __DIR__ . '/logo-media-admin.php'; }
+if ($tab === 'field-sales' && canDo('field-sales')) { require __DIR__ . '/field-sales.php'; }
 if ($tab === 'dashboard'): ?>
 <div class="topbar"><h5 class="mb-0 fw-black" style="color:var(--navy)">📊 Dashboard</h5><?php if (isAdmin()): ?><a class="btn btn-orange btn-sm" href="?tab=analytics">📈 Analitika megnyitása</a><?php endif; ?><span class="text-muted small"><?= date('Y. F j. l') ?></span></div>
 <div class="row g-3 mb-4">
@@ -3179,6 +3193,7 @@ $allPendingW  = readJson(PENDING_MUNKAS_FILE);
 $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPendingW, fn($p) => (int)($p['id']??0) === $id)) ?: null) : null;
 ?>
 <div class="topbar">
+  <?php require __DIR__.'/pending-rejection-modal.php'; ?>
   <h5 class="mb-0 fw-black" style="color:var(--navy)">🔔 Beérkezett regisztrációk (<?= $totalPending ?>)</h5>
 </div>
 
@@ -3234,29 +3249,16 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     $editWorkerCountries = is_array($editPW['workCountries'] ?? null) ? array_values(array_filter($editPW['workCountries'], 'is_string')) : [];
     $editWorkerCounties = is_array($editPW['workCounties'] ?? null) ? array_values(array_filter($editPW['workCounties'], 'is_string')) : [];
     $editWorkerCategories = is_array($editPW['categorySlugs'] ?? null) ? array_values(array_filter($editPW['categorySlugs'], 'is_string')) : [];
-    $editWorkerExperienceCategories = is_array($editPW['experienceCategorySlugs'] ?? null) ? array_values(array_filter($editPW['experienceCategorySlugs'], 'is_string')) : [];
-    $editWorkerTranslations = is_array($editPW['localizedBios'] ?? null) ? $editPW['localizedBios'] : [];
     $editWorkerSubcategories = is_array($editPW['subcategories'] ?? null) ? array_values(array_filter($editPW['subcategories'], 'is_array')) : [];
   ?>
   <div class="alert alert-info">
     <strong>Nyilvános profil és keresési feltételek — jóváhagyás előtt ellenőrizendő</strong>
     <div class="mt-2"><strong>Kategóriák:</strong>
-      <?= h(implode(', ', array_map('categoryLabel', $editWorkerCategories)) ?: ($editPW['specialty'] ?? 'Nincs megadva')) ?>
+      <?= h(implode(', ', array_map('workerProfessionLabel', $editWorkerCategories)) ?: ($editPW['specialty'] ?? 'Nincs megadva')) ?>
       <?php if ($editWorkerSubcategories): ?>
         · <strong>Alkategóriák:</strong> <?= h(implode(', ', array_map(static fn($item) => (string)($item['name'] ?? $item['slug'] ?? ''), $editWorkerSubcategories))) ?>
       <?php endif; ?>
     </div>
-    <?php if (($editPW['publicProfileVersion'] ?? 2) === 3): ?>
-      <div class="mt-1"><strong>Korábbi munkák kategóriái:</strong>
-        <?= h(implode(', ', array_map('categoryLabel', $editWorkerExperienceCategories)) ?: 'Nincs megadva') ?>
-      </div>
-      <div class="mt-1"><strong>Nyilvános név:</strong> <?= h($editPW['displayName'] ?? '') ?>
-        · <strong>Mód:</strong> <?= ($editPW['visibilityMode'] ?? '') === 'anonymous' ? 'Anonim' : 'Névvel' ?>
-        · <strong>Életkor:</strong> <?= (int)($editPW['age'] ?? 0) ?>
-        · <strong>Profilkép:</strong> <?= !empty($editPW['photoId']) ? 'Feltöltött kép — jóváhagyáskor újraellenőrizzük' : h($editPW['iconId'] ?? '') ?>
-      </div>
-      <div class="mt-1"><strong>Új munkaterületet keres:</strong> <?= !empty($editPW['careerChange']) ? 'Igen' : 'Nem' ?></div>
-    <?php endif; ?>
     <div class="mt-1"><strong>Munkavégzés:</strong>
       <?= h(implode(', ', array_map(static fn($type) => $editWorkerWorkTypes[$type] ?? $type, $editWorkerTypes)) ?: 'Nincs megadva') ?>
       · <strong>Helyzet:</strong> <?= h($editWorkerStatuses[$editPW['workerStatus'] ?? ''] ?? 'Nincs megadva') ?>
@@ -3267,13 +3269,6 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <?= h($editWorkerCounties ? implode(', ', $editWorkerCounties) : (in_array('HU', $editWorkerCountries, true) ? 'Bármely megye' : 'Nincs külön magyarországi megye megadva')) ?>
     </div>
     <div class="mt-1"><strong>Nyilvános bemutatkozás:</strong> <?= h(is_string($editPW['bio'] ?? null) ? $editPW['bio'] : 'Nincs megadva') ?></div>
-    <?php foreach (['AT' => 'Ausztria', 'DE' => 'Németország'] as $translationMarket => $translationLabel): ?>
-      <?php if (isset($editWorkerTranslations[$translationMarket])): ?>
-        <div class="mt-2"><strong><?= h($translationLabel) ?> — fordítás, ellenőrizendő közzététel előtt:</strong>
-          <div class="border rounded p-2 mt-1"><?= nl2br(h($editWorkerTranslations[$translationMarket])) ?></div>
-        </div>
-      <?php endif; ?>
-    <?php endforeach; ?>
     <div class="mt-1"><strong>Tapasztalat:</strong> <?= h(is_string($editPW['experienceDescription'] ?? null) ? $editPW['experienceDescription'] : 'Nincs megadva') ?></div>
     <?php if (($editPW['publicSearchConsent'] ?? null) === true): ?>
       <div class="mt-2 text-success fw-bold">✅ Hozzájárult a bemutatkozó profil közzétételéhez jóváhagyás után.</div>
@@ -3283,6 +3278,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
   </div>
   <form method="post" action="?tab=pending&action=save-munkas-edit&id=<?= $editPW['id'] ?>">
     <div class="row g-2">
+      <?php workerProfessionAdminFields($editPW); ?>
       <div class="col-md-6"><label class="form-label fw-bold">Teljes név *</label><input name="name" class="form-control" value="<?= h($editPW['name']??'') ?>" required></div>
       <div class="col-md-3"><label class="form-label fw-bold">Telefon *</label><input name="phone" class="form-control" value="<?= h($editPW['phone']??'') ?>" required></div>
       <div class="col-md-3"><label class="form-label fw-bold">WhatsApp</label><input name="whatsapp" class="form-control" value="<?= h($editPW['whatsapp']??'') ?>"></div>
@@ -3352,6 +3348,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
           <a href="?tab=pending&action=approve-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-success btn-sm fw-bold" onclick="return confirm('Jóváhagyod ezt a mestert?')">✅ Jóváhagyás</a>
           <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-mester', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">❌ Elutasít</button>
           <a href="?tab=pending&action=edit-mester&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️ Szerkeszt</a>
+          <?php huAdminDeleteForm('pending','delete-mester',(string)$pm['id']); ?>
           <button type="button" class="btn btn-outline-success btn-sm" title="Weboldali előnézet" onclick="openMasterPreview(<?= h(json_encode([
             'id'=> $pm['id'], 'name'=> trim(($pm['firstName']??'').' '.($pm['lastName']??'')),
             'category'=> $pm['categorySlug']??'', 'city'=> $pm['city']??'', 'county'=> $pm['county']??'',
@@ -3411,6 +3408,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
             <button type="submit" class="btn btn-success btn-sm fw-bold">✅ Jóváhagyás</button>
           </form>
           <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-munkas', <?= (int)$pm['id'] ?>, <?= h(json_encode($pm['name']??'')) ?>)">❌</button>
+          <?php huAdminDeleteForm('pending','delete-munkas',(string)$pm['id']); ?>
           <a href="?tab=pending&action=edit-munkas&id=<?= (int)$pm['id'] ?>" class="btn btn-outline-primary btn-sm">✏️</a>
         </div>
       </td>
@@ -3418,6 +3416,7 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
     <tr class="table-light">
       <td colspan="7" class="small">
         <div><strong>Keresési kategóriák:</strong> <?= h($review['categories']) ?> · <strong>Alkategóriák:</strong> <?= h($review['subcategories']) ?></div>
+        <?php require_once __DIR__.'/../php/advertiser-details-review.php'; advertiserDetailsReview($pm['advertiserDetails'] ?? null); ?>
         <div><strong>Munkavégzés:</strong> <?= h($review['workTypes']) ?> · <strong>Helyzet:</strong> <?= h($review['workerStatus']) ?></div>
         <div><strong>Vállalt országok:</strong> <?= h($review['workCountries']) ?> · <strong>Magyarországi munkamegyék:</strong> <?= h($review['workCounties']) ?></div>
         <div class="text-break"><strong>Nyilvános bemutatkozás:</strong> <?= h($review['bio']) ?></div>
@@ -3452,7 +3451,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
       <td><?= h($pm['city']??'-') ?>, <?= h($pm['county']??'-') ?></td>
       <td><small class="text-muted"><?= h(substr($pm['createdAt']??'',0,16)) ?></small></td>
       <td>
-        <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-megrendelo', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">❌ Töröl</button>
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="openPendingReject('reject-megrendelo', <?= (int)$pm['id'] ?>, <?= h(json_encode(trim(($pm['firstName']??'').' '.($pm['lastName']??'')))) ?>)">Elutasítás</button>
+        <?php huAdminDeleteForm('pending','delete-megrendelo',(string)$pm['id']); ?>
       </td>
     </tr>
     <?php endforeach; ?>
@@ -3463,6 +3463,8 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 <?php endif; ?>
 
 <?php endif; /* $totalPending === 0 */ ?>
+
+<?php require __DIR__ . '/community-admin.php'; ?>
 
 <?php if (!empty($catSuggestions)): ?>
 <div class="tbl-card mb-4">
@@ -3501,7 +3503,10 @@ $editPW = ($action === 'edit-munkas' && $id) ? (current(array_filter($allPending
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTEREK
 // ══════════════════════════════════════════════════════════════════════════════
-elseif ($tab === 'masters'): ?>
+elseif ($tab === 'online-market'): ?>
+<?php // ONLINE_MARKET_REFERENCE_V1
+$onlineMarketCountry='hu'; require dirname(__DIR__).'/services/online-market/panel.php'; ?>
+<?php elseif ($tab === 'masters'): ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">👷 Mesterek (<?= count($masters) ?>)</h5>
   <a href="?tab=masters&action=add" class="btn btn-orange btn-sm">+ Új mester</a>
@@ -3625,7 +3630,7 @@ if ($action==='edit'||$action==='add'): ?>
           <td class="text-nowrap">
             <button onclick="openMasterPreview(<?= h(json_encode($m, JSON_UNESCAPED_UNICODE)) ?>)" class="btn btn-sm btn-outline-success me-1" title="Weboldali előnézet">👁️ Előnézet</button>
             <a href="?tab=masters&action=edit&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-primary me-1">✏️</a>
-            <a href="?tab=masters&action=delete&id=<?= $m['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
+            <?php huAdminDeleteForm('masters','delete',(string)$m['id']); ?>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -3635,11 +3640,14 @@ if ($action==='edit'||$action==='add'): ?>
 </div>
 <?php endif; ?>
 
+<?php if (in_array($tab, ['masters','platform-category-ads'], true) && isAdmin()) require __DIR__.'/hu-masters-overview.php'; ?>
+<?php if ($tab === 'masters' && isAdmin()) require dirname(__DIR__) . '/services/adriagroup/billing/panel.php'; ?>
 <?php
 // ══════════════════════════════════════════════════════════════════════════════
 // MUNKÁSOK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'workers'):
+  require __DIR__.'/hu-employment-admin.php';
   $editW = ($action==='edit') ? ($id ? current(array_filter($workers, fn($w) => $w['id']===$id)) ?: null : null) : null;
 ?>
 <div class="topbar">
@@ -3704,9 +3712,9 @@ elseif ($tab === 'workers'):
             <?php if (!$approved): ?>
             <a href="?tab=workers&action=approve&id=<?= $w['id'] ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Jóváhagyja?')">✅</a>
             <?php else: ?>
-            <a href="?tab=workers&action=reject&id=<?= $w['id'] ?>" class="btn btn-sm btn-warning me-1" onclick="return confirm('Visszavonja a jóváhagyást?')">↩️</a>
+            <?php huAdminWorkerRejectForm((string)$w['id']); ?>
             <?php endif; ?>
-            <a href="?tab=workers&action=delete&id=<?= $w['id'] ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Biztosan törli?')">🗑️</a>
+            <?php huAdminDeleteForm('workers','delete',(string)$w['id']); ?>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -3945,6 +3953,17 @@ elseif ($tab === 'jobs'):
 // ══════════════════════════════════════════════════════════════════════════════
 // MESTER SAJÁT HIRDETÉSEI — külön moderációs sor
 // ══════════════════════════════════════════════════════════════════════════════
+elseif ($tab === 'platform-category-ads' && isAdmin()):
+  require __DIR__.'/../services/platform-category-ads/ui/admin.php';
+elseif ($tab === 'platform-heart' && isAdmin()):
+  require __DIR__.'/platform-heart-view.php';
+elseif ($tab === 'owner-overview' && isAdmin()):
+  require __DIR__.'/../services/adriagroup/overview-ui/panel.php';
+elseif ($tab === 'master-registration' && isAdmin()):
+  require __DIR__ . '/master-registration-controller.php';
+  require __DIR__ . '/master-registration-panel.php';
+?>
+<?php
 elseif ($tab === 'master-ads' && canDo('jobs')):
   $masterAdsCsrf = hash_hmac('sha256', 'szakmester-master-ads', (string)($_COOKIE[AUTH_COOKIE] ?? ''));
 ?>
@@ -3957,6 +3976,7 @@ elseif ($tab === 'master-ads' && canDo('jobs')):
 // TIPPEK & TRÜKKÖK
 // ══════════════════════════════════════════════════════════════════════════════
 elseif ($tab === 'articles'):
+require __DIR__ . '/daily-tips-admin.php';
   $editA = ($action==='edit'||$action==='add') ? ($submittedArticle ?? ($id ? current(array_filter($articles, fn($a) => $a['id']===$id)) ?: null : null)) : null;
 ?>
 <div class="topbar">
@@ -4167,7 +4187,7 @@ elseif ($tab === 'banners'):
         <small class="text-muted">Az „Oldal / kategória” mező határozza meg, melyik oldalon jelenik meg a kiválasztott számozott hely. A „Minden oldal” az összes oldalon ugyanazt a helyet jelenti. A régi hirdetés- és bannerhelyek változatlanok.</small>
       </div>
       <div class="col-md-4" data-studio-only><label class="form-label fw-bold">Bannerhely száma *</label><select name="studioPosition" class="form-select mb-2">
-        <?php foreach ([1=>'01 · Nyitóhely',2=>'02 · Tartalmi hely',3=>'03 · Záróhely'] as $number=>$label): ?>
+        <?php foreach ([1=>'01 · Nyitóhely',2=>'02 · Tartalmi hely',3=>'03 · Fizetett hirdetések · 3 cég'] as $number=>$label): ?>
         <option value="<?= $number ?>"<?= (int)($bannerValues['studioPosition'] ?? $editB['studioPosition'] ?? 1)===$number?' selected':'' ?>><?= h($label) ?></option>
         <?php endforeach; ?>
       </select></div>
@@ -4615,7 +4635,7 @@ elseif ($tab === 'settings' && isAdmin()): ?>
       <div class="col-md-6"><label class="form-label fw-bold">Név</label><input class="form-control" required maxlength="80" name="plans[<?= $i ?>][name]" value="<?= h($plan['name'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Meta slug (egyedi, kisbetűs)</label><input class="form-control" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" name="plans[<?= $i ?>][slug]" value="<?= h($plan['slug'] ?? '') ?>"></div>
       <div class="col-12"><label class="form-label fw-bold">Rövid leírás</label><textarea class="form-control" required maxlength="400" name="plans[<?= $i ?>][description]"><?= h($plan['description'] ?? '') ?></textarea></div>
-      <div class="col-md-6"><label class="form-label fw-bold">Ár (csak admin, nem publikus)</label><input class="form-control" maxlength="80" name="plans[<?= $i ?>][price]" value="<?= h($plan['price'] ?? '') ?>" placeholder="Később megadható"></div>
+      <div class="col-md-6"><label class="form-label fw-bold">Havidíj (nyilvánosan megjelenik)</label><input class="form-control" maxlength="80" name="plans[<?= $i ?>][price]" value="<?= h($plan['price'] ?? '') ?>" placeholder="Például: 1 100 Ft/hó"></div>
       <div class="col-12"><label class="form-label fw-bold">Mit tartalmaz? (funkciónként egy sor)</label><textarea class="form-control" required name="plans[<?= $i ?>][features]"><?= h(implode("\n", $plan['features'] ?? [])) ?></textarea></div>
       <div class="col-md-6"><label class="form-label fw-bold">Meta cím (csomagadat)</label><input class="form-control" maxlength="150" name="plans[<?= $i ?>][metaTitle]" value="<?= h($plan['metaTitle'] ?? '') ?>"></div>
       <div class="col-md-6"><label class="form-label fw-bold">Meta leírás</label><input class="form-control" maxlength="300" name="plans[<?= $i ?>][metaDescription]" value="<?= h($plan['metaDescription'] ?? '') ?>"></div>
@@ -4958,14 +4978,20 @@ $byBrowser = [
     'unknown' => ['views'=>0, 'sessions'=>[]],
 ];
 $byPage    = [];
+$pagesByCountry = [];
 $byRefCat  = [];
 $sessions  = [];
 
+$ownerSeenAnalyticsEvents=[];
 foreach ($events as $e) {
+    if(($e['type']??'')==='duration' && (int)($e['duration']??0)===0)continue;
+    $ownerEventId=(string)($e['eventId']??'');
+    if($ownerEventId!=='' && isset($ownerSeenAnalyticsEvents[$ownerEventId]))continue;
+    if($ownerEventId!=='')$ownerSeenAnalyticsEvents[$ownerEventId]=true;
     $d  = $e['date'] ?? '';
     $s  = $e['session'] ?? '';
     $dur = (int)($e['duration'] ?? 0);
-    $cc  = $e['country'] ?? 'HU';
+    $cc  = $e['country'] ?? 'unknown';
     $cn  = $e['country_name'] ?? $cc;
     $dev = $e['device'] ?? 'desktop';
     $pg  = $e['page'] ?? '/';
@@ -4995,13 +5021,21 @@ foreach ($events as $e) {
         $pgKey = $hashRoute === false ? (preg_split('/[?#]/', $pg)[0] ?: '/') : substr($pg, $hashRoute + 1);
         $pgKey = preg_split('/[?#]/', $pgKey)[0] ?: '/';
         $byPage[$pgKey] = ($byPage[$pgKey] ?? 0) + 1;
+        $pagesByCountry[$cc][$pgKey] = ($pagesByCountry[$cc][$pgKey] ?? 0) + 1;
         $byRefCat[$rc] = ($byRefCat[$rc] ?? 0) + 1;
     }
 
 }
 
-arsort($byCountry);
+uasort($byCountry,static fn($a,$b)=>$b['count']<=>$a['count']);
 arsort($byPage);
+$selectedCountry = is_string($_GET['country'] ?? null) ? $_GET['country'] : '';
+if (!isset($byCountry[$selectedCountry])) $selectedCountry = '';
+$selectedCountryName = $selectedCountry !== ''
+    ? (['CZ'=>'Csehország','PL'=>'Lengyelország','unknown'=>'Ismeretlen'][$selectedCountry] ?? $byCountry[$selectedCountry]['name'])
+    : 'Összes ország';
+$countryPages = $selectedCountry !== '' ? ($pagesByCountry[$selectedCountry] ?? []) : $byPage;
+arsort($countryPages);
 
 $todayData = $byDay[$today] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
 $yesterData = $byDay[$yesterday] ?? ['visits'=>0,'sessions'=>[],'duration_sum'=>0,'duration_cnt'=>0];
@@ -5010,7 +5044,7 @@ $todaySessions = count($todayData['sessions']);
 $todayAvgDur   = $todayData['duration_cnt'] > 0 ? round($todayData['duration_sum'] / $todayData['duration_cnt']) : 0;
 
 $totalVisits = array_sum(array_column($byDay, 'visits'));
-$totalSessions = count(array_unique(array_column($events, 'session')));
+$totalSessions = count(array_unique(array_filter(array_column(array_filter($events, static fn($e)=>(int)($e['duration']??0)===0 && ($e['type']??'')!=='duration'), 'session'), static fn($s)=>is_string($s)&&$s!=='')));
 
 // Legutóbbi 15 látogató
 $recent = array_slice(array_reverse($events), 0, 15);
@@ -5261,34 +5295,38 @@ $browserTotal = array_sum(array_column($byBrowser, 'views'));
   <!-- ── ORSZÁGOK ──────────────────────────────────────────────────────── -->
   <div class="col-12 col-md-6">
     <div class="form-card h-100">
-      <h6 class="fw-black mb-3" style="color:var(--navy)">🌍 Látogatók országa (top 10)</h6>
+      <h6 class="fw-black mb-3" style="color:var(--navy)">🌍 Látogatók országa — minden ország</h6>
+      <p class="small">Kattints egy országra: jobb oldalon megjelennek az onnan látogatott oldalak.</p>
+      <a class="btn btn-sm <?= $selectedCountry === '' ? 'btn-orange' : 'btn-outline-secondary' ?> mb-3" href="?tab=analytics#analytics-pages"<?= $selectedCountry === '' ? ' aria-current="true"' : '' ?>>Összes ország</a>
+      <p class="text-muted small">Az utolsó 30 nap összes rögzített országa, oldalmegnyitások szerint. Az IP-címhez tartozó hálózat országát mutatja; VPN vagy mobilhálózat esetén ez eltérhet a tartózkodási helytől. Csehország (CZ) és Lengyelország (PL) külön ország.</p>
+      <p class="text-muted small">Az „Ismeretlen” azt jelenti, hogy az IP alapján nem sikerült országot meghatározni. Ezeket a megnyitásokat is beleszámítjuk, de nem rendeljük találomra országhoz.</p>
       <?php
-        $topCountries = array_slice($byCountry, 0, 10, true);
+        $topCountries = $byCountry;
         $maxCountry   = max(array_column($topCountries, 'count') ?: [1]);
         $flags = ['HU'=>'🇭🇺','DE'=>'🇩🇪','AT'=>'🇦🇹','US'=>'🇺🇸','SK'=>'🇸🇰','RO'=>'🇷🇴','GB'=>'🇬🇧','FR'=>'🇫🇷','CZ'=>'🇨🇿','PL'=>'🇵🇱','UA'=>'🇺🇦','HR'=>'🇭🇷','RS'=>'🇷🇸','IT'=>'🇮🇹','NL'=>'🇳🇱','CH'=>'🇨🇭','SE'=>'🇸🇪','CA'=>'🇨🇦','AU'=>'🇦🇺'];
         foreach ($topCountries as $cc => $info):
           $pct = $maxCountry > 0 ? round($info['count']/$maxCountry*100) : 0;
           $flag = $flags[$cc] ?? '🏳️';
       ?>
-      <div class="d-flex align-items-center gap-2 mb-2">
+      <a class="d-flex align-items-center gap-2 mb-2 text-decoration-none rounded p-2" href="?tab=analytics&amp;country=<?= rawurlencode((string)$cc) ?>#analytics-pages" aria-controls="analytics-pages"<?= $selectedCountry === (string)$cc ? ' aria-current="true" style="background:#fff7ed;outline:2px solid #f97316"' : '' ?>>
         <span style="font-size:1.1rem"><?= $flag ?></span>
-        <span style="min-width:110px;font-size:.82rem;color:#374151"><?= h($info['name']) ?></span>
+        <span style="min-width:110px;max-width:55%;overflow-wrap:anywhere;font-size:.82rem;color:#374151"><?= h(['CZ'=>'Csehország','PL'=>'Lengyelország','unknown'=>'Ismeretlen'][$cc] ?? $info['name']) ?><?= $cc !== 'unknown' ? ' (' . h($cc) . ')' : '' ?></span>
         <div style="flex:1;background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden">
           <div style="background:#1e3a8a;height:100%;width:<?= $pct ?>%;border-radius:4px"></div>
         </div>
         <span style="font-size:.8rem;min-width:36px;text-align:right;color:#64748b"><?= $info['count'] ?></span>
-      </div>
+      </a>
       <?php endforeach; ?>
     </div>
   </div>
 
   <!-- ── TOP OLDALAK ──────────────────────────────────────────────────── -->
   <div class="col-12 col-md-6">
-    <div class="form-card h-100">
-      <h6 class="fw-black mb-1" style="color:var(--navy)">📄 Oldalak látogatása (top 10)</h6>
-      <p class="text-muted small mb-3">Oldalankénti megnyitások, a legnézettebbhez viszonyított oszlopokkal.</p>
+    <div class="form-card h-100" id="analytics-pages" style="scroll-margin-top:20px">
+      <h6 class="fw-black mb-1" style="color:var(--navy)">📄 Oldalak látogatása — <?= h($selectedCountryName) ?><?= $selectedCountry === '' ? ' (top 10)' : '' ?></h6>
+      <p class="text-muted small mb-3">Utolsó 30 nap · <?= number_format(array_sum($countryPages),0,',',' ') ?> oldalmegnyitás<?= $selectedCountry !== '' ? ' ebből az országból. Az összes látogatott oldal látható.' : '. Oldalankénti megnyitások, a legnézettebbhez viszonyított oszlopokkal.' ?></p>
       <?php
-        $topPages = array_slice($byPage, 0, 10, true);
+        $topPages = $selectedCountry !== '' ? $countryPages : array_slice($countryPages, 0, 10, true);
         $maxPg    = max(array_values($topPages) ?: [1]);
         foreach ($topPages as $pg => $cnt):
           $pct = $maxPg > 0 ? round($cnt/$maxPg*100, 1) : 0;
@@ -5355,6 +5393,9 @@ $browserTotal = array_sum(array_column($byBrowser, 'views'));
 <?php endif; // empty $events
 
 // ── KATEGÓRIÁK ───────────────────────────────────────────────────────────────
+
+elseif ($tab === 'category-manager' && isAdmin()):
+    require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/view.php';
 elseif ($tab === 'categories' && canDo('categories')):
 $cats = readJson(CATEGORIES_DATA_FILE);
 $editCat = $action === 'edit' && $id ? (current(array_filter($cats, fn($c) => $c['id'] === $id)) ?: null) : null;
@@ -5767,6 +5808,7 @@ function openReject(id, title) {
 }
 function openPendingReject(actionName, id, name) {
   // reset checkboxes
+  if (!['reject-mester','reject-munkas','reject-megrendelo'].includes(actionName)) return;
   document.querySelectorAll('#pendingRejectModal input[type=checkbox]').forEach(c => c.checked = false);
   document.querySelector('#pendingRejectModal textarea').value = '';
   document.getElementById('pendingRejectName').textContent = name;
@@ -6406,7 +6448,7 @@ document.addEventListener('click', function(e) {
 });
 </script>
 
-</body>
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'hu' ?>" src="/js/admin-network.js?v=2"></script></body>
 </html>
 <?php
 
@@ -6433,8 +6475,8 @@ function showLogin(?string $err): void { ?>
   .role-pill{display:block;padding:.5rem;border:2px solid #e2e8f0;border-radius:.6rem;font-weight:700;font-size:.85rem;transition:.15s}
   .role-pills input:checked + .role-pill{border-color:#f97316;background:#fff7ed;color:#f97316}
 </style>
-<link rel="stylesheet" href="/css/admin-network.css?v=1">
-<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'hu' ?>" src="/js/admin-network.js?v=2"></script>
+<link rel="stylesheet" href="/css/admin-network.css?v=1"><link rel="stylesheet" href="/css/tips-paper-theme-2d24e0921843.css" data-country-tips-style="true">
+<script defer src="/js/tips-paper-theme-9a3cd51f5b03.js" data-country-tips-script="true"></script>
 </head>
 <body>
 <div class="card p-5">
@@ -6467,5 +6509,5 @@ document.querySelectorAll('input[name="login_role"]').forEach(r => {
   });
 });
 </script>
-</body></html>
+<script defer data-country="<?= defined('COUNTRY') ? htmlspecialchars((string)COUNTRY, ENT_QUOTES, 'UTF-8') : 'hu' ?>" src="/js/admin-network.js?v=2"></script></body></html>
 <?php }

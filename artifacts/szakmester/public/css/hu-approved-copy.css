@@ -1,0 +1,36 @@
+.hu-approved-copy{max-width:1140px;box-sizing:border-box;margin:24px auto;padding:24px;color:#102746;background:#fff;border:1px solid #e2e8f0;line-height:1.65}
+.hu-approved-copy h1{font-size:clamp(24px,3vw,38px);line-height:1.2;margin:0 0 20px}
+.hu-approved-copy h2{font-size:24px;margin:0 0 16px}
+.hu-approved-copy h3{font-size:20px;margin:20px 0 8px}
+.hu-approved-copy p{margin:0 0 14px}
+.hu-approved-copy ul{padding-left:22px;list-style:disc}
+.hu-approved-copy__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hu-approved-copy__links a{color:#103f62;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+.job-live__hero h2#job-live-title{margin:0 0 12px;font-size:clamp(32px,4.5vw,53px);font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.direction-hero__intro h2[data-hu-job-explainer-title]{margin:8px 0 0;max-width:470px;font-family:'Barlow Condensed',sans-serif;font-size:clamp(34px,3.75vw,62px);font-weight:700;line-height:.95;letter-spacing:-.025em;text-transform:uppercase}
+@media(max-width:767px){.direction-hero__intro h2[data-hu-job-explainer-title]{font-size:clamp(36px,8.7vw,52px)}}
+@media(max-width:600px){.hu-approved-copy{margin:16px 12px;padding:16px}.hu-approved-copy h2{font-size:21px}}
+/* The approved longer copy fits the existing hero; no text is clipped. */
+.hu-home-slider-copy.direction-hero{height:auto;min-height:680px}
+.hu-home-slider-copy .direction-hero__intro h1{font-size:clamp(32px,3.2vw,54px);line-height:1.02}
+.hu-home-slider-copy .direction-hero__lead{margin:18px 0 0;max-width:560px;font-size:14px;line-height:1.65;color:#eef2f8}
+.hu-home-slider-copy .direction-hero__columns{min-height:240px}
+.hu-home-slider-copy .direction-hero__column-label{white-space:normal;overflow-wrap:anywhere}
+.hu-home-slider-copy .direction-hero__column-expanded strong{font-size:clamp(18px,2vw,30px);overflow-wrap:anywhere}
+.hu-home-slider-copy .direction-hero__right{display:flex;flex-direction:column;justify-content:flex-end;min-height:620px}
+.hu-home-slider-copy .direction-hero__story{position:relative;left:auto;right:auto;bottom:auto;max-width:none;padding:110px clamp(24px,3vw,60px) 48px}
+.hu-home-slider-copy .direction-hero__story h2{font-size:clamp(30px,3.2vw,54px);line-height:1.05}
+.hu-home-slider-copy .direction-hero__story p:not(.direction-hero__eyebrow){font-size:15px;line-height:1.65;max-width:none}
+.hu-home-slider-copy .direction-hero__cta{height:auto;min-height:50px;padding:14px 20px;white-space:normal;line-height:1.4}
+[data-hu-slider-initial] img{max-width:100%;height:auto}
+@media(max-width:767px){
+  .hu-home-slider-copy.direction-hero{min-height:0}
+  .hu-home-slider-copy .direction-hero__intro h1{font-size:clamp(30px,8vw,42px)}
+  .hu-home-slider-copy .direction-hero__lead{font-size:14px}
+  .hu-home-slider-copy .direction-hero__columns{min-height:210px}
+  .hu-home-slider-copy .direction-hero__right{height:auto;min-height:500px}
+  .hu-home-slider-copy .direction-hero__story{padding:90px 20px 30px}
+  .hu-home-slider-copy .direction-hero__story h2{font-size:32px}
+  .hu-home-slider-copy .direction-hero__column-label{font-size:12px}
+  .hu-home-slider-copy .direction-hero__column-expanded strong{font-size:clamp(13px,3.5vw,19px);line-height:1.2}
+}

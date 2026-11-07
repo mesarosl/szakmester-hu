@@ -22,6 +22,7 @@
     if(target.textContent!==json)target.textContent=json;
   }
   function update(){
+    if(window.HuApprovedCopyHead?.())return;
     var path=location.pathname.replace(/\/+$/,"")||"/",params=new URLSearchParams(location.search);
     if(path==="/"&&location.hash.indexOf("#/")===0){
       var route=location.hash.slice(1).split("?");

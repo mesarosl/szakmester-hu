@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 /* Shared, public-read-only banner configuration. Writes exist only in the authenticated admin include. */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function networkAdMarkets(): array {
     return [
         'hu'=>['szakmester.hu','Szakmester.hu','hu'], 'de'=>['fachmeister.eu','Fachmeister.eu','de'],

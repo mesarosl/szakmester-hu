@@ -37,7 +37,7 @@ Köszönéskor kérdezzenek rá, melyik városból érkezett a látogató, és �
 
 **Why:** A tulajdonos rövid, barátságos beszélgetést kért, például a meleghez illő kabátos megjegyzéssel.
 
-**How to apply:** A városkérdés maradjon ténylegesen látható a kompakt ablakban. Nincs automatikus GPS vagy beszélgetésnapló. Csak valós előrejelzés alapján állíts hőmérsékletet, esőt vagy napsütést; éjszaka ne mondj napsütést. Bizonytalan településnél kérdezz vissza, szolgáltatói hibánál ne találgass.
+**How to apply:** A városkérdés maradjon ténylegesen látható a kompakt ablakban. Nincs automatikus GPS; kérdésgyűjtés csak a `site-helper-privacy.md` külön engedélyezett, korlátozott főadminos céljára történhet. Csak valós előrejelzés alapján állíts hőmérsékletet, esőt vagy napsütést; éjszaka ne mondj napsütést. Bizonytalan településnél kérdezz vissza, szolgáltatói hibánál ne találgass.
 
 A településkeresés helyi, licencelt adatkivonatból történjen, és ne továbbítson teljes beszélgetést külső helykeresőnek.
 

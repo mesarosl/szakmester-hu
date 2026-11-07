@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/php/hu-approved-copy.php';
+ob_start('huApprovedCopyDocument');
 
 /* OWNER_SECTION_REVIEW */
 

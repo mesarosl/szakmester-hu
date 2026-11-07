@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "generationEnabled": false,
+  "autoPublishEnabled": false,
+  "durationSeconds": 25,
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "scenes": [null, null, null],
+  "music": [],
+  "socialAccounts": {}
+}

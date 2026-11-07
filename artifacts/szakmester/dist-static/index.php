@@ -1,4 +1,42 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__.'/php/hu-document-contract.php';
+require_once __DIR__.'/php/owner-requested-seo.php';
+// Old category-query bookmarks share the existing clean search URL.
+if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)
+    && in_array(rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/', ['/', '/index.php'], true)
+    && is_string($_GET['kategoria'] ?? null)) {
+    $legacyCategory = strtolower($_GET['kategoria']);
+    if (preg_match('~^[a-z0-9-]+$~D', $legacyCategory)
+        && isset($ownerSeoConfig['names'][$legacyCategory])) {
+        $remainingQuery = $_GET;
+        unset($remainingQuery['kategoria'], $remainingQuery['category']);
+        $remainingSearch = http_build_query($remainingQuery, '', '&', PHP_QUERY_RFC3986);
+        header('Location: /szakmesterek/'.rawurlencode($legacyCategory).($remainingSearch !== '' ? '?'.$remainingSearch : ''), true, 301);
+        exit;
+    }
+}
+require_once __DIR__.'/php/hu-category-public.php';
+
+
+/* HU_AD_CARD_PRESENTATION_LOADER */
+ob_start(static function(string $html):string {
+ if(stripos($html,'</body>')===false||str_contains($html,'data-hu-ad-card-presentation'))return $html;
+ return str_ireplace('</body>',"<script defer data-hu-ad-card-presentation src=\"/js/ad-card-presentation.js?v=profile-3d6b34842128\"></script></body>",$html);
+});
+require_once __DIR__.'/php/live-catalog-bootstrap.php';
+/* OWNER_SECTION_REVIEW */
+ob_start(static function(string $html):string {
+ if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ return str_ireplace("</body>",$tag."</body>",$html);
+});
+// SITE CONTENT PROTECTION PHP
+require_once __DIR__ . '/php/content-protection/guard.php';
+$publicDocumentProtection = \Szakmester\Security\guardPublicDocument();
+
 // ═══════════════════════════════════════════════════════════
 //  Szakmester.hu — Dinamikus SEO meta injector v2
 //  Placeholder-alapú str_replace — Loopia PHP 7/8 kompatibilis
@@ -10,20 +48,6 @@ $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = rtrim($uri ?: '/', '/') ?: '/';
 if ($uri === '/regisztracio/munkas') {
   header('Location: /munkakereso-jelentkezes.php', true, 302);
-  exit;
-}
-if ($uri === '/regisztracio/mester' || $uri === '/regisztracio/megrendelo') {
-  $accountRole = $uri === '/regisztracio/mester' ? 'master' : 'megrendelo';
-  $originalQuery = array();
-  parse_str((string)(parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) ?: ''), $originalQuery);
-  $accountQuery = 'role=' . $accountRole;
-  foreach (array('worker_verify', 'worker_reset') as $tokenType) {
-    if (isset($originalQuery[$tokenType]) && is_string($originalQuery[$tokenType])
-      && preg_match('/^[a-f0-9]{64}$/', $originalQuery[$tokenType])) {
-      $accountQuery .= '&' . $tokenType . '=' . rawurlencode($originalQuery[$tokenType]);
-    }
-  }
-  header('Location: /account-jelentkezes.php?' . $accountQuery, true, 302);
   exit;
 }
 $masterBasePath = '/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester';
@@ -153,10 +177,6 @@ if ($categoryIndex || $categoryParent !== null) {
     if ($categoryItem === null) {
       http_response_code(404);
       $robots = 'noindex, follow';
-    } elseif (trim((string)($categoryPage['description'] ?? '')) === ''
-      && trim((string)($categoryPage['shortDescription'] ?? '')) === '') {
-      // Amíg a tulajdonos nem ír leírást, ne indexeljünk üres, generált lapot.
-      $robots = 'noindex, follow';
     }
   }
   if ($categoryChild !== null) {
@@ -172,9 +192,6 @@ if ($categoryIndex || $categoryParent !== null) {
     }
     if (!isset($categoryItems[$categoryParent]) || $subcategoryItem === null) {
       http_response_code(404);
-      $robots = 'noindex, follow';
-    } elseif (trim((string)($subcategoryItem['description'] ?? '')) === ''
-      && trim((string)($subcategoryItem['shortDescription'] ?? '')) === '') {
       $robots = 'noindex, follow';
     }
   }
@@ -205,7 +222,7 @@ if ($uri === $masterBasePath) {
 } elseif (preg_match('#^' . preg_quote($masterBasePath, '#') . '/[a-zA-Z0-9-]+$#', $uri)) {
   // A nyilvános profilok szünetelnek; ne indexeljünk személyes adat nélküli héjoldalt.
   $title = 'Szakmesterprofil – jelenleg nem elérhető | SZAKMESTER.HU';
-  $desc = 'A szakmesterprofilok nyilvános megjelenítése jelenleg szünetel.';
+  $desc = 'A jóváhagyott szakmesterhirdetések a szakemberkeresőben és saját nyilvános adatlapjukon érhetők el.';
   $kw = 'szakmesterprofil';
   $canon = $BASE . $uri;
   $robots = 'noindex, follow';
@@ -223,7 +240,7 @@ if ($uri === $masterBasePath) {
   }
 } elseif (preg_match('#^' . preg_quote($jobBasePath, '#') . '/[a-zA-Z0-9-]+$#', $uri)) {
   $title = 'Munkahirdetés – jelenleg nem elérhető | SZAKMESTER.HU';
-  $desc = 'A munkahirdetések nyilvános megjelenítése jelenleg szünetel.';
+  $desc = 'A jóváhagyott munkahirdetések a Munkabörzén érhetők el.';
   $kw = 'munkahirdetés';
   $canon = $BASE . $uri;
   $robots = 'noindex, follow';
@@ -282,7 +299,9 @@ if ($uri === $masterBasePath) {
 $htmlFile = __DIR__ . '/index.html';
 if (!file_exists($htmlFile)) {
   header('HTTP/1.1 503 Service Unavailable');
-  echo '<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8"><title>Hamarosan - Szakmester.hu</title></head><body><h1>Szakmester.hu - Hamarosan</h1><p>Telefon: +36 30 654 7123</p></body></html>';
+  header('Content-Type: text/html; charset=UTF-8');
+  header('Cache-Control: no-store');
+  echo '<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8"><title>Szakmester.hu – átmeneti hiba</title></head><body><h1>Az oldal átmenetileg nem érhető el.</h1><p>Kérjük, próbálja újra később.</p><p>Telefon: +36 30 654 7123</p></body></html>';
   exit;
 }
 
@@ -294,41 +313,7 @@ if ($html === false) {
 }
 
 // ─── Noscript blokk ───────────────────────────────────────
-$ns = '<noscript><div style="font-family:Arial,sans-serif;max-width:1100px;margin:0 auto;padding:20px">'
-  . '<h1 style="color:#0f1f4a">' . $title . '</h1>'
-  . '<p>' . $desc . '</p>'
-  . '<h2 style="color:#1e3a8a">Szakma kategoriak</h2>'
-  . '<ul>'
-  . '<li><a href="/szakmesterek?kategoria=villanyszerelo" style="color:#f97316">Villanyszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=vizszerelo" style="color:#f97316">Vizszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=komuves" style="color:#f97316">Komuves</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=festo" style="color:#f97316">Festo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=acs" style="color:#f97316">Acs</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=burkolo" style="color:#f97316">Burkolo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=gazszerelo" style="color:#f97316">Gazszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=tetofedo" style="color:#f97316">Tetofedo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=klimaszerelo" style="color:#f97316">Klimaszerelo</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=asztalos" style="color:#f97316">Asztalos</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=kertesz" style="color:#f97316">Kertesz</a></li>'
-  . '<li><a href="/szakmesterek?kategoria=autoszerelo" style="color:#f97316">Autoszerelo</a></li>'
-  . '</ul>'
-  . '<h2 style="color:#1e3a8a">Szakemberek varosonkent</h2>'
-  . '<ul>'
-  . '<li><a href="/szakmesterek?varos=Budapest">Szakember Budapest</a></li>'
-  . '<li><a href="/szakmesterek?varos=Debrecen">Szakember Debrecen</a></li>'
-  . '<li><a href="/szakmesterek?varos=Pecs">Szakember Pecs</a></li>'
-  . '<li><a href="/szakmesterek?varos=Gyor">Szakember Gyor</a></li>'
-  . '<li><a href="/szakmesterek?varos=Miskolc">Szakember Miskolc</a></li>'
-  . '<li><a href="/szakmesterek?varos=Szeged">Szakember Szeged</a></li>'
-  . '<li><a href="/szakmesterek?varos=Nyiregyhaza">Szakember Nyiregyhaza</a></li>'
-  . '<li><a href="/szakmesterek?varos=Kecskemet">Szakember Kecskemet</a></li>'
-  . '</ul>'
-  . '<p><a href="/">Fooldal</a> | <a href="' . $masterBasePath . '">Osszes szakember</a> | <a href="' . $jobBasePath . '">Munkaborze</a></p>'
-  . '<p>Telefon: <a href="tel:+36306547123">+36 30 654 7123</a> | Email: <a href="mailto:info@szakmester.hu">info@szakmester.hu</a></p>'
-  . '</div></noscript>';
-
-// Public listings are paused; do not expose historical listing claims to no-JS visitors.
-$ns = '<noscript><p>A nyilvános hirdetések és regisztrációk átmenetileg szünetelnek. '
+$ns = '<noscript><p>A szakmester.hu élesben működik, a regisztráció nyitva áll. A nyilvános profilok és hirdetések adminisztrátori jóváhagyás után jelennek meg. '
     . '<a href="' . $categoryBasePath . '">Kategóriák</a></p></noscript>';
 if ($categoryIndex || $categorySlug !== null || $categoryChild !== null) {
   $escapeContent = static function ($value) {
@@ -380,15 +365,13 @@ $html = str_replace('__SZ_NOSCRIPT__', $ns,       $html);
 // is inert once a newer bundle renders its own select-subcategory control.
 $html = str_replace('</body>', '<script defer src="/js/master-subcategory-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<link rel="stylesheet" href="/css/job-search-live-v1.css"><script defer src="/js/job-search-live-v1.js"></script></body>', $html);
-$html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-live-v1.css"><script defer src="/js/worker-search-live-v1.js"></script></body>', $html);
+$html = str_replace('</body>', '<link rel="stylesheet" href="/css/worker-search-live-v1.css"><script defer src="/js/worker-search-live-v1.js?v=cdeb4eca736907f8"></script></body>', $html);
 $html = str_replace('</body>', '<script defer src="/js/home-hero-zoom.js"></script></body>', $html);
-if (!str_contains($html, 'ad-slider-trial.css')) $html = str_replace('</head>', '<link rel="stylesheet" href="/css/banner-studio.css?v=1"><link rel="stylesheet" href="/css/ad-slider-trial.css?v=network-2"></head>', $html);
-if (!str_contains($html, 'banner-studio-live.js')) $html = str_replace('</body>', '<script defer src="/js/banner-studio-text.js?v=1"></script><script defer src="/js/ad-slider-trial.js?v=network-2"></script><script defer src="/js/banner-studio-live.js?v=network-1"></script></body>', $html);
-if (!str_contains($html, 'network-ad-slider.js')) $html = str_replace('</body>', '<script defer data-site="szakmester.hu" data-api="/php/ad-slider.php" src="/js/network-ad-slider.js?v=2"></script></body>', $html);
+if (!str_contains($html, 'ad-slider-trial.css?v=paid-ads-1')) $html = str_replace('</head>', '<link rel="stylesheet" href="/css/banner-studio.css?v=1"><link rel="stylesheet" href="/css/ad-slider-trial.css?v=paid-ads-1"></head>', $html);
+if (!str_contains($html, 'banner-studio-live.js')) $html = str_replace('</body>', '<script defer src="/js/banner-studio-text.js?v=1"></script><script defer src="/js/ad-slider-trial.js?v=network-2"></script><script defer src="/js/banner-studio-live.js?v=hu-job-placement-27af5b058fd7"></script></body>', $html);
 $html = str_replace('</head>', '<link rel="stylesheet" href="/css/home-middle-live-v1.css"></head>', $html);
 $html = str_replace('</body>', '<script defer src="/js/home-middle-live-v1.js"></script></body>', $html);
 $html = str_replace('</body>', '<script defer src="/js/insurance-bottom-live-v1.js"></script></body>', $html);
-$html = str_replace('</body>', '<script defer src="/js/account-route-live-v1.js"></script></body>', $html);
 if ($uri === '/tippek-trukkok' || str_starts_with($uri, '/tippek-trukkok/')) {
   $html = str_replace('</head>', '<link rel="stylesheet" href="/css/article-designs.css?v=1"></head>', $html);
 }
@@ -399,4 +382,17 @@ header('Pragma: no-cache');
 header('Expires: 0');
 header('Vary: Accept-Encoding');
 
+if (!str_contains($html, 'network-ad-slider.js?v=hu-offers-2df4846cafae')) $html = str_replace('</body>', '<script defer data-site="szakmester.hu" data-api="/php/ad-slider.php" src="/js/network-ad-slider.js?v=hu-offers-2df4846cafae"></script></body>', $html);
+$html = str_replace('</body>', '<script defer src="/php/category-extension/glyphs.js"></script></body>', $html);
+require_once __DIR__ . '/php/hu-route-integrity.php';
+$html = huAuditDocument($html, ['path'=>$uri, 'category'=>$categoryIndex || $categoryParent !== null,
+  'title'=>$title, 'description'=>$desc, 'canonical'=>$canon, 'robots'=>$robots, 'noscript'=>$ns]);
+// guardPublicDocument already runs the international/slider SEO renderer in
+// its output buffer. protectHtml would run it a second time here.
+if (!str_contains($html, 'data-content-protection="true"')) {
+    $headEnd = stripos($html, '</head>');
+    if ($headEnd !== false) {
+        $html = substr_replace($html, $publicDocumentProtection->frontendTags('/php/content-protection/'), $headEnd, 0);
+    }
+}
 echo $html;

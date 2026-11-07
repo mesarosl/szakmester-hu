@@ -23,3 +23,7 @@ for(const q of ["","?!","és a hogy van milyen","Kvantumgravitáció zöldbolyg�
 assert.equal(search("szállítási szállítási szállítási nyelvtudásomat",knowledge)?.path,
  search("szállítási nyelvtudásomat",knowledge)?.path,"Repeated words do not inflate score");
 console.log("I-Box context search: 10 cases passed (actual public knowledge).");
+assert.equal(search("garancia",[
+ {question:"Első",text:"A garancia erről szól."},
+ {question:"Második",text:"A garancia mást jelent."}
+]),null,"equally supported topics must not pick the first answer");

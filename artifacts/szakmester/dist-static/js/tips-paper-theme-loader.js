@@ -1,0 +1,2 @@
+/* Scoped tips theme, resolved relative to the owning artifact. */
+(()=>{const s=document.currentScript;if(!s)return;const base=new URL("../",s.src);const css=document.createElement("link");css.rel="stylesheet";css.href=new URL("css/tips-paper-theme-2d24e0921843.css",base);document.head.append(css);const js=document.createElement("script");js.src=new URL("js/tips-paper-theme-9a3cd51f5b03.js",base);js.defer=true;document.body.append(js)})();

@@ -7,6 +7,7 @@ import { useCategoryGroups } from "@/lib/categories-live";
 import { SubcategoryList } from "@/components/categories/Subcategories";
 import { CATEGORY_BASE_PATH, categoryPath } from "@/lib/category-paths";
 import { ContextualRoutes } from "@/components/categories/ContextualRoutes";
+import { initialCategory } from "@/lib/category-initial";
 
 interface CategoryPage {
   id: number;
@@ -28,8 +29,10 @@ export function KategoriaLeiras() {
   const slug = params.slug ?? "";
   const { groups: CATEGORY_GROUPS, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
 
-  const [page, setPage] = useState<CategoryPage | null>(null);
-  const [loading, setLoading] = useState(true);
+  const initial = initialCategory()?.page;
+  const boot = initial?.slug === slug && !initial?.parentSlug ? initial as unknown as CategoryPage : null;
+  const [page, setPage] = useState<CategoryPage | null>(boot);
+  const [loading, setLoading] = useState(!boot);
   const [notFound, setNotFound] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
@@ -46,11 +49,11 @@ export function KategoriaLeiras() {
   });
 
   useEffect(() => {
-    setLoading(true);
+    setLoading(!boot);
     setNotFound(false);
     setLoadError(false);
-    setPage(null);
-    fetch(`/api/szakmester/category-pages/${slug}`)
+    if (!boot) setPage(null);
+    fetch(`${import.meta.env.BASE_URL}php/category-pages.php?slug=${encodeURIComponent(slug)}`)
       .then(async (r) => {
         if (r.status === 404) {
           // A korábbi hash-linkek is az adminban átnevezett kategória új URL-jére mutassanak.

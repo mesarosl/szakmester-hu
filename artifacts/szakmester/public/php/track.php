@@ -78,29 +78,15 @@ $event = [
     'session'      => $session,
 ];
 
-// ── Írás fájlba (file lock) ─────────────────────────────────────────────────
-$file = $ADM . 'analytics.json';
-$fp   = fopen($file, 'c+');
-if ($fp && flock($fp, LOCK_EX)) {
-    $size = filesize($file);
-    $events = [];
-    if ($size > 0) {
-        $raw2 = fread($fp, $size);
-        $events = json_decode($raw2, true) ?: [];
-    }
-    $events[] = $event;
-
-    // Csak az utolsó 30 nap, max 8000 esemény
-    $cutoff = date('Y-m-d', strtotime('-30 days'));
-    $events = array_values(array_filter($events, fn($e) => ($e['date'] ?? '') >= $cutoff));
-    if (count($events) > 8000) $events = array_slice($events, -8000);
-
-    ftruncate($fp, 0);
-    rewind($fp);
-    fwrite($fp, json_encode($events, JSON_UNESCAPED_UNICODE));
-    flock($fp, LOCK_UN);
+// The bounded compatibility cache may evict only after durable archival.
+try {
+    require_once __DIR__ . '/analytics-storage.php';
+    szAnalyticsStoreEvent($ADM, $event);
+} catch (Throwable $e) {
+    http_response_code(503);
+    echo json_encode(['ok' => false, 'error' => 'Az analitikai esemény nem rögzíthető.']);
+    exit;
 }
-if ($fp) fclose($fp);
 
 echo json_encode(['ok' => true]);
 

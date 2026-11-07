@@ -21,3 +21,9 @@ A tulajdonos a szakmester.hu SEO- és robotproblémáit javításra adja át, ne
 
 **How to apply:** A javításra adott felhatalmazást kövesd a helyi és a Loopia-éles változatban is. Egy korábbi, kizárólag ellenőrzésre szóló kérés nem korlátozza a később kifejezetten kért javítást.
 
+A kategóriakatalógus kattinthatóságát ne a H1 megjelenéséből állapítsd meg. A szerveres kezdeti tartalom és a később betöltött React-katalógus két külön állapot; az automata korai hivatkozáskeresése nem bizonyít hiányzó linket.
+
+**Why:** Egy teljes bejárás működő kategóriákra is „hivatkozás nem található” eredményt rögzített, mert a cím már látszott, a kattintható katalógus még nem állt készen. A közvetlen élő kattintás és a befejezett adatbetöltés igazolta a működést.
+
+**How to apply:** Ellenőrizd a tényleges böngészőcímet is, nehogy az előnézet hibája éles hibának tűnjön. Várd meg a megfelelő, látható célhivatkozást és az adatbetöltés lezárulását; ismétlődő automatizálási hibánál előbb a teszt feltételeit pontosítsd, ne építs új felületet.
+

@@ -153,7 +153,7 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
   }
   if (pathname === "/api/szakmester/category-pages") {
     try {
-      const response = await _originalFetch("/php/category-pages.php", { cache: "no-store" });
+      const response = await _originalFetch(`${import.meta.env.BASE_URL}php/category-pages.php?view=summary`, { cache: "no-store" });
       if (!response.ok) throw new Error("Category pages unavailable");
       return _json(await response.json());
     } catch { return _json({ error: "A kategórialeírások nem érhetők el." }, 503); }
@@ -161,11 +161,11 @@ async function _handleGet(pathname: string, params: URLSearchParams): Promise<Re
   if (/^\/api\/szakmester\/category-pages\/[^/]+$/.test(pathname)) {
     const slug = pathname.split("/").pop()!;
     try {
-      const response = await _originalFetch("/php/category-pages.php", { cache: "no-store" });
+      const response = await _originalFetch(`${import.meta.env.BASE_URL}php/category-pages.php?slug=${encodeURIComponent(slug)}`, { cache: "no-store" });
+      if (response.status === 404) return _json({ error: "Not found" }, 404);
       if (!response.ok) throw new Error("Category pages unavailable");
-      const data = await response.json() as JsonRecord[];
-      const page = data.find((p) => (p as {slug:string}).slug === slug);
-      return page ? _json(page) : _json({ error: "Not found" }, 404);
+      const page = await response.json() as { slug?: string };
+      return page?.slug === slug ? _json(page) : _json({ error: "Not found" }, 404);
     } catch { return _json({ error: "A kategórialeírások nem érhetők el." }, 503); }
   }
   if (pathname === "/api/szakmester/stats") {

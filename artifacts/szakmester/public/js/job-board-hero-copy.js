@@ -31,15 +31,15 @@
   }
   const locales = {
     hu: {
-      kicker: "Munkabörze / Hogyan működik?", title: "Így haladna a munka.", columns: "A folyamat lépései",
-      brand: "Tervezett működés. Jelenleg tájékoztató.", tag: "Tájékoztató · a feladás szünetel",
-      guide: "A részletes útmutatóhoz", search: "Keresési szempontok", paused: "A bemutató a tervezett működést ismerteti. A nyilvános regisztráció és munkafeladás jelenleg szünetel.",
+      kicker: "Munkabörze / Hogyan működik?", title: "Így halad a munka.", columns: "A folyamat lépései",
+      brand: "Munkafeladás és szakemberkeresés.", tag: "Munkafeladás · fiókkal",
+      guide: "A részletes útmutatóhoz", search: "Keresési szempontok", paused: "A munkafeladáshoz bejelentkezett, e-mailben azonosított fiók szükséges. A hirdetés megjelenésére a munkafeladási űrlap feltételei vonatkoznak.",
       steps: [
-        ["Feladat", "Feladat", "01 / A feladat leírása", "Kezdje a részletekkel.", "A tervezett feladásnál leírná a munkát, megadná a szakmát, a települést és az időzítést. A hirdetés és az ajánlatkérés 0 Ft; a munka díjáról külön állapodnának meg."],
-        ["Részletek", "Részle-|tek", "02 / Hely és idő", "Csak ami a munkához kell.", "A feladat leírása, a település és az időzítés segítene a megfelelő mestereknek megérteni a kérést. A pontos cím nem jelenne meg nyilvánosan."],
-        ["Helyi mesterek", "Helyi|mesterek", "03 / Elsőbbség a közelben", "Először a helyi mesterek.", "A tervezett folyamatban a megfelelő szakmájú, helyi mesterek kapnának elsőbbséget. A rendszer jelenleg nem küld munkafeladatokat vagy értesítéseket."],
-        ["Ajánlatok", "Ajánla-|tok", "04 / Ön választ", "Ön dönt a megfelelő ajánlatról.", "Átnézhetné a beérkező ajánlatokat, és csak az Önnek megfelelő mestert választaná. Az ajánlatkérés 0 Ft; a munka díját külön beszélnék meg."],
-        ["Megállapodás", "Megálla-|podás", "05 / További elérés és adatvédelem", "A döntés és az adatok Önnél maradnak.", "Megfelelő ajánlat hiányában 24 óra után Ön kérhetné a szélesebb megjelenést; 48 óra után az csak automatikusan, megfelelő ajánlat nélkül történne. Pontos cím és nem jóváhagyott elérhetőség nem kerülne nyilvánosságra."],
+        ["Feladat", "Feladat", "01 / A feladat leírása", "Kezdje a részletekkel.", "Írja le a munkát, adja meg a szakmát, a települést és az időzítést. A hirdetés és az ajánlatkérés 0 Ft; a munka díjáról külön állapodjanak meg."],
+        ["Részletek", "Részle-|tek", "02 / Hely és idő", "Csak ami a munkához kell.", "A feladat leírása, a település és az időzítés segít a megfelelő mestereknek megérteni a kérést. A pontos cím nem jelenik meg nyilvánosan."],
+        ["Helyi mesterek", "Helyi|mesterek", "03 / Elsőbbség a közelben", "Először a helyi mesterek.", "A feladó 24 vagy 48 órás szakmesteri elsőbbséget választhat. A későbbi nyilvánosságról és az engedélyezett kapcsolatokról is ő dönt."],
+        ["Ajánlatok", "Ajánla-|tok", "04 / Ön választ", "Ön dönt a megfelelő ajánlatról.", "Nézze át a beérkező jelentkezéseket, és válassza az Önnek megfelelő mestert. Az ajánlatkérés 0 Ft; a munka díját külön beszéljék meg."],
+        ["Megállapodás", "Megálla-|podás", "05 / További elérés és adatvédelem", "A döntés és az adatok Önnél maradnak.", "A szakmesteri elsőbbség után a szélesebb megjelenés a feladó beállításait követi. Pontos cím és nem jóváhagyott elérhetőség nem kerül nyilvánosságra."],
       ],
     },
     de: {

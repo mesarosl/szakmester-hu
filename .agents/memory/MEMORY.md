@@ -9,6 +9,7 @@
 - [Szakmester.hu fejlesztési spec](szakmester-spec.md) — felhasználó által adott részletes UI/UX elvárások: 60km-es körzet, kabalafigurák, 3-lépéses képregény-animáció, marketing zóna fix szövegei.
 - [Future: iPhone admin app](iphone-admin-plan.md) — after go-live, build a mobile admin app (Expo) where user picks a site (fagyi/palacsinta) by tapping its logo, then manages that site's content; requested explicitly for iPhone use.
 - [Szakmester static deploy + hash routing](szakmester-static-deploy.md) — Loopia statikus build külön API-klienst használ; a normál típusellenőrzés nem helyettesíti a statikus build ellenőrzését.
+- [Tiszta kereső és főbundle](finder-main-asset-coupling.md) — főbundle-cseréhez a kereső kompatibilitási változata és leképezése is frissítendő; a végső szűrőállapot számít.
 - [Szakmester category reconciliation](szakmester-categories.md) — keep the owner's three ABC-ordered top-level groups; reconcile divergent frontend, live export, SEO and admin lists before publishing.
 - [Szakmester admin-managed data](szakmester-approved-data.md) — a védett élő adat a forrás; statikus export vagy FTP-feltöltés ne írja felül.
 - [Szakmester hirdetések vizuális auditja](szakmester-visible-listing-audit.md) — üres adatlisták mellett is lehetnek látható, beégetett álprofilok és „regisztrált” stockfotók.
@@ -52,7 +53,7 @@
 - [Tippek és trükkök cetlis iránya](tips-sticky-direction.md) — hat egyszerű, nem színes, négyzethálós cetli; a színes Post-it irányt az éles megtekintés után elvetette.
 - [Napi új tippek készítése](daily-tips-schedule.md) — első három nap napi 3 új tipp, utána automatikusan napi 1 új tipp minden működő oldalra.
 - [Tippek és hírek közös csoportja](tips-news-grouping.md) — minden korábbi publikált cikk a közös gyűjtőbe tartozik; saját SEO és keresők számára olvasható tartalom kell.
-- [Weboldali segítő adatvédelme](site-helper-privacy.md) — a csatolt adminminta nem nyilvános kezelőfelület; a kulcsszavas keresés nem generatív AI.
+- [Weboldali segítő adatvédelme](site-helper-privacy.md) — engedélyezett utolsó 100 kérdés és gyakoriság; privát javítás, külön tudástárba emelés, jóváhagyott válasz elsőbbsége.
 - [Weboldali segítő megjelenése](site-helper-appearance.md) — csak kattintásra nyíljon; választható mai és népi figurapár, hétköznapi „jó napot” köszönés.
 - [Segítő hangjai és társalgása](site-helper-smalltalk.md) — mai és népi hangkészlet, 3 mp-es minták, 1/2/5 perces időzítés; önkéntes város, valódi időjárás és névnap.
 - [Vizuális előnézet átadása](visual-preview-delivery.md) — sikertelen képkártya vagy vászonkézbesítés után ellenőrzött, közvetlen képlinket adj.
@@ -61,7 +62,7 @@
 - [Főoldali reklámfelületek](home-ad-surface.md) — kézírásos „Reklám felület”; három külön új mesterkép, valódi márkalogók és váltakozó országos beharangozók.
 - [Főoldali működési tájékoztató](home-workflow-style.md) — a tartalom jóváhagyott; a laphoz igazodó szélesség és egységesen szögletes keretek a kért irány.
 - [Csomagrészletek jóváhagyása](package-details-approval.md) — szögletes kártyák és felugró ablak, nem lenyíló panel; új tartalom csak közös átbeszélés után.
-- [Munkaterületi memóriahiány](workspace-memory-pressure.md) — kimenet nélkül elakadó Node-parancsoknál a nyelvi indexelő memóriaigényét is ellenőrizd.
+- [Munkaterületi memóriahiány](workspace-memory-pressure.md) — elakadáskor az indexelő mellett a lezárt auditböngészők felhalmozott átmeneti profiljait is ellenőrizd.
 - [Közösségi meghívók](community-recommendations.md) — HU: meghívotti név és e-mail kötelező, opcionális Viber/WhatsApp; saját álláskeresői csoportkép, külön szakmajavaslat.
 - [Tartalomvédelem biztonsági határai](content-protection-safety.md) — elérhetőségek másolhatók; a sebesség nem botbizonyíték, a korlátozó válasz 429/no-store/noindex.
 - [Bejárás és éles indítás](public-crawling-before-launch.md) — az új indítási utasítás felülírja a korábbi kódos szünetet; az azonosítás és a nyilvános jóváhagyás megmarad.
@@ -98,7 +99,7 @@
 - [Közös szlogen-autorítás](slogan-routing.md) — pontos HTTP_HOST-tokenek; a központi export célországot használ, a sikeres FTP-feltöltés nem éles HTTP-bizonyíték.
 - [Mester-adatlapok számlázása](master-profile-billing.md) — fizetős adatlap, nem saját B2B-hirdetés; a zöld jelzés SMTP-átvételt jelent, nem tényleges számlakiállítást.
 - [Országos API-válaszok](national-api-response-checks.md) — 200-as HTML lehet főoldali visszaesés; látható űrlap, valódi fiókszolgáltatás és levélkézbesítés külön igazolandó.
-- [Országos kategóriaazonosítás](native-category-identification.md) — a helyi URL nem mindig tartalmaz ID-t; a React-szűrés eltávolíthatja a kiegészített lista szülőjét.
+- [Országos kategóriaazonosítás](native-category-identification.md) — helyi URL-ek, régi térképes aliasok és React-listák; a keresési URL önmagában nem szűrési bizonyíték.
 - [Közös bootstrap kiadása](shared-bootstrap-releases.md) — saját blokkcsere helytől és sorrendtől függetlenül; a régi inicializálási őr inaktívvá teheti az új példányt.
 - [Munkakeresői hirdetés](job-seeker-advertising.md) — külön nyilvános adatok, heti elérhetőség, akár 25 tapasztalati kategória és országonként saját helyi szöveg.
 - [Hirdető országa az egész platformon](shared-advertiser-origin.md) — mesternél és munkakeresőnél is helyi nyelvű eredeti ország/lakóhely; a célország ezt nem írja át.
@@ -133,9 +134,10 @@
 - [Nagy shell-kimenetek](large-shell-content.md) — a CodeExecution shellExec csonkolt fájltartalmat is adhat hamis truncated jelzéssel; teljes fájlhoz közvetlen olvasás kell.
 - [Főoldali reklámhiba](optional-ad-errors.md) — a hirdetés hálózati hibája ne okozzon felugró oldalhibát; javítás és ellenőrzés előnézetben és Loopia-élesben.
 - [Álláskeresők és állásajánlatok térképe](employment-map-scope.md) — HU: két képes mód, 200 pixeles közös sáv, külön munkáltatói állások, azonos szűrésű térkép és húszas lista.
-- [Analitikai országok értelmezése](analytics-country-coverage.md) — minden rögzített ország kell; a geo-cache nem látogatási napló, és az ismeretlen múlt nem pótolható találgatással.
+- [Analitikai előzmények és országok](analytics-country-coverage.md) — a korlátozott cache nem teljes történet; átfedő mentések nem adhatók össze, a hiányzó adat nem nulla látogató.
 - [Nyilvános audit bizonyítékai](public-audit-evidence.md) — rejtett hibaüzenet nem látható hiba; a láthatóságot és a böngészőkontextust igazold módosítás előtt.
 - [Szövegelőzmények bizalmi határa](text-sync-authority.md) — minden magyar adminszerkesztő szövege a cél; a natív PHP-jogosultságot nem helyettesítheti közös Node-adminjog.
 - [Gyakorló tesztek auditja](practice-audit-evidence.md) — a minták ismétlődése nem bankduplikáció; a szemantikai hibajelzést tényleges éles kérdéssel igazold.
 - [Központi Python-vezérlő](platform-core-direction.md) — a hivatalos HU megjelenés védelme; másoláskor a részek, fordítások, adminok és kapcsolatok közös vezérlése.
 - [Loopia privát alkönyvtárak](loopia-private-access-rules.md) — a régi Deny szabály modern szülő alatt 500-at okozhat; a saját tiltást éles HTTP-válasszal igazold.
+- [Kezdeti kategóriaadat méretkorlátja](category-bootstrap-limits.md) — csak minimális nyilvános vetületet ágyazz be; a böngészős válaszcsere nem igazolja az éles PHP-válaszláncot.

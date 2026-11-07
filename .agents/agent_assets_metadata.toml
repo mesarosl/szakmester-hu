@@ -3016,6 +3016,7 @@ uri = "file://artifacts/szakmester/public/media/ibox/halk-uvegkopogas.mp3"
 type = "audio"
 title = "sound_effect"
 description = "Generated sound effect: Three gentle realistic fingertip taps on a glass window, friendly quiet indoor porch ambience, isolated close glass knocking, no speech, no music, no scary or loud impact."
+logical_id = "f3fc80cd-68b3-48c1-9047-9e5f457ebdd5"
 
 [[outputs]]
 id = "HuWH8M47D3RioNXW4XmhA"
@@ -3023,6 +3024,7 @@ uri = "file://artifacts/szakmester/public/media/ibox/tavoli-kutyaugatas.mp3"
 type = "audio"
 title = "sound_effect"
 description = "Generated sound effect: One small friendly dog barking twice softly in the distance outside a village house. Quiet natural background sound, no aggressive growl, no speech, no music, gentle not start…"
+logical_id = "60d8b6fa-cbe5-43bb-9996-2cd810a1262d"
 
 [[outputs]]
 id = "0iiVc7wY822QuB9aR3rFC"
@@ -3030,6 +3032,7 @@ uri = "file://artifacts/szakmester/public/media/ibox/kerti-madarfutty.mp3"
 type = "audio"
 title = "sound_effect"
 description = "Generated sound effect: A small garden songbird gives two clear pleasant short whistles in the distance, natural quiet Hungarian garden sound, no music, no speech, no harsh squawks."
+logical_id = "10079cc9-fe07-4058-9d96-82461329de78"
 
 [[outputs]]
 id = "dGp767mc4OcNzoePkiDTp"
@@ -3037,6 +3040,7 @@ uri = "file://artifacts/szakmester/public/media/ibox/halk-macskanyavogas.mp3"
 type = "audio"
 title = "sound_effect"
 description = "Generated sound effect: One short soft friendly cat meow from a little distance, natural outdoor village ambience, isolated gentle meowing, no speech, no music, not loud or distressed."
+logical_id = "f9700486-c827-42d7-96ce-8ce5de884eee"
 
 [[outputs]]
 id = "gPMRwRZEOlQilpBG0vOyS"
@@ -3044,6 +3048,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-betonk
 type = "audio"
 title = "mai-betonkevero"
 description = "Generated sound effect: A small concrete cement mixer rotating with soft gravel tumbling and a quiet motor, distant yard sound, no voices no music."
+logical_id = "8cdd859f-9324-4a58-bd5a-98937f0e32ce"
 
 [[outputs]]
 id = "6wwJxR_2rPIXdO6T53qxi"
@@ -3051,6 +3056,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-utvefu
 type = "audio"
 title = "mai-utvefuro"
 description = "Generated sound effect: A realistic hammer drill briefly tapping and drilling masonry, recognizably percussive motor, distant quiet indoor perspective, no voices no music."
+logical_id = "59319eb4-9b30-4c84-a38b-f7d11e68e52a"
 
 [[outputs]]
 id = "7aUcWKtJsypOk42cDkMb-"
@@ -3058,6 +3064,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-porszi
 type = "audio"
 title = "mai-porszivozas"
 description = "Generated sound effect: A household vacuum cleaner moving briefly on carpet, soft distant suction motor, no voices no music."
+logical_id = "740e555e-f50d-48ad-abd4-698e635f3c57"
 
 [[outputs]]
 id = "hhyK9dqLkaQTzeS0PF_ej"
@@ -3065,6 +3072,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-furo.m
 type = "audio"
 title = "mai-furo"
 description = "Generated sound effect: A realistic small electric hand drill running briefly, indoor workshop, gentle distant perspective, clean isolated sound, no voices no music."
+logical_id = "5243226a-a1c1-420c-805f-2d66920bbe71"
 
 [[outputs]]
 id = "UjrsT9W44pq3iIKXEE7xM"
@@ -3072,6 +3080,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-kerekc
 type = "audio"
 title = "mai-kerekcsere"
 description = "Generated sound effect: Car wheel change: short pneumatic impact wrench pulses and one gentle metallic wheel nut click, realistic quiet garage, no voices no music."
+logical_id = "e6f3985f-0a84-41f7-8331-f5c87293c43a"
 
 [[outputs]]
 id = "NKFqdNP0CXCpQTEdXon89"
@@ -3079,6 +3088,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-ajtony
 type = "audio"
 title = "mai-ajtonyitas"
 description = "Generated sound effect: A modern interior door handle turning and door opening softly, latch click, realistic household sound, no voices no music."
+logical_id = "e2c00839-fcb0-4a69-909e-34c31f4f1075"
 
 [[outputs]]
 id = "28Dd-4N8G9HXJxCt3gjDq"
@@ -3086,6 +3096,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-rollo-
 type = "audio"
 title = "mai-rollo-lehuzas"
 description = "Generated sound effect: A window roller blind being pulled down, soft fabric rolling and mechanical ratchet, quiet household sound, no voices."
+logical_id = "9c68d170-95b3-40be-bc6b-0ca1681afcbf"
 
 [[outputs]]
 id = "ZSlyzkH7Ks1xSkGESBdGv"
@@ -3093,6 +3104,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-mosoge
 type = "audio"
 title = "mai-mosogep-csikorgas"
 description = "Generated sound effect: A household washing machine rotating slowly with a slight squeaky rubber bearing creak, realistic gentle indoor appliance, no alarms no voices."
+logical_id = "3bfbbc7a-42d8-4cab-8c57-09af7bd4d287"
 
 [[outputs]]
 id = "A6IvA13e0FbrZJJw1idrb"
@@ -3100,6 +3112,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-nevete
 type = "audio"
 title = "mai-nevetes"
 description = "Generated sound effect: A friendly adult woman gives a brief natural warm gentle chuckle, no words, no music, quiet close recording."
+logical_id = "38c8b49a-c299-424e-8e5c-77490a34c4c1"
 
 [[outputs]]
 id = "KnTr88baS5Fpyi4feAmnR"
@@ -3107,6 +3120,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-rollo-
 type = "audio"
 title = "mai-rollo-felhuzas"
 description = "Generated sound effect: A window roller blind rolling upwards, quiet spring and fabric mechanism, realistic gentle household sound, no voices."
+logical_id = "7e067029-ef04-4875-b0a7-fb0421c66192"
 
 [[outputs]]
 id = "IsbkTtYB7zRSOf0E01ol0"
@@ -3114,6 +3128,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-kacaj.
 type = "audio"
 title = "mai-kacaj"
 description = "Generated sound effect: A friendly adult man gives a brief natural cheerful laugh, no words, no music, not shouting."
+logical_id = "a2315e1b-1023-40c5-844c-a90ca0abc168"
 
 [[outputs]]
 id = "jRKN6x-wkeNqZ3gBVwTX0"
@@ -3121,6 +3136,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-suttog
 type = "audio"
 title = "mai-suttogas"
 description = "Generated sound effect: Two adults softly whispering indistinct friendly nonverbal murmurs, no intelligible words, brief distant human whisper, not spooky."
+logical_id = "98de2c61-3cce-40fb-8e98-e2d4bddd73d9"
 
 [[outputs]]
 id = "qqIGUDuKRoff-WJpOBLJy"
@@ -3128,6 +3144,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-hallo.
 type = "audio"
 title = "hallo"
 description = "Text-to-speech audio: Halló!"
+logical_id = "0576e2b8-5f25-468f-8352-9f85fb0277fc"
 
 [[outputs]]
 id = "X3EfkZycfjFVWOgioM78Q"
@@ -3135,6 +3152,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-hello.
 type = "audio"
 title = "hello"
 description = "Text-to-speech audio: Helló!"
+logical_id = "6d35a0fe-b309-4231-a130-0bb7cd061adf"
 
 [[outputs]]
 id = "qfosNL0T0IQDrNXitAbV2"
@@ -3142,6 +3160,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-szervu
 type = "audio"
 title = "szervusz"
 description = "Text-to-speech audio: Szervusz!"
+logical_id = "4e708bb0-beb1-4455-bc63-95bf17738b04"
 
 [[outputs]]
 id = "pdEq3Oc9OlwiQfNi44-99"
@@ -3149,6 +3168,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-lift.m
 type = "audio"
 title = "mai-lift"
 description = "Generated sound effect: A quiet elevator arrives: a soft two-tone chime and sliding doors opening, realistic distant apartment building sound, no words."
+logical_id = "f85bfc0e-bf22-4c7d-bd61-7bbd2167c7c7"
 
 [[outputs]]
 id = "Q6WfDZzANbdcOygmVTAfA"
@@ -3156,6 +3176,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-autofe
 type = "audio"
 title = "mai-autofekezes"
 description = "Generated sound effect: A distant car braking gently with a short recognizable tire squeak and slowing motor, no crash, not an alarm, quiet safe street sound."
+logical_id = "139b8c19-1c21-492f-945c-df787036b95e"
 
 [[outputs]]
 id = "g2R7h_yBjkilxddm06POo"
@@ -3163,6 +3184,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-futty.
 type = "audio"
 title = "mai-futty"
 description = "Generated sound effect: One short tuneful friendly human whistle, a cheerful two-note motif, no words no music background."
+logical_id = "4dacefaa-bd4c-4d37-9c8e-ffa81f09547a"
 
 [[outputs]]
 id = "swlG8lXRR0Ut1n4sgNH7U"
@@ -3170,6 +3192,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-mai-dallam
 type = "audio"
 title = "mai-dallam"
 description = "Generated sound effect: A tiny original pleasant three-note plucked melodic jingle, warm soft notes, no recognizable song, no vocals."
+logical_id = "bc5e4fb3-a3db-4640-b5a1-6161d9a1053d"
 
 [[outputs]]
 id = "VQ0dkkqhxmO0YUC04jP-i"
@@ -3177,6 +3200,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-sopro
 type = "audio"
 title = "regi-soprogetes"
 description = "Generated sound effect: A traditional straw broom sweeping a wooden doorstep, three gentle brushing strokes, old rural cottage sound, no electricity no voices no music."
+logical_id = "054cad6d-79e1-4447-a7fe-efdd939de849"
 
 [[outputs]]
 id = "mBx6kEjE44n72VWVe_whG"
@@ -3184,6 +3208,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-ajtoc
 type = "audio"
 title = "regi-ajtocsikorgas"
 description = "Generated sound effect: An old wooden cottage door opening with a gentle rusty hinge creak, a soft wooden latch, traditional rural house, no voices no music."
+logical_id = "80bc8083-648d-4c5a-8c1f-3ef8c382e1c4"
 
 [[outputs]]
 id = "Sj-SPTifCxl7VDqZS91iR"
@@ -3191,6 +3216,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-regi-szekr
 type = "audio"
 title = "regi-szekreccsenes"
 description = "Generated sound effect: An old wooden chair gently creaking as someone sits, short natural wood crackle not breaking, traditional country kitchen, no voices no music."
+logical_id = "fe1e7599-58aa-4bf1-b823-8346a29ffec9"
 
 [[outputs]]
 id = "6s36KoE5e48Qu1skgsttq"
@@ -3198,6 +3224,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-r
 type = "audio"
 title = "Magyar halk reggel köszönés"
 description = "Text-to-speech audio: Jó reggelt! Legyen szép napja!"
+logical_id = "df286662-75a0-43e2-abcf-3160870e0d59"
 
 [[outputs]]
 id = "rW3rhEL8mAQFmlB4X68Wk"
@@ -3205,6 +3232,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-n
 type = "audio"
 title = "Magyar halk nap köszönés"
 description = "Text-to-speech audio: Jó napot! Kellemes délutánt!"
+logical_id = "57a5e48b-b09f-40c9-ba0c-285c5766fa4b"
 
 [[outputs]]
 id = "VrjufG8SPlqSWHi_fEHMF"
@@ -3212,6 +3240,7 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-e
 type = "audio"
 title = "Magyar halk este köszönés"
 description = "Text-to-speech audio: Jó estét! Szép estét kívánok!"
+logical_id = "9eb08023-f185-4de5-bdaa-239632de2699"
 
 [[outputs]]
 id = "LSKMK_8E3D_SczNni_6mz"
@@ -3219,3 +3248,158 @@ uri = "file://attached_assets/generated_audio/szakmester-magyarorszag-koszones-n
 type = "audio"
 title = "Magyar halk déli köszönés"
 description = "Text-to-speech audio: Jó napot! Legyen szép napja!"
+logical_id = "9264bcc8-3ba5-4f4f-a118-f083e3ea3e36"
+
+[[outputs]]
+id = "60SfZJlh5mmWkeW63Gqpu"
+uri = "file://generated-artifacts/hu-url-audit/url-terkep.csv"
+type = "table"
+title = "Szakmester.hu – ellenőrzött főoldalak és URL-ek"
+description = "A fő oldalak tényleges URL-je, HTTP-állapota, átirányítása, canonicalja és metaadatai. A javasolt, még nem létező címek külön jelölve."
+logical_id = "897da1c2-ef2a-4e3f-b8c3-8d9a127c99ec"
+content_hash = "sha256:d7f1e24b40fc095ea3c1522eaf75c6517c121036b9b41326fa500f670869d254"
+size = 7893
+mtime_ms = 1793872683002
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/897da1c2-ef2a-4e3f-b8c3-8d9a127c99ec/3794af17-b669-4966-bdf6-d7b879d534be"
+storage_version_token = "1793872691462400"
+content_type = "text/csv"
+
+[[outputs]]
+id = "DK2ymaJ6xLdsvUr708UFD"
+uri = "file://generated-artifacts/hu-url-audit/adatbetoltes.csv"
+type = "table"
+title = "Szakmester.hu – nyilvános adatszolgáltatások ellenőrzése"
+description = "14 nyilvános adatlekérés státusza és JSON-ellenőrzése; nem helyettesíti a belépés utáni mentés és hirdetésbeküldés próbáját."
+logical_id = "bea8388f-b812-4430-bbf6-7e4e22bf207b"
+content_hash = "sha256:086e33520428ab22152417442c9dd8825900e6c6c72cf9f578769632ffcc36c5"
+size = 3252
+mtime_ms = 1793872683003
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/bea8388f-b812-4430-bbf6-7e4e22bf207b/f9d55379-5751-4cf2-9bae-a8229db2d702"
+storage_version_token = "1793872692424318"
+content_type = "text/csv"
+
+[[outputs]]
+id = "lnZz_NzOeUdfGoqaxKWv9"
+uri = "file://generated-artifacts/hu-url-audit/navigacios-ellenorzes.csv"
+type = "table"
+title = "Szakmester.hu – tényleges menükattintások ellenőrzése"
+description = "Asztali menük, lábléclinkek és mobilos Kapcsolat: ellenőrzött célok. Az SPA hash-es címsorváltása és a belépéses próbák hiánya külön feltüntetve."
+logical_id = "bacf0db7-bbea-4b02-a406-50330ac0cd4c"
+content_hash = "sha256:72e9f2c6f766aba935a01ca770b0dc05e6b0eb24ed530eebf610fe551b4db3d5"
+size = 2989
+mtime_ms = 1793874143524
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/bacf0db7-bbea-4b02-a406-50330ac0cd4c/77bad26c-fdad-4099-b5b8-bec722ff3b8b"
+storage_version_token = "1793874180130781"
+content_type = "text/csv"
+
+[[outputs]]
+id = "l_8t5klHU_9_8MS_F6866"
+uri = "file://generated-artifacts/szakmester-category-full-audit/szakmester-teljes-kategoria-audit.html"
+type = "html"
+title = "Szakmester.hu – teljes kategóriaellenőrzés"
+description = "388 URL, 776 asztali és mobilos mérés, 388 igazolt kattintási útvonal. SEO-adatok, javítások és külön jelölt laborfigyelmeztetések."
+logical_id = "1438b70a-5edc-4041-b52b-510de5779d82"
+content_hash = "sha256:82565992af8fa8b110b3b4c7272103d80efaf21a2f4a8e57f7c1e106fa25d5da"
+size = 884497
+mtime_ms = 1793893636542
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/1438b70a-5edc-4041-b52b-510de5779d82/4b50a647-2ebf-4267-9361-72729203f185"
+storage_version_token = "1793893706576808"
+content_type = "text/html"
+
+[[outputs]]
+id = "LoZdPL6KF2_UzuosEj912"
+uri = "file://generated-artifacts/szakmester-category-full-audit/szakmester-teljes-kategoria-audit.csv"
+type = "table"
+title = "388 soros ellenőrzőtáblázat"
+description = "Excelben megnyitható, pontosvesszős UTF-8 táblázat: minden URL, asztali és mobilos mérés, tényleges szűrés, SEO és javítás."
+logical_id = "dd5617d9-e55e-4ea3-93d1-1c0e5ded1c3d"
+content_hash = "sha256:38cacfb03bedd41c0d9240ac1cebd290da9b3855dc665a38684a8d9fd1349fdd"
+size = 1186781
+mtime_ms = 1793893636524
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/dd5617d9-e55e-4ea3-93d1-1c0e5ded1c3d/00a4754d-b054-4f0a-9223-2aa86c6c727c"
+storage_version_token = "1793893707980209"
+content_type = "text/csv"
+
+[[outputs]]
+id = "_jnfM9t07kjd1xSFrsp2A"
+uri = "file://generated-artifacts/szakmester-category-full-audit/kategoria-atfedesek.csv"
+type = "table"
+title = "41 szakmai átfedés – egyeztetésre"
+description = "Hasonlósági javaslatok, nem automatikus duplikátumminősítés. Nem történt kategória-összevonás, átnevezés vagy törlés."
+logical_id = "79341905-015b-4b25-8194-1bf79c322d74"
+content_hash = "sha256:135bee82fb407d45e3c4304bdd882394230a5c031daa136318e3ac04635999dd"
+size = 17294
+mtime_ms = 1793893636388
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/79341905-015b-4b25-8194-1bf79c322d74/2472ef55-3ef5-4908-8dcd-7bdaf749983e"
+storage_version_token = "1793893708816656"
+content_type = "text/csv"
+
+[[outputs]]
+id = "x8yZTz4ki45xxZiCjrW_o"
+uri = "file://generated-artifacts/szakmester-full-system-audit/szakmester-teljes-audit.html"
+type = "html"
+title = "Szakmester.hu – teljes auditjelentés"
+description = "Részletes, önállóan megnyitható jelentés: technológia, 27 főadminmodul, adatkapcsolatok, működési állapotok, SEO és prioritásos hibajegyzék. Kizárólag olvasó felmérés."
+logical_id = "e76eceb6-d338-46ac-b526-bdd95faa8323"
+content_hash = "sha256:7ecb9d87ab3024d8fb2f862bd0f0452a524623ee5a9a8b861d605a82fde21686"
+size = 695518
+mtime_ms = 1793961901554
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e76eceb6-d338-46ac-b526-bdd95faa8323/b716d749-db57-4d0c-aede-87e77bacc32e"
+storage_version_token = "1793961909501719"
+content_type = "text/html"
+
+[[outputs]]
+id = "9bW1kL-Ek91xdelx3b6fR"
+uri = "file://generated-artifacts/szakmester-full-system-audit/szakmester-teljes-audit.txt"
+type = "text"
+title = "Auditjelentés – másolható szöveg"
+description = "A teljes jelentés szöveges változata, további egyeztetéshez vagy másik beszélgetésbe másoláshoz."
+logical_id = "13a81c20-6d40-412e-ada1-664ac31d84f5"
+content_hash = "sha256:f3a28681202a59f76c219368ad30f8cbd94167665298fa0ff16011acb77f4c21"
+size = 61227
+mtime_ms = 1793961901547
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/13a81c20-6d40-412e-ada1-664ac31d84f5/553124dd-7f34-477f-825f-638ab2972c44"
+storage_version_token = "1793961910397880"
+content_type = "text/plain"
+
+[[outputs]]
+id = "StfBQFLFDeKYj5ILSYe7t"
+uri = "file://generated-artifacts/szakmester-full-system-audit/szakmester-audit-mellekletek.zip"
+type = "unspecified"
+title = "Audit – részletes bizonyítékok és táblázatok"
+description = "URL-szintű SEO-leltár, oldal–komponens–API–adattár térkép, adatbázisséma, 13 tételes hibajegyzék, éles forrásegyezések és böngészős megfigyelések."
+logical_id = "f8ad444c-8a59-4ee2-8a8e-7181f8280938"
+content_hash = "sha256:21bd1c189ef6d0ac3a788ef0aeb468db7ee7dbcde56256033ec1334fba25058b"
+size = 1043575
+mtime_ms = 1793961901785
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/f8ad444c-8a59-4ee2-8a8e-7181f8280938/2801a34d-8686-431a-b726-d7d40cd337de"
+storage_version_token = "1793961911530943"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "PM-1tz0ikBeeEl5IBV_nz"
+uri = "file://generated-artifacts/hu-copy-seo/szakmester-hu-elso-munkacsomag-atadas.txt"
+type = "text"
+title = "Szakmester.hu – első munkacsomag átadási jelentése"
+description = "A szöveges és SEO-változások, az éles ellenőrzések, a mentések és a további műszaki ellenőrzések határai."
+logical_id = "d761365c-2991-4833-9766-b11419739fcb"
+content_hash = "sha256:41319a768bccd7a6dc1aa24f39bb42f8a918efcd223e3dd648e56dc94e068cce"
+size = 5711
+mtime_ms = 1793968663701
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d761365c-2991-4833-9766-b11419739fcb/5f60c842-e846-4664-9ddf-95136ebb7156"
+storage_version_token = "1793968673224061"
+content_type = "text/plain"
+
+[[outputs]]
+id = "xr8-fbQAxS5SIbs1LBEWT"
+uri = "file://generated-artifacts/hu-slider/szakmester-slider-atadas.html"
+type = "html"
+title = "Szakmester.hu – slidercsere, előtte és utána"
+description = "Elvégzett módosítások, ellenőrzések, asztali és mobilképek, valamint a külön kezelendő hibák."
+logical_id = "8b65bd8d-8330-4621-a6aa-98411e14aaba"
+content_hash = "sha256:08522b5b307b6aeb86a54cf2cf17ce9684b29aaadb1c6ce300f4fb6596c7fbae"
+size = 4365892
+mtime_ms = 1794062491046
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/8b65bd8d-8330-4621-a6aa-98411e14aaba/b6e698f3-bc0b-4497-b015-0fd859f7591c"
+storage_version_token = "1794062509584711"
+content_type = "text/html"

@@ -209,6 +209,7 @@
     let context = null;
     let identityEmail = "";
     let categoriesAvailable = false;
+    let categoriesLoading = true;
 
     const resetForm = () => {
       form.reset();
@@ -227,7 +228,9 @@
       consent.disabled = !enabled;
       saveButton.disabled = !enabled;
       filter.disabled = !categoriesAvailable;
-      if (account && context) {
+      if (categoriesLoading) {
+        setNotice(quotaNotice, "A hirdetési kategóriák betöltése folyamatban…", "info");
+      } else if (account && context) {
         if (context.limit === 0) {
           setNotice(quotaNotice, "AKCIÓ: FRISSÍTSEN PROFI VAGY MAXIMALISTA CSOMAGRA A HIRDETÉSHEZ! Hirdetést kizárólag bejelentkezett mester adhat fel.");
         } else {
@@ -378,6 +381,8 @@
 
     async function loadCategories() {
       filter.dataset.loading = "true";
+      categoriesLoading = true;
+      updateFormEnabled();
       try {
         const data = await getJson(`${ENDPOINT}?action=categories`);
         if (data.ok !== true || !Array.isArray(data.categories)) throw new Error(data.error || "A kategóriák nem tölthetők be.");
@@ -401,11 +406,13 @@
           filter.replaceChildren(new Option("SQL kategóriák átmenetileg nem érhetők el", ""));
         }
         filter.dataset.loading = "false";
+        categoriesLoading = false;
         updateFormEnabled();
         if (categoriesAvailable) setNotice(status, "");
         else setNotice(status, `A kategóriák SQL-forrása 60 helyett ${categoryRows.length} elemet adott; hirdetésfeladás biztonsági okból kikapcsolva.`);
       } catch (error) {
         categoriesAvailable = false;
+        categoriesLoading = false;
         filter.replaceChildren(new Option("SQL kategóriák nem érhetők el", ""));
         filter.dataset.loading = "false";
         updateFormEnabled();

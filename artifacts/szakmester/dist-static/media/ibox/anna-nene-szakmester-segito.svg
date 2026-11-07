@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 136" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Anna néne — fejkendős, kedves magyar nagymama kötőtűvel</title>
+  <view id="idle" viewBox="0 0 176 136"/>
+  <view id="greet" viewBox="0 0 176 136"/>
+  <view id="listen" viewBox="0 0 176 136"/>
+  <view id="speak" viewBox="0 0 176 136"/>
+  <view id="attend" viewBox="0 0 176 136"/>
+  <view id="uncertain" viewBox="0 0 176 136"/>
+  <style>
+    #scene .head, #scene .brow, #scene .pupil, #scene .mouth, #scene .upper-arm, #scene .forearm, #scene .hand { transform-box:fill-box; }
+    #scene .head { transform-origin:50% 60%; }
+    #scene .brow, #scene .mouth { transform-origin:center; }
+    #scene .upper-arm, #scene .forearm { transform-origin:top center; }
+    #scene .hand { transform-origin:50% 50%; }
+    #scene .listen-fingers, #scene .nose-rub { transform-box:fill-box; transform-origin:center; }
+    #scene .uncertain-pose { display:none; }
+    #scene .listen-pose { display:none; }
+    #uncertain:target ~ #scene .default-arm { display:none; }
+    #uncertain:target ~ #scene .uncertain-pose { display:block; }
+    #uncertain:target ~ #scene .nose-rub { animation:nose-rub .55s ease-in-out infinite alternate; }
+    #listen:target ~ #scene .default-arm { display:none; }
+    #listen:target ~ #scene .listen-pose { display:block; }
+    #listen:target ~ #scene .listen-fingers { animation:ear-cup .8s ease-in-out infinite alternate; }
+    #greet:target ~ #scene .upper-arm { animation:wave-upper .65s ease-in-out 3 alternate; }
+    #greet:target ~ #scene .forearm { animation:wave-fore .42s ease-in-out 4 alternate; }
+    #greet:target ~ #scene .hand { animation:wave-hand .42s ease-in-out 4 alternate; }
+    #listen:target ~ #scene .upper-arm { animation:listen-upper .5s ease-out forwards; }
+    #listen:target ~ #scene .forearm { animation:listen-fore .5s ease-out forwards; }
+    #listen:target ~ #scene .hand { animation:listen-hand .5s ease-out forwards; }
+    #listen:target ~ #scene .brow { animation:listen-brow .6s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .mouth { animation:speak-mouth .3s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .head { animation:speak-head .6s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .upper-arm { animation:speak-upper .6s ease-in-out infinite alternate; }
+    #speak:target ~ #scene .forearm { animation:speak-fore .6s ease-in-out infinite alternate; }
+    #attend:target ~ #scene .head { animation:attend-head .85s ease-in-out infinite alternate; }
+    #attend:target ~ #scene .pupil { animation:look-left .85s ease-in-out infinite alternate; }
+    #attend:target ~ #scene .upper-arm { animation:attend-upper .65s ease-out forwards; }
+    #attend:target ~ #scene .forearm { animation:attend-fore .65s ease-out forwards; }
+    #uncertain:target ~ #scene .brow { animation:worry-brow .5s ease-in-out infinite alternate; }
+    #uncertain:target ~ #scene .mouth { animation:worry-mouth .55s ease-in-out infinite alternate; }
+    #uncertain:target ~ #scene .upper-arm { animation:think-upper .6s ease-out forwards; }
+    #uncertain:target ~ #scene .forearm { animation:think-fore .6s ease-out forwards; }
+    #uncertain:target ~ #scene .hand { animation:think-hand .6s ease-out forwards; }
+    @keyframes wave-upper { to { transform:rotate(-42deg); } }
+    @keyframes wave-fore { to { transform:rotate(34deg); } }
+    @keyframes wave-hand { to { transform:rotate(18deg); } }
+    @keyframes listen-upper { to { transform:rotate(-45deg); } }
+    @keyframes listen-fore { to { transform:rotate(57deg); } }
+    @keyframes listen-hand { to { transform:translate(3px,-3px) rotate(10deg); } }
+    @keyframes listen-brow { to { transform:translateY(-1.5px) rotate(-4deg); } }
+    @keyframes speak-mouth { to { transform:scaleY(1.8) scaleX(.85); } }
+    @keyframes speak-head { to { transform:translateY(-1px) rotate(-1deg); } }
+    @keyframes speak-upper { to { transform:rotate(-9deg); } }
+    @keyframes speak-fore { to { transform:rotate(13deg); } }
+    @keyframes attend-head { to { transform:translate(-3px,2px) rotate(-4deg); } }
+    @keyframes look-left { to { transform:translateX(-2px); } }
+    @keyframes attend-upper { to { transform:rotate(-22deg); } }
+    @keyframes attend-fore { to { transform:rotate(29deg); } }
+    @keyframes worry-brow { to { transform:translateY(2px) rotate(-8deg); } }
+    @keyframes worry-mouth { to { transform:scaleY(.62) rotate(5deg); } }
+    @keyframes think-upper { to { transform:rotate(-39deg); } }
+    @keyframes think-fore { to { transform:rotate(67deg); } }
+    @keyframes think-hand { to { transform:translate(2px,-5px) rotate(15deg); } }
+    @keyframes nose-rub { to { transform:translate(0,-1px) rotate(-2deg); } }
+    @keyframes ear-cup { to { transform:translate(1px,-1px) rotate(3deg); } }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none!important; transition:none!important; }
+      #greet:target ~ #scene .upper-arm { transform:rotate(-40deg); }
+      #greet:target ~ #scene .forearm { transform:rotate(32deg); }
+      #greet:target ~ #scene .hand { transform:rotate(15deg); }
+      #listen:target ~ #scene .upper-arm { transform:rotate(-45deg); }
+      #listen:target ~ #scene .forearm { transform:rotate(57deg); }
+      #listen:target ~ #scene .hand { transform:translate(3px,-3px); }
+      #listen:target ~ #scene .brow { transform:translateY(-2px); }
+      #listen:target ~ #scene .listen-fingers { animation:none!important; transform:translate(1px,-1px) rotate(3deg); }
+      #speak:target ~ #scene .mouth { transform:scaleY(1.6); }
+      #attend:target ~ #scene .head { transform:translate(-3px,2px) rotate(-4deg); }
+      #attend:target ~ #scene .pupil { transform:translateX(-2px); }
+      #attend:target ~ #scene .upper-arm { transform:rotate(-22deg); }
+      #attend:target ~ #scene .forearm { transform:rotate(29deg); }
+      #uncertain:target ~ #scene .brow { transform:translateY(2px) rotate(-8deg); }
+      #uncertain:target ~ #scene .mouth { transform:scaleY(.7) rotate(5deg); }
+      #uncertain:target ~ #scene .upper-arm { transform:rotate(-39deg); }
+      #uncertain:target ~ #scene .forearm { transform:rotate(67deg); }
+      #uncertain:target ~ #scene .hand { transform:translate(2px,-5px) rotate(15deg); }
+      #uncertain:target ~ #scene .nose-rub { animation:none!important; transform:translate(0,-1px) rotate(-2deg); }
+    }
+  </style>
+  <g id="scene">
+    <!-- soft shawl and the familiar crossed knitting needles -->
+    <path d="M29 105Q35 87 56 82H119Q140 87 147 106L151 136H24Z" fill="#fff" stroke-width="2.8"/>
+    <path d="M47 96Q61 105 87 101Q112 105 130 95M42 111Q67 120 87 115Q111 120 137 109" stroke-width="1.4"/>
+    <path d="M72 84L88 101L105 84M88 101V136" stroke-width="1.6"/>
+    <path d="M52 118L113 130M116 118L54 132" stroke-width="1.8"/>
+    <path d="M48 117l6 1m58 12 6 1M112 117l6-1m-60 16-6 1" stroke-width="1.1"/>
+    <!-- yarn ball, knitted ridges -->
+    <path d="M126 107Q141 102 147 113Q153 125 142 132Q129 137 122 127Q117 116 126 107Z" fill="#fff" stroke-width="1.7"/>
+    <path d="M123 117Q137 111 149 120M124 125Q137 117 148 126M129 108Q139 120 130 133M138 106Q131 119 143 132" stroke-width="1.1"/>
+    <!-- kerchief sits behind her face, with a hand-stitched folk border -->
+    <g class="head">
+      <path d="M43 53Q37 41 44 29Q55 12 86 12Q116 12 129 30Q135 41 128 54L121 68Q119 53 115 44Q102 37 87 39Q68 37 55 45L51 67Z" fill="#fff" stroke-width="2.8"/>
+      <path d="M45 32Q86 20 127 32M43 39Q86 27 130 39" stroke-width="1.3"/>
+      <path d="M55 27l3 3 3-4m12-3 3 4 3-4m14 0 3 4 3-3m13 5 3 3 3-4" stroke-width="1.15"/>
+    </g>
+    <!-- broad kind human face, with animated expressions -->
+    <g class="head">
+      <path d="M48 49Q47 31 62 25Q74 20 89 22Q109 23 120 39Q127 50 124 72Q121 95 106 103Q95 109 80 106Q61 103 52 89Q46 77 48 49Z" fill="#fff" stroke-width="2.7"/>
+      <path d="M49 58Q40 53 41 64Q42 73 50 74M123 58Q132 53 132 64Q131 73 123 74" fill="#fff"/>
+      <path d="M57 50Q64 45 72 49M101 49Q110 45 117 50" stroke-width="1"/>
+      <path class="brow" d="M57 55Q65 50 74 55M99 55Q108 50 116 55" stroke-width="2.5"/>
+      <path d="M59 64Q66 68 73 64M100 64Q107 68 114 64" stroke-width="1.4"/>
+      <g class="pupil">
+        <ellipse cx="66" cy="64" rx="2.5" ry="3.2" fill="#111" stroke="none"/>
+        <ellipse cx="107" cy="64" rx="2.5" ry="3.2" fill="#111" stroke="none"/>
+      </g>
+      <path d="M86 61Q82 72 84 77Q87 80 91 77" stroke-width="1.7"/>
+      <path d="M76 83Q87 80 98 83" stroke-width="1.2"/>
+      <path class="mouth" d="M79 91Q87 96 96 91" stroke-width="1.8"/>
+      <path d="M54 78q5 3 9 0m56 0q-5 3-9 0M62 86l5 2m42-2-5 2" stroke-width="1.05"/>
+      <path d="M52 89Q63 103 78 105M119 84Q115 99 104 104" stroke-width="1"/>
+    </g>
+    <!-- tied kerchief knot and its visible tails below the chin -->
+    <path d="M77 101Q69 108 68 124L82 119L89 108M96 102Q104 108 111 123L96 119L87 108" fill="#fff" stroke-width="2.1"/>
+    <path d="M84 102Q88 98 93 102L98 107L90 114L81 107Z" fill="#fff" stroke-width="2"/>
+    <path d="M73 117l7-2m27 2-7-2" stroke-width="1.1"/>
+    <!-- raised wave/listening/pondering arm, with elbow and hand moving separately -->
+    <g class="upper-arm default-arm">
+      <path d="M39 91Q28 91 25 103L34 117Q45 116 52 107Z" fill="#fff" stroke-width="2.5"/>
+      <path d="M31 99l10 3m-11 2 10 3" stroke-width="1.1"/>
+      <g class="forearm">
+        <path d="M31 110Q24 115 26 125L36 130Q44 124 41 116Z" fill="#fff" stroke-width="2.2"/>
+        <g class="hand">
+          <path d="M36 124Q40 124 42 120L47 113Q48 110 46 109Q43 108 40 114L43 106Q43 103 40 103Q37 103 36 110L37 104Q36 101 33 103L31 111L31 108Q28 106 26 110L27 119Q28 126 33 128Z" fill="#fff" stroke-width="2"/>
+          <path d="M39 117l-5 4m-2-8 1 5" stroke-width="1.1"/>
+        </g>
+      </g>
+    </g>
+    <!-- direct shoulder-to-nose pose: bent forearm remains connected, fingertip meets nose -->
+    <g class="uncertain-pose">
+      <path d="M40 91Q49 87 57 93L65 101Q62 108 53 113L43 106Q39 100 40 91Z" fill="#fff" stroke-width="2.5"/>
+      <path d="M59 103Q65 102 70 95L80 81Q83 77 86 79L88 83L79 96Q76 107 67 112Q61 113 56 109Z" fill="#fff" stroke-width="2.3"/>
+      <path d="M63 104l6 2" stroke-width="1.2"/>
+      <g class="nose-rub">
+        <path d="M80 85Q77 82 79 79L84 72Q86 69 88 71Q90 73 87 78L90 75Q93 74 94 77L91 83Q89 87 84 88Z" fill="#fff" stroke-width="2.1"/>
+        <path d="M84 76l3 2m1 1 2 1" stroke-width="1.05"/>
+      </g>
+    </g>
+    <!-- direct bent-arm pose: palm cups the ear at the left side of her kerchief -->
+    <g class="listen-pose">
+      <path d="M40 91Q30 88 25 81L29 74Q35 73 39 78Q43 83 45 89Z" fill="#fff" stroke-width="2.5"/>
+      <path d="M31 79Q27 74 32 69L41 61Q44 58 47 61L44 66L39 72L43 78" fill="#fff" stroke-width="2.3"/>
+      <path d="M35 79Q39 74 44 72" stroke-width="1.2"/>
+      <g class="listen-fingers">
+        <path d="M43 71Q39 69 39 64L40 57Q41 54 44 55Q47 56 45 62L46 56Q48 53 51 55L51 62Q53 57 56 59L57 66Q57 73 51 77L46 77Z" fill="#fff" stroke-width="2.1"/>
+        <path d="M43 64Q47 65 49 69M49 62l3 5" stroke-width="1.05"/>
+      </g>
+    </g>
+    <!-- her free hand visibly pinches both crossed knitting needles -->
+    <g class="needle-hand">
+      <path d="M105 108Q109 105 113 109L120 116Q123 119 120 123Q117 127 113 123L105 117Q101 113 105 108Z" fill="#fff" stroke-width="2"/>
+      <path d="M108 111l7 7m-3-10 7 7" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>

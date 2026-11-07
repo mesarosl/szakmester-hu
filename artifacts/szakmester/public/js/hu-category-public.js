@@ -5,6 +5,8 @@
   if(!data)return;
   window.__huCategoryPublic=true;
   var config=JSON.parse(data.textContent),bySource={},byUrl={},queued=false;
+  // The initial reservation must not survive a disabled, failed or removed advert.
+  if (config.initial) setTimeout(function(){document.documentElement.removeAttribute("data-hu-category-banner-pending");},12000);
   var root=new URL("../",script.src);
   config.icons.forEach(function(icon){
     bySource[icon.source]=icon;bySource[icon.src]=icon;
@@ -49,9 +51,30 @@
         var key=element.tagName==="LINK"?"href":"content";if(element[key]!==pair[1])element[key]=pair[1];
       });
   }
+  function finderLink(anchor){
+    var page=config.page;
+    if(!page||!page.subcategorySlug||!page.categorySlug||!page.finder)return false;
+    try{
+      var url=new URL(anchor.href,location.href);
+      if(url.origin!==location.origin)return false;
+      if(url.hash.indexOf("#/")===0)url=new URL(url.hash.slice(1),url.origin);
+      var paths=["/szakmesterek/"+page.categorySlug,
+        "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester/"+page.categorySlug];
+      var searchRoot=["/szakmesterek","/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"];
+      if(paths.indexOf(url.pathname.replace(/\/+$/,""))===-1&&
+        !(searchRoot.indexOf(url.pathname.replace(/\/+$/,""))!==-1&&url.searchParams.get("category")===page.categorySlug))return false;
+      var target=new URL(page.finder,location.origin);
+      // Preserve user-selected county, text and other filters on existing CTAs.
+      url.searchParams.forEach(function(value,key){if(key!=="subcategory")target.searchParams.set(key,value);});
+      if(anchor.href!==target.href)anchor.href=target.href;
+      anchor.setAttribute("data-hu-category-finder","");
+      return true;
+    }catch(_){return false;}
+  }
   function render(){
     queued=false;
     if(!document.body)return;
+    if(document.querySelector('aside[data-banner-studio-live][data-slot-number="1"]'))document.documentElement.removeAttribute("data-hu-category-banner-pending");
     var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node,found=[];
     while(node=walker.nextNode()){
       if(!node.parentElement||node.parentElement.closest("script,style,textarea,code,pre,noscript"))continue;
@@ -70,6 +93,7 @@
     });
     document.querySelectorAll("a[href]").forEach(function(anchor){
       var url=cleanCategory(anchor.href);if(url&&anchor.href!==url.href)anchor.href=url.href;
+      finderLink(anchor);
     });
     metadata();
   }
@@ -78,6 +102,7 @@
   document.addEventListener("click",function(event){
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     var a=event.target.closest&&event.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+    if(finderLink(a)){event.preventDefault();event.stopImmediatePropagation();location.assign(a.href);return;}
     var url=cleanCategory(a.href);if(!url)return;
     event.preventDefault();event.stopPropagation();location.assign(url.href);
   },true);

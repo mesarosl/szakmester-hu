@@ -75,7 +75,11 @@ A „Három nézőpont, egy találkozási hely” rész három képes kártyáj�
 
 **How to apply:** Csak ennek a szakasznak a belső szélességkorlátját oldd fel; ne szélesítsd emiatt az összes közös tartalmi keretet.
 
-A külön képes „Napi új tippek” rész két sorban jelenjen meg: nagy monitoron soronként öt, kisebb monitoron négy, tableten és telefonon három képpel. Automatikusan lapozhat. Az alsó „Keressen még több tippet” link a Tippek és trükkök menüpontra vezessen, ahol a teljes lista elérhető.
+A főoldali Tippek és trükkök részből minden készüléken két sor tippkártya látszódjon. A további tippek a saját Tippek és trükkök kategóriájukban legyenek elérhetők; a főoldali ajánló mindig a legfontosabb tippekről szóljon. A rövid cetlik és a teljes napi lista ne alkossanak egymás alatt ismétlődő, hosszú főoldali felsorolást.
+
+**Why:** A tulajdonos minden készüléken túl hosszúnak találta a részt, és külön pontosította: „Két sor tippkártya”, nem két szövegsor.
+
+**How to apply:** A két sor a teljes főoldali ajánlóra vonatkozik. Cikket ne törölj; a teljes gyűjtő és a cikkmegnyitás maradjon elérhető. A fontossági sorrendben a biztonsági és szezonálisan aktuális tanácsok is számítsanak, ne kizárólag a dátum.
 
 A reklámfelület fölötti kis hirdetési sor mindig egy sor maradjon, teljes, levágás nélküli kártyákkal: nagy monitoron hat, kisebb monitoron öt, tableten négy, telefonon két vagy három. A tulajdonos valódi legújabb mestereket vagy teszthirdetéseket engedett; a tesztjelölés nem hagyható el. A kért 1.227 az eredeti Próba hirdetések blokk meglévő jelölése, nem új, ugyanilyen számmal létrehozandó másolat.
 

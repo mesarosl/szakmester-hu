@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="hu" prefix="og: https://ogp.me/ns#">
   <head>
+    <!-- PLATFORM_HEART_V1: approved bindings; does not alter the public layout. -->
+    <script defer src="/js/platform-heart-bindings-v1.js?v=1"></script>
+    <script defer src="/js/platform-heart-v1.js?v=1"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
 
@@ -176,22 +179,17 @@
     }
     </script>
 
-    <!-- Google Analytics / Ads — cseréld ki a valós azonosítókkal -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-      gtag('config', 'AW-XXXXXXXXXX');
-    </script>
     <link rel="stylesheet" href="./css/banner-studio.css" />
     <link rel="stylesheet" href="./css/ad-slider-trial.css" />
     <script defer src="./js/banner-studio-text.js"></script>
     <script defer src="./js/ad-slider-trial.js"></script>
-    <script defer src="./js/banner-studio-live.js"></script>
-    <script type="module" crossorigin src="/assets/index.static-CfGfw3b1.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DmczkFMr.css">
+    <script defer src="./js/banner-studio-live.js?v=hu-job-ad-resilience-1"></script>
+    <script defer src="./js/tips-paper-theme-loader.js"></script>
+    <script defer data-hu-tips-public-loader src="./js/hu-tips-public.js?v=20261103-2"></script>
+<script defer data-hu-postal-loader src="./js/hu-contact-address.js?v=2"></script>
+<script defer data-hu-ibox-loader src="./js/hu-ibox.js?v=12"></script>
+    <script type="module" crossorigin src="/assets/index.static-D0_EqYjr.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B8vHAU8z.css">
   </head>
   <body>
     <div id="root">__SZ_NOSCRIPT__</div>
@@ -208,6 +206,7 @@
     <script>
 (function() {
   try {
+    return; // Replaced by the unified, route-aware tracker below.
     var t0 = Date.now();
     var sid = sessionStorage.getItem('_sz_sid');
     if (!sid) { sid = (Math.random().toString(36) + Date.now().toString(36)).slice(2, 18); sessionStorage.setItem('_sz_sid', sid); }
@@ -229,5 +228,15 @@
 })();
     </script>
     <script defer src="/js/map-finder.js" data-site="szakmester"></script>
-  </body>
+    <script defer src="/js/hu-job-board-map.js?v=county-first-pages-1"></script>
+    <script defer src="/js/hu-job-board-ui.js?v=county-first-pages-1"></script>
+    <script defer src="./js/home-tips-trial-loader.js"></script>
+<script src="./js/analytics-tracker-v2.js?v=2"></script>
+<script defer data-hu-ad-registration-entry src="./js/master-onboarding-form-v1.js?v=hu-repair-14"></script>
+<link rel="stylesheet" href="./css/hu-public-repair.css?v=hu-repair-14">
+<link rel="stylesheet" href="./css/hu-tips-repair.css?v=hu-repair-14">
+<script defer data-hu-public-repair-entry src="./js/hu-public-repair.js?v=hu-repair-14"></script>
+<script defer src="./js/hu-tips-repair.js?v=hu-repair-14"></script>
+<script defer data-hu-home-workers-entry src="./js/hu-home-workers.js?v=hu-repair-14"></script>
+</body>
 </html>

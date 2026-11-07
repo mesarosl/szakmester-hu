@@ -1,8 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { buildLiveCategoryGroups, type CatGroup, type LiveCategoryRecord } from "./categories";
+import { initialCategory } from "./category-initial";
 
 type CategoryState = { groups: CatGroup[]; loading: boolean; error: string | null };
-let state: CategoryState = { groups: [], loading: true, error: null };
+const initialGroups = initialCategory()?.categories;
+let state: CategoryState = initialGroups
+  ? { groups: buildLiveCategoryGroups(initialGroups), loading: false, error: null }
+  : { groups: [], loading: true, error: null };
 const listeners = new Set<() => void>();
 let pending: Promise<void> | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;

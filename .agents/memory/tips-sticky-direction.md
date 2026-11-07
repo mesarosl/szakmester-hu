@@ -78,3 +78,11 @@ A gumis és más közlekedésbiztonsági tippekben a gyártói ajánlást egyér
 **Why:** A meglévő gumis cikk tévesen jogi ajánlásként kezelte a november 1-jei cserét, és régi EU-címkeosztályokat közölt. Egy közös országos képes útmutatóban ez a tévedés több ország eltérő szabályait is félrevezetően egységesítené.
 
 **How to apply:** Ellenőrzött gyártói/hivatalos forrást használj; a hőmérsékleti és kopási számokat jelöld ajánlásként, az országra vonatkozó jogi állítást külön ellenőrizd. A gumijavításról szóló képes tanács ne helyettesítsen szakember általi belső vizsgálatot.
+
+## Magyar főoldali kártyák egyforma négyzetek
+
+A főoldali Tippek és trükkök kártyái legyenek azonos méretű négyzetek; az első se legyen nagyobb a többinél.
+
+**Why:** A tulajdonos jelezte, hogy az eltérő méretű kártyák nem mutatnak jól, és kifejezetten egységes négyzeteket kért.
+
+**How to apply:** A főoldali kivonatok kép- és szöveghossza ne változtassa a kártyaméretet. A teljes cikk maradjon megnyitható; a külön tipparchívum tartalma és elrendezése maradjon meg.

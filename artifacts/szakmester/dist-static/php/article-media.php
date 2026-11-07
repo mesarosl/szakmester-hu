@@ -1,5 +1,8 @@
 <?php
 // Shared validation for administrator uploads and public article rendering.
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function articleYouTubeId(string $url): ?string {
     $url = trim($url);
     if ($url === '' || strlen($url) > 500) return null;

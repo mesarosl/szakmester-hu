@@ -7,7 +7,7 @@
 <h2 class="h5">Külső AI – Groq</h2>
 <p><strong><?=$aiConfigured?'API-kulcs csatlakoztatva':'Még nincs szolgáltatói API-kulcs csatlakoztatva'?></strong></p>
 <p>Modell: openai/gpt-oss-20b. Kizárólag a Groq Free Plan fiók kulcsával használja. Az alkalmazás nem vált fizetős csomagra; a szolgáltatói fiók díjazását itt nem tudjuk megváltoztatni. A napi korlát elérésekor a saját tudásbázis válaszol.</p>
-<p>A látogató külön engedélyezi a külső AI-t. Kérdése a Groq szolgáltatásához kerül; személyes adatot, jelszót nem kérünk. Kérdésnaplót nem tárolunk. A „tanulás” itt a jóváhagyott tudásanyag bővítését jelenti, nem automatikus modellbetanítást.</p>
+<p>A látogató külön engedélyezi a külső AI-t. A segítőnek elküldött utolsó 100 kérdést és megjelenített választ privát naplóban, a kérdések gyakoriságát legfeljebb 500 kérdéscsoportban tároljuk. A napló nem tartalmaz IP-címet vagy fiókazonosítót; a felismerhető e-mail-, telefon- és titokmintákat kitakarjuk. A „tanulás” kizárólag főadmin által jóváhagyott tudástárbővítés, nem automatikus modellbetanítás.</p>
 <form method="post" action="?tab=ai">
 <input type="hidden" name="ai_csrf" value="<?=h($aiCsrf)?>"><input type="hidden" name="revision" value="<?=$aiState['revision']?>"><input type="hidden" name="ai_action" value="settings">
 <label class="d-block mb-2"><input type="checkbox" name="aiEnabled" <?=!empty($aiState['settings']['aiEnabled'])?'checked':''?>> Külső AI engedélyezése, ha a biztonságos kulcs be van állítva</label>
@@ -37,6 +37,7 @@ function iboxAdminFields(array $a): void {
 <label class="d-block mb-2">Belső útvonal, opcionális<input class="form-control" name="path" maxlength="180" placeholder="például: tippek-trukkok" value="<?=h($a['path'] ?? '')?>"></label>
 <label class="d-block mb-2"><input type="checkbox" name="active" <?=!empty($a['active'])?'checked':''?>> Aktív, nyilvános tudásanyag</label>
 <?php } ?>
+<?php require __DIR__.'/ai-history-panel.php'; ?>
 <section class="card p-3 mb-3"><h2 class="h5">Új kérdés és válasz</h2>
 <form method="post" action="?tab=ai" data-ai-create>
 <input type="hidden" name="ai_csrf" value="<?=h($aiCsrf)?>"><input type="hidden" name="revision" value="<?=iboxAdminVersion('')?>"><input type="hidden" name="id" value="">

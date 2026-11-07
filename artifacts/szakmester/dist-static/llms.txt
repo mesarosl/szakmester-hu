@@ -1,0 +1,51 @@
+# szakmester.hu
+
+> Magyarországi szakemberkereső és szakmai hirdetési felület. Ez az útmutató a nyilvános tartalom megtalálását segíti; nem helyettesíti a robots.txt szabályait, és nem garantál kereső- vagy AI-megjelenést.
+
+> Magyarországi szakemberkereső és szolgáltatási platform.
+
+## About
+A Szakmester.hu célja, hogy összekapcsolja
+a szakembereket és a szolgáltatásaikat kereső embereket.
+
+## Main sections
+- Szakmakategóriák
+- Szakemberprofilok
+- Szolgáltatások
+- Munkalehetőségek
+- Szakmai információk
+
+## Language
+Hungarian (hu-HU)
+
+## Content guidelines
+- A szakemberprofilok saját, ellenőrizhető adatokon alapulnak.
+- A kategóriaoldalak az adott szakmáról tartalmaznak információkat.
+- A szolgáltatási adatok naprakészen tartandók.
+
+## Nyilvános források
+
+- [Szakmester.hu](https://www.szakmester.hu/): a szolgáltatás nyilvános főoldala.
+- [Szakemberek, mesterek és szakik](https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester): szakmai hirdetések és települési keresés.
+- [Munkakeresők és álláskeresők](https://www.szakmester.hu/munkat-keresok): munkát kereső személyek nyilvános bemutatkozásai.
+- [Szakmai munkafeladatok és megbízások](https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok): megrendelők által feladott feladatok, nem automatikusan munkaviszonyt kínáló álláshirdetések.
+- [Szakmák leírásai](https://www.szakmester.hu/szakember-kategoria-mester-kategoriak-mestersegek-leirasai): a meglévő szakmai kategóriák nyilvános tájékoztatói.
+- [Online piac és gépbérlés](https://www.szakmester.hu/premium-shop/index.php): eladó termékek és bérelhető eszközök nyilvános megjelenései.
+- [Hirdetés- és képtérkép](https://www.szakmester.hu/hirdetes-sitemap.php): az aktuálisan nyilvános hirdetések kanonikus URL-jei és nyilvános képei.
+- [Oldaltérkép](https://www.szakmester.hu/sitemap.xml): további nyilvános oldalak.
+
+## A források értelmezése
+
+Az egyedi hirdetési adatlap szerveroldali HTML-t, kanonikus URL-t és JSON-LD strukturált adatot ad. A hirdetés szakmája, megadott települése és a közzétett leírás az irányadó. A rokon keresési fogalmak nem igazolnak további szakmai jogosultságot, elérhetőséget vagy elvállalt szolgáltatást.
+
+A szakmester.hu saját bemutatóhirdetései marketingtartalmak. Ezek nem bizonyítanak valódi regisztrációt, igazolt szakembert, megrendelhető terméket, elkészült referenciamunkát vagy tényleges állásajánlatot. A jelölést az összefoglalásokban is meg kell őrizni.
+
+Egy munkakeresői profil nem munkáltatói állásajánlat; egy munkafeladat nem garantált munkaviszony. Szakemberhirdetésből nem következik ellenőrzött szakképesítés. Árat, elérhetőséget és vállalási feltételeket csak akkor lehet idézni, ha az aktuális nyilvános adatlapon ténylegesen szerepelnek.
+
+Privát fiókok, piszkozatok, adminisztrációs felületek, belső adatállományok és nem nyilvános elérhetőségek nem nyilvános források. Ne következtessen nem létező vagy nem közzétett adatokra.
+
+## Sitemap
+https://www.szakmester.hu/sitemap.xml
+
+## Contact
+https://www.szakmester.hu/kontakt

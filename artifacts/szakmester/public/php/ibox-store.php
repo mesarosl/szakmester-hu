@@ -46,6 +46,20 @@ function iboxText(mixed $input, int $max, bool $required = true): string {
     if (($required && $s === '') || !preg_match('//u',$s) || strlen($s)>$max) throw new InvalidArgumentException('Üres vagy túl hosszú mező.');
     return $s;
 }
+function iboxKnowledgeItem(array $post, string $id): array {
+    $keys = array_values(array_unique(array_filter(array_map(fn($s)=>iboxNorm(trim($s)),
+        explode(',',iboxText($post['keywords'] ?? '',500))))));
+    if (!$keys || count($keys)>30) throw new InvalidArgumentException('Adjon meg 1–30 keresőkifejezést.');
+    foreach ($keys as $k) if (strlen($k)<3) throw new InvalidArgumentException('A keresőkifejezések legalább 3 karakteresek legyenek.');
+    $path = iboxText($post['path'] ?? '',180,false);
+    if ($path !== '' && !preg_match('~^[a-z0-9][a-z0-9/_-]*$~D',$path)) throw new InvalidArgumentException('Csak belső útvonal adható meg, például: tippek-trukkok.');
+    $item = ['id'=>$id ?: bin2hex(random_bytes(12)), 'question'=>iboxText($post['question'] ?? '',500),
+        'answer'=>iboxText($post['answer'] ?? '',8000), 'keys'=>$keys,
+        'who'=>($post['who'] ?? '')==='illes'?'illes':'anna',
+        'label'=>iboxText($post['label'] ?? '',120,false),'path'=>$path,'active'=>isset($post['active'])];
+    if (($item['path']==='') !== ($item['label']==='')) throw new InvalidArgumentException('A link feliratát és útvonalát együtt töltse ki, vagy mindkettőt hagyja üresen.');
+    return $item;
+}
 function iboxSave(array $post): array {
     return iboxLocked(function() use ($post) {
         $state = iboxState();
@@ -65,17 +79,7 @@ function iboxSave(array $post): array {
                 array_splice($state['items'], $index, 1);
             } else {
                 if ($index === false && count($state['items']) >= 200) throw new InvalidArgumentException('Legfeljebb 200 kérdés tárolható.');
-                $keys = array_values(array_unique(array_filter(array_map(fn($s)=>iboxNorm(trim($s)),
-                    explode(',',iboxText($post['keywords'] ?? '',500))))));
-                if (!$keys || count($keys)>30) throw new InvalidArgumentException('Adjon meg 1–30 keresőkifejezést.');
-                foreach ($keys as $k) if (strlen($k)<3) throw new InvalidArgumentException('A keresőkifejezések legalább 3 karakteresek legyenek.');
-                $path = iboxText($post['path'] ?? '',180,false);
-                if ($path !== '' && !preg_match('~^[a-z0-9][a-z0-9/_-]*$~D',$path)) throw new InvalidArgumentException('Csak belső útvonal adható meg, például: tippek-trukkok.');
-                $item = ['id'=>$id ?: bin2hex(random_bytes(12)), 'question'=>iboxText($post['question'] ?? '',500),
-                    'answer'=>iboxText($post['answer'] ?? '',8000), 'keys'=>$keys,
-                    'who'=>($post['who'] ?? '')==='illes'?'illes':'anna',
-                    'label'=>iboxText($post['label'] ?? '',120,false),'path'=>$path,'active'=>isset($post['active'])];
-                if (($item['path']==='') !== ($item['label']==='')) throw new InvalidArgumentException('A link feliratát és útvonalát együtt töltse ki, vagy mindkettőt hagyja üresen.');
+                $item = iboxKnowledgeItem($post, $id);
                 if ($index === false) $state['items'][]=$item; else $state['items'][$index]=$item;
             }
         } else throw new InvalidArgumentException('Ismeretlen AI-művelet.');
@@ -87,7 +91,7 @@ function iboxSave(array $post): array {
 function iboxPublic(array $state): array {
     $rules = [];
     foreach ($state['items'] as $item) if (!empty($item['active'])) {
-        $rules[] = ['question'=>$item['question'],'keys'=>$item['keys'],'who'=>$item['who'],
+        $rules[] = ['id'=>$item['id'],'question'=>$item['question'],'keys'=>$item['keys'],'who'=>$item['who'],
             'text'=>$item['answer'],'label'=>$item['label'],'path'=>$item['path']];
     }
     $configured = !empty(iboxRead('provider',[])['key']);

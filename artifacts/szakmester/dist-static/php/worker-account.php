@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__ . '/registration-access-gate.php';
+
+
 require_once __DIR__ . '/worker-account-core.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -40,7 +45,9 @@ function workerAccountSendVerification(string $email, string $firstName, string 
     if ($base === null) {
         return false;
     }
-    $url = $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_verify=' . rawurlencode($token);
+    $url = $role === 'worker'
+        ? $base . '/teszteredmenyek.php?worker_verify=' . rawurlencode($token)
+        : $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_verify=' . rawurlencode($token);
     $roleName = $role === 'master' ? 'mesteri' : ($role === 'megrendelo' ? 'megrendelői' : 'munkakeresői');
     $body = "Kedves {$firstName}!\n\n"
         . "A {$roleName} fiók létrehozásához erősítse meg az e-mail-címét az alábbi oldalon:\n"
@@ -56,7 +63,9 @@ function workerAccountSendReset(string $email, string $firstName, string $token,
     if ($base === null) {
         return false;
     }
-    $url = $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_reset=' . rawurlencode($token);
+    $url = $role === 'worker'
+        ? $base . '/teszteredmenyek.php?worker_reset=' . rawurlencode($token)
+        : $base . '/regisztracio/' . workerAccountRolePath($role) . '?worker_reset=' . rawurlencode($token);
     $roleName = $role === 'master' ? 'mesteri' : ($role === 'megrendelo' ? 'megrendelői' : 'munkakeresői');
     $body = "Kedves {$firstName}!\n\n"
         . "A {$roleName} fiók jelszavának megújításához nyissa meg az alábbi oldalt:\n"
@@ -87,6 +96,13 @@ if (!in_array($action, $allowedActions, true)) {
 $role = isset($_GET['role']) && is_string($_GET['role']) ? trim($_GET['role']) : 'worker';
 if (!in_array($role, ['worker', 'master', 'megrendelo'], true)) {
     workerAccountJsonResponse(400, ['error' => 'A megadott fióktípus nem támogatott.']);
+}
+if ($role==='master'
+    && preg_replace('/^www\./','',strtolower(explode(':',(string)($_SERVER['HTTP_HOST']??''))[0]))==='szakmester.hu'
+    && in_array($action,['reset-request','reset'],true)) {
+    // All HU master reset entry points share confirmation and the 35-minute delay.
+    header('Location: master-onboarding.php?action='.rawurlencode($action),true,307);
+    exit;
 }
 
 if ($action === 'status') {
@@ -122,6 +138,14 @@ if (!is_string($csrf) || !workerValidCsrf($csrf)) {
 }
 
 if ($action === 'register') {
+    $masterVideoPreference = null;
+    if ($role === 'master') {
+        require_once __DIR__ . '/master-video-preferences.php';
+        try { $masterVideoPreference = masterVideoNormalize($request['videoPreferences'] ?? null); }
+        catch (InvalidArgumentException $error) {
+            workerAccountJsonResponse(422, ['error' => $error->getMessage()]);
+        }
+    }
     $firstName = workerAccountNormalizeName($request['firstName'] ?? null);
     $lastName = workerAccountNormalizeName($request['lastName'] ?? null);
     $email = workerAccountNormalizeEmail($request['email'] ?? null);
@@ -171,7 +195,7 @@ if ($action === 'register') {
     $token = workerAccountNewOpaqueToken();
     $now = time();
     $result = workerAccountWithStore(static function (array &$state) use (
-        $ip, $email, $firstName, $lastName, $phone, $county, $city, $password, $passwordHash, $token, $now, $role
+        $ip, $email, $firstName, $lastName, $phone, $county, $city, $password, $passwordHash, $token, $now, $role, $masterVideoPreference
     ): array {
         if (!workerAccountConsumeLimit($state, 'register-ip', $ip, 3, 3600)
             || !workerAccountConsumeLimit($state, 'register-email', $email, 5, 3600)) {
@@ -203,6 +227,7 @@ if ($action === 'register') {
         $account = [
             'id' => bin2hex(random_bytes(16)),
             'role' => $role,
+            'videoPreferences' => $masterVideoPreference,
             'verified' => false,
             'sessionVersion' => 1,
             'firstName' => $firstName,
@@ -427,8 +452,10 @@ if ($action === 'reset-request') {
 
 if ($action === 'reset') {
     $token = $request['token'] ?? null;
-    $password = workerAccountValidatePassword($request['newPassword'] ?? null);
-    if (!is_string($token) || preg_match('/^[a-f0-9]{64}$/', $token) !== 1 || $password === null) {
+    $password = workerAccountValidatePassword($request['newPassword'] ?? $request['password'] ?? null);
+    $confirmationMatches = isset($request['newPassword'])
+        || ($request['passwordConfirm'] ?? null) === $password;
+    if (!is_string($token) || preg_match('/^[a-f0-9]{64}$/', $token) !== 1 || $password === null || !$confirmationMatches) {
         workerAccountJsonResponse(422, ['error' => 'Adjon meg érvényes jelszó-megújító hivatkozást és legalább 12 karakteres új jelszót.']);
     }
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);

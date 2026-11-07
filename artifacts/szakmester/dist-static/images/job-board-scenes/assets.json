@@ -1,0 +1,31 @@
+{
+  "brand": "szakmester",
+  "country": "magyarorszag",
+  "scenes": [
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-01-feladat-bemutatasa-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-01-feladat-bemutatasa-640.webp",
+      "alt": "A megrendelő lefotózza a javítandó fürdőszobai burkolatot"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-02-adatok-megadasa-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-02-adatok-megadasa-640.webp",
+      "alt": "A megrendelő telefonon megadja a munka adatait"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-03-helyi-mesterek-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-03-helyi-mesterek-640.webp",
+      "alt": "Egy helyi mester telefonján megnézi a munkakérést"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-04-ajanlatok-atnezese-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-04-ajanlatok-atnezese-640.webp",
+      "alt": "A megrendelő laptopon összehasonlítja az ajánlatokat"
+    },
+    {
+      "file": "job-board-scenes/szakmester-magyarorszag-munkaborze-05-megallapodas-1024.webp",
+      "small": "job-board-scenes/szakmester-magyarorszag-munkaborze-05-megallapodas-640.webp",
+      "alt": "A megrendelő és a kiválasztott mester kézfogással egyeztet"
+    }
+  ]
+}

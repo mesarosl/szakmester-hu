@@ -1,0 +1,55 @@
+/* Viewport-anchored modal geometry also covers legacy dialogs; never change nav/drawer positioning. */
+.daily-tip-dialog {
+  position:fixed; inset:0; margin:auto; width:min(760px,calc(100vw - 24px));
+  height:fit-content; max-height:90dvh; box-sizing:border-box; overflow:auto;
+  overscroll-behavior:contain; border:1px solid #ccd3dc; border-radius:20px;
+  background:#fffaf2; color:#172d46; box-shadow:0 24px 80px rgba(12,31,53,.34);
+}
+.daily-tip-dialog::backdrop { background:rgba(17,35,56,.68); backdrop-filter:blur(3px); }
+.daily-tip-dialog.hu-tip-generated { padding:clamp(18px,4vw,34px); font:16px/1.7 system-ui,sans-serif; }
+.daily-tip-dialog h2 { color:#172d46; font:700 clamp(26px,4vw,36px)/1.15 Georgia,"Times New Roman",serif; }
+.daily-tip-dialog img { display:block; max-width:100%; max-height:440px; margin:12px auto 22px; border-radius:14px; object-fit:contain; }
+.daily-tip-dialog a { color:#a74f13; text-underline-offset:3px; }
+.daily-tip-dialog :focus-visible { outline:3px solid #d87524; outline-offset:3px; }
+.hu-tip-share { clear:both; margin-top:24px; padding:18px 0 0; border-top:1px solid #d8dfd5; }
+.hu-tip-share__note { margin:0 0 12px; color:#617575; font-size:13px; line-height:1.55; }
+.hu-tip-share .hu-button--share { min-height:44px; padding:10px 16px; border:0; border-radius:10px; background:#172d46; color:#fffaf2; font:700 14px/1.2 system-ui,sans-serif; cursor:pointer; }
+.hu-tip-share .hu-button--share:focus-visible { outline:3px solid #d87524; outline-offset:3px; }
+.hu-tip-share .hu-button--share:disabled { opacity:.55; cursor:not-allowed; }
+.hu-tip-search {
+  display:grid; gap:9px; width:100%; margin:0 0 20px; padding:16px;
+  border:1px solid #d8dce0; border-left:4px solid #e7842d; border-radius:12px;
+  background:#f5f3ed; color:#172d46; box-sizing:border-box;
+}
+.hu-tip-search__label { color:#172d46; font-size:14px; font-weight:750; line-height:1.35; }
+.hu-tip-search__row { display:flex; align-items:stretch; gap:8px; min-width:0; }
+.hu-tip-search__input {
+  flex:1 1 auto; min-width:0; min-height:44px; padding:10px 12px;
+  border:1px solid #aeb8c2; border-radius:8px; background:#fffdf8; color:#172d46;
+  font:inherit; line-height:1.35;
+}
+.hu-tip-search__input::placeholder { color:#697582; opacity:1; }
+.hu-tip-search__input:focus-visible,.hu-tip-search__clear:focus-visible {
+  outline:3px solid #d87524; outline-offset:2px;
+}
+.hu-tip-search__clear {
+  flex:0 0 auto; min-height:44px; padding:9px 13px; border:1px solid #c5ccd2;
+  border-radius:8px; background:#fffaf2; color:#172d46; font:700 13px/1.2 system-ui,sans-serif;
+  cursor:pointer;
+}
+.hu-tip-search__clear:hover { background:#f0e9dc; }
+.hu-tip-search__count { min-height:1.4em; color:#536273; font-size:13px; line-height:1.4; }
+.hu-tip-search__empty {
+  margin:12px 0; padding:16px; border:1px dashed #bdc5cc; border-radius:10px;
+  background:#f7f4ed; color:#405164; font-size:14px; line-height:1.55;
+}
+.hu-tip-search__empty[hidden], [data-daily-tips] .daily-tips-card[hidden] { display:none !important; }
+@media(max-width:600px) {
+  .daily-tip-dialog { inset:0; margin:auto; width:calc(100vw - 16px); height:fit-content; max-height:92dvh; border-radius:16px; }
+  .daily-tip-dialog.hu-tip-generated { padding:18px 16px; }
+  .hu-tip-share { margin-top:18px; }
+  .hu-tip-search { padding:13px; }
+  .hu-tip-search__row { flex-wrap:wrap; }
+  .hu-tip-search__input { flex-basis:100%; }
+  .hu-tip-search__clear { width:100%; }
+}

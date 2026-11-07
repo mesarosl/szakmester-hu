@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/worker-photo-core.php';
+require_once __DIR__ . '/image-upload-context.php';
 
 function workerPhotoJson(int $status, array $payload): never
 {
@@ -56,7 +60,8 @@ function workerPhotoServe(string $photoId, bool $preview): never
     header('Content-Type: image/webp');
     header('Content-Length: ' . strlen($contents));
     header('X-Content-Type-Options: nosniff');
-    header('Content-Disposition: inline; filename="worker-profile.webp"');
+    header('X-Robots-Tag: '.($preview?'noindex, nofollow':'index, follow, max-image-preview:large'));
+    header('Content-Disposition: inline; filename="' . basename($row['file']) . '"');
     header('Cache-Control: ' . ($preview ? 'private, no-store' : 'public, max-age=60, must-revalidate'));
     echo $contents;
     exit;
@@ -73,6 +78,21 @@ if (!workerPhotoRequestIsHttps()) {
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if ($method === 'GET') {
+    if (isset($_GET['references'])) {
+        if (!workerAccountStartSession() || !($owner = workerCurrentAccount('worker')) || ($owner['verified']??false)!==true) {
+            workerPhotoJson(401, ['error'=>'A privát referenciaképekhez be kell jelentkezni.']);
+        }
+        $items = workerPhotoWithManifest(static function(array &$rows)use($owner):array{
+            $out=[];
+            foreach ($rows as $row) if (hash_equals($row['accountId'],$owner['id']) && ($row['purpose']??'profile')==='reference') {
+                $out[]=['photoId'=>$row['photoId'],'filename'=>basename($row['file']),
+                    'url'=>'/php/worker-photo.php?preview='.rawurlencode($row['photoId'])];
+            }
+            return [$out,false];
+        });
+        if (!is_array($items)) workerPhotoJson(503,['error'=>'A privát képtár nem érhető el.']);
+        workerPhotoJson(200,['items'=>$items]);
+    }
     $hasId = isset($_GET['id']) && is_string($_GET['id']);
     $hasPreview = isset($_GET['preview']) && is_string($_GET['preview']);
     if ($hasId === $hasPreview || count($_GET) !== 1) {
@@ -111,6 +131,27 @@ if (!workerValidCsrf($csrfToken)) {
 }
 
 $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+if (($_GET['action']??'')==='remove-reference') {
+    $id = is_string($_POST['photoId']??null)?$_POST['photoId']:'';
+    if (!workerPhotoOpaqueIdValid($id)) workerPhotoJson(404,['error'=>'A referenciakép nem található.']);
+    $removed = workerPhotoWithManifest(static function(array &$rows)use($id,$account):array{
+        foreach($rows as $key=>$row) if($row['photoId']===$id&&hash_equals($row['accountId'],$account['id'])
+            &&($row['purpose']??'profile')==='reference') {
+            unset($rows[$key]);$rows=array_values($rows);return [$row,true];
+        }
+        return [null,false];
+    });
+    if (!is_array($removed)) workerPhotoJson(404,['error'=>'A referenciakép nem található.']);
+    $root=workerPhotoPrivateDirectory();
+    if($root!==null) {
+        @unlink($root.'/'.$id.'.webp');
+        if(!is_link($root.'/'.$id)) {
+            foreach(glob($root.'/'.$id.'/*.webp')?:[]as$file)@unlink($file);
+            @rmdir($root.'/'.$id);
+        }
+    }
+    workerPhotoJson(200,['ok'=>true]);
+}
 if ($contentLength > WORKER_PHOTO_MAX_BYTES + 65536) {
     workerPhotoJson(413, ['error' => 'A feltöltött kép legfeljebb 2 MB lehet.']);
 }
@@ -151,7 +192,15 @@ if (!is_string($webp)) {
 
 try {
     $photoId = rtrim(strtr(base64_encode(random_bytes(24)), '+/', '-_'), '=');
-    $finalPath = $directory . DIRECTORY_SEPARATOR . $photoId . '.webp';
+    $relativeFile = $photoId . '.webp';
+    $metadata = json_decode((string)($_POST['imageMetadata'] ?? '{}'), true);
+    if (!is_array($metadata)) throw new InvalidArgumentException('Invalid image metadata.');
+    $context = imageUploadContext($metadata, 'worker');
+    if ($context !== null) {
+        if (!mkdir($directory . '/' . $photoId, 0700)) throw new RuntimeException('Private image directory unavailable.');
+        $relativeFile = $photoId . '/' . ImageOptimizer::filename('worker', $context);
+    }
+    $finalPath = $directory . DIRECTORY_SEPARATOR . $relativeFile;
     $temporaryPath = $directory . DIRECTORY_SEPARATOR . '.upload-' . bin2hex(random_bytes(12)) . '.tmp';
     $bytesWritten = @file_put_contents($temporaryPath, $webp, LOCK_EX);
     if (!is_int($bytesWritten) || $bytesWritten !== strlen($webp)) {
@@ -167,10 +216,11 @@ try {
     $row = [
         'photoId' => $photoId,
         'accountId' => $account['id'],
-        'file' => $photoId . '.webp',
+        'file' => $relativeFile,
         'sha256' => hash('sha256', $webp),
         'size' => strlen($webp),
         'createdAt' => gmdate('c'),
+        'purpose' => ($_GET['kind'] ?? '') === 'reference' ? 'reference' : 'profile',
     ];
     $registered = workerPhotoWithManifest(static function (array &$manifest) use ($row): array {
         $ownedCount = 0;
@@ -190,6 +240,7 @@ try {
     });
     if ($registered !== true) {
         @unlink($finalPath);
+        if ($context !== null) @rmdir($directory.'/'.$photoId);
         workerPhotoJson(
             $registered === null ? 503 : 429,
             ['error' => $registered === null
@@ -204,7 +255,9 @@ try {
     if (isset($finalPath) && is_string($finalPath)) {
         @unlink($finalPath);
     }
+    if (isset($photoId, $context) && $context !== null) @rmdir($directory.'/'.$photoId);
     workerPhotoJson(503, ['error' => 'A privát képtárhely nem érhető el. A képet nem mentettük el.']);
 }
 
-workerPhotoJson(201, ['ok' => true, 'photoId' => $photoId]);
+workerPhotoJson(201, ['ok' => true, 'photoId' => $photoId,
+    'filename'=>basename($relativeFile), 'filenamePending'=>$context===null]);

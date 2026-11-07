@@ -285,10 +285,13 @@
   }
 
   function homeHeroAnchor(root) {
-    return root.querySelector(".direction-hero, .hero-slider, [class*='hero-slider'], [class*='HeroSlider']")
+    const hero = root.querySelector(".direction-hero, .hero-slider, [class*='hero-slider'], [class*='HeroSlider']")
       || Array.from(root.querySelectorAll("section, [class]")).find((element) =>
         /hero/i.test(typeof element.className === "string" ? element.className : "")
         && !element.closest(ownedSelector)) || null;
+    // The approved HU introduction belongs directly below the homepage hero.
+    // Keep the existing ad slot after that introduction, never between the two.
+    return hero?.parentElement?.querySelector(':scope > [data-hu-approved-copy="home"]') || hero;
   }
 
   function insertAfter(anchor, slot) {

@@ -1,4 +1,9 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__ . '/registration-access-gate.php';
+
 /**
  * szakmester.hu — Loopia PHP form handler
  * Minden form beküldést emailben továbbít az adminnak.
@@ -21,8 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Listings and other registrations remain closed; worker applications are a
 // protected review queue, not public profiles or user accounts.
 $type = isset($_GET['type']) ? trim((string)$_GET['type']) : '';
-$publicSubmissionsPaused = true;
-if ($publicSubmissionsPaused && !in_array($type, ['insurance', 'register-worker'], true)) {
+require_once __DIR__.'/hu-live-launch.php';
+$publicSubmissionsPaused = !huLiveLaunchEnabled();
+$huJobAccount = $type === 'job' && huLiveLaunchEnabled() ? huLiveLaunchJobAuthorize() : null;
+if ($publicSubmissionsPaused && !in_array($type, ['insurance', 'register-worker'], true) && $huJobAccount === null) {
     header('Cache-Control: no-store');
     http_response_code(503);
     echo json_encode(
@@ -41,7 +48,30 @@ if (strlen($raw) > 16384) {
 }
 $data = json_decode($raw, true);
 if (!is_array($data)) $data = [];
+if ($type === 'register-worker' && huLiveLaunchEnabled()) {
+    try { $data=huLiveLaunchWorkerInput($data,huLiveLaunchWorkerAuthorize()); }
+    catch(InvalidArgumentException $error){http_response_code(422);echo json_encode(['error'=>$error->getMessage()],JSON_UNESCAPED_UNICODE);exit;}
+}
+if ($huJobAccount !== null) {
+    try {
+        $categories=json_decode((string)file_get_contents(dirname(__DIR__).'/data/categories.json'),true,512,JSON_THROW_ON_ERROR);
+        $data=huLiveLaunchJobInput($data,$huJobAccount,$categories);
+    } catch (InvalidArgumentException $error) {
+        http_response_code(422); echo json_encode(['error'=>$error->getMessage()],JSON_UNESCAPED_UNICODE); exit;
+    } catch (Throwable $error) {
+        http_response_code(503); echo '{"error":"A szakmakatalógus átmenetileg nem érhető el. Nem mentettünk adatot."}'; exit;
+    }
+}
 $rawData = json_decode($raw);
+if ($type === 'register-master') {
+    require_once __DIR__ . '/master-video-preferences.php';
+    try { masterVideoApplyRegistration($data); }
+    catch (InvalidArgumentException $error) {
+        http_response_code(422);
+        echo json_encode(['error' => $error->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
 
 if ($type === 'register-worker') {
     $contentType = strtolower(trim(explode(';', (string)($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
@@ -159,7 +189,7 @@ if ($type === 'register-worker') {
         }
     }
     unset($data['website'], $data['csrfToken']);
-    if (!allowWorkerSubmission()) {
+    if (!(huLiveLaunchEnabled() ? huLiveLaunchWorkerWithinLimit() : allowWorkerSubmission())) {
         http_response_code(429);
         header('Retry-After: 3600');
         header('Cache-Control: no-store');
@@ -266,12 +296,14 @@ if (file_exists($admSettingsFile)) {
     if (is_array($decoded)) $admSettings = $decoded;
 }
 $to              = $admSettings['contact_email'] ?? 'mesarosl@gmail.com';
-$insuranceEmail  = $admSettings['insurance_email'] ?? 'hajnal.luca@generalimail.hu';
-$siteConfigFile = __DIR__ . '/../admin-data/site-config.json';
-if (file_exists($siteConfigFile)) {
-    $siteConfig = json_decode((string)file_get_contents($siteConfigFile), true);
-    if (is_array($siteConfig) && !empty($siteConfig['insurance_email'])) {
-        $insuranceEmail = $siteConfig['insurance_email'];
+$insuranceEmail = '';
+if ($type === 'insurance') {
+    require_once __DIR__.'/insurance-routing.php';
+    try { $insuranceEmail = huInsuranceRoutingRecipient(dirname(__DIR__)); }
+    catch (Throwable $exception) {
+        http_response_code(503);
+        echo json_encode(['error'=>'A biztosítási ajánlatkérés jelenleg nem érhető el.'],JSON_UNESCAPED_UNICODE);
+        exit;
     }
 }
 if ($type === 'insurance' && !filter_var($insuranceEmail, FILTER_VALIDATE_EMAIL)) {
@@ -302,7 +334,7 @@ function nl() { return "\n"; }
 
 // The same Loopia catalogue used by the public selectors and the PHP admin.
 if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
-    $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/../data/categories.json'), true);
+    $catalogue = json_decode((string)@file_get_contents(__DIR__ . '/../data/' . ($type === 'register-worker' ? 'worker-professions.json' : 'categories.json')), true);
     if (!is_array($catalogue) || !$catalogue) {
         http_response_code(503);
         echo json_encode(['error' => 'A kategóriák jelenleg nem érhetők el. Próbálja újra később.'], JSON_UNESCAPED_UNICODE);
@@ -348,7 +380,9 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
                 ]);
                 $data['subcategories'] = $specialties['subcategories'];
             } elseif ($type === 'register-worker') {
-                $specialties = validatedMasterSpecialties([
+                require_once __DIR__ . '/worker-professions-core.php';
+                $data['experienceCategorySlugs'] = validatedWorkerExperience($data['experienceCategorySlugs'] ?? []);
+                $specialties = validatedWorkerSpecialties([
                     'categorySlugs' => $data['categorySlugs'],
                     'subcategories' => $data['subcategories'] ?? [],
                 ]);
@@ -376,6 +410,7 @@ if (in_array($type, ['job', 'register-master', 'register-worker'], true)) {
 
 if ($type === 'register-worker') {
     $fullName = trim($data['firstName'] . ' ' . $data['lastName']);
+    $workerExperienceCategorySlugs = $data['experienceCategorySlugs'] ?? [];
     $photoId = $data['photoId'] ?? null;
     $iconId = $data['iconId'] ?? null;
     $data = [
@@ -427,7 +462,7 @@ function savePending(string $type, array $data): bool {
     rewind($handle);
     $contents = stream_get_contents($handle);
     $items = json_decode($contents ?: '[]', true);
-    if (!is_array($items)) $items = [];
+    if (!is_array($items)) { flock($handle, LOCK_UN); fclose($handle); return false; }
 
     $accountPendingIndex = null;
     if ($type === 'munkas' && is_string($data['workerAccountId'] ?? null)) {
@@ -772,13 +807,23 @@ switch ($type) {
             echo json_encode(['error' => 'Adjon meg érvényes email-címet.'], JSON_UNESCAPED_UNICODE);
             exit;
         }
-        $data['images'] = [];
+        if ($huJobAccount === null) $data['images'] = [];
         $data['workConstraints'] = isset($data['workConstraints']) && is_string($data['workConstraints'])
             ? trim($data['workConstraints']) : '';
         if (mb_strlen($data['workConstraints']) > 1000) {
             http_response_code(422);
             echo json_encode(['error' => 'A munkavégzési feltételek legfeljebb 1000 karakteresek lehetnek.'], JSON_UNESCAPED_UNICODE);
             exit;
+        }
+        if ($huJobAccount !== null) {
+            $limited = workerAccountWithStore(static function(array &$state) use ($huJobAccount): array {
+                $allowed=workerAccountConsumeLimit($state,'hu-job-intake',(string)$huJobAccount['id'],5,3600);
+                return [$allowed,true];
+            });
+            if (!$limited || ($limited[0] ?? false) !== true) {
+                http_response_code(429); header('Retry-After: 3600');
+                echo json_encode(['error'=>'Túl sok munkahirdetés. Egy órán belül legfeljebb öt hirdetést küldhet be.'],JSON_UNESCAPED_UNICODE); exit;
+            }
         }
         if (!savePending('job', $data)) {
             http_response_code(500);

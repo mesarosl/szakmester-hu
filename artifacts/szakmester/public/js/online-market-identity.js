@@ -9,6 +9,8 @@
     const code = document.documentElement.lang.split("-")[0] || script?.dataset.marketLanguage || "hu";
     const name = names[code] || names[script?.dataset.marketLanguage] || names.hu;
     document.querySelectorAll("a[href],h1,h2,h3,[data-market-name],.direction-hero__column-label span").forEach(node => {
+      // The HU homepage slider has owner-approved copy; leave other menus intact.
+      if (code === "hu" && node.closest(".hu-home-slider-copy")) return;
       for (const child of node.childNodes) {
         if (child.nodeType === Node.TEXT_NODE && aliases.has(child.textContent.trim())) {
           const localized = code === "sr" && /[А-Яа-яЉЊЋЂЏљњћђџ]/u.test(child.textContent) ? "Онлајн пијаца и изнајмљивање" : name;

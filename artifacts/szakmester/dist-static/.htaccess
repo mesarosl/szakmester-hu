@@ -1,3 +1,119 @@
+# BEGIN HU CANONICAL WWW
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^szakmester\.hu(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{REQUEST_URI} !^/(?:api|php|admin|adriagroup)(?:/|$) [NC]
+RewriteRule ^ https://www.szakmester.hu%{REQUEST_URI} [R=301,L,NE]
+# END HU CANONICAL WWW
+# BEGIN MANAGED SECURITY BASELINE
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule "(^|/)(?:\.git|\.svn|\.hg)(?:/|$)" - [F,L,NC]
+RewriteRule "(^|/)(?:\.env(?:\.[^/]*)?|\.user\.ini|\.htaccess|\.htpasswd|composer\.(?:json|lock)|package(?:-lock)?\.json|pnpm-lock\.yaml|yarn\.lock)$" - [F,L,NC]
+RewriteRule "(^|/)[^/]+\.(?:sql|sqlite3?|bak|orig|save|log)$" - [F,L,NC]
+RewriteRule "^(?:uploads|media)/.*\.(?:php[0-9]*|phtml|phar|cgi|pl|py|sh)(?:[./]|$)" - [F,L,NC]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# END MANAGED SECURITY BASELINE
+# BEGIN HU SINGLE PUBLIC EDITION
+# Only obsolete public entry points; native services and SEO/detail routes remain intact.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} "\s/+index[.](?:php|html)(?:[/\s?])" [NC]
+RewriteRule ^index[.](?:php|html)/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^index[.](?:htm|static[.]html)/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio/mester(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio/munkas(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=worker [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio/megrendelo(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=megrendelo [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^regisztracio(?:/index[.]html?)?/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/mester-fiok-[^/]+(?:/(?:fiok|fiok-attekintes|index)[.]html?)?/?$ https://www.szakmester.hu/master/dashboard.php [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/mester-premium-csomag-[^/]+(?:/index[.]html?)?/?$ https://www.szakmester.hu/arjegyzek [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/(?:mester-megjelenes|mester-felugro)-[^/]+(?:/(?:index|kartya|adatlap)[.]html?)?/?$ https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek(?:/.*[.]html?)?/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^latvanytervek/[^.]+/?$ https://www.szakmester.hu/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^szakmesterek(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^munkaborze(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^webshop(?:[.]html?|/index[.]html?)?/?$ https://www.szakmester.hu/premium-shop/index.php [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^(kontakt|tippek-trukkok|rolunk|aszf|adatvedelem|cookie-kezeles|arjegyzek|impresszum|szabalyzat|mesterek-hirdetesei|hirdetes-feladasa|munkat-keresok|szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester|munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok|szakember-kategoria-mester-kategoriak-mestersegek-leirasai)(?:[.]html?|/(?:index[.]html?)?)/?$ https://www.szakmester.hu/$1 [R=301,L,NE]
+</IfModule>
+# END HU SINGLE PUBLIC EDITION
+# BEGIN HU MASTER CATEGORY ROUTE
+RewriteEngine On
+
+# Tiszta SEO URL-ek kezelése a szakmesterek kategóriákhoz
+RewriteRule ^szakmesterek/([a-zA-Z0-9-]+)/?$ szakmesterek.php?kategoria=$1 [QSA,L]
+# END HU MASTER CATEGORY ROUTE
+# BEGIN HU DYNAMIC MASTER SITEMAP
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+# END HU DYNAMIC MASTER SITEMAP
+# BEGIN HU CRAWLABLE CATEGORY PAGES
+RewriteEngine On
+RewriteRule ^szakember-kategoria-mester-kategoriak-mestersegek-leirasai(?:/.*)?$ index.php [QSA,L]
+# END HU CRAWLABLE CATEGORY PAGES
+# BEGIN HU WORKER SELECTION CATALOGUE
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^munkas-szakma(?:/.*)?$ php/category-manager-public.php?catalogue=worker [L]
+</IfModule>
+# END HU WORKER SELECTION CATALOGUE
+# BEGIN HU LEGACY ENTRY RETIREMENT
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^index[.]static[.]html$ https://www.szakmester.hu/ [R=301,L]
+RewriteRule ^test[.]php$ - [R=404,L]
+RewriteRule ^index[.]php[.]ad-stage-e8221c55a7cd8dad3509807a[.]php$ - [R=404,L]
+</IfModule>
+# END HU LEGACY ENTRY RETIREMENT
+# Approved own ads on independently served native public HTML pages
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Moderated jobs: first 24h and private contacts are enforced server-side.
+RewriteRule ^data/jobs-munkaborze[.]json$ php/hu-public-jobs.php [L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(?:(?:hu|ro|pl|nl|at|de|hr|rs|si|ba|me|mk)/)?(?:szakmesterek[^/]*|mesterek[^/]*|mesteri|meseriasi|handwerker[^/]*|fachleute[^/]*|fachowcy[^/]*|mistrzowie[^/]*|vakmensen[^/]*|majstori[^/]*|mojstri[^/]*|maistori[^/]*|mestori[^/]*|kategoria[^/]*|categorie[^/]*|categorii[^/]*|category|categories|kategorie[^/]*|kategorien|categorieen|beroepen|kategorije|struke|zawody|fachbereiche|profesii|szakmak[^/]*)(?:/.*)?/?$ php/platform-ad-page-shell.php [L]
+</IfModule>
+RewriteEngine On
+# Additive admin-managed category URLs; untouched nodes retain the legacy site.
+RewriteRule ^kategoria/.+/?$ php/category-manager-public.php?catalogue=master [QSA,L]
+RewriteRule ^munkas-szakma/.+/?$ php/category-manager-public.php?catalogue=worker [QSA,L]
+RewriteEngine On
+RewriteRule ^admin/field-sales-templates\.json$ - [F,L]
+# BEGIN SITE CONTENT PROTECTION
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule \.html$ php/content-protection/document.php [L]
+RewriteCond %{REQUEST_URI} !^/(?:admin[^/]*|moderator[^/]*|php|api|data[^/]*|assets|images|flags|icons|js|css|uploads|auth|login|logout|belepes|regisztracio|register|registration|account|fiok|preview|anmelden|registrieren|konto|inloggen|registratie|autentificare|inregistrare|cont|logowanie|rejestracja|prijava|registracija|nalog|racun)(?:[/._-]|$) [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^ php/content-protection/document.php [L]
+# END SITE CONTENT PROTECTION
+# HU audit: retain source data; route only the computed public summary and legacy entries.
+RewriteEngine On
+RewriteRule ^data/stats\.json$ php/public-stats.php [L]
+RewriteRule ^regisztracio/mester/?$ https://www.szakmester.hu/registration.php?country=hu&role=master [R=302,L,QSA]
+RewriteRule ^regisztracio/munkas/?$ https://www.szakmester.hu/registration.php?country=hu&role=worker [R=302,L,QSA]
+RewriteRule ^munkaborze/?$ https://www.szakmester.hu/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok [R=301,L]
 DirectoryIndex index.php index.html
 RewriteEngine On
 RewriteRule ^admin(/.*)?$ - [L]

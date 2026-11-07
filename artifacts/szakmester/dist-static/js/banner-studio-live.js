@@ -18,7 +18,6 @@
   let pending = false;
   let scheduled = false;
   let observer = null;
-  let errorPanel = null;
   let hiddenLegacy = new Map();
 
   function currentRoute() {
@@ -54,7 +53,12 @@
     if (!text || /[\u0000-\u001f\u007f]/.test(text) || text.startsWith("//") || text.startsWith("/\\")) return null;
     try {
       if (image) {
-        const url = new URL(text, window.location.origin + "/");
+        const url = new URL(text, window.location.origin + basePath + "/");
+        // Local media belongs to this artifact, not to a different app at "/".
+        if (basePath && url.origin === window.location.origin
+          && url.pathname !== basePath && !url.pathname.startsWith(basePath + "/")) {
+          url.pathname = basePath + url.pathname;
+        }
         return ["http:", "https:"].includes(url.protocol) ? url.href : null;
       }
       if (/^mailto:/i.test(text)) {
@@ -95,6 +99,7 @@
   }
 
   function recordForPosition(route, position) {
+    if (position === 2 && route === "/" && window.NetworkSurfaceRecord) return window.NetworkSurfaceRecord;
     if (position === 1 && window.NetworkAdRecord) return window.NetworkAdRecord.active ? window.NetworkAdRecord : null;
     if (!Array.isArray(banners)) return null;
     const studio = matchingRecord(banners, "studio", position, route);
@@ -320,6 +325,24 @@
   }
 
   function placeOtherSlot(root, slot, position) {
+    const route = currentRoute();
+    // Owner: the existing 4.4 advert belongs immediately before the 4.27 job-search header.
+    const huJobBoard = (location.hostname.replace(/^www\./, "") === "szakmester.hu"
+      || /^\/szakmester\/?$/.test(basePath))
+      && /^\/munkaborze(?:[-/?#]|$)/.test(route);
+    if (huJobBoard && position === 1) {
+      const target = root.querySelector(".job-search__hero");
+      if (!target || !target.parentNode) return false;
+      if (slot.parentNode !== target.parentNode || slot.nextElementSibling !== target)
+        target.parentNode.insertBefore(slot, target);
+      return true;
+    }
+    const careerTarget = /\/munkat-keresok\/?(?:[?#]|$)/.test(route)
+      ? document.querySelector("[data-jst-contact-banner]") : null;
+    if (careerTarget) {
+      if (slot.parentNode !== careerTarget) careerTarget.appendChild(slot);
+      return true;
+    }
     const children = directContentChildren(root);
     if (!children.length) return false;
     if (position === 1) {
@@ -379,35 +402,18 @@
     document.querySelectorAll(ownedSelector).forEach((slot) => slot.remove());
   }
 
-  function showError(message) {
-    if (!document.body) return;
-    if (!errorPanel) {
-      errorPanel = document.createElement("div");
-      errorPanel.setAttribute("role", "status");
-      errorPanel.setAttribute("aria-live", "polite");
-      errorPanel.style.cssText = "position:fixed;z-index:99999;right:12px;bottom:12px;max-width:min(92vw,420px);padding:10px 12px;background:#fff9ef;color:#14223c;border:1px solid #d5cbbd;box-shadow:0 4px 18px #14223c22;font:13px/1.45 Arial,sans-serif";
-      const text = document.createElement("span");
-      text.dataset.bannerStudioErrorText = "true";
-      const retry = document.createElement("button");
-      retry.type = "button";
-      retry.textContent = "Újrapróbálás";
-      retry.style.cssText = "margin-left:10px;border:0;background:#f97316;color:#14223c;padding:5px 8px;font-weight:700;cursor:pointer";
-      retry.addEventListener("click", () => { void fetchBanners(); });
-      errorPanel.append(text, retry);
-    }
-    errorPanel.querySelector("[data-banner-studio-error-text]").textContent = message;
-    if (!errorPanel.isConnected) document.body.appendChild(errorPanel);
-  }
-
   function clearError() {
-    if (errorPanel && errorPanel.isConnected) errorPanel.remove();
+    // Remove only this module's old error notification, never other site messages.
+    document.querySelectorAll("[data-banner-studio-error-text]").forEach((text) => text.parentElement?.remove());
   }
 
   async function fetchBanners() {
     if (pending) return;
     pending = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin" });
+      const response = await fetch(endpoint, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const result = await response.json();
       if (!Array.isArray(result)) throw new Error("Érvénytelen hirdetési lista");
@@ -415,9 +421,12 @@
       clearError();
       schedule();
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "ismeretlen hiba";
-      showError("A hirdetések most nem tölthetők be (" + reason + "). A meglévő hirdetések változatlanok maradnak.");
+      clearError();
+      // Optional advertisements must never produce a popup or a fatal page error.
+      // Keep previously loaded banners; the existing timer/focus handlers retry.
+      console.warn("Advertisement list temporarily unavailable; retry remains enabled:", error?.message || "network failure");
     } finally {
+      window.clearTimeout(timeout);
       pending = false;
     }
   }
@@ -434,6 +443,20 @@
     const root = contentRoot();
     const home = isHome(route);
     for (let position = 1; position <= 3; position += 1) {
+      if (home && position === 3 && window.NetworkPaidAds) {
+        const rows = banners.filter(row => (row.slot === "bottom" || (row.slot === "studio" && Number(row.studioPosition) === 3)) && pageRank(row.page, route) > 0)
+          .sort((a, b) => pageRank(b.page, route) - pageRank(a.page, route)).slice(0, 3);
+        const key = JSON.stringify(rows);
+        let paid = document.querySelector(ownedSelector + '[data-slot-number="3"]');
+        if (!paid || paid.dataset.bannerRecordKey !== key) {
+          if (paid) paid.remove();
+          paid = window.NetworkPaidAds.build(rows, buildBanner);
+          paid.dataset.bannerStudioLive = "true";
+          paid.dataset.bannerRecordKey = key;
+        }
+        placeHomeSlot(root, paid, 3);
+        continue;
+      }
       const record = recordForPosition(route, position);
       const existing = document.querySelector(ownedSelector + '[data-slot-number="' + position + '"]');
       if (!record) {
@@ -447,15 +470,29 @@
         record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords, record._key
       ]);
       let slot = existing;
-      if (!slot || slot.dataset.bannerRecordKey !== key) {
-        if (slot) slot.remove();
-        slot = position === 1 && window.SzakmesterAdTrial
-          ? window.SzakmesterAdTrial.build(record, position)
-          : buildBanner(record, position);
-        slot.dataset.bannerRecordKey = key;
+      try {
+        if (!slot || slot.dataset.bannerRecordKey !== key) {
+          // Build and place the replacement before retiring a working advert.
+          // A bad creative must not remove the existing advert or escape into
+          // the application's global error handler.
+          slot = position === 1 && window.SzakmesterAdTrial
+            ? window.SzakmesterAdTrial.build(record, position)
+            : buildBanner(record, position);
+          slot.dataset.bannerRecordKey = key;
+        }
+        const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);
+        if (placed && existing && slot !== existing) existing.remove();
+        if (!placed && slot !== existing) {
+          slot.dispatchEvent(new Event("sza-trial-dispose"));
+          if (slot.isConnected) slot.remove();
+        }
+      } catch (error) {
+        if (slot && slot !== existing) {
+          slot.dispatchEvent(new Event("sza-trial-dispose"));
+          if (slot.isConnected) slot.remove();
+        }
+        console.warn("Advertisement rendering temporarily unavailable; existing advert retained:", error?.message || "render failure");
       }
-      const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);
-      if (!placed && slot.isConnected) slot.remove();
     }
     if (home) hideHomeLegacyRegions();
     else restoreLegacyRegions();
@@ -467,6 +504,7 @@
     scheduled = true;
     window.setTimeout(scan, 140);
   }
+  window.addEventListener("paid-ads-ready", schedule);
 
   function onNavigation() {
     schedule();
@@ -475,6 +513,7 @@
 
   function start() {
     if (!document.documentElement) return;
+    clearError();
     observer = new MutationObserver((changes) => {
       const relevant = changes.some((change) => {
         if (change.type === "attributes") return !change.target.closest?.(ownedSelector);

@@ -69,7 +69,8 @@ function huAuditCategoryMetadata(string $path, ?string $root = null): ?array
     $fallback = '<noscript><main><h1>'.$escape($name).'</h1><p>'.nl2br($escape(html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8'))).'</p><p><a href="'.$base.'">Összes mesterség</a></p></main></noscript>';
     return ['title'=>$title, 'description'=>$description, 'canonical'=>'https://www.szakmester.hu'.$path,
         'robots'=>'index, follow', 'noscript'=>$fallback, 'name'=>$name, 'content'=>$plain,
-        'categorySlug'=>$segments[0], 'shortDescription'=>trim((string)($page['shortDescription'] ?? ''))];
+        'categorySlug'=>$segments[0], 'subcategorySlug'=>$segments[1]??null,
+        'shortDescription'=>trim((string)($page['shortDescription'] ?? ''))];
 }
 
 function huAuditSpecialMetadata(string $path, array $query = []): ?array

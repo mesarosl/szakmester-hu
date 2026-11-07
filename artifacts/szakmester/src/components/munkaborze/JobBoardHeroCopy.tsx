@@ -19,23 +19,23 @@ const copy: Record<Locale, {
   tag: string; guide: string; search: string; paused: string; statusSuffix: string; photoAlts: string[]; steps: Step[];
 }> = {
   hu: {
-    kicker: "Munkabörze / Hogyan működik?", title: "Így haladna a munka.", count: "01 — 05",
-    columns: "A folyamat lépései", brand: "Tervezett működés. Jelenleg tájékoztató.",
-    tag: "Tájékoztató · a feladás szünetel", guide: "A részletes útmutatóhoz", search: "Keresési szempontok",
-    statusSuffix: "Tájékoztató",
+    kicker: "Munkabörze / Hogyan működik?", title: "Így halad a munka.", count: "01 — 05",
+    columns: "A folyamat lépései", brand: "Munkafeladás és szakemberkeresés.",
+    tag: "Munkafeladás · fiókkal", guide: "A részletes útmutatóhoz", search: "Keresési szempontok",
+    statusSuffix: "Útmutató",
     photoAlts: ["Asztalos dolgozik a műhelyében", "Kertészeti munka a kertben", "Szakember villamos munkán dolgozik", "Szakemberek tervrajzot egyeztetnek", "Asztalos szerszámokkal dolgozik"],
-    paused: "Ez a bemutató a tervezett működést ismerteti. A nyilvános regisztráció és munkafeladás jelenleg szünetel.",
+    paused: "A munkafeladáshoz bejelentkezett, e-mailben azonosított fiók szükséges. A hirdetés megjelenésére a munkafeladási űrlap feltételei vonatkoznak.",
     steps: [
       { label: "Feladat", compact: ["Feladat"], eyebrow: "01 / A feladat leírása",
-        heading: "Kezdje a részletekkel.", description: "A tervezett feladásnál leírná a munkát, megadná a szakmát, a települést és az időzítést. A hirdetés és az ajánlatkérés 0 Ft; a munka díjáról külön állapodnának meg." },
+        heading: "Kezdje a részletekkel.", description: "Írja le a munkát, adja meg a szakmát, a települést és az időzítést. A hirdetés és az ajánlatkérés 0 Ft; a munka díjáról külön állapodjanak meg." },
       { label: "Részletek", compact: ["Részle-", "tek"], eyebrow: "02 / Hely és idő",
-        heading: "Csak ami a munkához kell.", description: "A feladat leírása, a település és az időzítés segítene a megfelelő mestereknek megérteni a kérést. A pontos cím nem jelenne meg nyilvánosan." },
+        heading: "Csak ami a munkához kell.", description: "A feladat leírása, a település és az időzítés segít a megfelelő mestereknek megérteni a kérést. A pontos cím nem jelenik meg nyilvánosan." },
       { label: "Helyi mesterek", compact: ["Helyi", "mesterek"], eyebrow: "03 / Elsőbbség a közelben",
-        heading: "Először a helyi mesterek.", description: "A tervezett folyamatban a megfelelő szakmájú, helyi mesterek kapnának elsőbbséget. A rendszer jelenleg nem küld munkafeladatokat vagy értesítéseket." },
+        heading: "Először a helyi mesterek.", description: "A feladó 24 vagy 48 órás szakmesteri elsőbbséget választhat. A későbbi nyilvánosságról és az engedélyezett kapcsolatokról is ő dönt." },
       { label: "Ajánlatok", compact: ["Ajánla-", "tok"], eyebrow: "04 / Ön választ",
-        heading: "Ön dönt a megfelelő ajánlatról.", description: "Átnézhetné a beérkező ajánlatokat, és csak az Önnek megfelelő mestert választaná. Az ajánlatkérés 0 Ft; a munka díját külön beszélnék meg." },
+        heading: "Ön dönt a megfelelő ajánlatról.", description: "Nézze át a beérkező jelentkezéseket, és válassza az Önnek megfelelő mestert. Az ajánlatkérés 0 Ft; a munka díját külön beszéljék meg." },
       { label: "Megállapodás", compact: ["Megálla-", "podás"], eyebrow: "05 / További elérés és adatvédelem",
-        heading: "A döntés és az adatok Önnél maradnak.", description: "Megfelelő ajánlat hiányában 24 óra után Ön kérhetné a szélesebb megjelenést; 48 óra után az csak automatikusan, megfelelő ajánlat nélkül történne. Pontos cím és nem jóváhagyott elérhetőség nem kerülne nyilvánosságra." },
+        heading: "A döntés és az adatok Önnél maradnak.", description: "A szakmesteri elsőbbség után a szélesebb megjelenés a feladó beállításait követi. Pontos cím és nem jóváhagyott elérhetőség nem kerül nyilvánosságra." },
     ],
   },
   de: {

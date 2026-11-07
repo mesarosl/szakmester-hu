@@ -1,0 +1,1362 @@
+{
+  "icons": [
+    {
+      "id": 895,
+      "name": "Nyílászáró és Árnyékolástechnika",
+      "slug": "nyilaszaro-es-arnyekolastechnika",
+      "source": "icons/categories/895.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-nyilaszaro-es-arnyekolastechnika-szakmaikon-895.svg"
+    },
+    {
+      "id": 831,
+      "name": "Ács",
+      "slug": "acs-teto-gerenda-fa-faszerkezet-javit-tetofedo",
+      "source": "icons/categories/831.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-acs-szakmaikon-831.svg"
+    },
+    {
+      "id": 898,
+      "name": "Zárszerelő és lakatos",
+      "slug": "ajtoszereles-z-rszerel-lakatos",
+      "source": "icons/categories/898.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-zarszerelo-lakatos-szakmaikon-898.svg"
+    },
+    {
+      "id": 10,
+      "name": "Asztalos",
+      "slug": "asztalos-beepitett-butor",
+      "source": "icons/categories/10.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-asztalos-szakmaikon-10.svg"
+    },
+    {
+      "id": 901,
+      "name": "Bádogos",
+      "slug": "badogos-tetofedo-csatorna-vizelvezeto-ereszcsatorna-lefolyocsatorna",
+      "source": "icons/categories/901.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-badogos-szakmaikon-901.svg"
+    },
+    {
+      "id": 903,
+      "name": "Bejárónő és házvezetőnő",
+      "slug": "bejarono-es-hazvezetono",
+      "source": "icons/categories/903.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-bejarono-es-hazvezetono-szakmaikon-903.svg"
+    },
+    {
+      "id": 109,
+      "name": "Belsőépítész",
+      "slug": "belsoepitesz",
+      "source": "icons/categories/109.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-belsoepitesz-szakmaikon-109.svg"
+    },
+    {
+      "id": 905,
+      "name": "Betonmunkák és Betontechnológia",
+      "slug": "betonozas-betonmunkak-beton-betontechnologia",
+      "source": "icons/categories/905.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-betonmunkak-es-betontechnologia-szakmaikon-905.svg"
+    },
+    {
+      "id": 906,
+      "name": "Hideg és meleg burkoló",
+      "slug": "burkolo-es-csempezo",
+      "source": "icons/categories/906.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-hideg-es-meleg-burkolo-szakmaikon-906.svg"
+    },
+    {
+      "id": 908,
+      "name": "Kályhás, cserépkályha- és kandallóépítés",
+      "slug": "kalyhas-cserepkalyha-es-kandallo-epites",
+      "source": "icons/categories/908.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kalyhas-cserepkalyha-es-kandalloepites-szakmaikon-908.svg"
+    },
+    {
+      "id": 909,
+      "name": "Duguláselhárítás",
+      "slug": "dugulaselharitas",
+      "source": "icons/categories/909.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-dugulaselharitas-szakmaikon-909.svg"
+    },
+    {
+      "id": 910,
+      "name": "Energetikai tanácsadás és tanúsítvány",
+      "slug": "energetikai-tanacsadas-es-tanusitvany",
+      "source": "icons/categories/910.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-energetikai-tanacsadas-es-tanusitvany-szakmaikon-910.svg"
+    },
+    {
+      "id": 911,
+      "name": "Építési műszaki ellenőr",
+      "slug": "epitesi-muszaki-ellenor",
+      "source": "icons/categories/911.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-epitesi-muszaki-ellenor-szakmaikon-911.svg"
+    },
+    {
+      "id": 912,
+      "name": "Építész / Építésztervező",
+      "slug": "epitesz-epitesztervezo",
+      "source": "icons/categories/912.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-epitesz-epitesztervezo-szakmaikon-912.svg"
+    },
+    {
+      "id": 913,
+      "name": "Épületbontás és Bontási Munkák",
+      "slug": "epuletbontas-bontasi-munkak",
+      "source": "icons/categories/913.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-epuletbontas-es-bontasi-munkak-szakmaikon-913.svg"
+    },
+    {
+      "id": 915,
+      "name": "Veszélyes fák kivágása",
+      "slug": "fa-kivagasa",
+      "source": "icons/categories/915.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-veszelyes-fak-kivagasa-szakmaikon-915.svg"
+    },
+    {
+      "id": 3,
+      "name": "Festő-mázoló-tapétázó",
+      "slug": "festo-mazolo-tapetazo",
+      "source": "icons/categories/3.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-festo-mazolo-tapetazo-szakmaikon-3.svg"
+    },
+    {
+      "id": 917,
+      "name": "Földmérés és Geodézia",
+      "slug": "foldmeres-geodezia",
+      "source": "icons/categories/917.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-foldmeres-es-geodezia-szakmaikon-917.svg"
+    },
+    {
+      "id": 918,
+      "name": "Földmunka, Gépi Tereprendezés és Alapásás",
+      "slug": "foldmunka-gepi-tereprendezes-es-alapasas",
+      "source": "icons/categories/918.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-foldmunka-gepi-tereprendezes-es-alapasas-szakmaikon-918.svg"
+    },
+    {
+      "id": 922,
+      "name": "Generálkivitelezés és Házépítés",
+      "slug": "generalkivitelezes-hazepites",
+      "source": "icons/categories/922.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-generalkivitelezes-es-hazepites-szakmaikon-922.svg"
+    },
+    {
+      "id": 923,
+      "name": "Fűnyírás",
+      "slug": "gepi-funyiras",
+      "source": "icons/categories/923.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-funyiras-szakmaikon-923.svg"
+    },
+    {
+      "id": 20,
+      "name": "Gipszkartonozó és szárazépítő",
+      "slug": "gipszkartonozas-szarazepites",
+      "source": "icons/categories/20.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-gipszkartonozo-szarazepito-szakmaikon-20.svg"
+    },
+    {
+      "id": 925,
+      "name": "Háztartási gép szerelő",
+      "slug": "haztartasi-gep-szerelo",
+      "source": "icons/categories/925.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-haztartasi-gep-szerelo-szakmaikon-925.svg"
+    },
+    {
+      "id": 926,
+      "name": "Ingatlan értékbecslő",
+      "slug": "ingatlan-ertekbecslo",
+      "source": "icons/categories/926.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ingatlan-ertekbecslo-szakmaikon-926.svg"
+    },
+    {
+      "id": 927,
+      "name": "Ingatlanközvetítő",
+      "slug": "ingatlankozvetito",
+      "source": "icons/categories/927.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ingatlankozvetito-szakmaikon-927.svg"
+    },
+    {
+      "id": 928,
+      "name": "Ipari takarítás",
+      "slug": "ipari-takaritas",
+      "source": "icons/categories/928.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ipari-takaritas-szakmaikon-928.svg"
+    },
+    {
+      "id": 930,
+      "name": "Kárpitos",
+      "slug": "karpitos-es-butorapolo",
+      "source": "icons/categories/930.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-karpitos-szakmaikon-930.svg"
+    },
+    {
+      "id": 931,
+      "name": "Kárpittisztítás",
+      "slug": "karpittisztitas",
+      "source": "icons/categories/931.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-karpittisztitas-szakmaikon-931.svg"
+    },
+    {
+      "id": 933,
+      "name": "Kéményseprő",
+      "slug": "kemenysepro",
+      "source": "icons/categories/933.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kemenysepro-szakmaikon-933.svg"
+    },
+    {
+      "id": 934,
+      "name": "Kertépítés és Tájrendezés",
+      "slug": "kertepites-es-tajrendezes",
+      "source": "icons/categories/934.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kertepites-es-tajrendezes-szakmaikon-934.svg"
+    },
+    {
+      "id": 935,
+      "name": "Kertész, Kertgondozás és Füvesítés",
+      "slug": "kerteszet-kertgondozas-es-fuvesites",
+      "source": "icons/categories/935.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kertesz-kertgondozas-es-fuvesites-szakmaikon-935.svg"
+    },
+    {
+      "id": 936,
+      "name": "Klímaszerelés és légtechnika",
+      "slug": "klimaszereles-es-legtechnika",
+      "source": "icons/categories/936.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-klimaszereles-es-legtechnika-szakmaikon-936.svg"
+    },
+    {
+      "id": 4,
+      "name": "Kőműves",
+      "slug": "komuves",
+      "source": "icons/categories/4.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-komuves-szakmaikon-4.svg"
+    },
+    {
+      "id": 938,
+      "name": "Kútfúró és kúttisztító",
+      "slug": "kutfuro-k-ttisztit-",
+      "source": "icons/categories/938.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kutfuro-es-kuttisztito-szakmaikon-938.svg"
+    },
+    {
+      "id": 7,
+      "name": "Lakatos",
+      "slug": "lakatos",
+      "source": "icons/categories/7.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-lakatos-szakmaikon-7.svg"
+    },
+    {
+      "id": 65,
+      "name": "Lakberendező",
+      "slug": "lakberendezo",
+      "source": "icons/categories/65.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-lakberendezo-szakmaikon-65.svg"
+    },
+    {
+      "id": 941,
+      "name": "Lomtalanítás és szemétszállítás",
+      "slug": "lomtalanitas-szem-t-elsz-llit-sittsz-ll-t-s",
+      "source": "icons/categories/941.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-lomtalanitas-es-szemet-elszallitas-szakmaikon-941.svg"
+    },
+    {
+      "id": 48,
+      "name": "Medenceépítő és karbantartó",
+      "slug": "medenceepito",
+      "source": "icons/categories/48.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-medenceepito-es-karbantarto-szakmaikon-48.svg"
+    },
+    {
+      "id": 944,
+      "name": "Öntözőrendszer és Öntözéstechnika",
+      "slug": "ontozorendszer-es-ontozestechnika",
+      "source": "icons/categories/944.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ontozorendszer-es-ontozestechnika-szakmaikon-944.svg"
+    },
+    {
+      "id": 49,
+      "name": "Padlócsiszolás",
+      "slug": "padlocsiszolas",
+      "source": "icons/categories/49.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-padlocsiszolas-szakmaikon-49.svg"
+    },
+    {
+      "id": 946,
+      "name": "Parkettás",
+      "slug": "parkettazas-parketta-szalagparketta",
+      "source": "icons/categories/946.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-parkettas-szakmaikon-946.svg"
+    },
+    {
+      "id": 947,
+      "name": "Rágcsáló- és rovarirtás",
+      "slug": "ragcsalo-es-rovarirtas",
+      "source": "icons/categories/947.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ragcsalo-es-rovarirtas-szakmaikon-947.svg"
+    },
+    {
+      "id": 949,
+      "name": "Sittszállítás",
+      "slug": "sittszallitas",
+      "source": "icons/categories/949.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-sittszallitas-szakmaikon-949.svg"
+    },
+    {
+      "id": 950,
+      "name": "Statikus",
+      "slug": "statikus",
+      "source": "icons/categories/950.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-statikus-szakmaikon-950.svg"
+    },
+    {
+      "id": 951,
+      "name": "Szigetelő (hő-, hang- és vízszigetelés)",
+      "slug": "szigetelo-ho-hang-es-vizszigeteles",
+      "source": "icons/categories/951.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szigetelo-szakmaikon-951.svg"
+    },
+    {
+      "id": 952,
+      "name": "Szőnyegtisztítás",
+      "slug": "szonyegtisztitas",
+      "source": "icons/categories/952.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szonyegtisztitas-szakmaikon-952.svg"
+    },
+    {
+      "id": 953,
+      "name": "Ház- és lakástakarítás",
+      "slug": "takaritas-es-haztartasi-segitseg",
+      "source": "icons/categories/953.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-haz-es-lakas-takaritas-szakmaikon-953.svg"
+    },
+    {
+      "id": 955,
+      "name": "Társasházkezelő",
+      "slug": "tarsashazkezelo",
+      "source": "icons/categories/955.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-tarsashazkezelo-szakmaikon-955.svg"
+    },
+    {
+      "id": 956,
+      "name": "Térkövezés",
+      "slug": "terkovezes",
+      "source": "icons/categories/956.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-terkovezes-szakmaikon-956.svg"
+    },
+    {
+      "id": 52,
+      "name": "Tetőfedő",
+      "slug": "tetofedo",
+      "source": "icons/categories/52.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-tetofedo-szakmaikon-52.svg"
+    },
+    {
+      "id": 959,
+      "name": "Tűzifa-szállítás",
+      "slug": "tuzifa-szallitas",
+      "source": "icons/categories/959.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-tuzifa-szallitas-szakmaikon-959.svg"
+    },
+    {
+      "id": 960,
+      "name": "Üveges és Üvegtechnika",
+      "slug": "uveges-es-uvegtechnikai-munkak",
+      "source": "icons/categories/960.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-uveges-es-uvegtechnika-szakmaikon-960.svg"
+    },
+    {
+      "id": 962,
+      "name": "Vegytisztítás és mosoda",
+      "slug": "vegytisztitas-es-mosoda",
+      "source": "icons/categories/962.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-vegytisztitas-es-mosoda-szakmaikon-962.svg"
+    },
+    {
+      "id": 1,
+      "name": "Villanyszerelő",
+      "slug": "villanyszerelo-szakemberek",
+      "source": "icons/categories/1.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-villanyszerelo-szakmaikon-1.svg"
+    },
+    {
+      "id": 116,
+      "name": "Autóbontó",
+      "slug": "autobonto",
+      "source": "icons/categories/116.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autobonto-szakmaikon-116.svg"
+    },
+    {
+      "id": 31,
+      "name": "Autófényező",
+      "slug": "autofenyezo",
+      "source": "icons/categories/31.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autofenyezo-szakmaikon-31.svg"
+    },
+    {
+      "id": 968,
+      "name": "Autófóliázó",
+      "slug": "autofoliazo",
+      "source": "icons/categories/968.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autofoliazo-szakmaikon-968.svg"
+    },
+    {
+      "id": 32,
+      "name": "Autókárpitos",
+      "slug": "autokarpitos",
+      "source": "icons/categories/32.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autokarpitos-szakmaikon-32.svg"
+    },
+    {
+      "id": 970,
+      "name": "Autóklíma-szerelő",
+      "slug": "autoklima-szerelo",
+      "source": "icons/categories/970.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autoklima-szerelo-szakmaikon-970.svg"
+    },
+    {
+      "id": 971,
+      "name": "Autókozmetika és autómosó",
+      "slug": "autokozmetika-es-automoso",
+      "source": "icons/categories/971.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autokozmetika-es-automoso-szakmaikon-971.svg"
+    },
+    {
+      "id": 972,
+      "name": "Autómentő és vontatás",
+      "slug": "automento-es-vontatas",
+      "source": "icons/categories/972.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-automento-es-vontatas-szakmaikon-972.svg"
+    },
+    {
+      "id": 973,
+      "name": "Autószalon",
+      "slug": "autoszalon",
+      "source": "icons/categories/973.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autoszalon-szakmaikon-973.svg"
+    },
+    {
+      "id": 15,
+      "name": "Autószerelő",
+      "slug": "autoszerelo",
+      "source": "icons/categories/15.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autoszerelo-szakmaikon-15.svg"
+    },
+    {
+      "id": 975,
+      "name": "Autóüveg- és szélvédőjavító",
+      "slug": "autouveg-es-szelvedojavito",
+      "source": "icons/categories/975.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autouveg-es-szelvedojavito-szakmaikon-975.svg"
+    },
+    {
+      "id": 976,
+      "name": "Autóvillamossági szerelő",
+      "slug": "autovillamossagi-szerelo",
+      "source": "icons/categories/976.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autovillamossagi-szerelo-szakmaikon-976.svg"
+    },
+    {
+      "id": 56,
+      "name": "Diagnosztika",
+      "slug": "diagnosztika",
+      "source": "icons/categories/56.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-diagnosztika-szakmaikon-56.svg"
+    },
+    {
+      "id": 978,
+      "name": "Futómű-beállítás",
+      "slug": "futomu-beallitas",
+      "source": "icons/categories/978.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-futomu-beallitas-szakmaikon-978.svg"
+    },
+    {
+      "id": 33,
+      "name": "Gumiszerelő",
+      "slug": "gumiszerelo",
+      "source": "icons/categories/33.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-gumiszerelo-szakmaikon-33.svg"
+    },
+    {
+      "id": 980,
+      "name": "Kamion- és pótkocsiszerelő",
+      "slug": "kamion-es-potkocsiszerelo",
+      "source": "icons/categories/980.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kamion-es-potkocsiszerelo-szakmaikon-980.svg"
+    },
+    {
+      "id": 981,
+      "name": "Karosszérialakatos",
+      "slug": "karosszerialakatos",
+      "source": "icons/categories/981.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-karosszerialakatos-szakmaikon-981.svg"
+    },
+    {
+      "id": 982,
+      "name": "Motorkerékpár- és robogószerelő",
+      "slug": "motorkerekpar-es-robogoszerelo",
+      "source": "icons/categories/982.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-motorkerekpar-es-robogoszerelo-szakmaikon-982.svg"
+    },
+    {
+      "id": 983,
+      "name": "Műszaki vizsga előkészítő és vizsgáztató",
+      "slug": "muszaki-vizsga-elokeszito",
+      "source": "icons/categories/983.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-muszaki-vizsga-elokeszito-es-vizsgaztato-szakmaikon-983.svg"
+    },
+    {
+      "id": 984,
+      "name": "Teherautó-szerelő",
+      "slug": "teherauto-szerelo",
+      "source": "icons/categories/984.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-teherauto-szerelo-szakmaikon-984.svg"
+    },
+    {
+      "id": 985,
+      "name": "3D nyomtatás",
+      "slug": "3d-nyomtatas",
+      "source": "icons/categories/985.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-3d-nyomtatas-szakmaikon-985.svg"
+    },
+    {
+      "id": 986,
+      "name": "Állathotel és állatpanzió",
+      "slug": "allathotel-es-allatpanzio",
+      "source": "icons/categories/986.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-allathotel-es-allatpanzio-szakmaikon-986.svg"
+    },
+    {
+      "id": 74,
+      "name": "Állatorvos",
+      "slug": "allatorvos",
+      "source": "icons/categories/74.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-allatorvos-szakmaikon-74.svg"
+    },
+    {
+      "id": 988,
+      "name": "Állatsétáltató és állatszitter",
+      "slug": "allatsetaltato-es-allatszitter",
+      "source": "icons/categories/988.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-allatsetaltato-es-allatszitter-szakmaikon-988.svg"
+    },
+    {
+      "id": 989,
+      "name": "Babysitter és gyermekfelügyelet",
+      "slug": "babysitter-es-gyermekfelugyelet",
+      "source": "icons/categories/989.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-babysitter-es-gyermekfelugyelet-szakmaikon-989.svg"
+    },
+    {
+      "id": 71,
+      "name": "Biztosítási tanácsadó",
+      "slug": "biztositasi-tanacsado",
+      "source": "icons/categories/71.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-biztositasi-tanacsado-szakmaikon-71.svg"
+    },
+    {
+      "id": 991,
+      "name": "Ceremóniamester és vőfély",
+      "slug": "ceremoniamester-es-vofely",
+      "source": "icons/categories/991.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ceremoniamester-es-vofely-szakmaikon-991.svg"
+    },
+    {
+      "id": 992,
+      "name": "Cipész",
+      "slug": "cipesz",
+      "source": "icons/categories/992.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-cipesz-szakmaikon-992.svg"
+    },
+    {
+      "id": 994,
+      "name": "Cukrász",
+      "slug": "cukrasz",
+      "source": "icons/categories/994.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-cukrasz-szakmaikon-994.svg"
+    },
+    {
+      "id": 995,
+      "name": "Dietetikus",
+      "slug": "dietetikus",
+      "source": "icons/categories/995.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-dietetikus-szakmaikon-995.svg"
+    },
+    {
+      "id": 78,
+      "name": "Egészségügyi masszázs",
+      "slug": "egeszsegugyi-masszazs",
+      "source": "icons/categories/78.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-egeszsegugyi-masszazs-szakmaikon-78.svg"
+    },
+    {
+      "id": 41,
+      "name": "Esküvőszervező",
+      "slug": "eskuvoszervezo",
+      "source": "icons/categories/41.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-eskuvoszervezo-szakmaikon-41.svg"
+    },
+    {
+      "id": 998,
+      "name": "Festőművész és grafikus",
+      "slug": "festomuvesz-es-grafikus",
+      "source": "icons/categories/998.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-festomuvesz-es-grafikus-szakmaikon-998.svg"
+    },
+    {
+      "id": 34,
+      "name": "Fodrász",
+      "slug": "fodrasz-hajvagas-barber-shop",
+      "source": "icons/categories/34.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-fodrasz-szakmaikon-34.svg"
+    },
+    {
+      "id": 1000,
+      "name": "Fordító és tolmács",
+      "slug": "fordito-es-tolmacs",
+      "source": "icons/categories/1000.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-fordito-es-tolmacs-szakmaikon-1000.svg"
+    },
+    {
+      "id": 1001,
+      "name": "Fotós és videós",
+      "slug": "fotos-es-videos",
+      "source": "icons/categories/1001.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-fotos-es-videos-szakmaikon-1001.svg"
+    },
+    {
+      "id": 1002,
+      "name": "Futárszolgálat",
+      "slug": "futarszolgalat",
+      "source": "icons/categories/1002.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-futarszolgalat-szakmaikon-1002.svg"
+    },
+    {
+      "id": 1003,
+      "name": "Gondozó és ápoló",
+      "slug": "gondozo-es-apolo",
+      "source": "icons/categories/1003.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-gondozo-es-apolo-szakmaikon-1003.svg"
+    },
+    {
+      "id": 1004,
+      "name": "Házi vérvétel",
+      "slug": "hazi-vervetel",
+      "source": "icons/categories/1004.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-hazi-vervetel-szakmaikon-1004.svg"
+    },
+    {
+      "id": 1005,
+      "name": "Hímzés és varrás",
+      "slug": "himzes-es-varras",
+      "source": "icons/categories/1005.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-himzes-es-varras-szakmaikon-1005.svg"
+    },
+    {
+      "id": 1006,
+      "name": "Idegenvezető",
+      "slug": "idegenvezeto",
+      "source": "icons/categories/1006.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-idegenvezeto-szakmaikon-1006.svg"
+    },
+    {
+      "id": 1007,
+      "name": "Idősgondozó-ápoló",
+      "slug": "idosgondozo-apolo-idos-betegek-apolasa",
+      "source": "icons/categories/1007.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-idosgondozo-apolo-szakmaikon-1007.svg"
+    },
+    {
+      "id": 1008,
+      "name": "Informatikus és webfejlesztő",
+      "slug": "informatikus-es-webfejleszto",
+      "source": "icons/categories/1008.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-informatikus-es-webfejleszto-szakmaikon-1008.svg"
+    },
+    {
+      "id": 1009,
+      "name": "Jóga- és pilatesoktató",
+      "slug": "joga-es-pilatesoktato",
+      "source": "icons/categories/1009.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-joga-es-pilatesoktato-szakmaikon-1009.svg"
+    },
+    {
+      "id": 1010,
+      "name": "Kerékpár-szerelő",
+      "slug": "kerekpar-szerelo",
+      "source": "icons/categories/1010.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kerekpar-szerelo-szakmaikon-1010.svg"
+    },
+    {
+      "id": 1011,
+      "name": "Kisállat-hamvasztás",
+      "slug": "kisallat-hamvasztas",
+      "source": "icons/categories/1011.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kisallat-hamvasztas-szakmaikon-1011.svg"
+    },
+    {
+      "id": 1012,
+      "name": "Kisüzlet és kiskereskedelem",
+      "slug": "kisuzlet-es-kiskereskedelem",
+      "source": "icons/categories/1012.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kisuzlet-es-kiskereskedelem-szakmaikon-1012.svg"
+    },
+    {
+      "id": 13,
+      "name": "Költöztetés",
+      "slug": "koltoztetes",
+      "source": "icons/categories/13.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-koltoztetes-szakmaikon-13.svg"
+    },
+    {
+      "id": 1014,
+      "name": "Könyvelő és adótanácsadó",
+      "slug": "konyvelo-es-adotanacsado",
+      "source": "icons/categories/1014.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-konyvelo-es-adotanacsado-szakmaikon-1014.svg"
+    },
+    {
+      "id": 1015,
+      "name": "Körmös és manikűrös",
+      "slug": "kormos-es-manikuros",
+      "source": "icons/categories/1015.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kormos-es-manikuros-szakmaikon-1015.svg"
+    },
+    {
+      "id": 1016,
+      "name": "Közösségi média kezelő",
+      "slug": "kozossegi-media-kezelo",
+      "source": "icons/categories/1016.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kozossegi-media-kezelo-szakmaikon-1016.svg"
+    },
+    {
+      "id": 1017,
+      "name": "Kutyakiképző",
+      "slug": "kutyakikepzo",
+      "source": "icons/categories/1017.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kutyakikepzo-szakmaikon-1017.svg"
+    },
+    {
+      "id": 1018,
+      "name": "Kutyakozmetikus",
+      "slug": "kutyakozmetikus",
+      "source": "icons/categories/1018.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kutyakozmetikus-szakmaikon-1018.svg"
+    },
+    {
+      "id": 1019,
+      "name": "Kutyanapközi",
+      "slug": "kutyanapkozi",
+      "source": "icons/categories/1019.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kutyanapkozi-szakmaikon-1019.svg"
+    },
+    {
+      "id": 1020,
+      "name": "Logisztika és fuvarszervezés",
+      "slug": "logisztika-es-fuvarszervezes",
+      "source": "icons/categories/1020.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-logisztika-es-fuvarszervezes-szakmaikon-1020.svg"
+    },
+    {
+      "id": 60,
+      "name": "Masszőr",
+      "slug": "masszor",
+      "source": "icons/categories/60.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-masszor-szakmaikon-60.svg"
+    },
+    {
+      "id": 1022,
+      "name": "Mobiltelefon-szerelő",
+      "slug": "mobiltelefon-szerelo",
+      "source": "icons/categories/1022.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-mobiltelefon-szerelo-szakmaikon-1022.svg"
+    },
+    {
+      "id": 1023,
+      "name": "Műszempilla-építő",
+      "slug": "muszempilla-epito",
+      "source": "icons/categories/1023.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-muszempilla-epito-szakmaikon-1023.svg"
+    },
+    {
+      "id": 151,
+      "name": "Nyelvtanár",
+      "slug": "nyelvtanar",
+      "source": "icons/categories/151.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-nyelvtanar-szakmaikon-151.svg"
+    },
+    {
+      "id": 1025,
+      "name": "Órás",
+      "slug": "oras",
+      "source": "icons/categories/1025.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-oras-szakmaikon-1025.svg"
+    },
+    {
+      "id": 1026,
+      "name": "Őrzés-védelem",
+      "slug": "orzes-vedelem",
+      "source": "icons/categories/1026.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-orzes-vedelem-szakmaikon-1026.svg"
+    },
+    {
+      "id": 1027,
+      "name": "Pincér és felszolgáló",
+      "slug": "pincer-es-felszolgalo",
+      "source": "icons/categories/1027.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-pincer-es-felszolgalo-szakmaikon-1027.svg"
+    },
+    {
+      "id": 1028,
+      "name": "Pszichológus",
+      "slug": "pszichologus",
+      "source": "icons/categories/1028.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-pszichologus-szakmaikon-1028.svg"
+    },
+    {
+      "id": 73,
+      "name": "Rendezvényszervező",
+      "slug": "rendezvenyszervezo",
+      "source": "icons/categories/73.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-rendezvenyszervezo-szakmaikon-73.svg"
+    },
+    {
+      "id": 1030,
+      "name": "Rendezvénytechnika",
+      "slug": "rendezvenytechnika",
+      "source": "icons/categories/1030.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-rendezvenytechnika-szakmaikon-1030.svg"
+    },
+    {
+      "id": 1031,
+      "name": "Sírgondozó",
+      "slug": "sirgondozo",
+      "source": "icons/categories/1031.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-sirgondozo-szakmaikon-1031.svg"
+    },
+    {
+      "id": 1032,
+      "name": "Sírkőkészítő",
+      "slug": "sirkokeszito",
+      "source": "icons/categories/1032.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-sirkokeszito-szakmaikon-1032.svg"
+    },
+    {
+      "id": 1033,
+      "name": "Sminktetováló",
+      "slug": "sminktetovalo",
+      "source": "icons/categories/1033.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-sminktetovalo-szakmaikon-1033.svg"
+    },
+    {
+      "id": 1034,
+      "name": "Sofőrszolgálat",
+      "slug": "soforszolgalat",
+      "source": "icons/categories/1034.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-soforszolgalat-szakmaikon-1034.svg"
+    },
+    {
+      "id": 1035,
+      "name": "Szakács és catering",
+      "slug": "szakacs-es-catering",
+      "source": "icons/categories/1035.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szakacs-es-catering-szakmaikon-1035.svg"
+    },
+    {
+      "id": 1036,
+      "name": "Szállítás és fuvarozás",
+      "slug": "szallitas-es-fuvarozas",
+      "source": "icons/categories/1036.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szallitas-es-fuvarozas-szakmaikon-1036.svg"
+    },
+    {
+      "id": 1037,
+      "name": "Szállodai recepciós",
+      "slug": "szallodai-recepcios",
+      "source": "icons/categories/1037.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szallodai-recepcios-szakmaikon-1037.svg"
+    },
+    {
+      "id": 1038,
+      "name": "Szállodai szobalány",
+      "slug": "szallodai-szobalany",
+      "source": "icons/categories/1038.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szallodai-szobalany-szakmaikon-1038.svg"
+    },
+    {
+      "id": 1039,
+      "name": "Számítástechnikai szerviz",
+      "slug": "szamitastechnikai-szerviz",
+      "source": "icons/categories/1039.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szamitastechnikai-szerviz-szakmaikon-1039.svg"
+    },
+    {
+      "id": 61,
+      "name": "Személyi edző",
+      "slug": "szemelyi-edzo",
+      "source": "icons/categories/61.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szemelyi-edzo-szakmaikon-61.svg"
+    },
+    {
+      "id": 130,
+      "name": "Tetováló",
+      "slug": "tetovalo",
+      "source": "icons/categories/130.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-tetovalo-szakmaikon-130.svg"
+    },
+    {
+      "id": 1042,
+      "name": "Turizmus és utazásszervezés",
+      "slug": "turizmus-es-utazasszervezes",
+      "source": "icons/categories/1042.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-turizmus-es-utazasszervezes-szakmaikon-1042.svg"
+    },
+    {
+      "id": 1043,
+      "name": "Ügyvéd és jogi tanácsadó",
+      "slug": "ugyved-es-jogi-tanacsado",
+      "source": "icons/categories/1043.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ugyved-es-jogi-tanacsado-szakmaikon-1043.svg"
+    },
+    {
+      "id": 1044,
+      "name": "Varró és szabó",
+      "slug": "varro-es-szabo",
+      "source": "icons/categories/1044.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-varro-es-szabo-szakmaikon-1044.svg"
+    },
+    {
+      "id": 1045,
+      "name": "Virágkötő és virágüzlet",
+      "slug": "viragkoto-es-viraguzlet",
+      "source": "icons/categories/1045.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-viragkoto-es-viraguzlet-szakmaikon-1045.svg"
+    },
+    {
+      "id": 1046,
+      "name": "Zenész és DJ",
+      "slug": "zenesz-es-dj",
+      "source": "icons/categories/1046.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-zenesz-es-dj-szakmaikon-1046.svg"
+    },
+    {
+      "id": 1047,
+      "name": "Teherautó mosó",
+      "slug": "teheraut-mos-kamion-mos-",
+      "source": "icons/categories/1047.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-teherauto-moso-szakmaikon-1047.svg"
+    },
+    {
+      "id": 1048,
+      "name": "Kovács mester",
+      "slug": "kovacs-mester-kovacsoltvas-kovacsolt-vas-kovacsolt-kerites",
+      "source": "icons/categories/1048.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kovacs-mester-szakmaikon-1048.svg"
+    },
+    {
+      "id": 1049,
+      "name": "Műgyantapadló-készítő és ipari padló specialista",
+      "slug": "mugyantapadlo-keszito-ipari-padlo-specialista",
+      "source": "icons/categories/44.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-mugyantapadlo-keszito-es-ipari-padlo-specialista-szakmaikon-1049.svg"
+    },
+    {
+      "id": 1050,
+      "name": "Víz-, gáz-, fűtésszerelő és gépészet",
+      "slug": "viz-gaz-futes-szerelo-szakemberek",
+      "source": "icons/categories/2.svg",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-viz-gaz-futesszerelo-es-gepeszet-szakmaikon-1050.svg"
+    },
+    {
+      "id": 1051,
+      "name": "Intelligens Otthon (Smart Home)",
+      "slug": "intelligens-otthon-smart-home",
+      "source": "/images/category-extension/catalogue.svg#intelligens-otthon-smart-home",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-intelligens-otthon-szakmaikon-1051.svg"
+    },
+    {
+      "id": 1052,
+      "name": "Hőszivattyú telepítés",
+      "slug": "hoszivattyu-telepites",
+      "source": "/images/category-extension/catalogue.svg#hoszivattyu-telepites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-hoszivattyu-telepites-szakmaikon-1052.svg"
+    },
+    {
+      "id": 1053,
+      "name": "Napelem és inverter szerviz",
+      "slug": "napelem-es-inverter-szerviz",
+      "source": "/images/category-extension/catalogue.svg#napelem-es-inverter-szerviz",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-napelem-es-inverter-szerviz-szakmaikon-1053.svg"
+    },
+    {
+      "id": 1054,
+      "name": "Elektromos autó töltő (Wallbox) kiépítés",
+      "slug": "elektromos-auto-tolto-wallbox-kiepites",
+      "source": "/images/category-extension/catalogue.svg#elektromos-auto-tolto-wallbox-kiepites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-elektromos-auto-tolto-kiepites-szakmaikon-1054.svg"
+    },
+    {
+      "id": 1055,
+      "name": "Duguláselhárítás és kamerás csatornavizsgálat",
+      "slug": "dugulaselharitas-es-kameras-csatornavizsgalat",
+      "source": "/images/category-extension/catalogue.svg#dugulaselharitas-es-kameras-csatornavizsgalat",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-dugulaselharitas-es-kameras-csatornavizsgalat-szakmaikon-1055.svg"
+    },
+    {
+      "id": 1056,
+      "name": "Utólagos falszigetelés",
+      "slug": "utolagos-falszigeteles",
+      "source": "/images/category-extension/catalogue.svg#utolagos-falszigeteles",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-utolagos-falszigeteles-szakmaikon-1056.svg"
+    },
+    {
+      "id": 1057,
+      "name": "Betonfúrás",
+      "slug": "betonfuras",
+      "source": "/images/category-extension/catalogue.svg#betonfuras",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-betonfuras-szakmaikon-1057.svg"
+    },
+    {
+      "id": 1058,
+      "name": "Ipari alpinizmus",
+      "slug": "ipari-alpinizmus",
+      "source": "/images/category-extension/catalogue.svg#ipari-alpinizmus",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ipari-alpinizmus-szakmaikon-1058.svg"
+    },
+    {
+      "id": 1059,
+      "name": "Öntözőrendszer szerelés/téliesítés",
+      "slug": "ontozorendszer-szereles-teliesites",
+      "source": "/images/category-extension/catalogue.svg#ontozorendszer-szereles-teliesites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ontozorendszer-szereles-teliesites-szakmaikon-1059.svg"
+    },
+    {
+      "id": 1060,
+      "name": "Gyepszőnyeg és vakondháló",
+      "slug": "gyepszonyeg-es-vakondhalo",
+      "source": "/images/category-extension/catalogue.svg#gyepszonyeg-es-vakondhalo",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-gyepszonyeg-es-vakondhalo-szakmaikon-1060.svg"
+    },
+    {
+      "id": 1061,
+      "name": "Veszélyes fa kivágás",
+      "slug": "veszelyes-fa-kivagas",
+      "source": "/images/category-extension/catalogue.svg#veszelyes-fa-kivagas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-veszelyes-fa-kivagas-szakmaikon-1061.svg"
+    },
+    {
+      "id": 1062,
+      "name": "Fűnyírás/fűkaszálás",
+      "slug": "funyiras-fukaszalas",
+      "source": "/images/category-extension/catalogue.svg#funyiras-fukaszalas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-funyiras-fukaszalas-szakmaikon-1062.svg"
+    },
+    {
+      "id": 1063,
+      "name": "Sövénytelepítés",
+      "slug": "sovenytelepites",
+      "source": "/images/category-extension/catalogue.svg#sovenytelepites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-sovenytelepites-szakmaikon-1063.svg"
+    },
+    {
+      "id": 1064,
+      "name": "Kerti tó építés",
+      "slug": "kerti-to-epites",
+      "source": "/images/category-extension/catalogue.svg#kerti-to-epites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kerti-to-epites-szakmaikon-1064.svg"
+    },
+    {
+      "id": 1065,
+      "name": "Térkő tisztítás",
+      "slug": "terko-tisztitas",
+      "source": "/images/category-extension/catalogue.svg#terko-tisztitas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-terko-tisztitas-szakmaikon-1065.svg"
+    },
+    {
+      "id": 1066,
+      "name": "Ereszcsatorna tisztítás",
+      "slug": "ereszcsatorna-tisztitas",
+      "source": "/images/category-extension/catalogue.svg#ereszcsatorna-tisztitas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ereszcsatorna-tisztitas-szakmaikon-1066.svg"
+    },
+    {
+      "id": 1067,
+      "name": "Klímatisztítás",
+      "slug": "klimatisztitas",
+      "source": "/images/category-extension/catalogue.svg#klimatisztitas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-klimatisztitas-szakmaikon-1067.svg"
+    },
+    {
+      "id": 1068,
+      "name": "PPF védőfólia",
+      "slug": "ppf-vedofolia",
+      "source": "/images/category-extension/catalogue.svg#ppf-vedofolia",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ppf-vedofolia-szakmaikon-1068.svg"
+    },
+    {
+      "id": 1069,
+      "name": "Autóüveg sötétítés",
+      "slug": "autouveg-sotetites",
+      "source": "/images/category-extension/catalogue.svg#autouveg-sotetites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autouveg-sotetites-szakmaikon-1069.svg"
+    },
+    {
+      "id": 1070,
+      "name": "Jégkár/horpadásjavítás (PDR)",
+      "slug": "jegkar-horpadasjavitas-pdr",
+      "source": "/images/category-extension/catalogue.svg#jegkar-horpadasjavitas-pdr",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-jegkar-horpadasjavitas-szakmaikon-1070.svg"
+    },
+    {
+      "id": 1071,
+      "name": "Fényszóró polírozás",
+      "slug": "fenyszoro-polirozas",
+      "source": "/images/category-extension/catalogue.svg#fenyszoro-polirozas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-fenyszoro-polirozas-szakmaikon-1071.svg"
+    },
+    {
+      "id": 1072,
+      "name": "Kerámia bevonat",
+      "slug": "keramia-bevonat",
+      "source": "/images/category-extension/catalogue.svg#keramia-bevonat",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-keramia-bevonat-szakmaikon-1072.svg"
+    },
+    {
+      "id": 1073,
+      "name": "Autókárpit tisztítás",
+      "slug": "autokarpit-tisztitas",
+      "source": "/images/category-extension/catalogue.svg#autokarpit-tisztitas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autokarpit-tisztitas-szakmaikon-1073.svg"
+    },
+    {
+      "id": 1074,
+      "name": "Autókárpitozás/kormánybőrözés",
+      "slug": "autokarpitozas-kormanyborozes",
+      "source": "/images/category-extension/catalogue.svg#autokarpitozas-kormanyborozes",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autokarpitozas-kormanyborozes-szakmaikon-1074.svg"
+    },
+    {
+      "id": 1075,
+      "name": "Alvázvédelem",
+      "slug": "alvazvedelem",
+      "source": "/images/category-extension/catalogue.svg#alvazvedelem",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-alvazvedelem-szakmaikon-1075.svg"
+    },
+    {
+      "id": 1076,
+      "name": "Gumiszerviz/Gumihotel",
+      "slug": "gumiszerviz-gumihotel",
+      "source": "/images/category-extension/catalogue.svg#gumiszerviz-gumihotel",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-gumiszerviz-gumihotel-szakmaikon-1076.svg"
+    },
+    {
+      "id": 1077,
+      "name": "Chiptuning",
+      "slug": "chiptuning",
+      "source": "/images/category-extension/catalogue.svg#chiptuning",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-chiptuning-szakmaikon-1077.svg"
+    },
+    {
+      "id": 1078,
+      "name": "DPF tisztítás",
+      "slug": "dpf-tisztitas",
+      "source": "/images/category-extension/catalogue.svg#dpf-tisztitas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-dpf-tisztitas-szakmaikon-1078.svg"
+    },
+    {
+      "id": 1079,
+      "name": "Automata váltó olajcsere",
+      "slug": "automata-valto-olajcsere",
+      "source": "/images/category-extension/catalogue.svg#automata-valto-olajcsere",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-automata-valto-olajcsere-szakmaikon-1079.svg"
+    },
+    {
+      "id": 1080,
+      "name": "Autómentés/laweta",
+      "slug": "automentes-laweta",
+      "source": "/images/category-extension/catalogue.svg#automentes-laweta",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-automentes-laweta-szakmaikon-1080.svg"
+    },
+    {
+      "id": 1081,
+      "name": "Autóüveg csere",
+      "slug": "autouveg-csere",
+      "source": "/images/category-extension/catalogue.svg#autouveg-csere",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autouveg-csere-szakmaikon-1081.svg"
+    },
+    {
+      "id": 1082,
+      "name": "Autókulcs programozás",
+      "slug": "autokulcs-programozas",
+      "source": "/images/category-extension/catalogue.svg#autokulcs-programozas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autokulcs-programozas-szakmaikon-1082.svg"
+    },
+    {
+      "id": 1083,
+      "name": "Autóhifi szerelés",
+      "slug": "autohifi-szereles",
+      "source": "/images/category-extension/catalogue.svg#autohifi-szereles",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-autohifi-szereles-szakmaikon-1083.svg"
+    },
+    {
+      "id": 1084,
+      "name": "Kamionmosó",
+      "slug": "kamionmoso",
+      "source": "/images/category-extension/catalogue.svg#kamionmoso",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kamionmoso-szakmaikon-1084.svg"
+    },
+    {
+      "id": 1085,
+      "name": "Roncsautó felvásárlás/bontás",
+      "slug": "roncsauto-felvasarlas-bontas",
+      "source": "/images/category-extension/catalogue.svg#roncsauto-felvasarlas-bontas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-roncsauto-felvasarlas-bontas-szakmaikon-1085.svg"
+    },
+    {
+      "id": 1086,
+      "name": "Szőnyegbolt és értékesítés",
+      "slug": "szonyegbolt-es-ertekesites",
+      "source": "/images/category-extension/catalogue.svg#szonyegbolt-es-ertekesites",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szonyegbolt-es-ertekesites-szakmaikon-1086.svg"
+    },
+    {
+      "id": 1087,
+      "name": "Háztól-házig szőnyegmosás",
+      "slug": "haztol-hazig-szonyegmosas",
+      "source": "/images/category-extension/catalogue.svg#haztol-hazig-szonyegmosas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-haztol-hazig-szonyegmosas-szakmaikon-1087.svg"
+    },
+    {
+      "id": 1088,
+      "name": "Kárpittisztítás/vegytisztítás",
+      "slug": "karpittisztitas-vegytisztitas",
+      "source": "/images/category-extension/catalogue.svg#karpittisztitas-vegytisztitas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-karpittisztitas-vegytisztitas-szakmaikon-1088.svg"
+    },
+    {
+      "id": 1089,
+      "name": "Szobai növények",
+      "slug": "szobai-novenyek",
+      "source": "/images/category-extension/catalogue.svg#szobai-novenyek",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-szobai-novenyek-szakmaikon-1089.svg"
+    },
+    {
+      "id": 1090,
+      "name": "Kerti virágok",
+      "slug": "kerti-viragok",
+      "source": "/images/category-extension/catalogue.svg#kerti-viragok",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kerti-viragok-szakmaikon-1090.svg"
+    },
+    {
+      "id": 1091,
+      "name": "Díszcserjék és bokrok",
+      "slug": "diszcserjek-es-bokrok",
+      "source": "/images/category-extension/catalogue.svg#diszcserjek-es-bokrok",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-diszcserjek-es-bokrok-szakmaikon-1091.svg"
+    },
+    {
+      "id": 1092,
+      "name": "Kerti földmunkák",
+      "slug": "kerti-foldmunkak",
+      "source": "/images/category-extension/catalogue.svg#kerti-foldmunkak",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kerti-foldmunkak-szakmaikon-1092.svg"
+    },
+    {
+      "id": 1093,
+      "name": "Gyógymasszázs",
+      "slug": "gyogymasszazs",
+      "source": "/images/category-extension/catalogue.svg#gyogymasszazs",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-gyogymasszazs-szakmaikon-1093.svg"
+    },
+    {
+      "id": 1094,
+      "name": "Manikűr/műköröm",
+      "slug": "manikur-mukorom",
+      "source": "/images/category-extension/catalogue.svg#manikur-mukorom",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-manikur-mukorom-szakmaikon-1094.svg"
+    },
+    {
+      "id": 1095,
+      "name": "Tetováló művész",
+      "slug": "tetovalo-muvesz",
+      "source": "/images/category-extension/catalogue.svg#tetovalo-muvesz",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-tetovalo-muvesz-szakmaikon-1095.svg"
+    },
+    {
+      "id": 1096,
+      "name": "Cukrászat/torta",
+      "slug": "cukraszat-torta",
+      "source": "/images/category-extension/catalogue.svg#cukraszat-torta",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-cukraszat-torta-szakmaikon-1096.svg"
+    },
+    {
+      "id": 1097,
+      "name": "Vállalkozási grafika/logó",
+      "slug": "vallalkozasi-grafika-logo",
+      "source": "/images/category-extension/catalogue.svg#vallalkozasi-grafika-logo",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-vallalkozasi-grafika-logo-szakmaikon-1097.svg"
+    },
+    {
+      "id": 1098,
+      "name": "Vőfély/ceremóniamester",
+      "slug": "vofely-ceremoniamester",
+      "source": "/images/category-extension/catalogue.svg#vofely-ceremoniamester",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-vofely-ceremoniamester-szakmaikon-1098.svg"
+    },
+    {
+      "id": 1099,
+      "name": "DJ/hangtechnika",
+      "slug": "dj-hangtechnika",
+      "source": "/images/category-extension/catalogue.svg#dj-hangtechnika",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-dj-hangtechnika-szakmaikon-1099.svg"
+    },
+    {
+      "id": 1100,
+      "name": "Ügyvéd",
+      "slug": "ugyved",
+      "source": "/images/category-extension/catalogue.svg#ugyved",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-ugyved-szakmaikon-1100.svg"
+    },
+    {
+      "id": 1101,
+      "name": "Social Media kezelés",
+      "slug": "social-media-kezeles",
+      "source": "/images/category-extension/catalogue.svg#social-media-kezeles",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-social-media-kezeles-szakmaikon-1101.svg"
+    },
+    {
+      "id": 1102,
+      "name": "Kisállat hotel",
+      "slug": "kisallat-hotel",
+      "source": "/images/category-extension/catalogue.svg#kisallat-hotel",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kisallat-hotel-szakmaikon-1102.svg"
+    },
+    {
+      "id": 1103,
+      "name": "Kutyasétáltatás",
+      "slug": "kutyasetaltatas",
+      "source": "/images/category-extension/catalogue.svg#kutyasetaltatas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kutyasetaltatas-szakmaikon-1103.svg"
+    },
+    {
+      "id": 1104,
+      "name": "Kutyatréning",
+      "slug": "kutyatrening",
+      "source": "/images/category-extension/catalogue.svg#kutyatrening",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-kutyatrening-szakmaikon-1104.svg"
+    },
+    {
+      "id": 1105,
+      "name": "Sírgondozás",
+      "slug": "sirgondozas",
+      "source": "/images/category-extension/catalogue.svg#sirgondozas",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-sirgondozas-szakmaikon-1105.svg"
+    },
+    {
+      "id": 1106,
+      "name": "Bébiszitter",
+      "slug": "bebiszitter",
+      "source": "/images/category-extension/catalogue.svg#bebiszitter",
+      "src": "/ikonok/szakmak/szakmester-magyarorszag-bebiszitter-szakmaikon-1106.svg"
+    }
+  ]
+}

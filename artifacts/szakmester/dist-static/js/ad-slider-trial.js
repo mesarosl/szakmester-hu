@@ -7,6 +7,15 @@
   var youtubeHref = "https://www.youtube.com/watch?v=" + youtubeId;
   var activeInstances = new Set();
 
+  function jobBoardOwnsScroll() {
+    var route = window.location.hash.indexOf("#/") === 0
+      ? window.location.hash.slice(1).split("?")[0] : window.location.pathname;
+    var base = artifactBase.pathname.replace(/\/$/, "");
+    if (base && route.indexOf(base + "/") === 0) route = route.slice(base.length);
+    return (window.location.hostname.replace(/^www\./, "") === "szakmester.hu" || base === "/szakmester")
+      && /^\/munkaborze(?:[-/?#]|$)/.test(route);
+  }
+
   function durationMilliseconds(record, index) {
     var data = Array.isArray(record.slides) ? record.slides[index] : null;
     if (data ? data.kind !== "video" : index !== 1) return 9000;
@@ -443,7 +452,7 @@
       observer = new MutationObserver(function () {
         if (root.isConnected) {
           everConnected = true;
-          if (window.location.search.indexOf("adpreview=1") !== -1 && !root.dataset.previewScrolled) {
+          if (window.location.search.indexOf("adpreview=1") !== -1 && !root.dataset.previewScrolled && !jobBoardOwnsScroll()) {
             root.dataset.previewScrolled = "true";
             window.requestAnimationFrame(function () {
               var reduceMotion = window.matchMedia &&
@@ -464,6 +473,7 @@
       }
       if (everConnected) destroy();
     }, 1200);
+    root.addEventListener("sza-trial-dispose", destroy, { once: true });
     activeInstances.add(root);
     return root;
   }

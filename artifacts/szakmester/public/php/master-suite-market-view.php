@@ -7,7 +7,7 @@
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 ob_start(static function(string $html):string {
  if(stripos($html,"</body>")===false||str_contains($html,"data-section-review-loader"))return $html;
- $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
+ $tag='<script defer data-section-review-loader src="/js/section-review.js?v=9bc0e4b24320"></script>';
  if(!str_contains($html,"data-proba-loader"))$tag.='';
  return str_ireplace("</body>",$tag."</body>",$html);
 });

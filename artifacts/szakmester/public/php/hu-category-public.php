@@ -5,6 +5,7 @@ declare(strict_types=1);
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/hu-route-integrity.php';
+require_once __DIR__.'/hu-category-initial.php';
 ob_start(static function(string $html):string {
     if(stripos($html,'</head>')===false||http_response_code()>=400)return $html;
     $base='/szakember-kategoria-mester-kategoriak-mestersegek-leirasai';
@@ -40,7 +41,21 @@ ob_start(static function(string $html):string {
                     }
                     return $m[1].json_encode($settings,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).$m[3];
                 },$html);
-            $config['page']=['path'=>$path,'title'=>$metadata['title'],'description'=>$metadata['description'],'canonical'=>$metadata['canonical']];
+            $finder='/szakmesterek/'.rawurlencode($metadata['categorySlug']??'');
+            if(!empty($metadata['subcategorySlug']))$finder.='?subcategory='.rawurlencode($metadata['subcategorySlug']);
+            $config['page']=['path'=>$path,'title'=>$metadata['title'],'description'=>$metadata['description'],'canonical'=>$metadata['canonical'],
+                'categorySlug'=>$metadata['categorySlug']??null,'subcategorySlug'=>$metadata['subcategorySlug']??null,'finder'=>$finder];
+            if (!empty($metadata['categorySlug'])) {
+                $config['initial'] = huCategoryInitial($path, $metadata, dirname(__DIR__));
+                if ($config['initial']['bannerPending']) $html = preg_replace('~<html\b~i', '<html data-hu-category-banner-pending', $html, 1);
+            }
+            $publicChildren=[];
+            if($path!==$base&&empty($metadata['subcategorySlug'])){
+                $childRows=json_decode((string)file_get_contents(dirname(__DIR__).'/admin-data/subcategories.json'),true,512,JSON_THROW_ON_ERROR);
+                foreach($childRows as $child)if(($child['parentSlug']??'')===($metadata['categorySlug']??null)){
+                    $publicChildren[]=['id'=>$child['id'],'slug'=>$child['slug'],'name'=>$child['name']];
+                }
+            }
             // Only remove the obsolete hash bootstrap for these exact public routes.
             $html=preg_replace_callback('~<script\b([^>]*)>([\s\S]*?)</script>~i',
                 static fn(array $m):string=>!preg_match('~\bsrc=~i',$m[1])&&str_contains($m[2],"window.location.replace('/#'")?'':$m[0],$html);
@@ -66,7 +81,12 @@ ob_start(static function(string $html):string {
                 $markup='<main data-hu-initial-category><nav aria-label="Morzsamenü"><a href="/">Főoldal</a> · <a href="'.$base.'">Szakmaleírások</a></nav><h1>'.$image.' '.$escape($name).'</h1>';
                 $short=trim(html_entity_decode(strip_tags($metadata['shortDescription']),ENT_QUOTES|ENT_HTML5,'UTF-8'));
                 if($short!==''&&$short!==$metadata['content'])$markup.='<p>'.$escape($short).'</p>';
-                $markup.='<article><p>'.nl2br($escape($metadata['content'])).'</p></article><p><a href="/szakmesterek/'.$escape($metadata['categorySlug']).'">'.$escape($name).' szakemberek keresése</a></p></main>';
+                $markup.='<article><p>'.nl2br($escape($metadata['content'])).'</p></article><p><a href="'.$escape($finder).'">'.$escape($name).' szakemberek keresése</a></p></main>';
+                if($publicChildren){
+                    $children='<section><h2>Kapcsolódó alkategóriák</h2><ul>';
+                    foreach($publicChildren as $child)$children.='<li><a href="'.$escape($path.'/'.$child['slug']).'">'.$escape($child['name']).'</a></li>';
+                    $markup=str_replace('</main>',$children.'</ul></section></main>',$markup);
+                }
                 $crumbs[]=['@type'=>'ListItem','position'=>3,'name'=>$name,'item'=>$metadata['canonical']];
                 $web=['@type'=>'WebPage','@id'=>$metadata['canonical'],'url'=>$metadata['canonical'],'name'=>$metadata['title'],
                     'description'=>$metadata['description'],'inLanguage'=>'hu-HU','about'=>['@type'=>'Thing','name'=>$name,'description'=>$metadata['content']]];
@@ -84,6 +104,7 @@ ob_start(static function(string $html):string {
         $json=static fn($v)=>json_encode($v,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE);
         $version=substr(hash_file('sha256',dirname(__DIR__).'/js/hu-category-public.js'),0,16);
         $tags='<script type="application/json" id="hu-category-public-data">'.$json($config).'</script><script defer src="/js/hu-category-public.js?v='.$version.'"></script>';
+        if (isset($config['initial'])) $tags .= '<link rel="stylesheet" data-platform-shell-style href="/css/platform-shell-v1.css?v=public-frame-1360-1"><link rel="stylesheet" data-public-member-parity-css href="/css/public-member-parity.css?v=20261013-members-4"><link rel="stylesheet" href="/css/category-first-layout.css?v=1">';
         if($structured)$tags.='<script type="application/ld+json" data-hu-category-schema>'.$json($structured).'</script>';
         $html=preg_replace('~<script\b[^>]*\bsrc=["\']/php/category-extension/glyphs\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>~i','',$html);
         // Start the actual search data/controller before unrelated deferred widgets.

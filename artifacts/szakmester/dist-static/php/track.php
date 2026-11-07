@@ -1,6 +1,9 @@
 <?php
 // Szakmester.hu Analytics Tracker
 // React frontend hívja JS beacon-nel — látogatási adatokat rögzít
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: https://www.szakmester.hu');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
@@ -61,8 +64,11 @@ $event = [
     'hour'         => (int)date('H'),
     'page'         => $page ?: '/',
     'duration'     => $duration,
-    'country'      => $geo['countryCode'] ?? 'HU',
-    'country_name' => $geo['country']     ?? 'Magyarország',
+    'type'         => ($data['type']??'')==='duration'?'duration':'pageview',
+    'eventId'      => substr(preg_replace('/[^a-zA-Z0-9_-]/','',(string)($data['eventId']??'')),0,80),
+    'pageViewId'   => substr(preg_replace('/[^a-zA-Z0-9_-]/','',(string)($data['pageViewId']??'')),0,64),
+    'country'      => $geo['countryCode'] ?? 'unknown',
+    'country_name' => $geo['country']     ?? 'Ismeretlen',
     'city'         => $geo['city']        ?? '',
     'referrer'     => $referrer,
     'ref_cat'      => $refCat,
@@ -100,50 +106,6 @@ echo json_encode(['ok' => true]);
 
 // ─── Geolokáció IP alapján (cache-selt) ────────────────────────────────────
 function getGeo(string $ip, string $admDir): array {
-    // Lokális/private IP → alapértelmezetten HU
-    if (in_array($ip, ['127.0.0.1','::1'], true)
-        || preg_match('/^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/', $ip)) {
-        return ['countryCode'=>'HU','country'=>'Magyarország','city'=>'Helyi'];
-    }
-
-    $cacheFile = $admDir . 'geo-cache.json';
-    $cache = [];
-    if (file_exists($cacheFile)) {
-        $cache = json_decode(file_get_contents($cacheFile), true) ?: [];
-    }
-
-    // Cache találat (24 óra)
-    $now = time();
-    if (isset($cache[$ip]) && ($now - ($cache[$ip]['_ts'] ?? 0)) < 86400) {
-        return $cache[$ip];
-    }
-
-    // ip-api.com (ingyenes, 45 req/min, no API key)
-    $geo = ['countryCode'=>'HU','country'=>'Magyarország','city'=>'','_ts'=>$now];
-    try {
-        if (ini_get('allow_url_fopen')) {
-            $ctx = stream_context_create(['http'=>['timeout'=>3,'method'=>'GET']]);
-            $res = @file_get_contents("http://ip-api.com/json/{$ip}?fields=status,country,countryCode,city", false, $ctx);
-            if ($res) {
-                $parsed = json_decode($res, true) ?: [];
-                if (($parsed['status'] ?? '') === 'success') {
-                    $geo = [
-                        'countryCode' => $parsed['countryCode'] ?? 'HU',
-                        'country'     => $parsed['country']     ?? 'Magyarország',
-                        'city'        => $parsed['city']        ?? '',
-                        '_ts'         => $now,
-                    ];
-                }
-            }
-        }
-    } catch (\Throwable $e) {}
-
-    // Cache mentés (max 2000 IP)
-    $cache[$ip] = $geo;
-    if (count($cache) > 2000) {
-        uasort($cache, fn($a,$b) => ($a['_ts']??0) <=> ($b['_ts']??0));
-        $cache = array_slice($cache, -2000, 2000, true);
-    }
-    @file_put_contents($cacheFile, json_encode($cache, JSON_UNESCAPED_UNICODE));
-    return $geo;
+    require_once __DIR__ . '/analytics-geo.php';
+    return szAnalyticsGeo($ip, $admDir);
 }

@@ -3,6 +3,9 @@
  * Shared country poll: one vote per visitor IP per destination country.
  * Stored separately from the static build so releases never reset the tally.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store, max-age=0');
 header('Access-Control-Allow-Origin: *');
@@ -10,7 +13,7 @@ header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
-$valid = ['it', 'ro', 'al', 'gr', 'nl', 'be', 'no', 'sk'];
+$valid = ['it', 'ro', 'al', 'gr', 'nl', 'be', 'no', 'sk', 'es', 'pt', 'dk', 'bg', 'tr'];
 $file = __DIR__ . '/../admin-data/country-votes.json';
 
 function failVote(): void {

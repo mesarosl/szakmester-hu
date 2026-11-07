@@ -1,0 +1,6 @@
+/* The existing first advertisement is inserted here by banner-studio-live.
+   Reserve its measured desktop footprint before it exists, not after a shift.
+   Remove the reservation in the same layout pass that the real slot arrives. */
+html[data-hu-category-banner-pending] #root .flex-1 > :is(div, main) > div:first-child:not(:has(+ aside[data-banner-studio-live])) {
+  margin-bottom: 448px;
+}

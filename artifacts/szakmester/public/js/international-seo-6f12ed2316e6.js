@@ -32,7 +32,7 @@
  }
  let pending=false;
  function sync(){
-  pending=false;const c=context(),country=c.row?.name||c.market?.name||"";
+  pending=false;if(window.HuApprovedCopyHead?.())return;const c=context(),country=c.row?.name||c.market?.name||"";
    const specific=["id","profile","slug","master","masterId","worker","workerId","job","jobId","ad","adId","listing","listingId","article","articleId","category","categoryId","subcategory","subcategoryId"].some(k=>c.keep.has(k));
    let title=specific?document.title:(c.row?.title||document.title),desc=specific?document.head.querySelector('meta[name="description"]')?.content||c.row?.description||"":c.row?.description||document.head.querySelector('meta[name="description"]')?.content||"";
    if((!c.row||specific)&&!c.privatePage&&country){if(!title.includes(country))title+=" — "+country;if(desc&&!desc.includes(country))desc+=" — "+country+".";}

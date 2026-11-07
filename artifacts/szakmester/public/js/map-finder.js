@@ -522,6 +522,12 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (location.hash.includes("?")) new URLSearchParams(location.hash.split("?")[1]).forEach(function (v, k) { result.set(k, v); });
     return result;
   }
+  function huCategoryId(config, value) {
+    var exact=config.categories.find(function(item){return item.id===value;});
+    if(exact)return exact.id;
+    var aliases=config.categories.filter(function(item){return (item.aliases||[]).includes(value);});
+    return aliases.length===1 ? aliases[0].id : value;
+  }
   function route() {
     var path=(location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname).split("?")[0];
     if(mapBasePath&&(path===mapBasePath||path.indexOf(mapBasePath+"/")===0))path=path.slice(mapBasePath.length);
@@ -864,6 +870,22 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       }).catch(function(error){huCategoryCatalogPending=null;throw error;});
     return huCategoryCatalogPending;
   }
+  function canonicalHuCategories(config, rows) {
+    var byId=new Map();
+    rows.forEach(function(row){
+      var id=String(row.id);
+      if(!Number.isInteger(row.id)||!row.slug||byId.has(id))throw Error("Ambiguous HU category identity");
+      byId.set(id,row);
+    });
+    return config.categories.map(function(option){
+      var ids=[option.id].concat(option.aliases||[]).map(String);
+      var matches=Array.from(byId.values()).filter(function(row){return ids.includes(String(row.id));});
+      if(matches.length>1)throw Error("Ambiguous HU map category identity");
+      if(!matches.length)return option;
+      var slug=matches[0].slug;
+      return Object.assign({},option,{id:slug,aliases:Array.from(new Set([option.id,slug].concat(option.aliases||[])))});
+    });
+  }
   function huMapCategoryIds(instance, group) {
     if(!huCategoryCatalog)return [];
     return huCategoryCatalog.filter(function(item){return !group||item.group===group;}).map(function(item){
@@ -916,13 +938,24 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (!supported) { cleanup(); return; }
     if (document.querySelector("[data-hu-map-react]")) { cleanup(); return; }
     if (active && (active.path !== path || !active.root.isConnected)) cleanup();
+    // Search state uses the approved catalogue's slug, not a historical map alias.
+    // Do not add a catalogue request on the trade-description routes.
+    if([masterPath,"/szakmesterek"].includes(path)&&!config.__huCanonicalCategoriesReady){
+      if(!config.__huCanonicalCategoriesPending)config.__huCanonicalCategoriesPending=
+        loadHuCategoryCatalog({config:config,fetch:requestFetch}).then(function(rows){
+          config.categories=canonicalHuCategories(config,rows);
+          config.__huCanonicalCategoriesReady=true;
+          scan(config,requestFetch,native);
+        }).catch(function(error){console.error("Map search category identity:",error.message);});
+      return;
+    }
     if (active) {
       var selected = lookup(config, params().get("county") || params().get("region") || "");
       if (active.region !== (selected && selected.id || "")) {
         active.region = selected && selected.id || ""; active.view.setRegion(active.region); render(active);
       }
       if(!active.initialSync){
-        var q=params(),nextCategory=q.get("category")||"",nextChild=q.get("subcategory")||"",nextGroup=q.get("categoryGroup")||"",nextPostcode=q.get("postcode")||"",nextCompany=q.get("company")||"";
+        var q=params(),nextCategory=huCategoryId(config,q.get("category")||""),nextChild=q.get("subcategory")||"",nextGroup=q.get("categoryGroup")||"",nextPostcode=q.get("postcode")||"",nextCompany=q.get("company")||"";
         if(active.category!==nextCategory||active.subcategory!==nextChild){
           active.category=nextCategory;active.subcategory=nextChild;
           active.view.setCategory(nextCategory);children(active,nextChild);
@@ -977,7 +1010,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     }
     var initial = params(), selected = lookup(config, initial.get("county") || initial.get("region") || "");
     var instance = {path:path,config:config,fetch:requestFetch,root:root,original:original,isMaster:isMaster,region:selected && selected.id || "",
-      category:initial.get("category") || "",subcategory:initial.get("subcategory") || "",categoryGroup:initial.get("categoryGroup")||"",postcode:initial.get("postcode")||"",company:initial.get("company")||"",cells:[],error:false,hostPanel:hostPanel,legacySearchNodes:legacySearchNodes,initialSync:!isMaster&&!home&&path!==categoryPath&&(path!=="/munka-feladas.php"||!!selected)};
+      category:huCategoryId(config,initial.get("category") || ""),subcategory:initial.get("subcategory") || "",categoryGroup:initial.get("categoryGroup")||"",postcode:initial.get("postcode")||"",company:initial.get("company")||"",cells:[],error:false,hostPanel:hostPanel,legacySearchNodes:legacySearchNodes,initialSync:!isMaster&&!home&&path!==categoryPath&&(path!=="/munka-feladas.php"||!!selected)};
     if (original) {
       instance.originalHidden = original.hidden;
       instance.originalDisplay = original.style.getPropertyValue("display");

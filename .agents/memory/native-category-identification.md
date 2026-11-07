@@ -32,3 +32,9 @@ A kiegészített kategóriák keresését a tényleges React-újrarenderelés ut
 **Why:** A natív kereső az üres csoportokkal együtt a kiegészített kártyák szülőjét is eltávolíthatja. Így a DOM-szintű szűrés önmagában nem biztosít működő keresést.
 
 **How to apply:** A natív találatokat és alkategóriákat őrizd meg; a hiányzó kiegészítő találatok saját, újra létrehozható megjelenítést kapjanak. A pontosan ismételt hivatkozások deduplikálása ne rejtse el az egyedi alkategória- vagy régi útvonalakat.
+
+A helyes keresési URL nem igazolja, hogy a kereső ténylegesen szűrt is.
+
+**Why:** A magyar térkép történelmi rövid kategóriaazonosítói eltértek a jóváhagyott katalógus slugjaitól. A helyes URL mellett üresen maradt a kategóriaválasztó, és a teljes hirdetéslista látszott.
+
+**How to apply:** A térképes opciókat az elfogadott katalógus stabil, számszerű azonossága alapján egyeztesd; a régi keresőaliasok támogatását őrizd meg. Ez nem engedély kategóriaátnevezésre vagy meglévő opció törlésére. A tényleges vezérlőértéket és a szűkített találati állapotot is ellenőrizd. A külön, vezérlő nélküli találati nézetnél az URL és a megjelenített szakma vagy üres állapot az igazolás alapja; nem létező vezérlőt ne állíts kiválasztottnak.

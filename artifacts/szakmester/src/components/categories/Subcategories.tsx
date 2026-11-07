@@ -5,6 +5,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { useCategoryGroups } from "@/lib/categories-live";
 import { categoryPath } from "@/lib/category-paths";
 import { ContextualRoutes } from "./ContextualRoutes";
+import { initialCategory } from "@/lib/category-initial";
 
 interface Subcategory {
   id: number;
@@ -22,12 +23,13 @@ interface Subcategory {
 const endpoint = `${import.meta.env.BASE_URL}php/subcategories.php`;
 
 export function SubcategoryList({ parentSlug }: { parentSlug: string }) {
-  const [items, setItems] = useState<Subcategory[]>([]);
+  const boot = (initialCategory()?.children ?? []).filter(item => item.parentSlug === parentSlug) as unknown as Subcategory[];
+  const [items, setItems] = useState<Subcategory[]>(boot);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
-    setItems([]);
+    if (!boot.length) setItems([]);
     setError(false);
     const refresh = () => fetch(`${endpoint}?parent=${encodeURIComponent(parentSlug)}`, { cache: "no-store", signal: controller.signal })
       .then(async response => {
@@ -71,13 +73,15 @@ export function SubcategoryDetail() {
   const { slug = "", subslug = "" } = useParams<{ slug: string; subslug: string }>();
   const { groups, loading: categoriesLoading, error: categoriesError } = useCategoryGroups();
   const parent = groups.flatMap(group => group.items).find(item => item.id === slug);
-  const [item, setItem] = useState<Subcategory | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "missing" | "error">("loading");
+  const initial = initialCategory()?.page;
+  const boot = initial?.parentSlug === slug && initial?.slug === subslug ? initial as unknown as Subcategory : null;
+  const [item, setItem] = useState<Subcategory | null>(boot);
+  const [status, setStatus] = useState<"loading" | "ready" | "missing" | "error">(boot ? "ready" : "loading");
 
   useEffect(() => {
     const controller = new AbortController();
-    setItem(null);
-    setStatus("loading");
+    if (!boot) setItem(null);
+    setStatus(boot ? "ready" : "loading");
     fetch(`${endpoint}?parent=${encodeURIComponent(slug)}&slug=${encodeURIComponent(subslug)}`, {
       cache: "no-store", signal: controller.signal,
     })
@@ -122,7 +126,7 @@ export function SubcategoryDetail() {
     noindex: !item?.description && !item?.shortDescription,
   });
 
-  if (status === "loading" || categoriesLoading) return <main className="mx-auto max-w-4xl px-4 py-20 text-slate-600">Alkategória betöltése…</main>;
+  if (status === "loading" || categoriesLoading) return <main className="min-h-screen mx-auto max-w-4xl px-4 py-20 text-slate-600">Alkategória betöltése…</main>;
   if (status === "error" || categoriesError) return <main role="alert" className="mx-auto max-w-4xl px-4 py-20 text-red-700">Az alkategória most nem tölthető be. Próbálja újra később.</main>;
   if (status === "missing" || !item || !parent) return <main className="mx-auto max-w-4xl px-4 py-20"><h1 className="text-2xl font-black text-[#0f1f4a]">Az alkategória nem található</h1><Link href={categoryPath(slug)} className="mt-4 inline-block text-[#1e3a8a] underline">Vissza a szülőkategóriához</Link></main>;
 

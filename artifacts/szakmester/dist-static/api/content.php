@@ -4,6 +4,9 @@
  * Visszaadja az admin által szerkesztett site-config.json tartalmát.
  * A statikus React oldal ebből olvassa az dinamikus tartalmakat.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=UTF-8');
 header('Access-Control-Allow-Origin: *');
 header('Cache-Control: no-cache, must-revalidate');
@@ -78,7 +81,7 @@ $defaults = [
     'phone_href'      => 'tel:+36306547123',
     'email'           => 'mesarosl@gmail.com',
     'insurance_email' => 'mesarosl@gmail.com',
-    'address'         => '1111 Budapest, Szakmester utca 1.',
+    'address'         => '8101 Gratkorn',
     'sliders'         => [
         [
             'image'          => 'hero-1.png',

@@ -1117,7 +1117,8 @@
       const group=form.closest(".network-map-finder");
       if(group){
         const label="Találatok a keresésre";let heading=group.querySelector(".nmf-title");
-        if(heading&&heading.tagName!=="H1"){const mainHeading=document.createElement("h1");for(const attr of heading.attributes)mainHeading.setAttribute(attr.name,attr.value);mainHeading.textContent=heading.textContent;heading.replaceWith(mainHeading);heading=mainHeading;}
+        const headingTag=window.HuApprovedCopyHead?.()?.path?.startsWith("/szakmesterek_")?"H2":"H1";
+        if(heading&&heading.tagName!==headingTag){const mainHeading=document.createElement(headingTag.toLowerCase());for(const attr of heading.attributes)mainHeading.setAttribute(attr.name,attr.value);mainHeading.textContent=heading.textContent;heading.replaceWith(mainHeading);heading=mainHeading;}
         if(group.dataset.huUnifiedMasterSearch!=="true")group.dataset.huUnifiedMasterSearch="true";
         if(group.getAttribute("aria-label")!==label)group.setAttribute("aria-label",label);
         if(heading){
@@ -1312,7 +1313,7 @@
     target.dataset.huPaintSignature = signature;
     target.replaceChildren();
     if(!target.closest('[data-hu-unified-master-search="true"]')){
-      const heading=text("h1", "Találatok a keresésre", "hu-public-results__title");
+      const heading=text(window.HuApprovedCopyHead?.()?.path?.startsWith("/szakmesterek_")?"h2":"h1", "Találatok a keresésre", "hu-public-results__title");
       heading.id="hu-public-results-title";target.append(heading);
     }
     if (!loaded) {

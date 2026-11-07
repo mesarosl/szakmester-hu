@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "siteId": "szakmester-hu",
+  "origin": "https://www.szakmester.hu",
+  "locale": "hu",
+  "brand": "Szakmester.hu",
+  "approval": "owner",
+  "modules": {
+    "home": {"route": "/", "adminTab": "dashboard", "endpoints": {}},
+    "master-search": {"route": "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester", "adminTab": "masters", "endpoints": {}},
+    "categories": {"route": "/szakember-kategoria-mester-kategoriak-mestersegek-leirasai", "adminTab": "category-manager", "endpoints": {}},
+    "job-board": {"route": "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok", "adminTab": "jobs", "endpoints": {}},
+    "job-seekers": {"route": "/munkat-keresok", "adminTab": "workers", "endpoints": {}},
+    "practice-tests": {"route": "/munkat-keresok", "adminTab": "workers", "endpoints": {"manifest": "job-seeker-tests/manifest.json"}},
+    "tips": {"route": "/tippek-trukkok", "adminTab": "articles", "endpoints": {"articles": "php/articles.php"}},
+    "registration": {"route": "/regisztracio", "adminTab": "master-registration", "endpoints": {}},
+    "marketplace": {"route": "/webshop", "adminTab": "online-market", "endpoints": {}},
+    "contact": {"route": "/kontakt", "adminTab": "settings", "endpoints": {"submit": "php/contact.php"}},
+    "owner": {"route": "/admin/", "adminTab": "platform-heart", "endpoints": {"status": "php/platform-heart.php"}}
+  },
+  "layout": {
+    "policy": "preserve-approved-files",
+    "publicRedesign": false,
+    "contentStores": "excluded",
+    "runtimeDiagnostics": [
+      {"id": "practice-tests", "selector": "#jst-quiz-v1", "maxCount": 1},
+      {"id": "practice-dialog", "selector": ".jst-quiz-dialog-backdrop", "maxCount": 1}
+    ]
+  }
+}

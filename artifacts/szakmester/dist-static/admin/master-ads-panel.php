@@ -3,7 +3,11 @@
  * Dedicated moderator panel for master-owned classified ads.
  * Shares the public endpoint's lock and protected admin-data JSON store.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/../php/master-ads-eligibility.php';
+require_once __DIR__ . '/../services/MasterB2BCatalog.php';
 
 function masterAdsPanelRead()
 {
@@ -22,7 +26,7 @@ function masterAdsPanelRead()
             || !is_string($item['type']) || !is_string($item['title']) || !is_string($item['description'])
             || !is_string($item['name']) || !is_string($item['city']) || !is_string($item['email'])
             || !is_string($item['phone']) || !is_string($item['createdAt'])
-            || !in_array($item['type'], ['team', 'accommodation', 'events', 'tools'], true)
+            || !in_array($item['type'], ['team', 'accommodation', 'events', 'tools', 'premises', 'business'], true)
             || ($item['consent'] ?? false) !== true || ($item['ownerConfirmed'] ?? false) !== true) {
             throw new RuntimeException('A mesterhirdetések adatfájlja hibás rekordot tartalmaz.');
         }
@@ -71,8 +75,9 @@ function masterAdsPanelMutate(string $actionName, int $id): string
             } else {
                 if ($actionName === 'approve' && (!masterAdsEligible($item)
                     || (isset($item['expiresAt']) && $item['expiresAt'] < gmdate('Y-m-d')))) {
-                    throw new RuntimeException('Jóváhagyás csak aktív Maximalista csomagú mester nem lejárt hirdetésénél lehetséges. Ellenőrizze a mester csomagját és a hirdetés lejáratát.');
+                    throw new RuntimeException('Jóváhagyás csak aktív Profi vagy Maximalista csomagú mester nem lejárt hirdetésénél lehetséges.');
                 }
+                if ($actionName === 'approve') masterAdsAssertQuota($items, $item['ownerEmail'], $item['id']);
                 $item['status'] = $actionName === 'approve' ? 'approved' : 'rejected';
                 $item[$actionName === 'approve' ? 'approvedAt' : 'rejectedAt'] = gmdate('c');
             }
@@ -107,7 +112,7 @@ function masterAdsPanelSave(array $input, int $id, bool $isMainAdmin): string
             throw new RuntimeException('Ellenőrizze a hirdetés szöveges mezőit és azok hosszát.');
         }
     }
-    if (!in_array($data['type'], ['team', 'accommodation', 'events', 'tools'], true)
+    if (!in_array($data['type'], ['team', 'accommodation', 'events', 'tools', 'premises', 'business'], true)
         || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)
         || !filter_var($data['ownerEmail'], FILTER_VALIDATE_EMAIL)
         || !preg_match('/^\+?[0-9 ()-]{6,35}$/D', $data['phone'])) {
@@ -140,6 +145,25 @@ function masterAdsPanelSave(array $input, int $id, bool $isMainAdmin): string
         if ($id && $index === null) throw new RuntimeException('A hirdetés nem található.');
         if (count($items) >= 5000 && $index === null) throw new RuntimeException('A hirdetési tárhely megtelt.');
         $old = $index === null ? [] : $items[$index];
+        $categoryKey = $input['categoryKey'] ?? ($old['categoryKey'] ?? '');
+        if (!is_string($categoryKey)) throw new RuntimeException('Érvénytelen B2B-kategória.');
+        $categoryKey = trim($categoryKey);
+        $categoryMeta = [];
+        if ($categoryKey !== '') {
+            if ($categoryKey === ($old['categoryKey'] ?? '')) {
+                $categoryMeta = array_intersect_key($old, array_flip(['categoryKey', 'categoryName', 'categoryGroup']));
+                $data['type'] = $old['type'];
+            } else {
+                try { $category = MasterB2BCatalog::category($categoryKey); }
+                catch (Throwable $error) { throw new RuntimeException('A központi B2B-kategóriatár nem érhető el, vagy a kategória érvénytelen.'); }
+                $categoryMeta = ['categoryKey' => $category['seed_key'], 'categoryName' => $category['name'], 'categoryGroup' => $category['main_block']];
+                $data['type'] = $category['ad_type'];
+            }
+        } elseif (isset($old['categoryKey']) || (!$id && PremiumShopCatalog::configured())) {
+            throw new RuntimeException('Válasszon B2B-kategóriát az új hirdetéshez; meglévő B2B-kategória nem távolítható el.');
+        }
+        if (!masterAdsAccountExists($data['ownerEmail'])) throw new RuntimeException('A hirdetést valódi, jóváhagyott mesterhez kell kapcsolni.');
+        masterAdsAssertQuota($items, $data['ownerEmail'], $id);
         $ad = [
             'id' => $id ?: (max(array_column($items, 'id') ?: [0]) + 1),
             'type' => $data['type'], 'title' => $data['title'], 'description' => $data['description'],
@@ -148,6 +172,8 @@ function masterAdsPanelSave(array $input, int $id, bool $isMainAdmin): string
             'consent' => true, 'ownerConfirmed' => true,
             'status' => 'pending', 'createdAt' => $old['createdAt'] ?? gmdate('c'),
         ];
+        $ad = array_merge($ad, $categoryMeta);
+        if (isset($old['ownerAccountId']) && strcasecmp($old['ownerEmail'], $data['ownerEmail']) === 0) $ad['ownerAccountId'] = $old['ownerAccountId'];
         foreach (['expiresAt', 'logoUrl', 'imageUrl'] as $field) {
             if ($data[$field] !== '') $ad[$field] = $data[$field];
         }
@@ -178,7 +204,8 @@ function masterAdsPanelSavePackage(array $input, bool $isMainAdmin): string
         throw new RuntimeException('Adjon meg érvényes csomagkezdést és -lejáratot.');
     }
     $file = __DIR__ . '/../admin-data/master-packages.json';
-    $lock = @fopen(__DIR__ . '/../admin-data/master-packages.lock', 'c');
+    // Same lock as insertion/moderation: a tier change cannot race a quota check.
+    $lock = @fopen(__DIR__ . '/../admin-data/master-ads.lock', 'c');
     if (!$lock || !flock($lock, LOCK_EX)) {
         if ($lock) fclose($lock);
         throw new RuntimeException('A csomagadat zárolása nem sikerült.');
@@ -237,16 +264,20 @@ function renderMasterAdsPanel(string $csrf): void
         'accommodation' => 'Szállás',
         'events' => 'Esemény',
         'tools' => 'Szerszám / eszköz',
+        'premises' => 'Telephely / iroda / raktár',
+        'business' => 'Céges könyvelés / jog / finanszírozás',
     ];
     $statusLabels = ['pending' => '⏳ Moderálásra vár', 'approved' => '✅ Jóváhagyva – nyilvános', 'rejected' => '❌ Elutasítva – nem nyilvános'];
     $packages = masterAdsReadList(__DIR__ . '/../admin-data/master-packages.json');
     $accounts = masterAdsReadList(__DIR__ . '/../data/masters.json');
+    try { $b2bCategories = MasterB2BCatalog::categories(); }
+    catch (Throwable $error) { $b2bCategories = []; }
 ?>
 <div class="topbar">
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📌 Mesterek hirdetései</h5>
   <a href="/mesterek-hirdetesei" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">Nyilvános hirdetőtábla ↗</a>
 </div>
-<div class="alert alert-info">Csak a főadmin hozhat létre és módosíthat hirdetést. A csomagjogosultságot a mesterfiók védett csomagadata alapján ellenőrizzük jóváhagyáskor és minden nyilvános lekéréskor. Mentés után a hirdetés moderálásra vár; a nyilvános beküldés továbbra is tiltott.</div>
+<div class="alert alert-info">Profi csomagban 3, Maximalista csomagban 15 hirdetés foglalhat helyet; a moderálásra váró és nyilvános hirdetés együtt számít. A csomagjogosultságot feladáskor, jóváhagyáskor és nyilvános lekéréskor ellenőrizzük. A mesterek saját hirdetéseiket kezelhetik; a főadmin továbbra is szerkeszthet és moderálhat.</div>
 <?php if (isAdmin()): ?>
 <section class="form-card mb-4" aria-label="Mesterfiók csomagadatának kezelése">
   <h5 class="fw-bold">Mesterfiók csomagja</h5>
@@ -280,9 +311,25 @@ function renderMasterAdsPanel(string $csrf): void
   <?php endif; ?>
 </section>
 <section class="form-card mb-4" aria-label="Mesterhirdetés létrehozása vagy szerkesztése">
+  <div class="mb-3">
+    <label class="form-label fw-bold" for="ad-b2b-category">B2B-kategória — központi SQL</label>
+    <select id="ad-b2b-category" name="categoryKey" form="master-ad-editor" class="form-select" <?= !$b2bCategories ? 'disabled' : '' ?>>
+      <option value=""><?= $b2bCategories ? 'Válasszon kategóriát' : 'A központi SQL-kategóriatár nem érhető el' ?></option>
+      <?php $b2bGroup = ''; foreach ($b2bCategories as $b2bCategory): ?>
+        <?php if ($b2bGroup !== $b2bCategory['main_block']): ?>
+          <?php if ($b2bGroup !== ''): ?></optgroup><?php endif; ?>
+          <optgroup label="<?= h($b2bCategory['main_block']) ?>"><?php $b2bGroup = $b2bCategory['main_block']; ?>
+        <?php endif; ?>
+        <option value="<?= h($b2bCategory['seed_key']) ?>" <?= ($form['categoryKey'] ?? '') === $b2bCategory['seed_key'] ? 'selected' : '' ?>><?= h($b2bCategory['name']) ?></option>
+      <?php endforeach; if ($b2bGroup !== ''): ?></optgroup><?php endif; ?>
+    </select>
+    <?php if (!$b2bCategories): ?>
+      <p class="small text-muted">A 60 új B2B-kategória az éles központi SQL-bekötésre vár. A régi főcsoportos hirdetéskezelés megmarad; a rendszer nem pótolja a kategóriákat kitalált listával.</p>
+    <?php endif; ?>
+  </div>
   <h5 class="fw-bold"><?= $editing ? 'Hirdetés szerkesztése #' . (int)$editing['id'] : 'Új hirdetés létrehozása' ?></h5>
   <p class="small text-muted">Módosításkor a korábban jóváhagyott hirdetés is visszakerül moderálásra. A feladás dátumát a rendszer állítja be.</p>
-  <form method="post" action="?tab=master-ads&filter=pending" class="row g-3">
+   <form id="master-ad-editor" method="post" action="?tab=master-ads&filter=pending" class="row g-3">
     <input type="hidden" name="csrf_token" value="<?= h($csrf) ?>">
     <input type="hidden" name="master_ads_id" value="<?= (int)($editing['id'] ?? 0) ?>">
     <input type="hidden" name="master_ads_action" value="save">
@@ -349,7 +396,7 @@ Ez a hirdetés kizárólag a megjelenést szemlélteti; jelenleg nem fogadunk je
         <span class="badge bg-secondary"><?= h($labels[$ad['type'] ?? ''] ?? ($ad['type'] ?? 'Ismeretlen típus')) ?></span>
         <span class="text-muted small">#<?= (int)$ad['id'] ?> · Beküldve: <?= h($ad['createdAt'] ?? '—') ?></span>
       </div>
-      <?php if ($ad['status'] === 'approved' && masterAdsEligible($ad, $accounts, $packages) && (!isset($ad['expiresAt']) || $ad['expiresAt'] >= gmdate('Y-m-d'))): ?><span class="text-success fw-bold">Nyilvánosan látható</span><?php else: ?><span class="text-muted">Nem nyilvános<?= $ad['status'] === 'approved' ? ' – a csomag vagy a hirdetés lejárt' : '' ?></span><?php endif; ?>
+       <?php if ($ad['status'] === 'approved' && masterAdsEligible($ad, $accounts, $packages) && in_array($ad['id'], array_slice(masterAdsReservations($items, $ad['ownerEmail']), 0, masterAdsLimit($ad['ownerEmail'], $packages)), true) && (!isset($ad['expiresAt']) || $ad['expiresAt'] >= gmdate('Y-m-d'))): ?><span class="text-success fw-bold">Nyilvánosan látható</span><?php else: ?><span class="text-muted">Nem nyilvános<?= $ad['status'] === 'approved' ? ' – nincs aktuális csomagkeret, vagy a hirdetés lejárt' : '' ?></span><?php endif; ?>
     </div>
     <h5 class="fw-bold"><?= h($ad['title'] ?? '') ?></h5>
     <?php if (!empty($ad['logoUrl']) && preg_match('~^/images/[a-zA-Z0-9/_-]+\.(?:png|jpe?g|webp)$~', $ad['logoUrl'])): ?>
@@ -365,7 +412,7 @@ Ez a hirdetés kizárólag a megjelenést szemlélteti; jelenleg nem fogadunk je
       <div class="col-md-6"><strong>Email:</strong> <a href="mailto:<?= h($ad['email'] ?? '') ?>"><?= h($ad['email'] ?? '') ?></a></div>
       <div class="col-md-6"><strong>Telefon:</strong> <?= h($ad['phone'] ?? '') ?></div>
       <div class="col-md-6"><strong>Mesterfiók e-mailje:</strong> <?= h($ad['ownerEmail'] ?? 'Nincs igazolva') ?></div>
-      <div class="col-md-6"><strong>Aktív Maximalista csomag:</strong> <?= masterAdsEligible($ad, $accounts, $packages) ? 'Igen' : 'Nem' ?></div>
+      <div class="col-md-6"><strong>Aktív Profi / Maximalista csomag:</strong> <?= masterAdsEligible($ad, $accounts, $packages) ? 'Igen' : 'Nem' ?></div>
       <div class="col-md-6"><strong>Lejárat:</strong> <?= h($ad['expiresAt'] ?? 'Nincs megadva') ?></div>
       <div class="col-md-6"><strong>Tulajdonjog megerősítve:</strong> <?= !empty($ad['ownerConfirmed']) ? 'Igen' : 'Nem' ?></div>
       <div class="col-md-6"><strong>Nyilvános kapcsolatfelvételi hozzájárulás:</strong> <?= !empty($ad['consent']) ? 'Igen' : 'Nem' ?></div>

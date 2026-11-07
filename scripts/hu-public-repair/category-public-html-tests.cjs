@@ -2,13 +2,14 @@
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),assert=require("node:assert/strict"),{spawnSync}=require("node:child_process");
 const root=fs.mkdtempSync(path.join(os.tmpdir(),"hu-category-html-")),before="generated-artifacts/hu-category-icons-seo/before",publicRoot="artifacts/szakmester/public";
 try{
- for(const name of ["php/hu-route-integrity.php","php/hu-category-public.php","js/hu-category-public.js","data/hu-category-icons.json"]){
+ for(const name of ["php/hu-route-integrity.php","php/hu-category-public.php","php/hu-category-initial.php","js/hu-category-public.js","data/hu-category-icons.json"]){
   fs.mkdirSync(path.dirname(root+"/"+name),{recursive:true});fs.copyFileSync(publicRoot+"/"+name,root+"/"+name);
  }
  for(const name of ["data/categories.json","admin-data/category-pages.json"]){
   fs.mkdirSync(path.dirname(root+"/"+name),{recursive:true});fs.copyFileSync(before+"/"+name,root+"/"+name);
  }
  fs.copyFileSync(before+"/index.html",root+"/input.html");
+ fs.writeFileSync(root+"/admin-data/subcategories.json","[]");
  const base="/szakember-kategoria-mester-kategoriak-mestersegek-leirasai";
  for(const url of ["/",base,base+"/acs-teto-gerenda-fa-faszerkezet-javit-tetofedo"]){
   const code=`http_response_code(200);$_SERVER['REQUEST_URI']=${JSON.stringify(url)};require ${JSON.stringify(root+"/php/hu-category-public.php")};echo file_get_contents(${JSON.stringify(root+"/input.html")});`;

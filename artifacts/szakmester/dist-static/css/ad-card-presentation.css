@@ -1,0 +1,167 @@
+/* Outer origin legend is omitted for HU-only work posts; every ad retains its inner content frame. */
+[data-ad-content-frame="true"] {
+  --ad-frame-ink: #293d59;
+  position: relative !important;
+  isolation: isolate;
+  padding-inline: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+[data-ad-presentation-frame="true"] {
+  box-sizing: border-box;
+  border: 1.5px solid var(--ad-frame-ink) !important;
+  padding-top: 52px !important;
+}
+
+[data-ad-presentation-frame="true"]::before {
+  content: attr(data-ad-origin-legend);
+  position: absolute;
+  z-index: 5;
+  top: 7px;
+  left: 14px;
+  right: 14px;
+  display: block;
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--ad-frame-ink) 34%, transparent);
+  border-radius: 4px;
+  background-color: #0f1f4a;
+  background-image: var(--ad-origin-logo, none);
+  background-repeat: no-repeat;
+  background-position: 8px center;
+  background-size: 116px auto;
+  color: #fff;
+  font: 800 12px/1.3 "DM Sans", "Segoe UI", sans-serif;
+  letter-spacing: .025em;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  pointer-events: none;
+}
+
+[data-ad-presentation-frame="true"][data-ad-origin-logo="true"]::before {
+  padding-left: 136px;
+}
+
+[data-ad-content-frame="true"]::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 7px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--ad-frame-ink) 38%, transparent);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+[data-ad-type="job"] {
+  --ad-frame-ink: #8b5b32;
+}
+
+[data-ad-type="worker"] {
+  --ad-frame-ink: #315c5a;
+}
+
+[data-ad-type="company"] {
+  --ad-frame-ink: #314c69;
+}
+
+.hu-master-dialog[data-ad-presentation-frame="true"],
+.worker-live__dialog[data-ad-presentation-frame="true"],
+[data-worker-full-dialog][data-ad-presentation-frame="true"],
+.worker-search__detail-dialog[data-ad-presentation-frame="true"] {
+  padding-top: 56px !important;
+}
+
+.hu-master-dialog[data-ad-presentation-frame="true"]::before,
+.worker-live__dialog[data-ad-presentation-frame="true"]::before,
+[data-worker-full-dialog][data-ad-presentation-frame="true"]::before,
+.worker-search__detail-dialog[data-ad-presentation-frame="true"]::before {
+  top: 8px;
+  left: 20px;
+}
+
+.hu-ad-worker-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 0;
+  color: #26394f;
+  font: 700 13px/1.4 "DM Sans", "Segoe UI", sans-serif;
+}
+
+.hu-ad-worker-identity img {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid #d5ddd8;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hu-ad-worker-identity [data-ad-worker-age] {
+  color: #526273;
+  font-weight: 600;
+}
+
+/* Content-card positioning must not override the viewport positioning of dialogs. */
+dialog[data-ad-type="worker"][data-ad-content-frame="true"] {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  transform: none !important;
+  box-sizing: border-box;
+  width: min(960px, calc(100vw - 24px)) !important;
+  height: fit-content !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+dialog[data-ad-type="worker"] .worker-live__public-photo {
+  display: block;
+  width: min(160px, 100%);
+  height: 160px;
+  object-fit: cover;
+}
+
+/* The actual company wordmark is wide; the original circular avatar clipped it. */
+.hu-master-card--logo .sm-card-header {
+  flex-wrap: wrap;
+}
+.hu-master-card--logo img.sm-card-avatar {
+  width: 100% !important;
+  height: 44px !important;
+  flex: 1 1 100%;
+  object-fit: contain !important;
+  border-radius: 3px !important;
+}
+
+@media (max-width: 600px) {
+  .hu-master-grid:has(> .hu-master-card[data-ad-content-frame="true"]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  [data-ad-presentation-frame="true"] {
+    padding-top: 56px !important;
+  }
+  [data-ad-presentation-frame="true"]::before {
+    left: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    font-size: 12px;
+  }
+  [data-ad-content-frame="true"]::after {
+    inset: 6px;
+    border-radius: 6px;
+  }
+  [data-ad-presentation-frame="true"][data-ad-origin-logo="true"]::before {
+    padding-left: 136px;
+  }
+}

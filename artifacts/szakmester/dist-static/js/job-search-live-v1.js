@@ -204,7 +204,7 @@
 
   function scan() {
     scheduled = false;
-    if (path() !== route || document.querySelector(".job-search__panel")) return;
+    if (path() !== route || document.querySelector("main.job-search") || document.querySelector(".job-search__panel")) return;
     const main = [...document.querySelectorAll("main")].find((item) =>
       item.querySelector(":scope > section[role='status'] h1")?.textContent?.trim() === "Jelenleg nincsenek hirdetések");
     if (!main || main.querySelector(".job-live")) return;

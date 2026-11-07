@@ -1,0 +1,433 @@
+{
+  "source": {
+    "name": "KSH Magyarország helységnévtára",
+    "date": "2026-01-01",
+    "url": "https://www.ksh.hu/docs/helysegnevtar/hnt_letoltes_2026.xlsx"
+  },
+  "counties": {
+    "Fejér": [
+      {
+        "city": "Székesfehérvár",
+        "population": 94605
+      },
+      {
+        "city": "Dunaújváros",
+        "population": 40818
+      },
+      {
+        "city": "Gárdony",
+        "population": 13795
+      },
+      {
+        "city": "Mór",
+        "population": 13027
+      },
+      {
+        "city": "Sárbogárd",
+        "population": 11397
+      }
+    ],
+    "Jász-Nagykun-Szolnok": [
+      {
+        "city": "Szolnok",
+        "population": 64681
+      },
+      {
+        "city": "Jászberény",
+        "population": 24854
+      },
+      {
+        "city": "Törökszentmiklós",
+        "population": 18874
+      },
+      {
+        "city": "Karcag",
+        "population": 17737
+      },
+      {
+        "city": "Mezőtúr",
+        "population": 15053
+      }
+    ],
+    "Baranya": [
+      {
+        "city": "Pécs",
+        "population": 137976
+      },
+      {
+        "city": "Komló",
+        "population": 21425
+      },
+      {
+        "city": "Mohács",
+        "population": 16924
+      },
+      {
+        "city": "Szigetvár",
+        "population": 9314
+      },
+      {
+        "city": "Siklós",
+        "population": 8544
+      }
+    ],
+    "Heves": [
+      {
+        "city": "Eger",
+        "population": 47921
+      },
+      {
+        "city": "Gyöngyös",
+        "population": 26925
+      },
+      {
+        "city": "Hatvan",
+        "population": 19353
+      },
+      {
+        "city": "Heves",
+        "population": 9743
+      },
+      {
+        "city": "Füzesabony",
+        "population": 7048
+      }
+    ],
+    "Borsod-Abaúj-Zemplén": [
+      {
+        "city": "Miskolc",
+        "population": 139246
+      },
+      {
+        "city": "Ózd",
+        "population": 29624
+      },
+      {
+        "city": "Kazincbarcika",
+        "population": 23137
+      },
+      {
+        "city": "Mezőkövesd",
+        "population": 15221
+      },
+      {
+        "city": "Tiszaújváros",
+        "population": 13944
+      }
+    ],
+    "Győr-Moson-Sopron": [
+      {
+        "city": "Győr",
+        "population": 128225
+      },
+      {
+        "city": "Sopron",
+        "population": 60035
+      },
+      {
+        "city": "Mosonmagyaróvár",
+        "population": 33621
+      },
+      {
+        "city": "Kapuvár",
+        "population": 9784
+      },
+      {
+        "city": "Csorna",
+        "population": 9507
+      }
+    ],
+    "Pest": [
+      {
+        "city": "Érd",
+        "population": 71613
+      },
+      {
+        "city": "Dunakeszi",
+        "population": 42328
+      },
+      {
+        "city": "Szigetszentmiklós",
+        "population": 40126
+      },
+      {
+        "city": "Cegléd",
+        "population": 35959
+      },
+      {
+        "city": "Vác",
+        "population": 33646
+      }
+    ],
+    "Veszprém": [
+      {
+        "city": "Veszprém",
+        "population": 54590
+      },
+      {
+        "city": "Pápa",
+        "population": 27770
+      },
+      {
+        "city": "Ajka",
+        "population": 25806
+      },
+      {
+        "city": "Várpalota",
+        "population": 19073
+      },
+      {
+        "city": "Tapolca",
+        "population": 13610
+      }
+    ],
+    "Komárom-Esztergom": [
+      {
+        "city": "Tatabánya",
+        "population": 64546
+      },
+      {
+        "city": "Esztergom",
+        "population": 28230
+      },
+      {
+        "city": "Tata",
+        "population": 23535
+      },
+      {
+        "city": "Komárom",
+        "population": 19585
+      },
+      {
+        "city": "Oroszlány",
+        "population": 17362
+      }
+    ],
+    "Vas": [
+      {
+        "city": "Szombathely",
+        "population": 76389
+      },
+      {
+        "city": "Sárvár",
+        "population": 13721
+      },
+      {
+        "city": "Kőszeg",
+        "population": 11500
+      },
+      {
+        "city": "Körmend",
+        "population": 9998
+      },
+      {
+        "city": "Celldömölk",
+        "population": 9486
+      }
+    ],
+    "Somogy": [
+      {
+        "city": "Kaposvár",
+        "population": 57454
+      },
+      {
+        "city": "Siófok",
+        "population": 23589
+      },
+      {
+        "city": "Marcali",
+        "population": 10351
+      },
+      {
+        "city": "Barcs",
+        "population": 9282
+      },
+      {
+        "city": "Nagyatád",
+        "population": 9115
+      }
+    ],
+    "Bács-Kiskun": [
+      {
+        "city": "Kecskemét",
+        "population": 108106
+      },
+      {
+        "city": "Baja",
+        "population": 31997
+      },
+      {
+        "city": "Kiskunfélegyháza",
+        "population": 28043
+      },
+      {
+        "city": "Kiskunhalas",
+        "population": 25366
+      },
+      {
+        "city": "Kalocsa",
+        "population": 14020
+      }
+    ],
+    "Szabolcs-Szatmár-Bereg": [
+      {
+        "city": "Nyíregyháza",
+        "population": 114096
+      },
+      {
+        "city": "Mátészalka",
+        "population": 14688
+      },
+      {
+        "city": "Kisvárda",
+        "population": 14437
+      },
+      {
+        "city": "Újfehértó",
+        "population": 12144
+      },
+      {
+        "city": "Tiszavasvári",
+        "population": 12114
+      }
+    ],
+    "Csongrád-Csanád": [
+      {
+        "city": "Szeged",
+        "population": 157596
+      },
+      {
+        "city": "Hódmezővásárhely",
+        "population": 41249
+      },
+      {
+        "city": "Szentes",
+        "population": 24067
+      },
+      {
+        "city": "Makó",
+        "population": 21699
+      },
+      {
+        "city": "Csongrád",
+        "population": 15216
+      }
+    ],
+    "Zala": [
+      {
+        "city": "Zalaegerszeg",
+        "population": 53494
+      },
+      {
+        "city": "Nagykanizsa",
+        "population": 41497
+      },
+      {
+        "city": "Keszthely",
+        "population": 17207
+      },
+      {
+        "city": "Lenti",
+        "population": 6791
+      },
+      {
+        "city": "Zalaszentgrót",
+        "population": 5638
+      }
+    ],
+    "Békés": [
+      {
+        "city": "Békéscsaba",
+        "population": 53433
+      },
+      {
+        "city": "Gyula",
+        "population": 27227
+      },
+      {
+        "city": "Orosháza",
+        "population": 24396
+      },
+      {
+        "city": "Békés",
+        "population": 17194
+      },
+      {
+        "city": "Szarvas",
+        "population": 13950
+      }
+    ],
+    "Hajdú-Bihar": [
+      {
+        "city": "Debrecen",
+        "population": 202331
+      },
+      {
+        "city": "Hajdúböszörmény",
+        "population": 28943
+      },
+      {
+        "city": "Hajdúszoboszló",
+        "population": 24159
+      },
+      {
+        "city": "Balmazújváros",
+        "population": 17113
+      },
+      {
+        "city": "Hajdúnánás",
+        "population": 15949
+      }
+    ],
+    "Tolna": [
+      {
+        "city": "Szekszárd",
+        "population": 28975
+      },
+      {
+        "city": "Paks",
+        "population": 17453
+      },
+      {
+        "city": "Dombóvár",
+        "population": 16512
+      },
+      {
+        "city": "Bonyhád",
+        "population": 11603
+      },
+      {
+        "city": "Tolna",
+        "population": 10457
+      }
+    ],
+    "Nógrád": [
+      {
+        "city": "Salgótarján",
+        "population": 29824
+      },
+      {
+        "city": "Balassagyarmat",
+        "population": 13530
+      },
+      {
+        "city": "Bátonyterenye",
+        "population": 10930
+      },
+      {
+        "city": "Pásztó",
+        "population": 8308
+      },
+      {
+        "city": "Szécsény",
+        "population": 5072
+      }
+    ],
+    "Budapest": [
+      {
+        "city": "Budapest",
+        "population": 1675777
+      }
+    ]
+  }
+}

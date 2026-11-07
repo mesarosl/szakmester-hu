@@ -40,7 +40,7 @@ export function MesterségekLeirasa() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    fetch(`/api/szakmester/category-pages`)
+    fetch(`${import.meta.env.BASE_URL}php/category-pages.php?view=summary`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

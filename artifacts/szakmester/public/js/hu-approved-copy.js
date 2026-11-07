@@ -1,0 +1,219 @@
+/* Owner-approved HU copy only. Existing forms, profiles, lists and navigation stay in place. */
+(() => {
+  "use strict";
+  if (window.HuApprovedCopyHead) return;
+  const script=document.currentScript;
+  const base=new URL("../",script?.src || location.href);
+   let config=null,scheduled=false,modeKey="",postOpened=false;
+  function route() {
+    let path=location.pathname,params=new URLSearchParams(location.search);
+    if (base.pathname!=="/" && path.startsWith(base.pathname)) path="/"+path.slice(base.pathname.length);
+    if (location.hash.startsWith("#/")) {
+      const parts=location.hash.slice(1).split("?");
+      path=parts[0];new URLSearchParams(parts[1] || "").forEach((v,k)=>params.set(k,v));
+    }
+    return {path:path.replace(/\/+$/,"") || "/",params};
+  }
+  function selected() {
+    if (!config) return null;
+    const {path,params}=route();
+    if (params.has("category") || params.has("kategoria")) return null;
+    if(["id","worker","workerId","profile","master","masterId","job","jobId","ad","adId","listing","article","slug"].some(key=>params.has(key)))return null;
+    let key=Object.keys(config.pages).find(id=>config.pages[id].path===(path==="/index.php"?"/":path));
+    if (path==="/munkat-keresok") key=params.get("nezet")==="allashirdetok"?"employers":params.get("nezet")==="allashirdetesek"?"offers":"workers";
+    return key ? {key,page:config.pages[key]} : null;
+  }
+  window.HuApprovedCopyHead=()=>selected()?.page || null;
+  function element(tag,text) {const el=document.createElement(tag);if(text)el.textContent=text;return el;}
+  function href(path) {
+    if (path.startsWith("#")) return path;
+    return new URL(path.replace(/^\//,""),base).href;
+  }
+  function homeSlider(page) {
+    const hero=document.querySelector("#root .direction-hero");
+    if(!hero || !page.slider?.length)return;
+    if(!hero.classList.contains("hu-home-slider-copy"))hero.classList.add("hu-home-slider-copy");
+    const intro=hero.querySelector(".direction-hero__intro h1");
+    if(intro){
+      let lead=hero.querySelector(".direction-hero__lead");
+      if(!lead){lead=element("p");lead.className="direction-hero__lead";intro.after(lead);}
+      if(lead.textContent!==page.intro)lead.textContent=page.intro;
+    }
+    const columns=[...hero.querySelectorAll(".direction-hero__column")];
+    columns.forEach((column,i)=>{
+      const entry=page.slider[i];if(!entry)return;
+      if(column.getAttribute("aria-label")!==entry.label)column.setAttribute("aria-label",entry.label);
+      if(column.href!==href(entry.href))column.href=href(entry.href);
+      const expanded=column.querySelector(".direction-hero__column-expanded strong");
+      if(expanded && expanded.textContent!==entry.label)expanded.textContent=entry.label;
+      column.querySelectorAll(".direction-hero__column-label>span").forEach((span,line)=>{
+        const value=entry.compactLabel[line] || "";
+        if(span.textContent!==value)span.textContent=value;
+      });
+    });
+    const index=Math.max(0,columns.findIndex(column=>column.classList.contains("is-active")));
+    const entry=page.slider[index],story=hero.querySelector(".direction-hero__story");
+    if(story && entry){
+      for(const [selector,value] of [["h2",entry.heading],[".direction-hero__eyebrow",entry.eyebrow],["p:not(.direction-hero__eyebrow)",entry.description]]){
+        const node=story.querySelector(selector);
+        if(node && node.textContent!==value)node.textContent=value;
+      }
+      const cta=story.querySelector(".direction-hero__cta");
+      if(cta){
+        // Preserve React's SVG child and its host parent.
+        const text=[...cta.childNodes].find(node=>node.nodeType===3);
+        if(text && text.textContent.trim()!==entry.cta)text.textContent=entry.cta;
+        if(cta.href!==href(entry.href))cta.href=href(entry.href);
+      }
+    }
+    hero.querySelectorAll(".direction-hero__image").forEach((img,i)=>{
+      const alt=page.slider[i]?.alt;if(alt && img.alt!==alt)img.alt=alt;
+    });
+  }
+  function makeArticle(page,key) {
+    const section=element("section");section.dataset.huApprovedCopy=key;section.className="hu-approved-copy";
+    if(key==="masters")section.append(element("h1",page.h1));
+    section.append(element("h2",page.heading));
+    page.paragraphs.forEach(p=>section.append(element("p",p)));
+    for (const name of ["items","details"]) if (page[name]?.length) {
+      if(name==="details")section.append(element("h3",page.detailsHeading));
+      const list=element("ul");page[name].forEach(item=>list.append(element("li",item)));section.append(list);
+    }
+    const links=element("div");links.className="hu-approved-copy__links";
+    page.links.forEach(([label,path])=>{const a=element("a",label);a.href=href(path);links.append(a);});
+    section.append(links);return section;
+  }
+  function meta(attribute,name,value) {
+    let node=document.head.querySelector(`meta[${attribute}="${name}"]`);
+    if(!node){node=element("meta");node.setAttribute(attribute,name);document.head.append(node);}
+    if(node.content!==value)node.content=value;
+  }
+  function apply() {
+    scheduled=false;const current=selected();
+    if(!current){document.querySelectorAll("[data-hu-approved-copy]").forEach(n=>n.remove());modeKey="";postOpened=false;return;}
+    const {page,key}=current;
+    if(key==="jobs"){
+      // This compatibility explainer is native-owned, not a React host node.
+      const old=document.querySelector("[data-job-board-hero-copy-compat] .direction-hero__intro h1");
+      if(old){
+        const next=element("h2",old.textContent);
+        for(const a of old.attributes)next.setAttribute(a.name,a.value);
+        next.dataset.huJobExplainerTitle="";old.replaceWith(next);
+      }
+    }
+    const existingHeading=document.querySelector("#root h1") || document.querySelector("h1");
+    // The deployed legacy React pages use a div/section page container, not main.
+    const main=document.querySelector("main:not([data-hu-initial-document])") || document.querySelector("main")
+      || existingHeading?.closest("section")?.parentElement || existingHeading?.parentElement;
+    if(document.title!==page.title)document.title=page.title;
+    meta("name","description",page.description);
+    for(const [name,value] of [["og:title",page.title],["og:description",page.description],["og:url",config.origin+page.path],["og:image",config.origin+config.image]])
+      meta("property",name,value);
+    for(const [name,value] of [["twitter:title",page.title],["twitter:description",page.description],["twitter:image",config.origin+config.image]])
+      meta("name",name,value);
+    let canonical=document.head.querySelector('link[rel="canonical"]');
+    if(!canonical){canonical=element("link");canonical.rel="canonical";document.head.append(canonical);}
+    if(canonical.href!==config.origin+page.path)canonical.href=config.origin+page.path;
+    if(!main)return;
+    const first=main.querySelector("h1");
+    if(first && !first.hasAttribute("data-hu-copy-heading"))first.dataset.huCopyHeading="";
+    if(key!=="masters" && first && first.textContent!==page.h1)first.textContent=page.h1;
+    const old=main.querySelector("[data-hu-approved-copy]");
+    if(!old || old.dataset.huApprovedCopy!==key) {
+      const next=makeArticle(page,key);
+      if(old)old.replaceWith(next);
+      else {
+        const hero=first?.closest("section");
+        if(hero && hero.parentElement===main)hero.after(next);else main.prepend(next);
+      }
+    }
+    if(key==="home"){
+      const hero=main.querySelector(".direction-hero"),copy=main.querySelector('[data-hu-approved-copy="home"]');
+      // Only our native-owned copy moves; React host elements stay untouched.
+      if(hero && copy && hero.nextElementSibling!==copy)hero.after(copy);
+    }
+    // Both roles remain available. Query views select the existing employer mode.
+    if((key==="employers" || key==="offers") && modeKey!==page.path) {
+      const button=document.querySelector('button[data-mode="offers"]');
+      if(button){modeKey=page.path;button.click();}
+    }
+    if(key!=="employers" && key!=="offers")modeKey="";
+    if(key==="employers" && route().params.get("feladas")==="1" && !postOpened){
+      const cta=document.querySelector(".hem__employer-cta:not(:disabled)");
+      if(cta){postOpened=true;cta.click();}
+    }
+    if(key!=="employers")postOpened=false;
+    if(key==="masters")document.querySelectorAll("h1.nmf-title,h1.hu-public-results__title").forEach(old=>{
+      const next=element("h2",old.textContent);for(const a of old.attributes)next.setAttribute(a.name,a.value);old.replaceWith(next);
+    });
+    if(key==="jobs"){
+      const old=document.querySelector("h1#job-live-title");
+      if(old){const next=element("h2",old.textContent);for(const a of old.attributes)next.setAttribute(a.name,a.value);old.replaceWith(next);}
+    }
+    if(key==="home") {
+      homeSlider(page);
+    }
+    const adsHeading=[...main.querySelectorAll("h2")].find(h=>h.textContent.trim()==="A mesterek hirdetései");
+    if(adsHeading && !document.getElementById("hu-master-ad-list")) {
+      const target=element("span");target.id="hu-master-ad-list";adsHeading.before(target);
+    }
+  }
+  function schedule(){if(!scheduled){scheduled=true;setTimeout(apply,180);}}
+  window.addEventListener("click",event=>{
+    const roleButton=event.target.closest('button[data-mode="seekers"],button[data-mode="offers"]');
+    if(roleButton && route().path==="/munkat-keresok") {
+      const {path,params}=route(),url=new URL(location.href);
+      if(roleButton.dataset.mode==="seekers")params.delete("nezet");
+      else if(!params.has("nezet"))params.set("nezet","allashirdetok");
+      url.searchParams.delete("nezet");
+      if(location.hash.startsWith("#/")){
+        const view=params.get("nezet"),hashParams=new URLSearchParams(location.hash.split("?")[1] || "");
+        hashParams.delete("nezet");
+        if(view)url.searchParams.set("nezet",view);
+        url.hash=path+(hashParams.size?"?"+hashParams.toString():"");
+      }else url.search=params.toString();
+      if(url.href!==location.href){history.replaceState(null,"",url.href);schedule();}
+    }
+    const heroLink=event.target.closest(".direction-hero__column,.direction-hero__cta");
+    if(heroLink && selected()?.key==="home"){
+      const columns=[...heroLink.closest(".direction-hero").querySelectorAll(".direction-hero__column")];
+      const index=heroLink.matches(".direction-hero__column")?columns.indexOf(heroLink):Math.max(0,columns.findIndex(n=>n.classList.contains("is-active")));
+      const entry=config.pages.home.slider?.[index];
+      if(entry){event.preventDefault();event.stopImmediatePropagation();location.assign(href(entry.href));return;}
+    }
+    const link=event.target.closest("[data-hu-approved-copy] a");
+    if(link && new URL(link.href).pathname===new URL("munkat-keresok",base).pathname){
+      event.preventDefault();event.stopImmediatePropagation();location.assign(link.href);return;
+    }
+    if(link?.textContent==="Álláshirdetés feladása" && selected()?.key==="employers"){
+      const cta=document.querySelector(".hem__employer-cta");
+      if(cta){event.preventDefault();cta.click();}
+    }
+  },true);
+  for(const event of ["hashchange","popstate"])window.addEventListener(event,schedule);
+  const load=configNode=>{
+    config=configNode;
+    if(!document.querySelector("[data-hu-approved-copy-style]")){const css=element("link");css.rel="stylesheet";css.href=new URL("css/hu-approved-copy.css?v=hu-slider-copy-20261107",base).href;css.dataset.huApprovedCopyStyle="";document.head.append(css);}
+    new MutationObserver(mutations=>{
+      if(mutations.some(m=>{
+        const target=m.target.nodeType===1?m.target:m.target.parentElement;
+        if(!target || !document.body.contains(target) || target.closest("[data-hu-approved-copy],.direction-hero__lead"))return false;
+        const heading=target.closest("[data-hu-copy-heading]");
+        return !heading || heading.textContent!==selected()?.page.h1;
+      }))schedule();
+    }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","disabled"]});
+    // React may commit its old SEO effect after the initial copy application.
+    // Observe only mismatches, so our own head writes never schedule themselves.
+    new MutationObserver(()=>{
+      const page=selected()?.page;if(!page)return;
+      if(document.title!==page.title
+        || document.head.querySelector('meta[name="description"]')?.content!==page.description
+        || document.head.querySelector('link[rel="canonical"]')?.href!==config.origin+page.path)schedule();
+    }).observe(document.head,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["content","href"]});
+    schedule();
+  };
+  const initial=document.getElementById("hu-approved-copy-config");
+  if(initial)load(JSON.parse(initial.textContent));
+  else Promise.all(["approved-site-copy.json","home-hero-defaults.json"].map(name=>fetch(new URL("data/"+name,base),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("copy");return r.json();}))).then(([data,slider])=>{data.pages.home.slider=slider.entries;load(data);})
+    .catch(()=>console.warn("A jóváhagyott tájékoztató szöveg most nem tölthető be."));
+})();

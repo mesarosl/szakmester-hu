@@ -1,4 +1,7 @@
 <?php
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
@@ -15,12 +18,13 @@ if (!is_array($data) || !isset($data['plans']) || !is_array($data['plans']) || c
     echo json_encode(['error' => 'Az árlista jelenleg nem érhető el.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
-// Prices are for the administrator only: never include them in the public API.
+// The owner approved publishing the Hungarian monthly fees.
 $publicPlan = static function ($plan) {
     return [
         'name' => $plan['name'] ?? '',
         'slug' => $plan['slug'] ?? '',
         'description' => $plan['description'] ?? '',
+        'price' => is_string($plan['price'] ?? null) ? $plan['price'] : '',
         'features' => $plan['features'] ?? [],
         'metaTitle' => $plan['metaTitle'] ?? '',
         'metaDescription' => $plan['metaDescription'] ?? '',

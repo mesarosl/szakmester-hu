@@ -1,4 +1,4 @@
-/* HU helper: approved public knowledge; external AI only with visitor consent. No conversation logs. */
+/* HU helper: approved knowledge; private last-100 question review; external AI only with consent. */
 (() => {
   "use strict";
   if (document.getElementById("szakmester-ibox")) return;
@@ -114,7 +114,7 @@
   socialStatus.setAttribute("aria-live", "polite");
   socialStatus.hidden = true;
   socialControls.append(soundButton, soundPreviewButton, socialStatus);
-  const privacy = make("p", "A beszélgetés csak ebben a böngészőlapon él. Jelszót, pontos címet vagy bizalmas adatot ne írjon ide. A város megadása önkéntes.", "privacy-note");
+  const privacy = make("p", "Az elküldött kérdést és a megjelenített választ a főadmin a segítő javításához tárolja: utolsó 100 kérdés és gyakorisági összesítés. Ne írjon nevet, e-mailt, telefonszámot, pontos címet, jelszót vagy bizalmas adatot. A város megadása önkéntes.", "privacy-note");
   panel.append(top, figures, characterTools, note, aiChoice, messages, quick, form, aiStatus, socialControls, privacy);
   const launcher = make("button", null, "launcher");
   const launcherMark = make("img", null, "launcher-mark");
@@ -322,6 +322,7 @@
     if (!words.length) return null;
     let best = null;
     let highest = 0;
+    let ambiguous = false;
     for (const article of articles) {
       for (const sentence of article.text.match(/[^.!?]+(?:[.!?]+|$)/gu) || []) {
         const plain = norm(sentence);
@@ -332,12 +333,40 @@
         if (score > highest) {
           highest = score;
           best = { ...article, text: sentence.trim() };
+          ambiguous = false;
+        } else if (score > 0 && score === highest && best && best.question !== article.question) {
+          ambiguous = true;
         }
       }
     }
-    return highest >= 2 ? best : null;
+    return highest >= 2 && !ambiguous ? best : null;
   }
   // END CONTEXT SEARCH
+  // Exact approved questions always outrank broad keywords and generated answers.
+  function approvedMatch(question, articles) {
+    const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const q = norm(question);
+    const exact = articles.find(a => norm(a.question) === q);
+    if (exact) return { rule: exact, exact: true };
+    const ranked = articles.map(rule => {
+      const scores = (rule.keys || []).map(key => norm(key)).filter(key => key.length >= 3 &&
+        (" " + q + " ").includes(" " + key + " ")).map(key => key.length + key.split(" ").length * 5);
+      return { rule, score: scores.length ? Math.max(...scores) + scores.length : 0 };
+    }).filter(row => row.score > 0).sort((a, b) => b.score - a.score);
+    if (!ranked.length || (ranked[1] && ranked[0].score === ranked[1].score)) return null;
+    return { rule: ranked[0].rule, exact: false };
+  }
+  function recordQuestion(question, answer, source) {
+    fetch(new URL("php/ibox-feedback.php", base), {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(7000), keepalive: true,
+      body: JSON.stringify({ question, answer, source, noticeShown: true,
+        requestId: crypto.randomUUID().replaceAll("-", "") })
+    }).then(response => { if (!response.ok) throw new Error("history"); }).catch(() => {
+      privacy.textContent = "A válasz megjelent, de a kérdésnapló mentése most nem sikerült. Személyes vagy bizalmas adatot ne írjon ide.";
+    });
+  }
   let animationTimer;
   const figurePoses = {
     "state-koszon": "idle",
@@ -487,23 +516,25 @@
     input.value = "";
     aiStatus.hidden = true;
     try {
-      await loadKnowledge();
+       await loadKnowledge(true);
       const normalized = normalize(text);
-      const rule = rules.find(r => r.keys.some(k => normalized.includes(k)))
-        || bestContextAnswer(text, rules);
+       const approved = approvedMatch(text, rules);
+       const rule = approved?.rule || bestContextAnswer(text, rules);
+       let answerSource = approved ? "approved" : rule ? "context" : "fallback";
       const styleIndex = turn++ % turns.length;
       let answer = rule ? turns[styleIndex] + " " + withoutGreeting(rule.text) : "";
      const who = rule?.who || (turn % 2 ? "anna" : "illes");
       const extras = await socialReady;
       if (extras) {
-        const smallTalk = await extras.respond(text, { known: Boolean(rule) });
+         const smallTalk = approved?.exact ? null : await extras.respond(text, { known: Boolean(rule) });
         if (smallTalk) {
           animateFigures(smallTalk.uncertain ? null : who, smallTalk.uncertain ? "state-nemtudja" : "state-beszel");
           message(smallTalk.text, "bot", { who, sources: smallTalk.sources });
+           recordQuestion(text, smallTalk.text, "social");
           return;
         }
       }
-      if (aiEnabled && aiConsent.checked) {
+       if (aiEnabled && aiConsent.checked && !approved?.exact) {
         animateFigures(who, "state-fulel", 24000);
         try {
           const response = await fetch(new URL("php/ibox-chat.php", base), { method: "POST",
@@ -512,6 +543,7 @@
           const data = await response.json();
           if (!response.ok || typeof data.answer !== "string" || !data.answer.trim()) throw new Error("AI");
           answer = withoutGreeting(data.answer);
+           answerSource = data.source === "approved" ? "approved" : "groq";
         } catch {
           aiStatus.hidden = false;
           aiStatus.textContent = "Az AI nem elérhető; saját tudásbázisból válaszolunk.";
@@ -522,8 +554,10 @@
       }
       animateFigures(answer ? who : null, answer ? "state-beszel" : "state-nemtudja",
         answer ? Math.min(9000, Math.max(3000, answer.length * 20)) : 4500);
-      message(answer || "Erről nincs biztos, jóváhagyott tájékoztatásunk. Próbálja más szavakkal, vagy keresse a Kapcsolat oldalt.", "bot",
+       const displayedAnswer = answer || "Erről nincs biztos, jóváhagyott tájékoztatásunk. Próbálja más szavakkal, vagy keresse a Kapcsolat oldalt.";
+       message(displayedAnswer, "bot",
         rule || { who, label: "Kapcsolat", path: "kontakt" });
+       recordQuestion(text, displayedAnswer, answerSource);
     } finally {
       busy = false;
       form.removeAttribute("aria-busy");

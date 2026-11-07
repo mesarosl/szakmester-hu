@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__ . '/services/ImageOptimizer.php';
+
 require_once __DIR__ . '/worker-account-core.php';
 
 const WORKER_PHOTO_MAX_BYTES = 2097152;
@@ -49,7 +53,9 @@ function workerPhotoManifestValidRow(mixed $row): bool
         && preg_match(WORKER_PHOTO_ID_PATTERN, $row['photoId']) === 1
         && is_string($row['accountId'])
         && preg_match('/^[A-Za-z0-9_-]{16,128}$/', $row['accountId']) === 1
-        && $row['file'] === $row['photoId'] . '.webp'
+        && is_string($row['file'])
+        && ($row['file'] === $row['photoId'] . '.webp'
+            || preg_match('/^' . preg_quote($row['photoId'], '/') . '\/munkat_keresek_[a-z0-9_]{1,210}\.webp$/D', $row['file']) === 1)
         && is_string($row['sha256'])
         && preg_match('/^[a-f0-9]{64}$/', $row['sha256']) === 1
         && is_int($row['size'])
@@ -173,8 +179,9 @@ function workerPhotoFilePath(array $row): ?string
     }
     $path = $directory . DIRECTORY_SEPARATOR . $row['file'];
     $real = realpath($path);
-    if ($real === false || is_link($path) || !is_file($real)
-        || dirname($real) !== $directory
+    $expectedDirectory = str_contains($row['file'], '/') ? $directory . '/' . $row['photoId'] : $directory;
+    if ($real === false || is_link($path) || is_link($expectedDirectory) || !is_file($real)
+        || dirname($real) !== $expectedDirectory
         || (int)@filesize($real) !== $row['size']) {
         return null;
     }
@@ -203,6 +210,8 @@ function workerPhotoOwnedByAccount(string $photoId, string $accountId): bool
 
 function workerPhotoApprovedReference(string $photoId): bool
 {
+    $media = workerPhotoManifestRow($photoId);
+    if (($media['purpose'] ?? 'profile') === 'reference') return false;
     if (!workerPhotoOpaqueIdValid($photoId)) {
         return false;
     }
@@ -296,60 +305,27 @@ function workerPhotoEncodeWebp(string $temporaryFile): ?string
         }
     }
 
-    $bytes = @file_get_contents($temporaryFile);
-    if (!is_string($bytes) || strlen($bytes) > WORKER_PHOTO_MAX_BYTES) {
-        return null;
-    }
-    $source = @imagecreatefromstring($bytes);
-    unset($bytes);
-    if (!$source instanceof GdImage
-        || imagesx($source) !== $width
-        || imagesy($source) !== $height) {
-        if ($source instanceof GdImage) {
-            imagedestroy($source);
+    try { return ImageOptimizer::encode($temporaryFile, WORKER_PHOTO_MAX_BYTES, WORKER_PHOTO_MAX_PIXELS, 2048); }
+    catch (Throwable) { return null; }
+}
+
+/** Complete provisional names only after authenticated profile validation/save. */
+function workerPhotoNameOwned(string $accountId, array $record): void
+{
+    require_once __DIR__.'/image-upload-context.php';
+    $record['countryCode'] = $record['workCountries'][0] ?? $record['countryCode'] ?? '';
+    $context = imageUploadContext($record,'worker');
+    if ($context === null) return;
+    $directory = workerPhotoPrivateDirectory();
+    if ($directory === null) throw new RuntimeException('Private image storage unavailable.');
+    workerPhotoWithManifest(static function(array &$manifest)use($accountId,$context,$directory):array{
+        $changed = false;
+        foreach ($manifest as &$row) {
+            if (!hash_equals($row['accountId'],$accountId)) continue;
+            $named = ImageOptimizer::stagePrivateName($directory,$row['photoId'],$row['file'],'worker',$context);
+            if ($named !== $row['file']) { $row['file']=$named; $changed=true; }
         }
-        return null;
-    }
-
-    $scale = min(1, 2048 / max($width, $height));
-    $outputWidth = max(1, (int)round($width * $scale));
-    $outputHeight = max(1, (int)round($height * $scale));
-    $output = @imagecreatetruecolor($outputWidth, $outputHeight);
-    if (!$output instanceof GdImage) {
-        imagedestroy($source);
-        return null;
-    }
-    imagealphablending($output, false);
-    imagesavealpha($output, true);
-    $transparent = imagecolorallocatealpha($output, 0, 0, 0, 127);
-    imagefill($output, 0, 0, $transparent);
-    $resampled = imagecopyresampled(
-        $output,
-        $source,
-        0,
-        0,
-        0,
-        0,
-        $outputWidth,
-        $outputHeight,
-        $width,
-        $height
-    );
-    imagedestroy($source);
-    if (!$resampled) {
-        imagedestroy($output);
-        return null;
-    }
-
-    ob_start();
-    $encoded = @imagewebp($output, null, 82);
-    imagedestroy($output);
-    $webp = ob_get_clean();
-    if (!$encoded || !is_string($webp) || strlen($webp) < 12
-        || strlen($webp) > WORKER_PHOTO_MAX_BYTES
-        || substr($webp, 0, 4) !== 'RIFF'
-        || substr($webp, 8, 4) !== 'WEBP') {
-        return null;
-    }
-    return $webp;
+        unset($row);
+        return [null,$changed];
+    });
 }

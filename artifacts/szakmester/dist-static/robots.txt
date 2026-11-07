@@ -1,16 +1,41 @@
 User-agent: *
 Allow: /
-
-# Disallow admin/internal paths
-Disallow: /api/
-Disallow: /admin/
-
-# Crawl delay for polite crawlers
-Crawl-delay: 1
-
-# Sitemap
+Disallow: /admin
+Disallow: /moderator
+Disallow: /api
+Disallow: /php
+# Public read-only resources needed to render the public pages.
+# All other PHP/API, account and administration paths remain disallowed.
+Allow: /php/subcategories.php
+Allow: /php/public-catalog-summary.php
+Allow: /php/hu-public-masters.php
+Allow: /php/map-activity.php
+Allow: /php/ad-slider.php
+Allow: /php/hu-public-jobs.php
+Allow: /php/hu-job-board.php
+Allow: /php/master-ads.php$
+Allow: /php/master-ads.php?action=categories
+Allow: /php/master-suite.php?action=products
+Allow: /php/pricing.php
+Allow: /php/daily-tips.php?country=hu
+Allow: /php/articles.php
+Allow: /api/content.php
+Allow: /api/banners.php
+Allow: /php/platform-category-ad-image.php?id=
+Allow: /php/hu-master-media.php
+Allow: /php/worker-photo.php?id=
+Allow: /php/hu-job-media.php?token=
+Disallow: /data
+Disallow: /private-data
+Disallow: /account
+Disallow: /auth
+Disallow: /preview
+Disallow: /*/admin
+Disallow: /*/moderator
+Disallow: /*/account
 Sitemap: https://www.szakmester.hu/sitemap.xml
-
-# Google AdSense verification (add your ID here when approved)
-# User-agent: Mediapartners-Google
-# Allow: /
+Sitemap: https://www.szakmester.hu/hirdetes-sitemap.php
+Sitemap: https://www.szakmester.hu/slider-kepek-sitemap.php
+Disallow: /private/
+Disallow: /tmp/
+Sitemap: https://www.szakmester.hu/tippek-sitemap.php

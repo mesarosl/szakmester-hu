@@ -32,3 +32,9 @@ Ha a videórögzítés nélküli Chromium is összeomlik, ellenőrizd a szabad R
 **Why:** A gyakorlóteszt-javítás előnézeti próbái sikeresek voltak, majd a későbbi éles böngészős ellenőrzésnél a sima Chromium is összeomlott; a munkatérben néhány száz MB szabad memória maradt, miközben az éles fájlok HTTP-ellenőrzése sikeres volt.
 
 **How to apply:** Ne ismételd a nehéz böngészőindítást változatlan erőforráshelyzetben. A pontos éles fájlegyezést és a korábban sikeres megjelenítési próbát külön bizonyítékként kezeld; a befejezetlen teljes éles böngészős kört ne állítsd sikeresnek.
+
+Hosszú, csoportokra bontott böngészős bejárásnál a lezárt mérőböngészők átmeneti profiljai is elfogyaszthatják a munkatér memóriakeretét.
+
+**Why:** A folyamatok mérsékelt RSS-e mellett is több gigabájt megosztott/cache memória gyűlt fel; a saját, már lezárt auditprofilok törlése után a rendelkezésre álló memória néhány száz MB-ról több GB-ra nőtt.
+
+**How to apply:** A RAM és a nyelvi indexelő mellett az audit saját ideiglenes profiljainak összméretét is ellenőrizd. Csoportonként, csak a böngésző bezárása után takaríts; az aktív vagy bizonytalan tulajdonú profilt és a mentett mérési eredményeket hagyd érintetlenül.

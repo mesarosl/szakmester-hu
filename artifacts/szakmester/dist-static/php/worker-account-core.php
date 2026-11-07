@@ -11,6 +11,9 @@ declare(strict_types=1);
  * storage fails closed.
  */
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 const WORKER_ACCOUNT_SESSION_NAME = 'szakmester_worker_session';
 const WORKER_ACCOUNT_VERIFY_TTL = 172800; // 48 hours
 const WORKER_ACCOUNT_RESET_TTL = 3600;    // 1 hour
@@ -569,11 +572,19 @@ function workerAccountSameOriginRequest(): bool
 
 function workerAccountPublicIdentity(array $account): array
 {
+    $firstName = (string)($account['firstName'] ?? '');
+    // Older email-only signup assigned the private login identifier as a name.
+    // Do not offer that generated placeholder as a public application name.
+    if (!empty($account['emailRegistrationConsentAt'])
+        && (string)($account['lastName'] ?? '') === ''
+        && $firstName === (string)($account['username'] ?? '')) {
+        $firstName = '';
+    }
     return [
         'id' => (string)$account['id'],
         'role' => workerAccountRole($account),
         'verified' => true,
-        'firstName' => (string)($account['firstName'] ?? ''),
+        'firstName' => $firstName,
         'lastName' => (string)($account['lastName'] ?? ''),
         'email' => (string)($account['email'] ?? ''),
         'phone' => (string)($account['phone'] ?? ''),
@@ -584,11 +595,12 @@ function workerAccountPublicIdentity(array $account): array
 
 function workerAccountMail(string $to, string $subject, string $body): bool
 {
-    $headers = [
-        'From: SZAKMESTER.HU <no-reply@szakmester.hu>',
-        'Content-Type: text/plain; charset=UTF-8',
-        'MIME-Version: 1.0',
-        'X-Content-Type-Options: nosniff',
-    ];
-    return @mail($to, $subject, $body, implode("\r\n", $headers));
+    require_once __DIR__ . '/email-registration-mailer.php';
+    $host = preg_replace('/^www\./', '', strtolower(explode(':',(string)($_SERVER['HTTP_HOST'] ?? ''))[0]));
+    $brands = ['szakmester.hu'=>'Szakmester.hu','masterbun.ro'=>'Masterbun.ro',
+        'dobrymistrz.pl'=>'Dobrymistrz.pl','fachmeister.eu'=>'Fachmeister.eu',
+        'mojmajstor.eu'=>'Mojmajstor.eu','werkbijons.eu'=>'Werkbijons.eu'];
+    // CLI scheduler passes the actual country domain; never guess an SMTP sender.
+    if (!isset($brands[$host])) return false;
+    return emailRegistrationSend(['brand'=>$brands[$host]],$to,$subject,$body);
 }

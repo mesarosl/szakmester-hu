@@ -7,6 +7,9 @@ declare(strict_types=1);
  *
  * @return array{categorySlug:string,categorySlugs:array,subcategories:array}
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function validatedMasterSpecialties(array $input): array {
     $root = dirname(__DIR__);
     $catalogue = json_decode((string)@file_get_contents($root . '/data/categories.json'), true);

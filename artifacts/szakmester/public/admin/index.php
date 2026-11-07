@@ -4941,7 +4941,9 @@ if (is_dir($imgDir)) {
 <?php elseif ($tab === 'analytics' && isAdmin()):
 // ── Analytics adatok betöltése és aggregálása ──────────────────────────────
 $analyticsFile = ADM_DIR . 'analytics.json';
-$events = file_exists($analyticsFile) ? (json_decode(file_get_contents($analyticsFile), true) ?: []) : [];
+require_once __DIR__ . '/../php/analytics-storage.php';
+$analyticsHistory = szAnalyticsReadHistory(ADM_DIR);
+$events = $analyticsHistory['events'];
 
 // Összesítések
 $today       = date('Y-m-d');
@@ -5084,6 +5086,8 @@ $browserTotal = array_sum(array_column($byBrowser, 'views'));
   <h5 class="mb-0 fw-black" style="color:var(--navy)">📈 Analitika</h5>
   <span class="text-muted small">Utolsó 30 nap — <?= count($events) ?> esemény</span>
 </div>
+
+<?php require __DIR__ . '/../php/analytics-history-panel.php'; ?>
 
 <?php if (empty($events)): ?>
 <div class="form-card">

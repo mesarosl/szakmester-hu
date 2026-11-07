@@ -11,12 +11,12 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 const directions = [
   {
     id: "master",
-    label: "Szakmesterek",
-    compactLabel: ["Szak-", "mesterek"],
+    label: "Szakemberkereső",
+    compactLabel: ["Szakember-", "kereső"],
     eyebrow: "01 / Szakemberkereső",
-    heading: "A jó munka jó emberrel kezdődik.",
-    description: "Böngésszen a szakmák között, és ismerje meg, milyen mestert keres a következő feladathoz.",
-    cta: "Szakmesterek megtekintése",
+    heading: "Szakemberkereső – Találja meg a megfelelő szakembert!",
+    description: "Villanyszerelőt, vízvezeték-szerelőt, burkolót, festőt, asztalost vagy más szakembert keres? Böngésszen a különböző szakmakategóriák között, ismerje meg a szakemberek bemutatkozását, szolgáltatásait és munkaterületeit. Találja meg az elképzeléseinek megfelelő szakembert Magyarország egész területén.",
+    cta: "Szakemberek keresése",
     href: MASTER_BASE_PATH,
     image: image("hero-carpenter.jpg"),
     fallback: image("hero-3-1408.webp"),
@@ -27,9 +27,9 @@ const directions = [
     label: "Munkabörze",
     compactLabel: ["Munka-", "börze"],
     eyebrow: "02 / Feladatok és megbízások",
-    heading: "Van egy munka a kert körül?",
-    description: "A Munkabörze a feladatok helye. A nyilvános hirdetésfeladás jelenleg szünetel; nézze meg, hogyan működik az oldal.",
-    cta: "Irány a Munkabörze",
+    heading: "Munkabörze – Új szakmai megbízások és munkalehetőségek",
+    description: "Munkát, kivitelezési megbízást vagy szakmai együttműködést keres? Böngésszen a meghirdetett munkafeladatok, építőipari megbízások és vállalkozói lehetőségek között. Találjon olyan munkát, amely megfelel szakmájának, tapasztalatának és vállalt munkaterületének.",
+    cta: "Munkalehetőségek megtekintése",
     href: JOB_BASE_PATH,
     image: image("hero-garden.jpg"),
     fallback: image("hero-2-1408.webp"),
@@ -37,39 +37,39 @@ const directions = [
   },
   {
     id: "worker",
-    label: "Munkát keresek",
-    compactLabel: ["Munkát", "keresek"],
-    eyebrow: "03 / Munkavállalóknak",
-    heading: "Új lehetőségek felé.",
-    description: "Tájékozódjon a munkakeresőknek szóló lehetőségről. A nyilvános regisztráció jelenleg szünetel.",
-    cta: "Munkakereső oldal",
-    href: "/munkat-keresok",
+    label: "Álláshirdetők",
+    compactLabel: ["Állás-", "hirdetők"],
+    eyebrow: "03 / Munkáltatóknak",
+    heading: "Álláshirdetők – Keressen új munkatársakat!",
+    description: "Munkatársat, szakmunkást, segédmunkást vagy tapasztalt szakembert keres vállalkozásához? Tegye közzé álláshirdetését, mutassa be az elvárásokat, a munkavégzés helyét és a kínált feltételeket. Érje el azokat az álláskeresőket, akik az Ön által kínált munkalehetőség iránt érdeklődnek.",
+    cta: "Álláshirdetés feladása",
+    href: "/munkat-keresok?nezet=allashirdetok&feladas=1",
     image: image("hero-jobseeker.jpg"),
     fallback: image("hero-1.png"),
     alt: "Szakember villamos munkán dolgozik",
   },
   {
     id: "ads",
-    label: "Mesterhirdetések",
-    compactLabel: ["Mester-", "hirdetések"],
-    eyebrow: "04 / Mestereknek",
-    heading: "A szakma mögött emberek állnak.",
-    description: "Ismerje meg a mesterek hirdetési felületét. Új nyilvános hirdetések feladása átmenetileg szünetel.",
-    cta: "Mesterhirdetések oldala",
-    href: "/mesterek-hirdetesei",
+    label: "Álláshirdetések",
+    compactLabel: ["Állás-", "hirdetések"],
+    eyebrow: "04 / Álláskeresőknek",
+    heading: "Álláshirdetések – Böngésszen a meghirdetett állások között!",
+    description: "Új munkahelyet vagy szakmájának megfelelő állást keres? Tekintse meg a vállalkozások és munkáltatók aktuális álláshirdetéseit. Keressen szakma, foglalkozás és munkavégzési hely szerint, ismerje meg a munkakörülményeket, és vegye fel a kapcsolatot a hirdetővel.",
+    cta: "Álláshirdetések megtekintése",
+    href: "/munkat-keresok?nezet=allashirdetesek",
     image: image("hero-masters.jpg"),
     fallback: image("hero-3-1408.webp"),
     alt: "Szakemberek közösen néznek át egy tervrajzot a műhelyben",
   },
   {
     id: "shop",
-    label: "Online piac és bérlés",
-    compactLabel: ["Online piac", "és bérlés"],
-    eyebrow: "05 / Online piac és bérlés",
-    heading: "Eszközök helye. Hamarosan.",
-    description: "Ismerje meg az online piac és a bérlés tervezett felületét. Jelenleg nincsenek megvásárolható termékek.",
-    cta: "Online piac és bérlés",
-    href: "/webshop",
+    label: "Webshop és bérlés",
+    compactLabel: ["Webshop", "és bérlés"],
+    eyebrow: "05 / Webshop és bérlés",
+    heading: "Webshop – Szerszámok, gépek és szakmai felszerelések",
+    description: "Fedezze fel a szakmunkákhoz és kivitelezési feladatokhoz kapcsolódó termékek, szerszámok és gépek leendő kínálatát. A webshop és a bérlési lehetőségek célja, hogy a szakemberek és vállalkozások egy helyen tájékozódhassanak a munkavégzéshez szükséges eszközökről. Jelenleg nincs elérhető vásárlási vagy bérlési szolgáltatás.",
+    cta: "Webshop megtekintése",
+    href: "/premium-shop/index.php",
     image: image("hero-shop.jpg"),
     fallback: image("hero-3-1408.webp"),
     alt: "Asztalos munkája és szerszámai egy műhelyben",
@@ -199,7 +199,7 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
 
   return (
     <section
-      className={`direction-hero${rotationPaused ? " is-paused" : ""}`}
+      className={`direction-hero hu-home-slider-copy${rotationPaused ? " is-paused" : ""}`}
       aria-label="Fedezze fel a Szakmester.hu öt területét"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -212,7 +212,8 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
         <div className="direction-hero__intro">
           <div>
             <p className="direction-hero__kicker">Szakmester.hu / Fedezze fel</p>
-            <h1>Merre <em>induljon?</em></h1>
+            <h1>Találja meg a megfelelő szakembert, munkát vagy üzleti lehetőséget!</h1>
+            <p className="direction-hero__lead">A Szakmester.hu egy közös platform, ahol szakemberek, vállalkozások, munkáltatók és megrendelők találkozhatnak. Keressen szakembert, találjon szakmai megbízást, tegyen közzé álláshirdetést, vagy ismerje meg a különböző szakmai lehetőségeket Magyarország egész területén.</p>
           </div>
           <span className="direction-hero__count">01 — 05</span>
         </div>
@@ -263,7 +264,7 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
             key={direction.id}
             className={`direction-hero__image${index === active ? " is-active" : ""}`}
             src={direction.mediaType === "image" ? direction.mediaUrl : direction.tileImage}
-            alt={index === active ? directions[index].alt : ""}
+            alt={directions[index].alt}
             aria-hidden={index !== active}
             loading={index === 0 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "auto"}

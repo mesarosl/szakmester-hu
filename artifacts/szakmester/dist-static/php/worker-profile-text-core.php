@@ -4,6 +4,9 @@ declare(strict_types=1);
 /**
  * Shared moderation predicate for text that is exposed as a public profile field.
  */
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function workerProfilePublicTextIsSafe(string $value): bool
 {
     $contactMatch = preg_match(

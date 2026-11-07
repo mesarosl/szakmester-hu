@@ -466,3 +466,283 @@
   .sza-trial__image,
   .sza-trial__button { transition: none; }
 }
+
+/* slot-two-layout: full-width, compact advertising surface */
+:root { --slot-two-label: "Reklám felület"; }
+:root:lang(de) { --slot-two-label: "Werbefläche"; }
+:root:lang(nl) { --slot-two-label: "Advertentieruimte"; }
+:root:lang(ro) { --slot-two-label: "Spațiu publicitar"; }
+:root:lang(pl) { --slot-two-label: "Powierzchnia reklamowa"; }
+:root:lang(it) { --slot-two-label: "Spazio pubblicitario"; }
+:root:lang(sl) { --slot-two-label: "Oglaševalski prostor"; }
+:root:lang(hr), :root:lang(bs), :root:lang(sr-Latn) { --slot-two-label: "Reklamni prostor"; }
+:root:lang(sr-Cyrl), :root:lang(sr):not(:lang(sr-Latn)) { --slot-two-label: "Рекламни простор"; }
+:root:lang(mk) { --slot-two-label: "Рекламен простор"; }
+:root:lang(mk-Latn) { --slot-two-label: "Reklamen prostor"; }
+
+.managed-banner-slot[data-slot-number="2"]:not(.sza-trial-slot),
+.banner-region.banner-region--middle {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-block: 0.75rem;
+  padding: 2.5rem 0 0;
+  border-top: 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.managed-banner-slot[data-slot-number="2"]:not(.sza-trial-slot)::before,
+.banner-region.banner-region--middle::before {
+  content: var(--slot-two-label);
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  display: block;
+  max-width: calc(100% - 2rem);
+  padding: 0;
+  background: transparent;
+  color: #f97316;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 1;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+
+.managed-banner-slot[data-slot-number="2"] > .managed-banner {
+  --sb-height: 120px !important;
+  width: 100%;
+  max-width: none;
+  min-height: 120px;
+  margin-inline: 0;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner__copy {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner:not(:has(.managed-banner__media)) .managed-banner__copy {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner__media {
+  min-height: 120px;
+}
+/* The photograph itself spans the entire surface, not a separate half-column. */
+.managed-banner-slot[data-slot-number="2"] > .managed-banner--editorial,
+.banner-region--middle .banner-card:has(.banner-card__image) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 180px;
+  overflow: hidden;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__media,
+.banner-region--middle .banner-card__image-link,
+.banner-region--middle .banner-card > .banner-card__image {
+  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__media img,
+.banner-region--middle .banner-card__image-link img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__copy,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__content {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  color: #fff7e9;
+  background: linear-gradient(90deg, rgb(10 24 55 / 93%), rgb(10 24 55 / 68%) 65%, rgb(10 24 55 / 24%));
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__eyebrow,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__eyebrow {
+  color: #ffb274;
+}
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__title,
+.managed-banner-slot[data-slot-number="2"] .managed-banner--editorial .managed-banner__body,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__title,
+.banner-region--middle .banner-card:has(.banner-card__image) .banner-card__body {
+  color: inherit;
+}
+.banner-region--middle .banner-region__list {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 0.75rem;
+}
+.banner-region--middle .banner-card {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+.banner-region--middle .banner-card__content {
+  padding: 1rem;
+}
+.managed-banner-slot[data-network-surface] .managed-banner {
+  background: #f5f1e9;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.managed-banner-slot[data-network-surface] .managed-banner__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+.managed-banner-slot[data-network-surface] .managed-banner__body {
+  white-space: pre-line;
+}
+.managed-banner-slot[data-network-surface] .managed-banner__cta {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: #f97316;
+  color: #102047;
+  font-weight: 800;
+  text-decoration: none;
+}
+.managed-banner-slot[data-network-surface] .managed-banner__copy:empty {
+  display: none;
+}
+/* home-workflow-layout: consistent full-width, square-edged job-market guide */
+.editorial-workflow,
+[data-home-workflow] {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-workflow *,
+.editorial-workflow *::before,
+.editorial-workflow *::after,
+[data-home-workflow] *,
+[data-home-workflow] *::before,
+[data-home-workflow] *::after {
+  border-radius: 0 !important;
+}
+.editorial-workflow .container,
+.editorial-workflow .workflow-inner,
+[data-home-workflow] > .container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: clamp(1rem, 2.5vw, 2rem) !important;
+  box-sizing: border-box;
+}
+.editorial-workflow .information-guide,
+.editorial-workflow .ih-live-guide--job,
+.editorial-workflow .home-job-guide,
+[data-home-workflow] .information-guide,
+[data-home-workflow] .ih-live-guide--job,
+[data-home-workflow] > .container > .flex {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+.editorial-workflow .information-guide__frame,
+.editorial-workflow .ih-live-guide__card,
+.editorial-workflow .home-job-guide,
+[data-home-workflow] .information-guide__frame,
+[data-home-workflow] .ih-live-guide__card {
+  width: 100%;
+  min-width: 0;
+}
+/* home-package-panels: square cards with on-page modal detail windows */
+[data-package-section] *,
+[data-package-section] *::before,
+[data-package-section] *::after { border-radius: 0 !important; }
+[data-package-container],
+[data-package-section],
+[data-package-section] > .container,
+[data-package-section] > .container > .grid {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+[data-package-card] { transform: none !important; cursor: pointer; min-width: 0; }
+.package-details-toggle,
+.package-details-panel__close {
+  display: block;
+  padding: .8rem 1rem;
+  border: 1px solid #f97316;
+  background: #f97316;
+  color: #102047;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.package-details-toggle { margin-top: 1.25rem; width: 100%; }
+.package-details-toggle:focus-visible,
+.package-details-panel__close:focus-visible,
+.package-details-panel__heading:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.package-details-panel[hidden] { display: none !important; }
+.package-details-panel {
+   position: fixed;
+   inset: 0;
+   width: min(760px, calc(100% - 2rem));
+   max-width: none;
+   max-height: calc(100dvh - 2rem);
+   margin: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 2px solid #f97316;
+   border-radius: 0;
+  background: #fffaf2;
+  color: #102047;
+  box-sizing: border-box;
+   overflow-y: auto;
+  overflow-wrap: anywhere;
+   box-shadow: 0 24px 80px #0005;
+}
+.package-details-panel::backdrop { background: rgba(5, 15, 35, .72); }
+html[data-package-modal-open] { overflow: hidden !important; }
+.package-details-panel__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.package-details-panel__heading { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; }
+.package-details-panel__close { flex-shrink: 0; }
+.package-details-panel__note { margin-block: 1rem; padding: 1rem; border-left: 3px solid #f97316; background: #fff0d8; }
+.package-details-panel__body p,
+.package-details-panel__body ul { color: #334155; margin-block: 1rem; min-height: 0; }
+.package-details-panel__body ul { list-style: none; padding-left: 0; }
+.package-details-panel__body li { margin-block: .65rem; }
+@media (max-width: 600px) {
+  .package-details-panel__bar { flex-direction: column; }
+  .package-details-panel__close { width: 100%; }
+}
+/* home-paid-ads: three separate advertisers in position 3 */
+.paid-advertisements { width:100%; max-width:none; box-sizing:border-box; padding:1.25rem 0; }
+.paid-advertisements__title { margin:0 0 1rem; text-align:center; color:#f97316; font-size:clamp(1.5rem,3vw,2rem); font-weight:800; }
+.paid-advertisements__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.paid-advertisements__card { min-width:0; border:1px solid #d6d9df; background:#fffaf2; overflow:hidden; }
+.paid-advertisements__card--empty { min-height:200px; display:flex; align-items:center; justify-content:center; }
+.paid-advertisements__empty { color:#475569; text-align:center; padding:1rem; }
+.paid-advertisements__card .managed-banner-slot { width:100%; margin:0; padding:0; }
+.paid-advertisements__card .managed-banner { width:100%!important; max-width:none!important; min-height:200px; height:auto!important; display:flex; flex-direction:column; }
+.paid-advertisements__card .managed-banner__media { width:100%; min-height:140px; height:160px; }
+.paid-advertisements__card .managed-banner__media img,
+.paid-advertisements__card .managed-banner__media iframe { width:100%; height:100%; object-fit:cover; border:0; }
+.paid-advertisements__card .managed-banner__copy { position:relative!important; inset:auto!important; padding:1rem; box-sizing:border-box; }
+.paid-advertisements__card .managed-banner__title { font-size:clamp(1.2rem,2vw,1.6rem); }
+.paid-advertisements *, .paid-advertisements *::before, .paid-advertisements *::after { border-radius:0!important; }
+.country-ad-slot--footer.paid-advertisements { display:block; height:auto; min-height:0; }
+@media(max-width:700px) { .paid-advertisements__grid { grid-template-columns:1fr; } }

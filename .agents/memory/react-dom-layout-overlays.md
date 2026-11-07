@@ -11,6 +11,12 @@ Az új React-előnézet önmagában nem igazolja az éles, régi bundle fölé h
 
 **How to apply:** Legacy és modern megjelenítés együttes támogatásakor mindkét tényleges útvonalon ellenőrizz; a statikus szintaxis- és típusellenőrzés nem bizonyítja a megfigyelők idempotenciáját.
 
+A szerveroldali tartalék `<main>` nem bizonyítja, hogy a végleges, régi React-oldalon is marad ilyen elem. A szöveg és a SEO egyeztetése a késői React-frissítéseket is vegye figyelembe, ne csak az első beszúrást.
+
+**Why:** A helyes nyers HTML után a régi React eltávolította a tartalék konténert; máskor a már helyes címet és főcímet egy későbbi React-frissítés írta vissza. A szkript betöltése, a kezdeti HTTP-metaadat és az egyszeri sikeres navigáció ezért nem bizonyította az újratöltés utáni állapotot.
+
+**How to apply:** A hidratált éles DOM legyen a befogadó konténer referenciája, a React saját elemeinek áthelyezése nélkül. Ellenőrizd az újratöltést is. A megfigyelő csak tényleges eltéréskor javítson, a saját helyes változásai ne indítsanak új ciklust.
+
 **Why:** A munkakeresői oldal hirdetési/lábléc-csomópontjainak áthelyezése után egy későbbi, aszinkron React-frissítés idegen szülőben kereste a beszúrási referenciaelemét. Az insertBefore hiba az egész előnézeti oldalt eltüntette, miközben a JS szintaktikailag helyes volt.
 
 **How to apply:** Az éles legacy-bundle-re épülő elrendezési javításoknál őrizd meg az eredeti DOM-tulajdonost és a későbbi frissítések lehetőségét. Link/szöveg alapú tartalom alsó megjelenése csak szinkronizált tükrözéssel és helyreállítással elfogadható; gombokat, űrlapokat, lejátszókat vagy állapotot ne másolj funkcionális pótlékként.
@@ -95,3 +101,9 @@ hirdetés ezért nem a meglévők után jelent meg.
 
 **How to apply:** Több egymás utáni betöltést és az azonosítók egyediségét
 ellenőrizd az eredeti megjelenítővel. A szűrésváltás külön visszaállítási eset.
+
+Az előírt szövegnek vagy elhelyezésnek egyetlen gazdája legyen; a globális elnevezés-honosító és a reklámelhelyező is tartsa tiszteletben a jóváhagyott helyi tartalmi határt.
+
+**Why:** A közös piactér-elnevező felülírta a jóváhagyott sliderfeliratot, a reklámkezelő pedig a közvetlenül a slider alá kért bemutatkozó elé szúrta a reklámot. A külön-külön helyes igazító megfigyelők egymást is visszaállíthatják.
+
+**How to apply:** Ne csak újabb visszaigazító megfigyelőt adj hozzá: a korábbi író célterületét vagy elhelyezési horgonyát is egyeztesd. Az üresjárati ellenőrzés a saját szövegek váltogatását vizsgálja, ne várjon nulla DOM-mutációt az időzített sliderektől és meglévő belső annotátoroktól.

@@ -1,0 +1,249 @@
+{
+  "version": 2,
+  "questionCount": 35,
+  "secondsPerQuestion": 18,
+  "purpose": "Önkéntes, helyben kiértékelt gyakorlás. Nem hitelesített vizsga vagy munkaalkalmassági felmérés.",
+  "contentNote": "Témakörönként 333 alap-, 333 haladó és 333 nehéz kérdésváltozat, több feladattípusból. A 35 kérdés véletlenszerűen kerül a körbe. A nehézség szerkesztői besorolás, nem szabványos vizsgaszint; a nyelvi készletekben a mondatkörnyezet is változik. Nem 999 különböző tananyagtéma csoportonként.",
+  "categories": [
+    {
+      "id": "arithmetic",
+      "title": "Számolás",
+      "description": "Alapműveletek, pénz, idő, darabszám és átlag. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/arithmetic-levels-v2.json"
+    },
+    {
+      "id": "math",
+      "title": "Matematika",
+      "description": "Egyenletek, arányok, sorozatok és geometriai alapok. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/math-levels-v2.json"
+    },
+    {
+      "id": "percent",
+      "title": "Százalékszámítás",
+      "description": "Kedvezmény, emelés, részarány és százalékpont. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/percent-levels-v2.json"
+    },
+    {
+      "id": "physics",
+      "title": "Fizika",
+      "description": "Sebesség, erő, energia, sűrűség és elméleti villamosságtan. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/physics-levels-v2.json"
+    },
+    {
+      "id": "chemistry",
+      "title": "Kémia",
+      "description": "Atomok, molekulák, oldatok és alapvető anyagszámítások. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/chemistry-levels-v2.json"
+    },
+    {
+      "id": "practice",
+      "title": "Gyakorlati tapasztalat",
+      "description": "Munkaköri helyzetváltozatok: biztonság, mérés, ellenőrzés és átadás. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/practice-levels-v2.json"
+    },
+    {
+      "id": "behavior",
+      "title": "Munkahelyi viselkedés",
+      "description": "Helyzetváltozatok: őszinteség, együttműködés, kommunikáció és felelősség. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/behavior-levels-v2.json"
+    },
+    {
+      "id": "music",
+      "title": "Zenei tudás",
+      "description": "Ritmus, hangérték, tempó, ütem és hangköz. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/music-levels-v2.json"
+    },
+    {
+      "id": "science",
+      "title": "Tudományos alapok",
+      "description": "Sejtek, DNS, mértékegységek, optika és tudományos modellfeladatok. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/science-levels-v2.json"
+    },
+    {
+      "id": "logic",
+      "title": "Logikai teszt",
+      "description": "Következtetés, feltételek, halmazok, sorozatszabályok és összetett logikai összefüggések.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/logic-levels-v2.json"
+    },
+    {
+      "id": "mixed",
+      "title": "Vegyes tudás",
+      "description": "Vegyes feladatok a többi 19 témakörből, három nehézségi szinten.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/mixed-levels-v2.json"
+    },
+    {
+      "id": "english",
+      "title": "Angol",
+      "description": "névelők, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/english-levels-v2.json"
+    },
+    {
+      "id": "german",
+      "title": "Német",
+      "description": "Névelők és esetek, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/german-levels-v2.json"
+    },
+    {
+      "id": "italian",
+      "title": "Olasz",
+      "description": "névelők, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/italian-levels-v2.json"
+    },
+    {
+      "id": "romanian",
+      "title": "Román",
+      "description": "Határozatlan névelők, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/romanian-levels-v2.json"
+    },
+    {
+      "id": "hungarian",
+      "title": "Magyar",
+      "description": "Helyesírás, a/az névelő, jelen idejű igeragozás és számnevek írása. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/hungarian-levels-v2.json"
+    },
+    {
+      "id": "dutch",
+      "title": "Holland",
+      "description": "De/het és een névelők, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/dutch-levels-v2.json"
+    },
+    {
+      "id": "french",
+      "title": "Francia",
+      "description": "Névelők, helyesírás, jelen idő és hagyományosan írt számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/french-levels-v2.json"
+    },
+    {
+      "id": "spanish",
+      "title": "Spanyol",
+      "description": "névelők, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/spanish-levels-v2.json"
+    },
+    {
+      "id": "portuguese",
+      "title": "Portugál",
+      "description": "Európai portugál feladatok: névelők, helyesírás, jelen idő és számnevek. Haladó és nehezebb feladatokkal is.",
+      "count": 999,
+      "difficultyCounts": {
+        "basic": 333,
+        "intermediate": 333,
+        "advanced": 333
+      },
+      "file": "job-seeker-tests/portuguese-levels-v2.json"
+    }
+  ]
+}

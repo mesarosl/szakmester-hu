@@ -1,6 +1,9 @@
 <?php
 // Visszaadja az admin által kézzel szerkesztett mester override-okat
 // Dump script hívja deploy előtt — a social linkek így kerülnek bele a masters.json-ba
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 
 $key = $_GET['key'] ?? '';

@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+
+/* HU PHP HEADER PRIVACY */
+if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 
@@ -13,7 +16,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
 
 $parentSlug = (string)($_GET['parent'] ?? '');
 $childSlug = (string)($_GET['slug'] ?? '');
-if (!preg_match('/^[a-z0-9-]{1,160}$/', $parentSlug) ||
+$all = ($_GET['all'] ?? '') === '1' && $parentSlug === '' && $childSlug === '';
+if ($all) header('Access-Control-Allow-Origin: *');
+if ((!$all && !preg_match('/^[a-z0-9-]{1,160}$/', $parentSlug)) ||
     ($childSlug !== '' && !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $childSlug))) {
     http_response_code(400);
     echo json_encode(['error' => 'Invalid category slug']);
@@ -35,6 +40,24 @@ $children = is_file($subcategoriesFile) ? readSubcategoryList($subcategoriesFile
 if ($catalogue === null || $children === null) {
     http_response_code(503);
     echo json_encode(['error' => 'Az alkategóriák jelenleg nem érhetők el.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($all) {
+    $activeParents = [];
+    foreach ($catalogue as $category) {
+        if (is_array($category) && ($category['isActive'] ?? true)) $activeParents[(string)($category['slug'] ?? '')] = true;
+    }
+    $public = [];
+    foreach ($children as $child) {
+        if (!is_array($child) || !isset($activeParents[(string)($child['parentSlug'] ?? '')])) continue;
+        $public[] = [
+            'id' => $child['id'] ?? null, 'parentSlug' => (string)$child['parentSlug'],
+            'slug' => (string)($child['slug'] ?? ''), 'name' => (string)($child['name'] ?? ''),
+        ];
+    }
+    usort($public, static fn($a, $b) => strcmp($a['name'], $b['name']));
+    echo json_encode($public, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 

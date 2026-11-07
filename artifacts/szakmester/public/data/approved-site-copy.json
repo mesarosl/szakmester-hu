@@ -1,0 +1,93 @@
+{
+  "version": "hu-copy-20261106",
+  "origin": "https://www.szakmester.hu",
+  "image": "/opengraph.jpg",
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "Szakember kereső és szakmunka hirdetés | SzakMester.hu",
+      "description": "Keressen szakembert Magyarországon, találjon szakmai megbízásokat, adjon fel munkafeladatot vagy tegyen közzé álláshirdetést a SzakMester.hu oldalon!",
+      "h1": "Találja meg a megfelelő szakembert, munkát vagy üzleti lehetőséget!",
+      "intro": "A Szakmester.hu egy közös platform, ahol szakemberek, vállalkozások, munkáltatók és megrendelők találkozhatnak. Keressen szakembert, találjon szakmai megbízást, tegyen közzé álláshirdetést, vagy ismerje meg a különböző szakmai lehetőségeket Magyarország egész területén.",
+      "heading": "Szakmai lehetőségek határok nélkül – egy platform, több ország, nagyobb elérés!",
+      "paragraphs": [
+        "A Szakmester.hu egy folyamatosan bővülő nemzetközi szakmai és üzleti platform, amely összekapcsolja a szakembereket, vállalkozásokat, munkáltatókat és megrendelőket. Célunk, hogy egyetlen felületen biztosítsunk lehetőséget szakemberkeresésre, munkavállalásra, álláshirdetésre, kivitelezési megbízások közzétételére és új üzleti kapcsolatok kialakítására.",
+        "Platformunk nem áll meg Magyarország határainál! A Szakmester.hu nemzetközi terjeszkedésének keretében Hollandia, Németország, Olaszország, a balkáni országok és Törökország piacain is jelen kíván lenni. Ezzel új lehetőségeket teremtünk azoknak a magyar és külföldi szakembereknek, vállalkozásoknak és munkáltatóknak, akik saját országukon kívül is szeretnének munkát vállalni, megbízásokat találni vagy új üzleti partnereket elérni.",
+        "Hirdesse meg szolgáltatását, vállalkozását, állásajánlatát vagy munkafeladatát több országban is! Az adott ország működő, hirdetésfogadásra megnyitott Szakmester oldalán külön is tegye közzé hirdetését: ezzel további érdeklődőket érhet el, növelheti hirdetése láthatóságát, és egy újabb lehetőséget teremthet magának a munkaszerzésre és az üzleti kapcsolatépítésre. A megjelenés az adott ország feltételeihez és jóváhagyásához kötött; a hirdetések nem kerülnek át automatikusan más országok oldalaira.",
+        "Legyen szó villanyszerelésről, vízvezeték-szerelésről, festésről, burkolásról, építőipari kivitelezésről, felújításról, gépészeti munkákról vagy más szakmai szolgáltatásról, célunk, hogy a megfelelő szakember és a megfelelő megrendelő egymásra találjon.",
+        "A munkáltatók új munkatársakat kereshetnek, a szakemberek új álláslehetőségeket és kivitelezési megbízásokat találhatnak, a vállalkozások pedig a működő országos felületeken bemutathatják szolgáltatásaikat. A külföldi munkalehetőség, a szakmunkás állás és az építőipari munka keresésekor mindig tájékozódjon a helyi munkavállalási és vállalkozási feltételekről.",
+        "Ne korlátozza lehetőségeit egyetlen országra! Használja ki a nemzetközi megjelenés előnyeit, mutassa be szakmai tevékenységét, és tegye közzé hirdetését az adott ország működő Szakmester platformján is!",
+        "Szakmester.hu – Több ország, több lehetőség, több szakmai kapcsolat!"
+      ],
+      "links": [["Szakemberkereső", "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester"], ["Munkafeladatok és megbízások", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"], ["Álláshirdetők", "/munkat-keresok?nezet=allashirdetok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"], ["Szakemberek hirdetései", "/mesterek-hirdetesei"], ["Webshop és eszközbérlés", "/premium-shop/index.php"], ["Álláskeresők", "/munkat-keresok"]]
+    },
+    "masters": {
+      "path": "/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester",
+      "title": "Szakember kereső – Mesterek, szerelők, szakik | SzakMester.hu",
+      "description": "Szakembert keres? Találjon villanyszerelőt, vízvezeték-szerelőt, festőt, burkolót, kőművest vagy más szakembert Magyarországon, település szerint.",
+      "h1": "Szakemberkereső – Találja meg a megfelelő szakembert!",
+      "heading": "Szakemberkeresés település és szakma szerint",
+      "paragraphs": ["Megbízható szakembert keres otthona, vállalkozása vagy ingatlana munkáihoz? A SzakMester.hu segítségével különböző szakmák és szolgáltatások között böngészhet, és megkeresheti az Önnek megfelelő szakembert.", "Oldalunkon többek között az alábbi szakemberek bemutatkozásait és szolgáltatásait keresheti:", "Válasszon szakmát, keressen a települések és kategóriák között, majd vegye fel a kapcsolatot a megfelelő szolgáltatóval."],
+      "items": ["Villanyszerelő, vízvezeték-szerelő, gázszerelő.", "Fűtésszerelő, klímaszerelő, légtechnikai szakember.", "Festő, burkoló, kőműves, gipszkartonszerelő.", "Ács, tetőfedő, bádogos, asztalos.", "Lakatos, hegesztő, gépészeti szakember.", "Autószerelő, autóvillamossági szakember.", "Takarító, kertész, karbantartó.", "Fodrász, kozmetikus és egyéb szolgáltatók."],
+      "links": [["Szakemberkeresés", "#hu-public-results-title"], ["Regisztráció szakemberként", "/registration.php?country=hu&role=master"]]
+    },
+    "jobs": {
+      "path": "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok",
+      "title": "Szakmunka és megbízások – Munkafeladatok | SzakMester.hu",
+      "description": "Böngésszen szakmai munkafeladatok és megbízások között, vagy adjon fel szakmunkát. Felújítás, szerelés, javítás és szolgáltatási igények egy helyen.",
+      "h1": "Munkafeladatok és megbízások szakembereknek",
+      "heading": "Munkabörze – szakmunka és szolgáltatási igények",
+      "paragraphs": ["A Munkabörzén megrendelők által közzétett szakmunka- és szolgáltatási igények között kereshet. Ez a felület elvégzendő feladatokról és megbízásokról szól, nem munkáltatói álláshirdetésekről.", "Szakembert, kivitelezőt vagy vállalkozót keres egy elvégzendő feladathoz? A SzakMester.hu munkafeladási felületén bemutathatja, milyen munkára keres szakembert."],
+      "links": [["Munkafeladás", "/munka-feladas.php"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"]]
+    },
+    "post": {
+      "path": "/munka-feladas.php",
+      "title": "Szakmunka feladás és szakember megbízása | SzakMester.hu",
+      "description": "Adjon fel szakmai munkát, keressen kivitelezőt vagy szakembert! Lakásfelújítás, építőipari munka, szerelés és egyéb megbízások egy helyen.",
+      "h1": "Adja fel munkáját, és találjon megfelelő szakembert!",
+      "heading": "Milyen adatokat érdemes megadni?",
+      "paragraphs": ["Szakembert, kivitelezőt vagy vállalkozót keres egy elvégzendő feladathoz? A SzakMester.hu munkafeladási felületén bemutathatja, milyen munkára keres szakembert.", "Legyen szó lakásfelújításról, festésről, burkolásról, villanyszerelésről, vízvezeték-szerelésről, építési munkáról vagy egyéb szolgáltatásról, részletesen írja le az elvégzendő feladatot.", "A pontos munkaleírás segíti a szakembereket abban, hogy felmérjék a feladatot, és megfelelő ajánlatot adhassanak."],
+      "items": ["A munka megnevezése.", "Az elvégzendő feladat részletes leírása.", "A munkavégzés helyszíne.", "A tervezett kezdési időpont.", "A rendelkezésre álló költségkeret, ha ismert.", "Fényképek vagy további információk."],
+      "links": [["Munkafeladás", "#hu-job-form"], ["További munkafeladatok", "/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok"]]
+    },
+    "workers": {
+      "path": "/munkat-keresok",
+      "title": "Álláskeresők és álláshirdetők – Állásbörze | SzakMester.hu",
+      "description": "Álláskeresők és munkáltatók közös állásbörzéje. Keressen szakmai munkalehetőséget, mutassa be tapasztalatait vagy hirdessen meg betölthető állást.",
+      "h1": "Álláskeresők és álláshirdetők – szakmai lehetőségek",
+      "heading": "Külön felület álláskeresőknek és munkáltatóknak",
+      "paragraphs": ["Álláskeresőként bemutathatja tapasztalatait és a keresett munkát. Munkáltatóként betölthető pozíciót hirdethet, vagy a hozzájárulással közzétett, jóváhagyott álláskeresői profilok között böngészhet.", "Az álláshirdető céget vagy vállalkozót jelent, aki munkatársat keres; az álláshirdetés pedig a meghirdetett munkalehetőség."],
+      "links": [["Álláskeresői regisztráció", "/registration.php?country=hu&role=worker"], ["Álláshirdetők", "/munkat-keresok?nezet=allashirdetok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"]]
+    },
+    "employers": {
+      "path": "/munkat-keresok?nezet=allashirdetok",
+      "title": "Álláshirdetés feladás – Munkaerő keresése | SzakMester.hu",
+      "description": "Munkatársat, szakmunkást vagy tapasztalt szakembert keres? Adjon fel álláshirdetést, mutassa be az álláslehetőséget, és érje el a megfelelő jelentkezőket!",
+      "h1": "Álláshirdetők – Hirdessen meg álláslehetőséget!",
+      "heading": "Munkatársat keres vállalkozásába?",
+      "paragraphs": ["Munkatársat, szakmunkást, kivitelezőt vagy tapasztalt szakembert keres vállalkozásába?", "A SzakMester.hu lehetőséget biztosít vállalkozásoknak, cégeknek és munkáltatóknak, hogy bemutassák betölthető pozícióikat, és álláshirdetéseikkel elérjék a megfelelő szakmai közönséget.", "Akár építőipari szakmunkást, villanyszerelőt, vízvezeték-szerelőt, festőt, burkolót, gépkezelőt, karbantartót vagy más szakképzett munkatársat keres, hirdetésében részletesen bemutathatja az elvárásokat és a munkafeltételeket."],
+      "items": ["Építőipari állások és szakmunkás állások.", "Villanyszerelői és gépészeti munkakörök.", "Festő, burkoló és kőműves állások.", "Asztalos, lakatos és hegesztő állások.", "Szerelői és karbantartói munkakörök.", "Betanított és segédmunkák.", "Teljes munkaidős és részmunkaidős állások.", "Alkalmi és projektalapú munkalehetőségek."],
+      "detailsHeading": "Álláshirdetésében adja meg:",
+      "details": ["A betöltendő munkakör megnevezését.", "A munkavégzés helyét.", "A szükséges szakmai tapasztalatot.", "Az elvárt végzettséget vagy képesítést.", "A munkavégzés időtartamát és formáját.", "A bérezést vagy fizetési feltételeket.", "A jelentkezés módját és a kapcsolattartási adatokat."],
+      "links": [["Álláshirdetés feladása", "/registration.php?country=hu&role=master&mode=login"], ["Álláskeresők", "/munkat-keresok"], ["Álláshirdetések", "/munkat-keresok?nezet=allashirdetesek"]]
+    },
+    "offers": {
+      "path": "/munkat-keresok?nezet=allashirdetesek",
+      "title": "Álláshirdetések – Szakmai munkalehetőségek | SzakMester.hu",
+      "description": "Böngésszen a meghirdetett szakmai álláslehetőségek között. Munkavégzési hely, munkakör és munkavégzési forma alapján keresse az Önnek megfelelő állást.",
+      "h1": "Álláshirdetések – meghirdetett munkalehetőségek",
+      "heading": "Álláslehetőségek és munkaerő keresése",
+      "paragraphs": ["Az álláshirdetések munkáltatók által meghirdetett, betölthető pozíciókat jelentenek. A megjelenő hirdetések között a helyszín, a munkakör és a munkavégzés formája szerint kereshet.", "Új munkatársat keres? Az álláshirdetői nézetben bemutathatja az elvárásokat és a munkafeltételeket. Ha nincs találat, nem jelenítünk meg kitalált álláshirdetéseket."],
+      "links": [["Álláshirdetés feladása", "/munkat-keresok?nezet=allashirdetok"], ["Álláskeresők", "/munkat-keresok"]]
+    },
+    "ads": {
+      "path": "/mesterek-hirdetesei",
+      "title": "Szakemberek hirdetései – Szakmai lehetőségek | SzakMester.hu",
+      "description": "Szakemberek és vállalkozók hirdetései egy helyen. Keressen szakmai partnert, alvállalkozót, munkatársat, szerszámot vagy szakmai lehetőséget.",
+      "h1": "Szakemberek hirdetései és szakmai lehetőségek",
+      "heading": "Szakmai kapcsolatok és hirdetések",
+      "paragraphs": ["A SzakMester.hu szakemberek és vállalkozók számára is lehetőséget biztosít szakmai hirdetéseik közzétételére.", "Keressen szakmai partnert, alvállalkozót, munkatársat, szállást vagy szakmájához kapcsolódó eszközöket. Tegye közzé saját hirdetését, és mutassa be, milyen lehetőséget kínál a szakmai közösség számára.", "A hirdetési felület különböző szakmai kategóriákat foglal magában, hogy az érdeklődők könnyebben megtalálják a számukra fontos információkat."],
+      "links": [["Hirdetések böngészése", "#hu-master-ad-list"], ["Hirdetés feladása – mesterfiók", "/master/dashboard.php"]]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+(()=>{const r=new URL("../",document.currentScript.src);const l=document.createElement("link");l.rel="stylesheet";l.href=new URL("css/daily-tips-af22a2552670.css",r);document.head.append(l);const s=document.createElement("script");s.src=new URL("js/daily-tips-42d5a6800b25.js",r);document.body.append(s)})();
