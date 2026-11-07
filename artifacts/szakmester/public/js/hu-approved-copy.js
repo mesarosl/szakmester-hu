@@ -64,10 +64,12 @@
     const entry=page.slider[index],story=hero.querySelector(".direction-hero__story");
     const intro=hero.querySelector(".direction-hero__intro h1");
     if(intro && entry){
-      if(intro.textContent!==entry.heading)intro.textContent=entry.heading;
+      const heading=entry.introHeading ?? entry.heading;
+      if(intro.textContent!==heading)intro.textContent=heading;
       let lead=hero.querySelector(".direction-hero__lead");
       if(!lead){lead=element("p");lead.className="direction-hero__lead";intro.after(lead);}
-      if(lead.textContent!==entry.description)lead.textContent=entry.description;
+      const description=entry.introDescription ?? entry.description;
+      if(lead.textContent!==description)lead.textContent=description;
       const count=hero.querySelector(".direction-hero__count");
       const value=`0${index+1} — 05`;
       if(count && count.textContent!==value)count.textContent=value;

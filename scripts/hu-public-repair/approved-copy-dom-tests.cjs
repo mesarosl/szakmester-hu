@@ -22,7 +22,7 @@ for(const key of ["home","jobs","workers","employers","offers","ads"]){
  const f=fixture(key),d=f.document;
  assert.equal(d.querySelectorAll("main").length,0);
  assert.equal(d.querySelectorAll("[data-hu-approved-copy]").length,1);
- assert.equal(d.querySelector("h1").textContent,key==="home"?config.pages.home.slider[0].heading:config.pages[key].h1);
+ assert.equal(d.querySelector("h1").textContent,key==="home"?(config.pages.home.slider[0].introHeading ?? config.pages.home.slider[0].heading):config.pages[key].h1);
  assert.equal(d.querySelectorAll("h1").length,1);
  assert.equal(d.querySelector("#keep-form input").getAttribute("value"),"Megőrzött adat");
  assert.equal(d.querySelector("#root>div").lastElementChild.tagName,"FOOTER");
@@ -34,7 +34,7 @@ for(const key of ["home","jobs","workers","employers","offers","ads"]){
  if(key==="home"){
   const labels=[...d.querySelectorAll(".direction-hero__column strong")].map(n=>n.textContent);
    assert.deepEqual(labels,config.pages.home.slider.map(entry=>entry.label));checks++;
-   assert.equal(d.querySelector(".direction-hero__lead").textContent,config.pages.home.slider[0].description);checks++;
+   assert.equal(d.querySelector(".direction-hero__lead").textContent,config.pages.home.slider[0].introDescription ?? config.pages.home.slider[0].description);checks++;
    const hero=d.querySelector(".direction-hero"),copy=d.querySelector('[data-hu-approved-copy="home"]');
    const banner=d.createElement("aside");banner.id="keep-banner";hero.after(banner);
    f.observers[0]([{target:hero.parentElement}]);
@@ -46,8 +46,8 @@ for(const key of ["home","jobs","workers","employers","offers","ads"]){
     f.observers[0]([{target:columns[i]}]);
     while(f.timers.length)f.timers.shift()();
     const entry=config.pages.home.slider[i],cta=d.querySelector(".direction-hero__cta");
-    assert.equal(d.querySelector(".direction-hero__intro h1").textContent,entry.heading);
-    assert.equal(d.querySelector(".direction-hero__lead").textContent,entry.description);
+    assert.equal(d.querySelector(".direction-hero__intro h1").textContent,entry.introHeading ?? entry.heading);
+    assert.equal(d.querySelector(".direction-hero__lead").textContent,entry.introDescription ?? entry.description);
     assert.equal(d.querySelector(".direction-hero__story h2").textContent,entry.heading);
     assert.equal(d.querySelector(".direction-hero__story p:not(.direction-hero__eyebrow)").textContent,entry.description);
     assert.equal(cta.textContent,entry.cta);

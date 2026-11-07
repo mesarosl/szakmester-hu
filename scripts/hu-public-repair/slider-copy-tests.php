@@ -9,7 +9,7 @@ $html=huApprovedCopyDocument('<html><head><title>Régi</title></head><body><main
 $checks=0;
 function sliderCheck(bool $ok):void {global $checks;if(!$ok)throw new RuntimeException('Slider assertion '.($checks+1));$checks++;}
 sliderCheck(preg_match_all('~<h1\b~',$html)===1);
-sliderCheck(str_contains($html,'<h1>'.htmlspecialchars($entries[0]['heading'],ENT_QUOTES,'UTF-8').'</h1>'));
+sliderCheck(str_contains($html,'<h1>'.htmlspecialchars($entries[0]['introHeading'] ?? $entries[0]['heading'],ENT_QUOTES,'UTF-8').'</h1>'));
 sliderCheck(str_contains($html,'<form id="keep-form">'));
 sliderCheck(str_contains($html,'href="/szakember-hirdetesek"'));
 $visible=preg_replace('~<script\b[^>]*>[\s\S]*?</script>~i','',$html);

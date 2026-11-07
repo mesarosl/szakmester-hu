@@ -11,6 +11,8 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 const directions = [
   {
     id: "master",
+    introHeading: "Szakemberkereső – Találja meg Magyarország és a világ legjobb szakembereit!",
+    introDescription: "Villanyszerelőt, vízvezeték-szerelőt, burkolót, festőt, kőművest, asztalost vagy más szakembert keres? Szakemberkereső kategóriánkban könnyedén megtalálhatja a keresett szakembereket, mestereket és szolgáltatókat. Böngésszen a különböző szakmakategóriák és szakemberhirdetések között, ismerje meg a szakemberek szolgáltatásait és munkaterületeit! Nemzetközi platformunkon Magyarországról és más országokból hirdető szakemberek ajánlatait is megtalálhatja. Keresse meg az elképzeléseinek megfelelő, megbízható szakembert Magyarországon vagy akár külföldön!",
     label: "Szakemberkereső",
     compactLabel: ["Szakember-", "kereső"],
     eyebrow: "01 / Szakemberkereső",
@@ -83,6 +85,8 @@ type HeroEntry = {
   eyebrow: string;
   heading: string;
   description: string;
+  introHeading: string;
+  introDescription: string;
   cta: string;
   tileImage: string;
   tileZoom: number;
@@ -111,7 +115,7 @@ function mergeHeroEntries(entries: unknown): HeroEntry[] {
   );
   return directions.map((fallback) => {
     const saved = byId.get(fallback.id);
-    const text = (key: "label" | "eyebrow" | "heading" | "description" | "cta", original: string, optional = false) =>
+    const text = (key: "label" | "eyebrow" | "heading" | "description" | "cta" | "introHeading" | "introDescription", original: string, optional = false) =>
       typeof saved?.[key] === "string" && (optional || (saved[key] as string).trim())
         ? (saved[key] as string).trim()
         : original;
@@ -129,6 +133,8 @@ function mergeHeroEntries(entries: unknown): HeroEntry[] {
       eyebrow: text("eyebrow", fallback.eyebrow, true),
       heading: text("heading", fallback.heading),
       description: text("description", fallback.description, true),
+      introHeading: text("introHeading", fallback.id === "master" ? fallback.introHeading : text("heading", fallback.heading)),
+      introDescription: text("introDescription", fallback.id === "master" ? fallback.introDescription : text("description", fallback.description, true), true),
       cta: text("cta", fallback.cta),
       tileImage: localMedia(saved?.tileImage, "image", fallback.image),
       tileZoom: validZoom(saved?.tileZoom),
@@ -212,8 +218,8 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
         <div className="direction-hero__intro">
           <div>
             <p className="direction-hero__kicker">Szakmester.hu / Fedezze fel</p>
-            <h1>{current.heading}</h1>
-            <p className="direction-hero__lead">{current.description}</p>
+            <h1>{current.introHeading}</h1>
+            <p className="direction-hero__lead">{current.introDescription}</p>
           </div>
           <span className="direction-hero__count">0{active + 1} — 05</span>
         </div>

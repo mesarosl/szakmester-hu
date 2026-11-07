@@ -34,7 +34,7 @@ function huApprovedCopyArticle(array $page): string {
 function huApprovedCopyHomeSlider(array $page): string {
     $h=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
     $initial=$page['slider'][0] ?? [];
-    $html='<section data-hu-slider-initial><h1>'.$h($initial['heading'] ?? $page['h1']).'</h1><p>'.$h($initial['description'] ?? $page['intro']).'</p>';
+    $html='<section data-hu-slider-initial><h1>'.$h($initial['introHeading'] ?? $initial['heading'] ?? $page['h1']).'</h1><p>'.$h($initial['introDescription'] ?? $initial['description'] ?? $page['intro']).'</p>';
     foreach ($page['slider'] as $entry) {
         $html.='<article><h2>'.$h($entry['heading']).'</h2><img width="480" height="320" loading="lazy" src="/'.$h($entry['mediaUrl']).'" alt="'.$h($entry['alt']).'"><p>'.$h($entry['description']).'</p><a href="'.$h($entry['href']).'">'.$h($entry['cta']).'</a></article>';
     }
@@ -54,7 +54,7 @@ function huApprovedCopyDocument(string $html): string {
     foreach (($stored['homeHero']['entries'] ?? []) as $saved) {
         foreach ($slider['entries'] as &$entry) {
             if (($saved['id'] ?? null)!==$entry['id']) continue;
-            foreach (['label','eyebrow','heading','description','cta'] as $field) {
+            foreach (['label','eyebrow','heading','description','cta','introHeading','introDescription'] as $field) {
                 if (isset($saved[$field]) && is_string($saved[$field])) $entry[$field]=$saved[$field];
             }
             if (isset($saved['compactLabel']) && is_array($saved['compactLabel']) && count($saved['compactLabel'])>=1 && count($saved['compactLabel'])<=2

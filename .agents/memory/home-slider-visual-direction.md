@@ -9,6 +9,12 @@ A főoldali slider felső címének és leírásának az aktív képet és annak
 
 **How to apply:** A két szövegrész külön kezelhető legyen, de automatikus, egérrel és billentyűzettel történő képváltáskor ugyanazt az aktív kategóriát kövesse. Ne találj ki helyettük új marketingtartalmat, és ne változtasd meg emiatt a képeket vagy a menük célját.
 
+A Szakemberkereső bal oldali oszlopához küldött új szöveg és az ahhoz később adott SEO-/meta-szöveg csak arra a bal oldali blokkra vonatkozik, nem a jobb oldali képes szövegre vagy az egész főoldalra.
+
+**Why:** A tulajdonos külön hangsúlyozta: „ez a seo es meta csak erre az oszlopban szereplo bal felere vonatkozik nem az egeszre”.
+
+**How to apply:** A két szövegváltozat külön maradjon; pusztán a bal oldali tartalom cseréje miatt ne írd felül a főoldal közös title/description adatait.
+
 Az osztrák másolatnál a magyar főoldal sorrendje az irányadó: nagy, öt képes slider → reklám → közös térképes áttekintő és gyorskereső.
 
 **Why:** A tulajdonos külön megerősítette: „Nem, a magyar oldal sorrendjét kövesse”, amikor a reklám slider fölé helyezéséről kérdeztük.
