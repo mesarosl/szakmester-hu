@@ -1,0 +1,57 @@
+{
+  "version": "hu-master-finder-promo-1",
+  "eyebrow": "Szakemberkereső",
+  "seo": {
+    "title": "Szakemberkeresés település és szakma szerint",
+    "description": "Találja meg az Önnek megfelelő szakembert a SzakMester.hu szakemberkeresőjében, szakma és település szerint.",
+    "keywords": "szakemberkereső, szakember, település, szakma, szolgáltatások"
+  },
+  "slides": [
+    {
+      "heading": "Szakemberkeresés település és szakma szerint",
+      "image": "images/home-platform-promo/szakmester-magyarorszag-szakemberek-megrendelok-1024.webp",
+      "alt": "Szakemberek és megrendelő egyeztetnek egy munka terveiről",
+      "paragraphs": [
+        "Megbízható szakembert keres otthona, vállalkozása vagy ingatlana munkáihoz? A SzakMester.hu segítségével különböző szakmák és szolgáltatások között böngészhet, és megkeresheti az Önnek megfelelő szakembert."
+      ]
+    },
+    {
+      "heading": "Építőipari és otthoni szakemberek",
+      "image": "images/home-platform-promo/szakmester-magyarorszag-felujitason-dolgozo-mesterek-1024.webp",
+      "alt": "Különböző szakmájú mesterek dolgoznak egy lakás felújításán",
+      "paragraphs": [
+        "Oldalunkon többek között az alábbi szakemberek bemutatkozásait és szolgáltatásait keresheti:"
+      ],
+      "items": [
+        "Villanyszerelő, vízvezeték-szerelő, gázszerelő.",
+        "Fűtésszerelő, klímaszerelő, légtechnikai szakember.",
+        "Festő, burkoló, kőműves, gipszkartonszerelő.",
+        "Ács, tetőfedő, bádogos, asztalos."
+      ]
+    },
+    {
+      "heading": "Műszaki és mindennapi szolgáltatások",
+      "image": "images/master-finder-promo/szakmester-magyarorszag-szolgaltato-szakemberek-1024.webp",
+      "alt": "Autószerelő, kertész, fodrász és takarító szakember közös bemutatóképen",
+      "paragraphs": [],
+      "items": [
+        "Lakatos, hegesztő, gépészeti szakember.",
+        "Autószerelő, autóvillamossági szakember.",
+        "Takarító, kertész, karbantartó.",
+        "Fodrász, kozmetikus és egyéb szolgáltatók."
+      ]
+    },
+    {
+      "heading": "Válasszon szakmát és települést",
+      "image": "images/home-platform-promo/szakmester-magyarorszag-referenciamunka-bemutatasa-1024.webp",
+      "alt": "Szakember és megrendelők megbeszélik az elkészült munkát",
+      "paragraphs": [
+        "Válasszon szakmát, keressen a települések és kategóriák között, majd vegye fel a kapcsolatot a megfelelő szolgáltatóval."
+      ]
+    }
+  ],
+  "links": [
+    { "label": "Szakemberkeresés", "url": "#hu-public-results-title" },
+    { "label": "Regisztráció szakemberként", "url": "/registration.php?country=hu&role=master" }
+  ]
+}

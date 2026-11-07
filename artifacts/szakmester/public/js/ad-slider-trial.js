@@ -10,6 +10,8 @@
   var promoPending = false;
   var promoAttempted = false;
   var promoVersion = "";
+  var mastersPromoData=null,mastersPromoPending=false;
+  var masterFinderPath="/szakmesterek_mesterek_szakemberek_szakik_jomesterek_joszakember_ugyes-mester";
   function huArtifact() {
     return window.location.hostname.replace(/^www\./,"")==="szakmester.hu" ||
       artifactBase.pathname.replace(/\/$/,"")==="/szakmester";
@@ -21,6 +23,30 @@
     var base=artifactBase.pathname.replace(/\/$/,"");
     if(base && (route===base || route.indexOf(base+"/")===0))route=route.slice(base.length)||"/";
     return route==="/" || route==="/index.php" || route==="/index.html";
+  }
+  function promoIsMasters() {
+    if(!huArtifact())return false;
+    var route=window.location.hash.indexOf("#/")===0?window.location.hash.slice(1).split("?")[0]:window.location.pathname;
+    var base=artifactBase.pathname.replace(/\/$/,"");
+    if(base && route.indexOf(base+"/")===0)route=route.slice(base.length);
+    var params=new URLSearchParams(location.search);
+    if(location.hash.indexOf("#/")===0)new URLSearchParams(location.hash.split("?")[1]||"").forEach(function(v,k){params.set(k,v);});
+    return route.replace(/\/$/,"")===masterFinderPath && !["category","kategoria","id","master","masterId","profile","ad","adId"].some(function(key){return params.has(key);});
+  }
+  function activePromo(){return promoIsMasters()?mastersPromoData:promoIsHome()?promoData:null;}
+  function loadMastersPromo(){
+    if(!promoIsMasters()||mastersPromoData||mastersPromoPending)return;
+    mastersPromoPending=true;
+    var controller=new AbortController(),timeout=setTimeout(function(){controller.abort();},8000);
+    fetch(new URL("data/master-finder-platform-promo.json",artifactBase).href,{cache:"no-store",credentials:"same-origin",signal:controller.signal})
+      .then(function(response){if(!response.ok)throw Error("HTTP "+response.status);return response.json();})
+      .then(function(data){
+        if(data.version!=="hu-master-finder-promo-1"||!Array.isArray(data.slides)||data.slides.length!==4||!Array.isArray(data.links)||data.links.length!==2)throw Error("Érvénytelen szakemberkereső bemutató");
+        mastersPromoData=data;
+        window.dispatchEvent(new CustomEvent("hu-home-platform-promo-ready",{detail:{version:data.version,page:"masters"}}));
+      })
+      .catch(function(error){console.warn("A szakemberkereső képes tájékoztatója most nem tölthető be; újrapróbálható:",error.message);})
+      .finally(function(){clearTimeout(timeout);mastersPromoPending=false;});
   }
 
   function loadPromo() {
@@ -55,6 +81,8 @@
   loadPromo();
   window.addEventListener("focus", loadPromo);
   window.addEventListener("online", loadPromo);
+  loadMastersPromo();
+  ["hashchange","popstate","focus","online"].forEach(function(event){window.addEventListener(event,loadMastersPromo);});
 
   function jobBoardOwnsScroll() {
     var route = window.location.hash.indexOf("#/") === 0
@@ -323,7 +351,7 @@
     return slide;
   }
 
-  function makePromoSlide(data, index, total) {
+  function makePromoSlide(data, index, total, promotion) {
     var slide = element("section", "sza-trial__slide sza-trial__slide--platform");
     slide.dataset.slide = String(index);
     slide.setAttribute("aria-label", "Hirdetés " + (index + 1) + " / " + total);
@@ -340,19 +368,35 @@
     creative.appendChild(image);
     creative.appendChild(element("span", "sza-trial__scrim"));
     var copy = element("div", "sza-trial__copy");
-    copy.appendChild(element("span", "sza-trial__eyebrow", "Szakmai lehetőségek"));
+    copy.appendChild(element("span", "sza-trial__eyebrow", promotion.eyebrow || "Szakmai lehetőségek"));
     copy.appendChild(element("h2", "sza-trial__title", data.heading));
     var body = element("div", "sza-trial__body sza-trial__body--platform");
     data.paragraphs.forEach(function (paragraph) {
       body.appendChild(element("p", "", paragraph));
     });
+    if(Array.isArray(data.items)&&data.items.length){
+      var list=element("ul","sza-trial__promo-items");
+      data.items.forEach(function(item){list.appendChild(element("li","",item));});
+      body.appendChild(list);
+    }
     copy.appendChild(body);
     creative.appendChild(copy);
     slide.appendChild(creative);
     var links = element("nav", "sza-trial__promo-links");
-    links.setAttribute("aria-label", "Szakmai lehetőségek");
-    promoData.links.forEach(function (entry) {
+    links.setAttribute("aria-label", promotion.eyebrow || "Szakmai lehetőségek");
+    promotion.links.forEach(function (entry) {
       var link = element("a", "", entry.label);
+      if(entry.url.indexOf("#")===0){
+        link.setAttribute("href",entry.url);
+        link.addEventListener("click",function(event){
+          event.preventDefault();
+          var target=document.getElementById(entry.url.slice(1));
+          if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.setAttribute("tabindex","-1");target.focus({preventScroll:true});}
+          else console.warn("A szakemberkereső találati címe még nem érhető el.");
+        });
+        links.appendChild(link);
+        return;
+      }
       var destination=entry.url;
       try {
         var parsed=new URL(destination,artifactBase);
@@ -374,8 +418,9 @@
     if (Number(position) !== 1 || !record || typeof record !== "object") return null;
     // The owner removed the original three creatives from this homepage slot.
     // Do not flash them while the replacement people-photo collection loads.
-    var promoOnly=promoIsHome();
-    if(promoOnly && !promoData)return null;
+    var promoOnly=promoIsHome()||promoIsMasters();
+    var promotion=activePromo(),promoPage=promoIsMasters()?"masters":"home";
+    if(promoOnly && !promotion){if(promoPage==="masters")loadMastersPromo();return null;}
     var t = record.i18n || {};
     var duration = promoOnly ? 9000 : durationMilliseconds(record, 0);
     function translate(key, fallback) { return t[key] || fallback; }
@@ -387,23 +432,24 @@
     root.dataset.slotNumber = "1";
     root.dataset.testid = "ad-slider-trial";
     root.setAttribute("aria-label", translate("label", "Hirdetés") + " 1");
-    if (promoData && promoIsHome()) {
+    if (promotion && promoOnly) {
       root.setAttribute("itemscope", "");
       root.setAttribute("itemtype", "https://schema.org/WebPageElement");
-      root.dataset.huHomePlatformPromo = promoVersion;
+      root.dataset.huHomePlatformPromo = promotion.version;
+      root.dataset.huPromoPage=promoPage;
       [
-        ["name", promoData.seo.title],
-        ["headline", promoData.seo.title],
-        ["description", promoData.seo.description],
-        ["keywords", promoData.seo.keywords]
+        ["name", promotion.seo.title],
+        ["headline", promotion.seo.title],
+        ["description", promotion.seo.description],
+        ["keywords", promotion.seo.keywords]
       ].forEach(function (field) {
         var meta = element("meta");
         meta.setAttribute("itemprop", field[0]);
         meta.content = field[1];
         root.appendChild(meta);
       });
-      var semanticCopy = element("p", "sza-trial__semantic-copy", promoData.slides
-        .reduce(function (all, item) { return all.concat(item.paragraphs); }, []).join(" "));
+      var semanticCopy = element("p", "sza-trial__semantic-copy", promotion.slides
+        .reduce(function (all, item) { return all.concat(item.paragraphs,item.items||[]); }, []).join(" "));
       root.appendChild(semanticCopy);
     }
 
@@ -417,10 +463,10 @@
       ? record.slides.map(function (_data, index) { return makeSlide(index, record); })
       : [makeSlide(0, record), makeSlide(1, record), makeSlide(2, record)];
     banner.dataset.slideCount = String(slides.length);
-    if (promoData && promoIsHome()) {
+    if (promotion && promoOnly) {
       var baseCount = slides.length;
-      promoData.slides.forEach(function (data, offset) {
-        slides.push(makePromoSlide(data, baseCount + offset, baseCount + promoData.slides.length));
+      promotion.slides.forEach(function (data, offset) {
+        slides.push(makePromoSlide(data, baseCount + offset, baseCount + promotion.slides.length,promotion));
       });
     }
     banner.dataset.slideCount = String(slides.length);
@@ -584,9 +630,9 @@
           everConnected = true;
           if (root.dataset.promoMounted !== "true" && root.dataset.huHomePlatformPromo && slides.length > 3) {
             root.dataset.promoMounted = "true";
-            root.dataset.homePlatformPromoVersion = promoVersion;
+            root.dataset.homePlatformPromoVersion = promotion.version;
             window.dispatchEvent(new CustomEvent("hu-home-platform-promo-mounted", {
-              detail: { root: root, version: promoVersion, slideCount: promoData.slides.length }
+              detail: { root: root, version: promotion.version, slideCount: promotion.slides.length,page:promoPage }
             }));
           }
           if (window.location.search.indexOf("adpreview=1") !== -1 && !root.dataset.previewScrolled && !jobBoardOwnsScroll()) {
@@ -618,8 +664,10 @@
   window.SzakmesterAdTrial = window.SzakmesterAdTrial || {};
   window.SzakmesterAdTrial.build = build;
   window.SzakmesterAdTrial.durationMilliseconds = durationMilliseconds;
-  window.SzakmesterAdTrial.promoVersion = function () { return promoVersion; };
+  window.SzakmesterAdTrial.promoVersion = function () { return activePromo()?.version || ""; };
+  window.SzakmesterAdTrial.isPromoRoute=function(){return promoIsHome()||promoIsMasters();};
   window.SzakmesterAdTrial.retryPromo = function () {
     if (!promoData && !promoPending) { promoAttempted = false; loadPromo(); }
+    loadMastersPromo();
   };
 })();

@@ -162,10 +162,13 @@
     });
   }
   function attach(found, key, groups) {
-    if (activeMount && activeMount.isConnected && activeMount.parentNode === found.before.parentNode && activeMount.nextSibling === found.before && activeMount.__masterFinderLanguage === key) return;
+    var before=found.before;
+    var promo=key==='hu'&&document.querySelector('#hirdetes-1[data-hu-promo-page="masters"]');
+    if(promo && promo.parentNode===before.parentNode && promo.nextSibling===before)before=promo;
+    if (activeMount && activeMount.isConnected && activeMount.parentNode === before.parentNode && activeMount.nextSibling === before && activeMount.__masterFinderLanguage === key) return;
     stopMount();
-    if (!found.before.parentNode) return;
-    var mount = document.createElement('section'); found.before.parentNode.insertBefore(mount, found.before); activeMount = mount; mount.__masterFinderLanguage = key;
+    if (!before.parentNode) return;
+    var mount = document.createElement('section'); before.parentNode.insertBefore(mount, before); activeMount = mount; mount.__masterFinderLanguage = key;
     var media = window.matchMedia('(prefers-reduced-motion: reduce)'), state = { group: 0, active: 0, paused: false, reducedMotion: media.matches, hover: false, focus: false, visible: false, remaining: 5000, startedAt: 0 };
     var timer = 0, disposedLocal = false;
     function scheduleCycle() {

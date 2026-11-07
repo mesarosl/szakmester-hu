@@ -518,6 +518,12 @@
 [data-hu-home-platform-promo] .sza-trial__body--platform p + p {
   margin-top: 0.45rem;
 }
+[data-hu-home-platform-promo] .sza-trial__promo-items {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+[data-hu-home-platform-promo] .sza-trial__promo-items li + li { margin-top: 0.25rem; }
 
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="1"] .sza-trial__image,
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="3"] .sza-trial__image,
@@ -547,12 +553,12 @@
   padding-top: 0.75rem;
   background: var(--trial-navy);
 }
-body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) {
+body:has(#hirdetes-1[data-hu-promo-page="home"]) #root div:has(> [data-finder-slogan]) {
   background: #0f1f4a !important;
   color: #fbbf24 !important;
 }
-body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) > [data-finder-slogan],
-body:has(#hirdetes-1[data-hu-home-platform-promo]) #root div:has(> [data-finder-slogan]) > span {
+body:has(#hirdetes-1[data-hu-promo-page="home"]) #root div:has(> [data-finder-slogan]) > [data-finder-slogan],
+body:has(#hirdetes-1[data-hu-promo-page="home"]) #root div:has(> [data-finder-slogan]) > span {
   color: #fbbf24 !important;
 }
 

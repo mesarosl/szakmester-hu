@@ -329,6 +329,11 @@
 
   function placeOtherSlot(root, slot, position) {
     const route = currentRoute();
+    if(position===1 && slot.dataset.huPromoPage==="masters"){
+      const slider=document.querySelector(".master-finder-slider[data-master-finder-owned]");
+      if(!slider)return false;
+      return insertAfter(slider,slot);
+    }
     // Owner: the existing 4.4 advert belongs immediately before the 4.27 job-search header.
     const huJobBoard = (location.hostname.replace(/^www\./, "") === "szakmester.hu"
       || /^\/szakmester\/?$/.test(basePath))
@@ -472,7 +477,7 @@
         record.studioAlign, record.studioWidth, record.studioHeight, record.placement,
         record.linkUrl, record.contactEmail, record.metaTitle, record.metaDescription, record.metaKeywords, record._key
       ]);
-      const effectiveKey = home && position === 1 && window.SzakmesterAdTrial
+      const effectiveKey = position === 1 && window.SzakmesterAdTrial?.isPromoRoute?.()
         ? JSON.stringify([key, window.SzakmesterAdTrial.promoVersion?.() || ""])
         : key;
       let slot = existing;

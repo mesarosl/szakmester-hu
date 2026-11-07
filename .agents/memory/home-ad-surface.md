@@ -102,3 +102,9 @@ A „Hirdetés” felirat maradjon az eredeti narancssárga, kézírásos betűt
 **Why:** A tulajdonos javította a korábbi félreértést: „a dolgozzunk egyutt szoveget nem kertem hogy valtoztasd az mindig sarga szinu mint a fejlecen”, és a „Hirdetés” felirat mögötti fehér hátteret kérte sötétkékre.
 
 **How to apply:** A kompakt sötét reklámpanelek és a váltakozó képek maradjanak. A narancssárga kézírásos reklámcím egyszer, teljes egészében sötétkék sávon jelenjen meg: ne legyen fölötte fehér csík vagy azon ismétlődő/kilógó felirat. A külön szlogensávot ne alakítsd világosra vagy a szlogenjét sötét szövegűre.
+
+A második menüpont, a magyar „Szakmester kereső” slider alatti teljes tájékoztatója ugyanilyen képes hirdetésbe tartozik, közvetlenül a szakmai slider alá. A szakmafelsorolás és a két eredeti hivatkozás is megmaradjon; ne jelenjen meg mellette még egyszer önálló cikként.
+
+**Why:** A tulajdonos kérte: „2 menu ben szereplo szoveget a slider alatt ugyanugy tedd be a hirdetesbe ahogy az elozo oldalon most elvegezted”.
+
+**How to apply:** A főoldal saját bemutatója ettől független marad. A szakmai slider és a reklám elhelyezését együtt ellenőrizd: a slider korábbi közvetlen keresőszomszédsága különben visszarendezheti a kért sorrendet.

@@ -23,8 +23,9 @@
   window.addEventListener("hu-home-platform-promo-mounted",event=>{
     const root=event.detail?.root;
     if(!root?.isConnected || root.id!=="hirdetes-1" || root.dataset.huHomePlatformPromo!==event.detail.version)return;
-    homePromoMounted=true;
-    document.querySelectorAll('[data-hu-approved-copy="home"]').forEach(node=>node.remove());
+    const key=event.detail.page || "home";
+    if(key==="home")homePromoMounted=true;
+    document.querySelectorAll('[data-hu-approved-copy="'+key+'"]').forEach(node=>node.remove());
     schedule();
   });
   function route() {
@@ -178,7 +179,7 @@
     if(!current){document.querySelectorAll("[data-hu-approved-copy]").forEach(n=>n.remove());modeKey="";postOpened=false;return;}
     const {page,key}=current;
     const mountedHomePromo=document.querySelector('#hirdetes-1[data-hu-home-platform-promo]');
-    homePromoMounted=Boolean(mountedHomePromo?.isConnected && mountedHomePromo.dataset.promoMounted==="true");
+    homePromoMounted=Boolean(mountedHomePromo?.isConnected && mountedHomePromo.dataset.promoMounted==="true" && mountedHomePromo.dataset.huPromoPage==="home");
     if(key==="jobs"){
       // This compatibility explainer is native-owned, not a React host node.
       const old=document.querySelector("[data-job-board-hero-copy-compat] .direction-hero__intro h1");
@@ -205,8 +206,10 @@
     const first=main.querySelector("h1");
     if(first && !first.hasAttribute("data-hu-copy-heading"))first.dataset.huCopyHeading="";
     if(key!=="masters" && key!=="home" && first && first.textContent!==page.h1)first.textContent=page.h1;
-    if(key==="home" && homePromoMounted) {
-      main.querySelectorAll('[data-hu-approved-copy="home"]').forEach(node=>node.remove());
+    const movedToPromo=(key==="home"&&homePromoMounted) ||
+      (key==="masters"&&mountedHomePromo?.dataset.huPromoPage==="masters"&&mountedHomePromo?.dataset.promoMounted==="true");
+    if(movedToPromo) {
+      document.querySelectorAll('[data-hu-approved-copy="'+key+'"]').forEach(node=>node.remove());
     } else {
       const old=main.querySelector("[data-hu-approved-copy]");
       if(!old || old.dataset.huApprovedCopy!==key) {
