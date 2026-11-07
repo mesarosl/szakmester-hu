@@ -29,7 +29,8 @@
   .hu-home-slider-copy .direction-hero__lead{font-size:14px}
   .hu-home-slider-copy .direction-hero__columns{min-height:210px}
   .hu-home-slider-copy .direction-hero__right{height:auto;min-height:500px}
-  .hu-home-slider-copy .direction-hero__story{padding:90px 20px 30px}
+  .hu-home-slider-copy .direction-hero__story{padding:90px 20px 30px;background:linear-gradient(180deg,rgba(7,19,43,.82),rgba(7,19,43,.96))}
+  .hu-home-slider-copy .direction-hero__story p:not(.direction-hero__eyebrow){font-size:16px;line-height:1.65;color:#fff}
   .hu-home-slider-copy .direction-hero__story h2{font-size:32px}
   .hu-home-slider-copy .direction-hero__column-label{font-size:12px}
   .hu-home-slider-copy .direction-hero__column-expanded strong{font-size:clamp(13px,3.5vw,19px);line-height:1.2}

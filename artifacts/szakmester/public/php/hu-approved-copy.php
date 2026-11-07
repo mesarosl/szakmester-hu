@@ -123,5 +123,6 @@ function huApprovedCopyDocument(string $html): string {
     $html=str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',$html);
     $html=preg_replace_callback('~(src=["\\\'][^"\\\']+/js/[^"\\\']+\\.js)(?:\\?[^"\\\']*)?(["\\\'])~i',static fn($m)=>$m[1].'?employment-url=20261107'.$m[2],$html);
     $html=preg_replace('~(src=["\'][^"\']*/js/(?:job-seeker-toolkit-v1|job-seeker-tests-ui-v1|job-seeker-layout-v1)\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=employment-resources-20261107$2',$html);
+    $html=preg_replace('~(src=["\'][^"\']*/js/hu-approved-copy\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-mobile-slider-20261107$2',$html);
     return str_ireplace('</head>',$tags.'</head>',$html);
 }

@@ -91,6 +91,21 @@
       const alt=page.slider[i]?.alt;if(alt && img.alt!==alt)img.alt=alt;
     });
   }
+  // Touch browsers synthesize mouse/focus events but may never send mouseleave.
+  // Release only touch-created pauses; preserve real keyboard focus and reduced motion.
+  function releaseTouchPause(event) {
+    const hero=event.target.closest?.(".hu-home-slider-copy.direction-hero");
+    if(!hero || (event.type==="pointerup" && event.pointerType!=="touch"))return;
+    setTimeout(()=>{
+      hero.dispatchEvent(new MouseEvent("mouseout",{bubbles:true,relatedTarget:document.body}));
+      const focused=document.activeElement;
+      if(hero.contains(focused) && !focused.matches(":focus-visible"))
+        focused.dispatchEvent(new FocusEvent("focusout",{bubbles:true,relatedTarget:document.body}));
+    },0);
+  }
+  document.addEventListener("touchend",releaseTouchPause,{passive:true});
+  document.addEventListener("touchcancel",releaseTouchPause,{passive:true});
+  document.addEventListener("pointerup",releaseTouchPause,{passive:true});
   function makeArticle(page,key) {
     const section=element("section");section.dataset.huApprovedCopy=key;section.className="hu-approved-copy";
     if(key==="masters")section.append(element("h1",page.h1));

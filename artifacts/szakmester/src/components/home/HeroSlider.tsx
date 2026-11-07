@@ -12,7 +12,7 @@ const directions = [
   {
     id: "master",
     introHeading: "Szakemberkereső – Találja meg az Önnek megfelelő szakembert!",
-    introDescription: "Villanyszerelőt, vízvezeték-szerelőt, burkolót, festőt, kőművest, asztalost vagy más szakembert keres? Szakemberkereső kategóriánkban könnyedén megtalálhatja a keresett szakembereket, mestereket és szolgáltatókat. Böngésszen a különböző szakmakategóriák és szakemberhirdetések között, ismerje meg a szakemberek szolgáltatásait és munkaterületeit! Nemzetközi platformunkon Magyarországról és más országokból hirdető szakemberek ajánlatait is megtalálhatja. Keresse meg az elképzeléseinek megfelelő, megbízható szakembert Magyarországon vagy akár külföldön!",
+    introDescription: "Keressen megbízható szakembereket egyszerűen és gyorsan! A Szakmester.hu oldalon hazai és külföldi mesterek hirdetései között böngészhet, legyen szó építkezésről, felújításról vagy szerelésről. Találja meg a megfelelő kivitelezőt, vagy adja fel saját hirdetését, hogy ügyfelei könnyen Önre találjanak!",
     label: "Szakemberkereső",
     compactLabel: ["Szakember-", "kereső"],
     eyebrow: "01 / Szakemberkereső",
@@ -207,9 +207,9 @@ export function HeroSlider({ paused = false }: { paused?: boolean }) {
     <section
       className={`direction-hero hu-home-slider-copy${rotationPaused ? " is-paused" : ""}`}
       aria-label="Fedezze fel a Szakmester.hu öt területét"
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => setHovered(window.matchMedia("(hover: hover) and (pointer: fine)").matches)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
+      onFocusCapture={(event) => setFocused(event.target.matches(":focus-visible"))}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}

@@ -8,3 +8,9 @@ A reszponzív megfelelőséget ne kizárólag a dokumentum `scrollWidth` és a v
 **Why:** A szakmester.hu mobilos szakmaképrácsán a szélső csempék és feliratok levágódtak, miközben a teljes oldal nem jelzett vízszintes túlcsordulást. A görgetési teszt emiatt hamis hibátlanságot mutatott.
 
 **How to apply:** Képrács, slider vagy mobilmenü ellenőrzésekor nézd meg a két szélt és a hosszú feliratokat képernyőképen, szükség esetén az elemek befoglaló téglalapját is mérve. A szándékosan részlegesen látható görgetősávot különböztesd meg a nem elérhető, levágott tartalomtól.
+
+Slider-szövegek befoglaló méretét a belépő animáció lezárulta után mérd, minden aktív képnél.
+
+**Why:** A belépés közbeni függőleges transzformáció átmenetileg a képpanel alá viheti a mért szövegdobozt, és téves végleges levágási hibát jelezhet.
+
+**How to apply:** Az aktív kép váltása után várd meg az animáció végét; az átmeneti és a nyugalmi állapotot külön értékeld.
