@@ -11,7 +11,7 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 const directions = [
   {
     id: "master",
-    introHeading: "Szakemberkereső – Találja meg az Önnek megfelelő szakembert!",
+    introHeading: "Találja meg a megfelelő szakembert!",
     introDescription: "Keressen megbízható szakembereket egyszerűen és gyorsan! A Szakmester.hu oldalon hazai és külföldi mesterek hirdetései között böngészhet, legyen szó építkezésről, felújításról vagy szerelésről. Találja meg a megfelelő kivitelezőt, vagy adja fel saját hirdetését, hogy ügyfelei könnyen Önre találjanak!",
     label: "Szakemberkereső",
     compactLabel: ["Szakember-", "kereső"],

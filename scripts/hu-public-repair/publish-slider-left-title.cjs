@@ -2,8 +2,8 @@
 const fs=require("node:fs/promises"),assert=require("node:assert/strict"),{Readable}=require("node:stream");
 const ftp=require("../node_modules/basic-ftp"),{connect,read,sha}=require("../daily-tips/remote.cjs");
 const name="data/home-hero-defaults.json",root="/szakmester.hu/public_html/";
-const oldTitle="Szakemberkereső – Találja meg Magyarország és a világ legjobb szakembereit!";
-const newTitle="Szakemberkereső – Találja meg az Önnek megfelelő szakembert!";
+const oldTitle="Szakemberkereső – Találja meg az Önnek megfelelő szakembert!";
+const newTitle="Találja meg a megfelelő szakembert!";
 async function main(){
  const c=await connect();c.prepareTransfer=ftp.enterPassiveModeIPv4;
  try{
@@ -25,8 +25,8 @@ async function main(){
    assert.equal(sha(await read(c,root+name)),sha(before));
    await c.rename(stage,root+name);assert.equal(sha(await read(c,root+name)),sha(next));
   }finally{await c.remove(stage).catch(()=>{});}
-  await fs.mkdir("generated-artifacts/hu-slider-left-title",{recursive:true});
-  await fs.writeFile("generated-artifacts/hu-slider-left-title/release.json",JSON.stringify({backup,files:[{name,before:sha(before),after:sha(next)}],scope:"Only master introHeading; descriptions, right side, other slides, metadata and admin data unchanged"},null,2));
+  await fs.mkdir("generated-artifacts/hu-slider-short-title",{recursive:true});
+  await fs.writeFile("generated-artifacts/hu-slider-short-title/release.json",JSON.stringify({backup,files:[{name,before:sha(before),after:sha(next)}],scope:"Only master introHeading; descriptions, right side, other slides, metadata and admin data unchanged"},null,2));
   console.log("PASS: only the approved left heading changed; private backup and production bytes verified.");
  }finally{c.close();}
 }
