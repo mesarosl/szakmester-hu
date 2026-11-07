@@ -142,3 +142,4 @@
 - [Központi Python-vezérlő](platform-core-direction.md) — a hivatalos HU megjelenés védelme; másoláskor a részek, fordítások, adminok és kapcsolatok közös vezérlése.
 - [Loopia privát alkönyvtárak](loopia-private-access-rules.md) — a régi Deny szabály modern szülő alatt 500-at okozhat; a saját tiltást éles HTTP-válasszal igazold.
 - [Kezdeti kategóriaadat méretkorlátja](category-bootstrap-limits.md) — csak minimális nyilvános vetületet ágyazz be; a böngészős válaszcsere nem igazolja az éles PHP-válaszláncot.
+- [Kiegészítő PHP-modulok](php-extension-namespaces.md) — névtér és teljes belépős előpróba kell; a külön fájlon sikeres lint nem zárja ki a globális névütközést.

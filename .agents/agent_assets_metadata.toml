@@ -3403,3 +3403,17 @@ mtime_ms = 1794062491046
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/8b65bd8d-8330-4621-a6aa-98411e14aaba/b6e698f3-bc0b-4497-b015-0fd859f7591c"
 storage_version_token = "1794062509584711"
 content_type = "text/html"
+
+[[outputs]]
+id = "5ceWYbodzT9CkMxx7q5oG"
+uri = "file://generated-artifacts/hu-audit-20261108/eredmenyek.html"
+type = "html"
+title = "Szakmester.hu – ellenőrzés és javítások"
+description = "A bizonyított hibák javításai, éles ellenőrzési eredmények, a jelentés pontosításai és a még nyitott részek."
+logical_id = "1593566e-28bb-4118-beda-f0e568b640dd"
+content_hash = "sha256:6808c18934dd5c37d742ce46f97f33aee56a8d6ff742919c4793e1cffcb10dd6"
+size = 9523
+mtime_ms = 1794095049078
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/1593566e-28bb-4118-beda-f0e568b640dd/9516ab27-0167-4a79-90e2-91cd8bdd1446"
+storage_version_token = "1794095098961620"
+content_type = "text/html"

@@ -6,6 +6,7 @@ declare(strict_types=1);
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/hu-tips-public.php';
+require_once __DIR__.'/hu-technical-audit.php';
 function huDocumentTypes(mixed $value): array
 {
     if (!is_array($value)) return [];
@@ -23,6 +24,8 @@ function huDocumentContract(string $html): string
 {
     require_once __DIR__.'/hu-approved-copy.php';
     $html = huTipsDocument($html);
+    \Szakmester\VerifiedPublicAudit\applyHeaders();
+    if (http_response_code() === 404 && preg_match('~<html\b~i', $html)) return \Szakmester\VerifiedPublicAudit\notFoundDocument();
     if (http_response_code() >= 400 || !preg_match('~<html\b~i', $html) || stripos($html, '</head>') === false) return $html;
     $end = stripos($html, '</head>');
     $head = substr($html, 0, $end);
@@ -104,6 +107,7 @@ HTML;
         $html = str_ireplace('</body>', '<script defer data-hu-ibox-loader src="/js/hu-ibox.js?v=hu-helper-learning-20261106"></script></body>', $html);
     }
     $html=huApprovedCopyDocument($html);
+    $html=\Szakmester\VerifiedPublicAudit\augmentHead($html);
     return preg_replace_callback('~(\b(?:href|src|action)\s*=\s*["\'])https?://szakmester\.hu(?=[/"\'?#])~i',
         static fn(array $match): string => $match[1].'https://www.szakmester.hu', $html);
 }

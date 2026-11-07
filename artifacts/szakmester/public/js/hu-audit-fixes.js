@@ -21,6 +21,18 @@
     if (!form || contactStates.has(form)) return;
     const state = { csrf: "", sending: false };
     contactStates.set(form, state);
+    const constraints = {
+      name: { min: 2, max: 160 },
+      email: { min: 0, max: 254 },
+      message: { min: 10, max: 6000 }
+    };
+    for (const [name, limits] of Object.entries(constraints)) {
+      const field = form.querySelector('[name="' + name + '"]');
+      field.required = true;
+      field.maxLength = limits.max;
+      if (limits.min) field.minLength = limits.min;
+      if (name === "email") field.type = "email";
+    }
     const fieldset = form.querySelector("fieldset");
     if (fieldset) fieldset.disabled = false;
     const status = document.createElement("p"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
@@ -31,6 +43,7 @@
       .catch(error => { status.textContent = error.message; });
     form.addEventListener("submit", async event => {
       event.preventDefault(); event.stopImmediatePropagation();
+      if (!form.reportValidity()) return;
       if (state.sending || !state.csrf || !form.reportValidity()) return;
       const payload = Object.fromEntries(["name", "email", "message"].map(name => [name, form.elements.namedItem(name)?.value || ""]));
       if (payload.name.trim().length < 2 || payload.message.trim().length < 10) { status.textContent = "Adjon meg nevet és legalább 10 karakteres üzenetet."; return; }
