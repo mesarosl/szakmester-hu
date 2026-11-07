@@ -40,7 +40,7 @@ export function PausedPublicRouter() {
         <Route path="/mesterségek/:slug">{p => <Redirect to={categoryPath(p.slug)} />}</Route>
         <Route path={MASTER_BASE_PATH} component={PausedMasterSearch} />
         <Route path="/allasborze-allashirdetesek-allas-kereses" component={PausedWorkerSearch} />
-        <Route path="/munkat-keresok" component={PausedWorkerSearch} />
+        <Route path="/munkat-keresok"><Redirect to={"/allasborze-allashirdetesek-allas-kereses" + window.location.search} /></Route>
         <Route path="/szakmesterek"><Redirect to={MASTER_BASE_PATH + (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : window.location.search)} /></Route>
         <Route path="/szakmesterek/:id">{p => <Redirect to={masterPath(p.id)} />}</Route>
         <Route path={JOB_BASE_PATH} component={PausedJobSearch} />

@@ -77,7 +77,7 @@ function Router() {
         <Route path="/webshop" component={Webshop} />
         <Route path="/reklamanyagok"><Redirect to="/kontakt" /></Route>
         <Route path="/allasborze-allashirdetesek-allas-kereses" component={PausedWorkerSearch} />
-        <Route path="/munkat-keresok" component={PausedWorkerSearch} />
+        <Route path="/munkat-keresok"><Redirect to={"/allasborze-allashirdetesek-allas-kereses" + window.location.search} /></Route>
         <Route path="/aszf" component={Aszf} />
         <Route path="/adatvedelem" component={Adatvedelem} />
         <Route path="/cookie-kezeles" component={CookieKezeles} />

@@ -37,9 +37,9 @@
   }
 
   function routeIsActive() {
-    var path = (window.location.pathname || '').replace(/\/+$/, '');
-    var hash = (window.location.hash || '').replace(/^#/, '').replace(/\/+$/, '');
-    return /\/allasborze-allashirdetesek-allas-kereses$/i.test(path) || /^\/allasborze-allashirdetesek-allas-kereses(?:\/|$)/i.test(hash);
+    var route = (window.location.hash || '').indexOf('#/') === 0
+      ? window.location.hash.slice(1) : window.location.pathname;
+    return /\/(?:munkat-keresok|allasborze-allashirdetesek-allas-kereses)\/?(?:[?#]|$)/i.test(route || '');
   }
 
   function routeStillMounted() {

@@ -122,5 +122,6 @@ function huApprovedCopyDocument(string $html): string {
     $tags=$css.'<script type="application/json" id="hu-approved-copy-config">'.$json.'</script><script defer'.$nonce.' src="/js/hu-approved-copy.js?v='.substr(hash_file('sha256',dirname(__DIR__).'/js/hu-approved-copy.js'),0,16).'"></script>';
     $html=str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',$html);
     $html=preg_replace_callback('~(src=["\\\'][^"\\\']+/js/[^"\\\']+\\.js)(?:\\?[^"\\\']*)?(["\\\'])~i',static fn($m)=>$m[1].'?employment-url=20261107'.$m[2],$html);
+    $html=preg_replace('~(src=["\'][^"\']*/js/(?:job-seeker-toolkit-v1|job-seeker-tests-ui-v1|job-seeker-layout-v1)\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=employment-resources-20261107$2',$html);
     return str_ireplace('</head>',$tags.'</head>',$html);
 }

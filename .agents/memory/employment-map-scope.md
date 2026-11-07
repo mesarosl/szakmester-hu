@@ -3,6 +3,12 @@ name: Magyar álláskeresői és állásajánlati térkép
 description: A két munkaerőpiaci mód, képes választó, elrendezés és számítások tulajdonosi követelményei.
 ---
 
+Az Állásbörze címének módosítása nem szüntetheti meg a régi címről vagy hash-es hivatkozásról elérhető kiegészítő részeket: önéletrajz- és levélsablonok, útmutatók, gyakorló tesztek és eredményfelületek is maradjanak elérhetők.
+
+**Why:** A fő React-oldal a régi előnézeti címen még megnyílt, miközben a külön betöltött segédmodulok már csak az új címet ismerték. Ettől a tartalom törlés nélkül is eltűnt a felhasználó elől.
+
+**How to apply:** Az átirányítás mellett minden kiegészítő modul útvonal-felismerését és hash/query kezelését is ellenőrizd. A nyilvános és az előnézeti belépő külön cache-verzióit is frissítsd; a főmenü működése önmagában nem bizonyítja a teljes oldal megőrzését.
+
 A tulajdonos a korábbi „Munkát keresők” kategóriát „Állásbörze” névre nevezte át. Ez nem a különálló „Munkabörze” átnevezése.
 
 A később csatolt szöveg- és SEO-munkacsomag álláshirdetői hangsúlya mellett az álláskeresői felület, fiókok és hirdetések is maradjanak meg.

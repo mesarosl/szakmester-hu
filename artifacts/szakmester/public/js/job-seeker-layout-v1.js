@@ -8,7 +8,7 @@
   var flow = [];
   function isActive() {
     var route = location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : location.pathname;
-    return /\/allasborze-allashirdetesek-allas-kereses\/?(?:[?#]|$)/.test(route);
+    return /\/(?:munkat-keresok|allasborze-allashirdetesek-allas-kereses)\/?(?:[?#]|$)/i.test(route);
   }
   function node(tag, cls, text) {
     var item = document.createElement(tag);
