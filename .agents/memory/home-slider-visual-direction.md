@@ -15,6 +15,12 @@ A Szakemberkereső bal oldali oszlopához küldött új szöveg és az ahhoz ké
 
 **How to apply:** A két szövegváltozat külön maradjon; pusztán a bal oldali tartalom cseréje miatt ne írd felül a főoldal közös title/description adatait.
 
+A Szakemberkereső címében ne állítsuk, hogy „a világ legjobb szakemberei” szerepelnek itt; a tulajdonos ezt túlzásnak tartja, mert csak a világ kis részét ismerjük.
+
+**Why:** A tulajdonos kifejezetten világ nélküli, visszafogottabb címet kért.
+
+**How to apply:** Későbbi címjavaslatokban a megfelelő szakember megtalálását hangsúlyozd, ne igazolatlan világelsőséget.
+
 Az osztrák másolatnál a magyar főoldal sorrendje az irányadó: nagy, öt képes slider → reklám → közös térképes áttekintő és gyorskereső.
 
 **Why:** A tulajdonos külön megerősítette: „Nem, a magyar oldal sorrendjét kövesse”, amikor a reklám slider fölé helyezéséről kérdeztük.

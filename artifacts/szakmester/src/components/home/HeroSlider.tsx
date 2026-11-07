@@ -11,7 +11,7 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 const directions = [
   {
     id: "master",
-    introHeading: "Szakemberkereső – Találja meg Magyarország és a világ legjobb szakembereit!",
+    introHeading: "Szakemberkereső – Találja meg az Önnek megfelelő szakembert!",
     introDescription: "Villanyszerelőt, vízvezeték-szerelőt, burkolót, festőt, kőművest, asztalost vagy más szakembert keres? Szakemberkereső kategóriánkban könnyedén megtalálhatja a keresett szakembereket, mestereket és szolgáltatókat. Böngésszen a különböző szakmakategóriák és szakemberhirdetések között, ismerje meg a szakemberek szolgáltatásait és munkaterületeit! Nemzetközi platformunkon Magyarországról és más országokból hirdető szakemberek ajánlatait is megtalálhatja. Keresse meg az elképzeléseinek megfelelő, megbízható szakembert Magyarországon vagy akár külföldön!",
     label: "Szakemberkereső",
     compactLabel: ["Szakember-", "kereső"],
