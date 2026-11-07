@@ -11,6 +11,12 @@ A magyar oldalon a tulajdonos a korábbi „Mesterhirdetések” / „Mesterek h
 
 **How to apply:** Az új név legyen egységes. Az átnevezés nem új funkció vagy kategóriaátalakítás; a meglévő hirdetések, hozzáférések és a régi hivatkozások működése maradjon meg.
 
+A főoldali slider negyedik része a „Szakember hirdetések” felülete, nem az állásajánlatoké. Itt a szakemberek a csapatuknak szükséges telephelyet, további gépparkot, hitellel kapcsolatos segítséget vagy más szakmai segítséget kereshetnek hirdetéssel.
+
+**Why:** A tulajdonos külön kijavította a negyedik slider álláshirdetéses értelmezését, és ezekkel a példákkal határozta meg a célját.
+
+**How to apply:** A negyedik slider szövegét és célhivatkozását ehhez a hirdetési részhez igazítsd; az állásbörzés tartalmat ne hozd ide vissza. Ne ígérj tényleges hitelnyújtást vagy hiteljóváhagyást.
+
 A tulajdonosnak tetszik a modern, papírlapszerű, témakártyás hirdetőtábla elképzelése. A szöveg ne azt sugallja, hogy minden látogató feladhat hirdetést: az olvasók mesterek ajánlatait böngészik és a hirdetőnél érdeklődnek munkáról, segítségről vagy szakmai lehetőségről. Hirdető csak Maximalista csomaggal rendelkező mester lehet.
 
 **Why:** A tulajdonos kifejezetten jóváhagyta a látványt, de kijavította a korábbi, mindenki számára nyitott feladást sugalló szöveget és folyamatot.
