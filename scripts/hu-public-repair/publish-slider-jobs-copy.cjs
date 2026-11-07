@@ -2,24 +2,25 @@
 const fs=require("node:fs/promises"),assert=require("node:assert/strict"),{Readable}=require("node:stream");
 const ftp=require("../node_modules/basic-ftp"),{connect,read,sha}=require("../daily-tips/remote.cjs");
 const name="data/home-hero-defaults.json",root="/szakmester.hu/public_html/";
+const worker=process.argv.includes("--worker"),id=worker?"worker":"jobs",folder=worker?"hu-slider-worker-copy":"hu-slider-jobs-copy";
 async function main(){
  const c=await connect();c.prepareTransfer=ftp.enterPassiveModeIPv4;
  try{
-  const prior=JSON.parse(await fs.readFile("generated-artifacts/hu-slider-short-title/release.json"));
+  const prior=JSON.parse(await fs.readFile("generated-artifacts/"+(worker?"hu-slider-stable":"hu-slider-short-title")+"/release.json"));
   const before=await read(c,root+name),next=await fs.readFile("artifacts/szakmester/public/"+name);
   assert(before,"Existing live defaults required");
   assert.equal(sha(before),prior.files.find(f=>f.name===name).after,"Concurrent live change");
   const old=JSON.parse(before),changed=JSON.parse(next),expected=structuredClone(old);
   const fields=["introHeading","introDescription","heading","description"];
-  const entry=changed.entries.find(e=>e.id==="jobs"),previous=expected.entries.find(e=>e.id==="jobs");
+  const entry=changed.entries.find(e=>e.id===id),previous=expected.entries.find(e=>e.id===id);
   for(const field of fields)previous[field]=entry[field];
-  assert.deepEqual(changed,expected,"Only jobs left/right text may change");
+  assert.deepEqual(changed,expected,"Only selected slide left/right text may change");
   const stored=await read(c,root+"admin-data/site-config.json");
   if(stored){
-   const saved=JSON.parse(stored).homeHero?.entries?.find(e=>e.id==="jobs");
+   const saved=JSON.parse(stored).homeHero?.entries?.find(e=>e.id===id);
    for(const field of fields)assert(!saved?.[field] || saved[field]===entry[field],"Admin copy override requires separate targeted handling");
   }
-  const backup="/szakmester.hu/private-data/slider-jobs-copy/"+new Date().toISOString().replace(/\D/g,"");
+  const backup="/szakmester.hu/private-data/slider-"+id+"-copy/"+new Date().toISOString().replace(/\D/g,"");
   await c.ensureDir(backup);await c.uploadFrom(Readable.from(before),backup+"/home-hero-defaults.json");
   assert.equal(sha(await read(c,backup+"/home-hero-defaults.json")),sha(before));
   const stage=root+name+".jobs-copy-stage";
@@ -28,9 +29,9 @@ async function main(){
    assert.equal(sha(await read(c,root+name)),sha(before));
    await c.rename(stage,root+name);assert.equal(sha(await read(c,root+name)),sha(next));
   }finally{await c.remove(stage).catch(()=>{});}
-  await fs.mkdir("generated-artifacts/hu-slider-jobs-copy",{recursive:true});
-  await fs.writeFile("generated-artifacts/hu-slider-jobs-copy/release.json",JSON.stringify({backup,files:[{name,before:sha(before),after:sha(next)}],scope:"Only homepage jobs slide left/right copy, with approved consent clarification; other slides, images, links, metadata and account/job behavior unchanged"},null,2));
-  console.log("PASS: only the approved jobs slide text changed; private backup and production bytes verified.");
+  await fs.mkdir("generated-artifacts/"+folder,{recursive:true});
+  await fs.writeFile("generated-artifacts/"+folder+"/release.json",JSON.stringify({backup,files:[{name,before:sha(before),after:sha(next)}],scope:"Only homepage "+id+" slide left/right copy, with approved publication clarification; other slides, images, links, metadata and account/job behavior unchanged"},null,2));
+  console.log("PASS: only the approved "+id+" slide text changed; private backup and production bytes verified.");
  }finally{c.close();}
 }
 main().catch(e=>{console.error("Jobs copy release:",e.name,e.message);process.exitCode=1;});
