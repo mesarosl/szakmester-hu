@@ -22,7 +22,7 @@
    let config=null,scheduled=false,modeKey="",postOpened=false,homePromoMounted=false;
   window.addEventListener("hu-home-platform-promo-mounted",event=>{
     const root=event.detail?.root;
-    if(!root?.isConnected || root.id!=="hirdetes-1" || root.dataset.huHomePlatformPromo!==event.detail.version)return;
+    if(!root?.isConnected || root.id!=="hirdetes-1" || (root.dataset.huHomePlatformPromo||root.dataset.huJobBoardPromo)!==event.detail.version)return;
     const key=event.detail.page || "home";
     if(key==="home")homePromoMounted=true;
     document.querySelectorAll('[data-hu-approved-copy="'+key+'"]').forEach(node=>node.remove());
@@ -178,7 +178,7 @@
     scheduled=false;const current=selected();
     if(!current){document.querySelectorAll("[data-hu-approved-copy]").forEach(n=>n.remove());modeKey="";postOpened=false;return;}
     const {page,key}=current;
-    const mountedHomePromo=document.querySelector('#hirdetes-1[data-hu-home-platform-promo]');
+    const mountedHomePromo=document.querySelector('#hirdetes-1[data-hu-promo-page]');
     homePromoMounted=Boolean(mountedHomePromo?.isConnected && mountedHomePromo.dataset.promoMounted==="true" && mountedHomePromo.dataset.huPromoPage==="home");
     if(key==="jobs"){
       // This compatibility explainer is native-owned, not a React host node.
@@ -207,7 +207,7 @@
     if(first && !first.hasAttribute("data-hu-copy-heading"))first.dataset.huCopyHeading="";
     if(key!=="masters" && key!=="home" && first && first.textContent!==page.h1)first.textContent=page.h1;
     const movedToPromo=(key==="home"&&homePromoMounted) ||
-      (key==="masters"&&mountedHomePromo?.dataset.huPromoPage==="masters"&&mountedHomePromo?.dataset.promoMounted==="true");
+      (["masters","jobs"].includes(key)&&mountedHomePromo?.dataset.huPromoPage===key&&mountedHomePromo?.dataset.promoMounted==="true");
     if(movedToPromo) {
       document.querySelectorAll('[data-hu-approved-copy="'+key+'"]').forEach(node=>node.remove());
     } else {
@@ -215,6 +215,10 @@
       if(!old || old.dataset.huApprovedCopy!==key) {
         const next=makeArticle(page,key);
         if(old)old.replaceWith(next);
+        else if(key==="jobs"){
+          const advert=document.querySelector("#hirdetes-1");
+          if(advert)advert.append(next);
+        }
         else {
           const hero=first?.closest("section");
           if(hero && hero.parentElement===main)hero.after(next);else main.prepend(next);

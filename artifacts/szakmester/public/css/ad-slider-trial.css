@@ -527,19 +527,22 @@
 
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="1"] .sza-trial__image,
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="3"] .sza-trial__image,
-[data-hu-home-platform-promo] .sza-trial__slide[data-slide="5"] .sza-trial__image {
+[data-hu-home-platform-promo] .sza-trial__slide[data-slide="5"] .sza-trial__image,
+.sza-trial__slide[data-hu-home-platform-promo][data-slide="3"] .sza-trial__image {
   grid-column: 2;
 }
 
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="1"] .sza-trial__creative--platform,
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="3"] .sza-trial__creative--platform,
-[data-hu-home-platform-promo] .sza-trial__slide[data-slide="5"] .sza-trial__creative--platform {
+[data-hu-home-platform-promo] .sza-trial__slide[data-slide="5"] .sza-trial__creative--platform,
+.sza-trial__slide[data-hu-home-platform-promo][data-slide="3"] .sza-trial__creative--platform {
   grid-template-columns: minmax(0, 61fr) minmax(0, 39fr);
 }
 
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="1"] .sza-trial__copy,
 [data-hu-home-platform-promo] .sza-trial__slide[data-slide="3"] .sza-trial__copy,
-[data-hu-home-platform-promo] .sza-trial__slide[data-slide="5"] .sza-trial__copy {
+[data-hu-home-platform-promo] .sza-trial__slide[data-slide="5"] .sza-trial__copy,
+.sza-trial__slide[data-hu-home-platform-promo][data-slide="3"] .sza-trial__copy {
   grid-column: 1;
 }
 
@@ -637,7 +640,8 @@ body:has(#hirdetes-1[data-hu-promo-page="home"]) #root div:has(> [data-finder-sl
 }
 
 @media (max-width: 850px) {
-  [data-hu-home-platform-promo] .sza-trial__slide[data-slide] .sza-trial__creative--platform {
+  [data-hu-home-platform-promo] .sza-trial__slide[data-slide] .sza-trial__creative--platform,
+  .sza-trial__slide[data-hu-home-platform-promo][data-slide] .sza-trial__creative--platform {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 170px auto;
@@ -663,7 +667,9 @@ body:has(#hirdetes-1[data-hu-promo-page="home"]) #root div:has(> [data-finder-sl
   }
 
   [data-hu-home-platform-promo] .sza-trial__slide[data-slide] .sza-trial__image,
-  [data-hu-home-platform-promo] .sza-trial__slide[data-slide] .sza-trial__copy {
+  [data-hu-home-platform-promo] .sza-trial__slide[data-slide] .sza-trial__copy,
+  .sza-trial__slide[data-hu-home-platform-promo][data-slide] .sza-trial__image,
+  .sza-trial__slide[data-hu-home-platform-promo][data-slide] .sza-trial__copy {
     grid-column: 1;
   }
 

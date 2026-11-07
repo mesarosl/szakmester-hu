@@ -91,7 +91,7 @@ function huApprovedCopyDocument(string $html): string {
                         return $m[1].huApprovedCopyHomeSlider($page).'<noscript>'.$article.'</noscript>'.$remaining.$m[3];
                     },$part,1);
                 } else {
-                    $copy=$selected['key']==='masters'?'<noscript>'.$article.'</noscript>':$article;
+                    $copy=in_array($selected['key'],['masters','jobs'],true)?'<noscript>'.$article.'</noscript>':$article;
                     $part=preg_replace_callback('~(<main\b[^>]*>)~i',static fn($m)=>$m[1].$copy,$part,1);
                 }
                 $inserted=true;

@@ -1,0 +1,31 @@
+{
+  "version": "hu-job-board-promo-1",
+  "eyebrow": "Munkabörze",
+  "seo": {
+    "title": "Szakmunka és megbízások – Munkafeladatok | SzakMester.hu",
+    "description": "Böngésszen szakmai munkafeladatok és megbízások között, vagy adjon fel szakmunkát. Felújítás, szerelés, javítás és szolgáltatási igények egy helyen.",
+    "keywords": "munkabörze, szakmunka, munkafeladatok, megbízások, szolgáltatási igények"
+  },
+  "slides": [
+    {
+      "heading": "Munkabörze – szakmunka és szolgáltatási igények",
+      "image": "images/home-platform-promo/szakmester-magyarorszag-felujitason-dolgozo-mesterek-1024.webp",
+      "alt": "Szakemberek dolgoznak egy felújítási megbízáson",
+      "paragraphs": [
+        "A Munkabörzén megrendelők által közzétett szakmunka- és szolgáltatási igények között kereshet. Ez a felület elvégzendő feladatokról és megbízásokról szól, nem munkáltatói álláshirdetésekről."
+      ]
+    },
+    {
+      "heading": "Munkafeladatok és megbízások szakembereknek",
+      "image": "images/home-platform-promo/szakmester-magyarorszag-szakemberek-megrendelok-1024.webp",
+      "alt": "Megrendelő szakemberekkel egyezteti az elvégzendő feladatot",
+      "paragraphs": [
+        "Szakembert, kivitelezőt vagy vállalkozót keres egy elvégzendő feladathoz? A SzakMester.hu munkafeladási felületén bemutathatja, milyen munkára keres szakembert."
+      ]
+    }
+  ],
+  "links": [
+    { "label": "Munkafeladás", "url": "/munka-feladas.php" },
+    { "label": "Álláshirdetések", "url": "/allasborze-allashirdetesek-allas-kereses?nezet=allashirdetesek" }
+  ]
+}

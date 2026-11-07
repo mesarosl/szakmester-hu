@@ -7,7 +7,8 @@ async function main(){
  const released=await fs.readFile(out+"/release.json","utf8").then(JSON.parse).catch(error=>{if(error.code==="ENOENT")return{files:[]};throw error;});
  const promo=JSON.parse(await fs.readFile("artifacts/szakmester/public/data/home-platform-promo.json"));
  const masters=JSON.parse(await fs.readFile("artifacts/szakmester/public/data/master-finder-platform-promo.json"));
- const names=[...new Set([...promo.slides,...masters.slides].map(s=>s.image)),"data/home-platform-promo.json","data/master-finder-platform-promo.json","css/ad-slider-trial.css","js/ad-slider-trial.js","js/master-finder-slider.js","js/banner-studio-live.js","js/hu-approved-copy.js","php/hu-approved-copy.php"];
+ const jobs=JSON.parse(await fs.readFile("artifacts/szakmester/public/data/job-board-platform-promo.json"));
+ const names=[...new Set([...promo.slides,...masters.slides,...jobs.slides].map(s=>s.image)),"data/home-platform-promo.json","data/master-finder-platform-promo.json","data/job-board-platform-promo.json","css/ad-slider-trial.css","js/ad-slider-trial.js","js/master-finder-slider.js","js/banner-studio-live.js","js/hu-approved-copy.js","php/hu-approved-copy.php"];
  const c=await connect();c.prepareTransfer=ftp.enterPassiveModeIPv4;
  try{
   const plans=[];
@@ -38,7 +39,7 @@ async function main(){
    if(prior===-1)receipt.files.push(entry);else receipt.files[prior]=entry;
    await fs.writeFile(out+"/release.json",JSON.stringify(receipt,null,2));console.log("Verified:",p.name);
   }
-  const used=new Set([...promo.slides,...masters.slides].map(s=>s.image));
+  const used=new Set([...promo.slides,...masters.slides,...jobs.slides].map(s=>s.image));
   for(const f of released.files.filter(f=>f.name.startsWith("images/home-platform-promo/")&&!used.has(f.name))){
    const old=await read(c,root+f.name);
    if(old){
