@@ -83,4 +83,10 @@ A „Szakmai lehetőségek határok nélkül – egy platform, több ország, na
 
 **Why:** A tulajdonos a különálló szövegrészt nem találta szépnek, és kifejezetten a meglévő hirdetési blokkba kérte áttenni, nem új szekcióba.
 
-**How to apply:** Ne állítsd vissza külön látható cikként, és ne keverd össze a főoldali felső képes sliderrel vagy annak „Szakember hirdetések” diájával. A meglévő reklámok és videó maradjanak. A terjeszkedés terv; csak működő országos oldalon, külön közzétett és helyileg jóváhagyott hirdetésről beszélj, automatikus országközi publikálás nélkül.
+**How to apply:** Ne állítsd vissza külön látható cikként, és ne keverd össze a főoldali felső képes sliderrel vagy annak „Szakember hirdetések” diájával. A terjeszkedés terv; csak működő országos oldalon, külön közzétett és helyileg jóváhagyott hirdetésről beszélj, automatikus országközi publikálás nélkül.
+
+A tulajdonos utólag kifejezetten eltávolíttatta ebből a forgóból az első három régi reklámot, a videóval együtt. A megmaradó bemutatókhoz a szöveghez illő, embereket ábrázoló új képeket kell keresni vagy készíteni. A fénykép jól látható, önálló része legyen a hirdetésnek, ne sötétített szövegháttér.
+
+**Why:** A tulajdonos jelezte: „az elso 3 hir felesleges” és „ez legyen egy kepes hirdetes a megfelelo szoveghez”, majd új embereket ábrázoló képek keresését vagy készítését kérte.
+
+**How to apply:** Csak ebben a főoldali forgóban vedd ki a három régi kreatívot; más reklámhelyekre ez nem törlési engedély. Ne hozd vissza a korábbi reklámokat vagy videót, és ne helyettesítsd az új képeket meglévő hero-fotók sötétített újrahasznosításával.

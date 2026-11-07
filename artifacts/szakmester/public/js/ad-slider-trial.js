@@ -35,7 +35,7 @@
         return response.json();
       })
       .then(function (data) {
-        if (!data || data.version !== "hu-home-platform-promo-1" || !Array.isArray(data.slides) ||
+        if (!data || data.version !== "hu-home-platform-promo-people-1" || !Array.isArray(data.slides) ||
             data.slides.length !== 6 || !Array.isArray(data.links) || data.links.length !== 7) {
           throw new Error("Érvénytelen főoldali promóciós adat");
         }
@@ -372,8 +372,12 @@
 
   function build(record, position) {
     if (Number(position) !== 1 || !record || typeof record !== "object") return null;
+    // The owner removed the original three creatives from this homepage slot.
+    // Do not flash them while the replacement people-photo collection loads.
+    var promoOnly=promoIsHome();
+    if(promoOnly && !promoData)return null;
     var t = record.i18n || {};
-    var duration = durationMilliseconds(record, 0);
+    var duration = promoOnly ? 9000 : durationMilliseconds(record, 0);
     function translate(key, fallback) { return t[key] || fallback; }
     function statusLine(key, fallback, seconds) { return (current + 1) + " / " + slides.length + " · " + translate(key, fallback).replace("{seconds}", String(seconds)); }
 
@@ -409,7 +413,7 @@
     banner.appendChild(label);
 
     var frame = element("div", "sza-trial__frame");
-    var slides = Array.isArray(record.slides) && record.slides.length >= 3
+    var slides = promoOnly ? [] : Array.isArray(record.slides) && record.slides.length >= 3
       ? record.slides.map(function (_data, index) { return makeSlide(index, record); })
       : [makeSlide(0, record), makeSlide(1, record), makeSlide(2, record)];
     banner.dataset.slideCount = String(slides.length);
@@ -431,7 +435,7 @@
     banner.appendChild(frame);
 
     var controls = element("div", "sza-trial__controls");
-    controls.setAttribute("aria-label", translate("series", "Hirdetések vezérlése"));
+    controls.setAttribute("aria-label", promoOnly ? "Hirdetések vezérlése" : translate("series", "Hirdetések vezérlése"));
     var nav = element("div", "sza-trial__nav");
     var previous = element("button", "sza-trial__button", "‹");
     previous.type = "button";
@@ -509,7 +513,7 @@
       var normalized = (index + slides.length) % slides.length;
       if (normalized !== current) stopVideo(slides[current]);
       current = normalized;
-      duration = durationMilliseconds(record, current);
+      duration = promoOnly ? 9000 : durationMilliseconds(record, current);
       slides.forEach(function (slide, slideIndex) {
         var active = slideIndex === current;
         slide.hidden = !active;

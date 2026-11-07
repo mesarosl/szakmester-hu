@@ -484,6 +484,13 @@
           slot = position === 1 && window.SzakmesterAdTrial
             ? window.SzakmesterAdTrial.build(record, position)
             : buildBanner(record, position);
+          if (!slot) {
+            if (existing) {
+              existing.dispatchEvent(new Event("sza-trial-dispose"));
+              existing.remove();
+            }
+            continue;
+          }
           slot.dataset.bannerRecordKey = effectiveKey;
         }
         const placed = home ? placeHomeSlot(root, slot, position) : placeOtherSlot(root, slot, position);

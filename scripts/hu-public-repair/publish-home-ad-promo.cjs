@@ -23,7 +23,7 @@ async function main(){
   for(const p of plans)if(p.before){
    const dest=backup+"/"+p.name.replaceAll("/","_");await c.uploadFrom(Readable.from(p.before),dest);assert.equal(sha(await read(c,dest)),sha(p.before));
   }
-  const receipt={backup,files:released.files,scope:"Move the owner-supplied international platform article into new image slides of existing HU homepage Hirdetés carousel; retain existing ads/video, seven navigation links and main homepage metadata; remove standalone article only after mounted promotion succeeds"};
+  const receipt={backup,files:released.files,removed:released.removed||[],scope:"Owner correction: remove the first three old creatives from this HU homepage Hirdetés carousel, show only six matching new people photographs separately from corresponding full text. Keep seven links, block SEO and homepage metadata; other advertising slots unchanged."};
   await fs.mkdir(out,{recursive:true});
   for(const p of plans){
    await c.ensureDir(root+p.name.split("/").slice(0,-1).join("/"));
@@ -37,6 +37,20 @@ async function main(){
    if(prior===-1)receipt.files.push(entry);else receipt.files[prior]=entry;
    await fs.writeFile(out+"/release.json",JSON.stringify(receipt,null,2));console.log("Verified:",p.name);
   }
+  const used=new Set(promo.slides.map(s=>s.image));
+  for(const f of released.files.filter(f=>f.name.startsWith("images/home-platform-promo/")&&!used.has(f.name))){
+   const old=await read(c,root+f.name);
+   if(old){
+    assert.equal(sha(old),f.after,"Do not delete a concurrently edited old image");
+    const dest=backup+"/"+f.name.replaceAll("/","_");
+    await c.uploadFrom(Readable.from(old),dest);assert.equal(sha(await read(c,dest)),f.after);
+    await c.remove(root+f.name);assert.equal(await read(c,root+f.name),null);
+    receipt.removed.push({name:f.name,hash:f.after,backup:dest});
+    console.log("Removed replaced photo:",f.name);
+   }
+   receipt.files=receipt.files.filter(entry=>entry.name!==f.name);
+  }
+  await fs.writeFile(out+"/release.json",JSON.stringify(receipt,null,2));
  }finally{c.close();}
 }
 main().catch(e=>{console.error("Home ad promotion release:",e.name,e.message);process.exitCode=1;});
