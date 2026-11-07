@@ -3,11 +3,11 @@ name: Főoldali slider vizuális iránya
 description: A szakmester.hu nagy képes főoldali slideréhez adott tulajdonosi visszajelzés.
 ---
 
-A főoldali slider felső címének és leírásának az aktív képet és annak kategóriáját kell követnie. Az új, beillesztendő szövegeket a tulajdonos adja meg; addig az adott képek meglévő szövegei használhatók.
+A főoldali slider felső címének és leírásának az aktív képet és annak kategóriáját kell követnie. A felső szöveg és a jobb oldali képen megjelenő cím/leírás eltérhet: ugyanahhoz a kategóriához két külön szöveget kér a tulajdonos, több releváns keresési kifejezéssel. Az új, beillesztendő szövegeket a tulajdonos adja meg; addig az adott képek meglévő szövegei használhatók.
 
-**Why:** Kifejezetten a felső szöveges rész képekhez kapcsolását kérte, és jelezte: „meg küldöm majd neked a szöveget amit bele kell illeszteni”.
+**Why:** Kifejezetten a felső szöveges rész képekhez kapcsolását kérte, és jelezte: „meg küldöm majd neked a szöveget amit bele kell illeszteni”. Később pontosította, hogy „a két szöveg eltérő lehet”, keresőoptimalizálási céllal.
 
-**How to apply:** A felső cím és leírás automatikus, egérrel és billentyűzettel történő képváltáskor is együtt váltson. Ne találj ki helyettük új marketingtartalmat, és ne változtasd meg emiatt a képeket vagy a menük célját.
+**How to apply:** A két szövegrész külön kezelhető legyen, de automatikus, egérrel és billentyűzettel történő képváltáskor ugyanazt az aktív kategóriát kövesse. Ne találj ki helyettük új marketingtartalmat, és ne változtasd meg emiatt a képeket vagy a menük célját.
 
 Az osztrák másolatnál a magyar főoldal sorrendje az irányadó: nagy, öt képes slider → reklám → közös térképes áttekintő és gyorskereső.
 
