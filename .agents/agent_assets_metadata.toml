@@ -3445,3 +3445,31 @@ mtime_ms = 1794097202512
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/032108c0-057e-47c7-9ded-3be0486a4ece/1b58ec81-359c-4489-a965-6f759950eff8"
 storage_version_token = "1794097307503026"
 content_type = "image/webp"
+
+[[outputs]]
+id = "oV0nywmJR7PHI9_dQiE43"
+uri = "file://generated-artifacts/hu-shop-polos/galleros-elol-hatul.jpg"
+type = "image"
+title = "Galléros póló – elöl és hátul"
+description = "Kisebb melllogó elöl, nagyobb márkajelzés hátul, mind a négy színben. Az éles webshop képei is frissítve."
+logical_id = "d2851cd9-731a-4266-83da-22c9eb4bd0db"
+content_hash = "sha256:58cea11eeb361b523e8b3be3757fd7f08d59d940baaf07f97cf7451bcd02618c"
+size = 251780
+mtime_ms = 1794098130858
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d2851cd9-731a-4266-83da-22c9eb4bd0db/fde1a1b3-25a3-47fc-ae45-7ad9c299a5ea"
+storage_version_token = "1794098204482173"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "YpJk0cdDFMVb7sFj5gqLi"
+uri = "file://generated-artifacts/hu-shop-polos/kereknyaku-elol-hatul.jpg"
+type = "image"
+title = "Kereknyakú póló – elöl és hátul"
+description = "Kisebb melllogó elöl, nagyobb márkajelzés hátul, mind a négy színben. Az éles webshop képei is frissítve."
+logical_id = "5cb86ff6-8235-4ba1-b238-dcb23478c74c"
+content_hash = "sha256:c903062b79f6bf2cf81ecf635eaa37b61ca8f8684f0cf98c04ee56dddc351929"
+size = 287116
+mtime_ms = 1794098130438
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/5cb86ff6-8235-4ba1-b238-dcb23478c74c/acb05d0b-3828-41b9-9a70-fec327e347d6"
+storage_version_token = "1794098205507103"
+content_type = "image/jpeg"

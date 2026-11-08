@@ -46,9 +46,16 @@ final class PremiumShopCatalog
         $query->execute([$type]);
         $rows=$query->fetchAll(PDO::FETCH_ASSOC);
         $expected=$type==='RENTAL'?100:535;
-        if(count($rows)!==$expected)throw new RuntimeException('A központi kategóriacsomag feltöltése még nem teljes.');
+        $baseRows=array_filter($rows,static fn(array $row):bool=>$row['seed_key']!=='SHOP210_SZAKMESTER_POLOK');
+        if(count($baseRows)!==$expected)throw new RuntimeException('A központi kategóriacsomag feltöltése még nem teljes.');
         foreach ($rows as &$row) {
             $order=(int)$row['sort_order'];
+            if($row['seed_key']==='SHOP210_SZAKMESTER_POLOK'){
+                if($type!=='SALE'||$row['name']!=='SZAKMESTER PÓLÓK'||$row['main_block']!=='MUNKAVÉDELEM & RUHÁZAT'||$order!==636)
+                    throw new RuntimeException('A jóváhagyott pólókategória ellenőrzése sikertelen.');
+                $row['icon']='helmet';
+                continue;
+            }
             if(str_starts_with($row['seed_key'],'SHOP425_')) {
                 $number=(int)substr($row['seed_key'],8);
                 if($type!=='SALE'||$number<1||$number>425||$order!==210+$number

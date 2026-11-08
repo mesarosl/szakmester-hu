@@ -41,7 +41,11 @@ function marketDispatch(array $ids,array $actor): array {
             $body.="\nÁtvétel: ".(($c['fulfillment']??'courier')==='pickup'?'személyes átvétel':'futár')."\n";
             $body.="\nSzállítás: ".(!empty($o['shippingQuote'])?'a futárdíj külön egyeztetendő, nincs benne az összegben':number_format($o['shippingCents']/100,2,',',' ')." Ft")."\nTájékoztató összeg: ".number_format($o['totalCents']/100,2,',',' ')." Ft\n";
             $body.="\nKapcsolattartó: ".$c['name']."\nIgazolt e-mail-cím: ".$c['email']."\nTelefon: ".$c['phone']."\nCím / szállítási hely: ".$c['address']."\nMegjegyzés: ".$c['note'];
-            $body.="\n\nKizárólag az Ön tételei szerepelnek ezen a lapon. Más eladók rendeléseit külön továbbítjuk.\nA végleges feltételeket közvetlenül egyeztesse a kérelmezővel. Nincs online fizetés.\nKezelés: https://www.szakmester.hu/master/dashboard.php\n";
+            $body.="\n\nKizárólag az Ön tételei szerepelnek ezen a lapon. Más eladók rendeléseit külön továbbítjuk.\nA végleges feltételeket közvetlenül egyeztesse a kérelmezővel. Nincs online fizetés.\n";
+            $official=\Szakmester\PlatformShop\merchant();
+            $body.=($official&&$o['sellerId']===$official['id'])
+                ?"Saját Szakmester-termék: a méretet, készletet és átvételt közvetlenül igazolja vissza a megrendelőnek.\n"
+                :"Kezelés: https://www.szakmester.hu/master/dashboard.php\n";
             try{$sent=workerAccountMail($ready['to'],'Szakmester.hu – '.($o['kind']==='rental'?'bérlési kérelem':'rendelési lap').' – '.substr($id,0,10),$body);}
             catch(Throwable $e){$sent=false;}
             suiteWithStore(static function(array &$s)use($id,$sent):void{$s['marketOrders'][$id]['delivery']=$sent?'sent':'failed';},true);

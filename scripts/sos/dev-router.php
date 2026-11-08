@@ -24,6 +24,7 @@ if ($path==='/php/sos-fixture.php') {
 if ($path==='/sos-mentoszolgalat.php') {require __DIR__.'/../../artifacts/szakmester/public/sos-mentoszolgalat.php';exit;}
 if ($path==='/php/sos.php') {require __DIR__.'/../../artifacts/szakmester/public/php/sos.php';exit;}
 if ($path==='/php/master-suite.php') {require __DIR__.'/../../artifacts/szakmester/public/php/master-suite.php';exit;}
+if ($path==='/php/market-commerce.php') {require __DIR__.'/../../artifacts/szakmester/public/php/market-commerce.php';exit;}
 if ($path==='/php/master-ads.php') {require __DIR__.'/../../artifacts/szakmester/public/php/master-ads.php';exit;}
 if ($path==='/php/hu-employment-search.php') {require __DIR__.'/../../artifacts/szakmester/public/php/hu-employment-search.php';exit;}
 if ($path==='/php/hu-employment-offers.php') {require __DIR__.'/../../artifacts/szakmester/public/php/hu-employment-offers.php';exit;}

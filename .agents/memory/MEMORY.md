@@ -80,6 +80,7 @@
 - [Kötelező webes képoptimalizálás és fájlnevek](dynamic-image-filenames.md) — minden felhelyezéskor méretezés és beszédes országos név; fiókképeknél hiteles metaadatok.
 - [Marketing demo portraits](marketing-demo-portraits.md) — simulated success badges and professional-face grids stay explicitly labeled as examples, never real member activity.
 - [React DOM elrendezési réteg](react-dom-layout-overlays.md) — legacy-bundle mellett a React-elemek szülőjét őrizd meg; az aszinkron frissítés különben teljes lapot törhet.
+- [React hover-stílusok](react-hover-style-ownership.md) — a className újraírása köztes képkockákra is eltüntethet külső stílusokat; tartós jelölő és valódi hover-próba kell.
 - [Kezdeti nyilvános megjelenés](critical-public-visibility.md) — a szkript jelenléte nem bizonyítja az inicializálást; az első megjelenéshez kezdeti HTML/CSS-szabály kell.
 - [Natív regisztráció és CSP](native-registration-csp.md) — közös dinamikus stílushoz nonce kell; a Vite-os PHP-előnézet nem igazolja az éles űrlapot.
 - [Fiókazonosság két belépési úton](account-identity-parity.md) — külön alapfüggvények: az adatvédelmi javítást a régi és az e-mailes válaszban is igazolni kell.

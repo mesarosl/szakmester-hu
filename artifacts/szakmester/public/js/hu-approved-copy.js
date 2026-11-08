@@ -96,6 +96,9 @@
   function homeSlider(page) {
     const hero=document.querySelector("#root .direction-hero");
     if(!hero || !page.slider?.length)return;
+    // React rewrites className when hover pauses/resumes the slider. Keep the
+    // approved layout on an attribute React does not own, including between frames.
+    if(!hero.hasAttribute("data-hu-slider-copy"))hero.setAttribute("data-hu-slider-copy","");
     if(!hero.classList.contains("hu-home-slider-copy"))hero.classList.add("hu-home-slider-copy");
     const columns=[...hero.querySelectorAll(".direction-hero__column")];
     columns.forEach((column,i)=>{
@@ -291,7 +294,7 @@
   for(const event of ["hashchange","popstate"])window.addEventListener(event,schedule);
   const load=configNode=>{
     config=configNode;
-    if(!document.querySelector("[data-hu-approved-copy-style]")){const css=element("link");css.rel="stylesheet";css.href=new URL("css/hu-approved-copy.css?v=hu-slider-stable-20261107",base).href;css.dataset.huApprovedCopyStyle="";css.addEventListener("load",()=>{heroSizes.delete(document.querySelector("#root .direction-hero"));schedule();});document.head.append(css);}
+    if(!document.querySelector("[data-hu-approved-copy-style]")){const css=element("link");css.rel="stylesheet";css.href=new URL("css/hu-approved-copy.css?v=hu-slider-hover-stable-20261108",base).href;css.dataset.huApprovedCopyStyle="";css.addEventListener("load",()=>{heroSizes.delete(document.querySelector("#root .direction-hero"));schedule();});document.head.append(css);}
     window.addEventListener("resize",schedule);
     document.fonts?.ready.then(()=>{heroSizes.delete(document.querySelector("#root .direction-hero"));schedule();});
     new MutationObserver(mutations=>{

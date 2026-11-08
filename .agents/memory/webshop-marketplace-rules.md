@@ -3,6 +3,14 @@ name: Webshop és gépbérlés eladói működése
 description: A tulajdonos által megadott csomagkeretek, termékváltozatok, több-eladós rendelési lapok és bérlési kérelmek.
 ---
 
+## A saját pólók logómérete
+
+A Szakmester-pólókon elöl kisebb melllogó, hátul nagyobb felirat legyen, mindkét modellen és mind a négy színben.
+
+**Why:** A tulajdonos a korábbi képeken túl nagynak és a szokásos pólóktól eltérőnek találta az elülső logót; kisebb elülső és nagyobb hátoldali jelzést kért.
+
+**How to apply:** Új póló-látványképnél külön elöl- és hátulnézet mutassa ezeket az arányokat. A képi javítás ne módosítsa az árat, méreteket vagy a rendelés működését.
+
 ## A webshop országjogosultsága
 
 Azt, hogy a mester melyik ország webshopjában értékesíthet, „Mindig a fiók
@@ -90,6 +98,12 @@ bérlési kérelmet továbbít a bérbeadónak, aki tájékoztatja a bérlőt a 
 Az eladási és bérlési értesítések Szakmester.hu eredetét külön jelezni kell.
 
 ## A platform saját termékei nem új mesterregisztrációk
+
+A tulajdonos külön jóváhagyta a „SZAKMESTER PÓLÓK” kategóriát a „MUNKAVÉDELEM & RUHÁZAT” főcsoport alatt. Ez egy hozzáadás, nem a korábbi jóváhagyott kategóriák lecserélése vagy átnevezése.
+
+**Why:** A tulajdonos a konkrét kategóriakérdésre az „Igen, mehet ebbe a kategóriába” választ adta.
+
+**How to apply:** Kizárólag ezt az új pólókategóriát add hozzá; más új kategóriákra nem terjed ki a jóváhagyás.
 
 A Szakmester saját márkás termékeihez elkülönített üzleti eladói azonosságot használj. Emiatt ne igazolj vagy hagyj jóvá korábbi mesterfiókot, és ne hozz létre kitalált szakembert vagy regisztrációs aktivitást.
 

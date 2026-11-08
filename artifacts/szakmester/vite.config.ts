@@ -35,7 +35,7 @@ const previewPrefix = basePath === "/" ? "" : basePath.replace(/\/$/, "");
 export default defineConfig({
   base: basePath,
   plugins: [
-    sosPreviewBridge(),
+    sosPreviewBridge({livePublicMarketplace:true}),
     publicLaunchPreviewBridge(),
     workerQuizPreviewBridge(),
     communityPreviewBridge(),

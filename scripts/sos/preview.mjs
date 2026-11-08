@@ -6,7 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {isNativePreviewPath,previewHtml,previewHeaders,preventPhpSource} from '../public-launch/native-preview.mjs';
 
-export function sosPreviewBridge() {
+export function sosPreviewBridge({livePublicMarketplace=false}={}) {
   return {
     name:'sos-php-preview',
     async configureServer(server) {
@@ -47,13 +47,47 @@ export function sosPreviewBridge() {
       server.httpServer?.once('close',()=>child.kill());
       process.once('exit',()=>child.kill());
       server.middlewares.use((req,res,next)=>preventPhpSource(req,res,next,()=>true));
-      server.middlewares.use((req,res,next)=>{
+      server.middlewares.use(async (req,res,next)=>{
         const target=(req.url||'').slice(base.length);
+        // HU public catalogue only: never forward cookies, private context, or writes.
+        let publicUrl;
+        try{publicUrl=new URL(target,'https://www.szakmester.hu');}catch{return next();}
+        const publicMarketRead=publicUrl.pathname==='/php/master-suite.php'
+          && ['products','categories'].includes(publicUrl.searchParams.get('action'));
+        const publicProductRead=['/premium-shop/product.php','/premium-shop/image.php'].includes(publicUrl.pathname)
+          && /^[a-f0-9]{32}$/.test(publicUrl.searchParams.get('id')||'');
+        if(livePublicMarketplace && base==='/szakmester' && publicUrl.origin==='https://www.szakmester.hu' && ['GET','HEAD'].includes(req.method)
+          && (publicMarketRead||publicProductRead)){
+          try{
+            const response=await fetch(publicUrl,{signal:AbortSignal.timeout(15000)});
+            const type=response.headers.get('content-type')||'application/octet-stream';
+            let bytes;
+            if(type.includes('application/json')){
+              const data=await response.json();
+              for(const product of data.products||[]){
+                if(product.productUrl?.startsWith('/'))product.productUrl=base+product.productUrl;
+                for(const image of product.images||[])if(image.url?.startsWith('/'))image.url=base+image.url;
+              }
+              bytes=Buffer.from(JSON.stringify(data));
+            }else if(type.includes('text/html')){
+              const html=previewHtml(await response.text(),base)
+                .replaceAll('data-base=""',`data-base="${base}"`)
+                .replaceAll('data-commerce-endpoint="/php/',`data-commerce-endpoint="${base}/php/`);
+              bytes=Buffer.from(html);
+            }else bytes=Buffer.from(await response.arrayBuffer());
+            res.writeHead(response.status,{'content-type':type,'cache-control':'no-store','content-length':bytes.length});
+            res.end(req.method==='HEAD'?undefined:bytes);
+          }catch{
+            res.writeHead(503,{'content-type':'application/json','cache-control':'no-store'});
+            res.end(JSON.stringify({ok:false,error:'Az éles nyilvános piactér átmenetileg nem érhető el.'}));
+          }
+          return;
+        }
          if (/^\/php\/master-ads\.php(?:\?|$)/.test(target) && req.method === 'GET'
            && !['categories','context'].includes(new URL(target,'http://preview').searchParams.get('action'))) return next();
           if (/^\/php\/hu-employment-search\.php(?:\?|$)/.test(target)
             && new URL(target,'http://preview').searchParams.get('mode') !== 'offers') return next();
-           if (!isNativePreviewPath(target) && !/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|master-ads|hu-employment-search|hu-employment-offers)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
+           if (!isNativePreviewPath(target) && !/^\/(?:sos-mentoszolgalat\.php|php\/(?:sos(?:-fixture)?|master-suite|market-commerce|master-ads|hu-employment-search|hu-employment-offers)\.php|master\/dashboard\.php|premium-shop\/(?:index|product|image)\.php|admin\/logo-media-preview\.php)(?:\?|$)/.test(target)) return next();
         // Preserve origin validation at the public proxy boundary.
         if (req.method==='POST' && req.headers.origin) {
           const originHost=new URL(req.headers.origin).hostname;

@@ -27,7 +27,7 @@ function platformPoloDrafts(string $categoryKey, string $categoryName): array
             'trade_type'=>'sale','transaction_type'=>'SALE','categoryKey'=>$categoryKey,
             'categoryName'=>$categoryName,'mainBlock'=>'MUNKAVÉDELEM & RUHÁZAT',
             'publicName'=>'Szakmester.hu','publicPhone'=>'+36 30 654 7123','publicEmail'=>$merchant['email'],
-            'price'=>6999,'previousPrice'=>9999,'commerceVersion'=>1,
+            'price'=>6999,'currency'=>'HUF','previousPrice'=>9999,'commerceVersion'=>1,
             'stockPolicy'=>'on_request','stock'=>0,'variants'=>$variants,
             'shippingFee'=>0,'shippingQuote'=>true,'carrier'=>'Futár vagy személyes átvétel',
             'arrival'=>'Egyeztetés és visszaigazolás szerint','model'=>$style==='galleros'?'SM-GALLÉROS':'SM-KEREKNYAKÚ',
