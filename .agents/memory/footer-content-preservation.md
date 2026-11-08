@@ -25,3 +25,9 @@ A lábléc kapcsolati adatai minden oldalon a központi admin jóváhagyott nyil
 **Why:** A tulajdonos ismételten eltérő címeket jelzett. A főoldali régi beállításmásolat és a külön kiszolgált oldalak lábléc-sablonja mintaadatot is tartalmazott, miközben a központi adat más volt.
 
 **How to apply:** A főoldalt, a menüből megnyitott aloldalt és a külön PHP-oldalt is ellenőrizd. Csak a hibás mezőt javítsd; a többi adminbeállítás és a lábléc összes hivatkozása maradjon meg. Postacímet ne minősíts automatikusan jogi székhelynek.
+
+A tulajdonos ismételten jelezte, hogy a webshop lábléce eltér a közös oldaltól. Az azonosságot a renderelt főoldallal kell igazolni, beleértve a menüfeliratokat, közösségi ikonokat és a sorok térközét is.
+
+**Why:** A régi HTML-másolat megőrizte az oszlopokat és kapcsolati adatokat, de eltérő feliratokat, hiányzó közösségi hivatkozást és nagyobb menüsormagasságot mutatott.
+
+**How to apply:** A statikus láblécmásolat frissítésénél ne rögzítsd az aktuális oldal aktív jelöléseit; azok minden céloldalon az aktuális útvonalhoz igazodjanak.

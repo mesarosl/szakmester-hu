@@ -87,6 +87,18 @@ body.market-site-body {
   margin-top: auto !important;
 }
 
+/* Match the live site's compact footer rhythm, not the generic 44px nav rows. */
+.market-site-page > footer[data-platform-final-footer] li > a {
+  min-height: 28.8px !important;
+  line-height: 20.3px;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.market-site-page > footer[data-platform-final-footer] li > a:is([href$="/webshop"], [href$="/premium-shop/index.php"]) {
+  color: #f97316 !important;
+  -webkit-text-fill-color: #f97316 !important;
+}
+
 #paused-registration-options {
   position: absolute;
   right: 0;

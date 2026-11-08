@@ -39,6 +39,10 @@ const existing=["php/master-suite-market-view.php","css/market-storefront.css","
   await c.ensureDir(root+"images/market-intro");
   const receipt={backup,files:[]};
   for(const p of plans){
+   if(p.before&&sha(p.before)===sha(p.next)){
+    receipt.files.push({name:p.name,before:sha(p.before),after:sha(p.next)});
+    continue;
+   }
    const stage=root+p.name+".intro-stage-"+stamp+(p.name.endsWith(".php")?".php":p.name.endsWith(".js")?".js":p.name.endsWith(".webp")?".webp":".css");
    try{
     await c.uploadFrom(Readable.from(p.next),stage);assert.equal(sha(await read(c,stage)),sha(p.next));

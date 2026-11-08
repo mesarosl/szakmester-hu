@@ -119,17 +119,17 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
           <p>A képek illusztrációk. A keresés az aktuális hirdetéseket mutatja.</p>
         </div>
         <div class="market-shortcuts-row" aria-label="Népszerű keresések">
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=fest%C3%A9k&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/festek-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Festék</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=ecset&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/ecsetek-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Ecsetek</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=emel%C5%91&amp;type=rental"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/emelo-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Emelő</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=aut%C3%B3gumi&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/autogumik-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Autógumik</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=izz%C3%B3&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/izzok-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Izzók</span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=fest%C3%A9k&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/festek-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Festék</strong><small>Webshop</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=ecset&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/ecsetek-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Ecsetek</strong><small>Webshop</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=emel%C5%91&amp;type=rental"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/emelo-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Emelő</strong><small>Bérlés</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=aut%C3%B3gumi&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/autogumik-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Autógumik</strong><small>Webshop</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=izz%C3%B3&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/izzok-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Izzók</strong><small>Webshop</small></span></a>
         </div>
         <div class="market-shortcuts-row market-shortcuts-row-secondary" aria-label="További népszerű keresések">
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=LED-cs%C3%ADk&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/led-csikok-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>LED-csíkok</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=l%C3%A9tra&amp;type=rental"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/letrak-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Létrák</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=vir%C3%A1gcser%C3%A9p&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/viragcserep-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Virágcserép</span></a>
-          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=f%C5%B1ny%C3%ADr%C3%B3&amp;type=rental"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/funyiro-480x480.webp" alt="" width="480" height="480" loading="lazy"><span>Fűnyíró</span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=LED-cs%C3%ADk&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/led-csikok-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>LED-csíkok</strong><small>Webshop</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=l%C3%A9tra&amp;type=rental"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/letrak-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Létrák</strong><small>Bérlés</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=vir%C3%A1gcser%C3%A9p&amp;type=sale"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/viragcserep-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Virágcserép</strong><small>Webshop</small></span></a>
+          <a class="market-shortcut" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?q=f%C5%B1ny%C3%ADr%C3%B3&amp;type=rental"><img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/funyiro-480x480.webp" alt="" width="480" height="480" loading="lazy"><span class="market-shortcut-caption"><strong>Fűnyíró</strong><small>Bérlés</small></span></a>
         </div>
       </section>
     </section>
@@ -138,9 +138,15 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
       <div><p class="sm-eyebrow"><?= $suiteEsc($marketCategory['main_block']) ?></p><h1><?= $suiteEsc($marketCategory['name']) ?></h1><p><?= $suiteEsc($marketCategoryDescription ?? '') ?></p></div>
     </section>
     <?php endif; ?>
+    <?php if (!isset($marketCategory)): ?>
+    <section class="market-results-intro" aria-labelledby="market-results-heading">
+      <p>Válasszon ajánlattípust, vagy keressen közvetlenül.</p>
+      <h2 id="market-results-heading">Bérlés / Webshop – Online piac</h2>
+    </section>
+    <?php endif; ?>
     <div class="sm-market-tools">
       <div class="sm-filter-group" role="group" aria-label="Hirdetések típusa">
-        <a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php" data-filter="all">Összes</a><a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=sale" data-filter="sale">Eladó</a><a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=rental" data-filter="rental">Bérlés</a>
+        <a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php" data-filter="all">Összes</a><a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=sale" data-filter="sale">Webshop – Online piac</a><a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=rental" data-filter="rental">Bérlés</a>
       </div>
       <form class="sm-search-form" id="market-search"><input class="sm-search-input" type="search" name="q" placeholder="Termék vagy kategória keresése" aria-label="Termék vagy kategória keresése" autocomplete="off" aria-controls="market-categories" aria-expanded="false"><button class="sm-button" type="submit">Keresés</button><section id="market-categories" class="sm-category-suggestions" aria-label="Kategóriatalálatok" aria-live="polite" hidden></section></form>
     </div>
