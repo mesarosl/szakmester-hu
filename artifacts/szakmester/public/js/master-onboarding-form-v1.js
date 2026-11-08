@@ -554,6 +554,11 @@
         this.state.categoriesError = error instanceof Error ? error.message : "A kategóriák nem tölthetők be.";
       }
       this.render();
+      if (this.state.categoriesState === "ready") {
+        for (const listing of this.state.draft.listings) {
+          for (const slug of listing.categorySlugs) void this.loadSubcategories(slug);
+        }
+      }
     }
 
     async loadSubcategories(slug) {
@@ -1216,6 +1221,10 @@
         row.subcategories = target.checked
           ? [...row.subcategories.filter((sub) => !(sub.parentSlug === item.parentSlug && sub.slug === item.slug)), item]
           : row.subcategories.filter((sub) => !(sub.parentSlug === item.parentSlug && sub.slug === item.slug));
+        const counter = this.querySelector(`[data-subcategory-count="${codeSafe(item.parentSlug)}"]`);
+        if (counter) counter.textContent = `${row.subcategories.filter((sub) => sub.parentSlug === item.parentSlug).length} vállalt alkategória kijelölve`;
+        const total = this.querySelector("[data-selected-subcategories-total]");
+        if (total) total.textContent = String(row.subcategories.length);
       } else if (target.dataset.countrySelect) {
         await this.selectCountry(target.dataset.countrySelect, target.checked);
       } else if (target.dataset.mediaFile) {
@@ -1228,7 +1237,7 @@
     async selectCountry(code, checked) {
       if (checked) {
         const plan = PLANS[this.state.draft.plan];
-        if (code !== "HU" && selectedListingCount(this.state.draft) >= plan.countries) {
+        if (!listingFor(this.state.draft, code) && code !== "HU" && selectedListingCount(this.state.draft) >= plan.countries) {
           this.state.error = `${plan.name} csomagban legfeljebb ${plan.countries} további ország választható.`;
           this.render();
           return;
@@ -1934,16 +1943,15 @@
       const draft = this.state.draft;
       const plan = PLANS[draft.plan];
       const chosen = new Set(draft.listings.map((item) => item.country));
-      const supported = COUNTRIES.filter((country) => country.code === "HU" || chosen.has(country.code) || draft.plan === "maximalista" || draft.plan === "profi");
+      const supported = COUNTRIES;
       const listing = this.listing || blankListing("HU");
-      const planCountries = COUNTRIES.filter((country) => country.code !== "HU" && !chosen.has(country.code) &&
-        (draft.plan === "maximalista" || draft.plan === "profi"));
+      const canAddForeign = draft.plan === "maximalista" || draft.plan === "profi";
       return `<div class="sm-notice sm-notice--blue">A kiválasztott ország külön hirdetési adatlapot nyit meg, saját címmel, kapcsolatokkal, nyitvatartással, bemutatkozással és kategóriákkal. A csomagkeret: ${plan.countries === 0 ? "0 további ország" : plan.countries === 3 ? "legfeljebb 3 további ország" : "minden jelenleg elérhető ország"}.</div>
         <div class="sm-grid">
-          <label class="sm-field">További ország hozzáadása<select class="sm-control" id="sm-add-country">
-            <option value="">Válasszon országot…</option>${planCountries.map((country) => `<option value="${country.code}">${country.name}</option>`).join("")}
-          </select></label><div><button type="button" class="sm-btn sm-btn--quiet" data-action="add-country">Ország hozzáadása</button></div>
-          <div class="sm-field"><span>Országok</span><div class="sm-check-list">${supported.map((country) => `<label class="sm-check"><input type="checkbox" data-country-select="${country.code}"${chosen.has(country.code) ? " checked" : ""}${country.code === "HU" ? " disabled" : ""}>${country.name}</label>`).join("")}</div></div>
+          <label class="sm-field">Hirdetés megjelenési országa<select class="sm-control" id="sm-add-country">
+            <option value="">Válasszon országot…</option>${COUNTRIES.map((country) => `<option value="${country.code}"${!chosen.has(country.code) && country.code !== "HU" && !canAddForeign ? " disabled" : ""}>${country.name}${chosen.has(country.code) ? " – hozzáadva" : country.code !== "HU" && !canAddForeign ? " – Profi vagy Maximalista csomag" : ""}</option>`).join("")}
+          </select><small class="sm-help">A hozzáadott ország kiválasztásával annak meglévő adatlapját nyitja meg. Új ország hozzáadásakor a csomagkeret érvényes.</small></label><div><button type="button" class="sm-btn sm-btn--quiet" data-action="add-country">Adatlap megnyitása / ország hozzáadása</button></div>
+          <div class="sm-field"><span>Országok</span><div class="sm-check-list">${supported.map((country) => `<label class="sm-check"><input type="checkbox" data-country-select="${country.code}"${chosen.has(country.code) ? " checked" : ""}${country.code === "HU" || (!chosen.has(country.code) && !canAddForeign) ? " disabled" : ""}>${country.name}</label>`).join("")}</div></div>
         </div>
         <div class="sm-country-tabs" role="tablist" aria-label="Szerkesztendő adatlap">${draft.listings.map((row) => {
           const country = countryByCode(row.country);
@@ -2038,7 +2046,7 @@
         <h3 class="sm-section-title">${this.sectionLabel(code, 8)}</h3>
         ${code === "HU" ? this.renderHuRegions(listing, prefix) : this.renderForeignRegions(listing, prefix)}
         <h3 class="sm-section-title">${this.sectionLabel(code, 9)}</h3>
-        <p class="sm-help">Válasszon legfeljebb ${PLANS[this.state.draft.plan].categories} kategóriát ezen az adatlap-űrlapon; a kijelölt kategória összes élő alkategóriája elérhető, külön darabszámkorlát nélkül. A csomagkeret teljes hatóköre egyeztetés alatt.</p>
+        <p class="sm-help">Több szakmát is kijelölhet, különböző kategóriákból: a ${PLANS[this.state.draft.plan].name} csomagban legfeljebb ${PLANS[this.state.draft.plan].categories} kategóriát ezen az adatlapon. Minden kiválasztott szakmánál külön jelölje be, mely alkategóriákban vállal munkát. Egy szakma kijelölése nem jelöli ki automatikusan az összes alkategóriát.</p>
         ${this.renderCategoryList(listing)}
         <div class="sm-category-suggestion"><label class="sm-field">Hiányzó kategória javaslata
           <input class="sm-control" data-model="${prefix}.categorySuggestion" value="${attr(listing.categorySuggestion)}" maxlength="120" placeholder="Milyen szakmát hiányol?">
@@ -2065,11 +2073,15 @@
     renderCategoryList(listing) {
       if (this.state.categoriesState === "loading") return `<div class="sm-loading" role="status">Az élő szakmakategóriák betöltése…<div class="sm-skeleton"></div><div class="sm-skeleton"></div></div>`;
       if (this.state.categoriesState === "error") return `<div class="sm-notice sm-notice--error" role="alert">A kategóriák nem tölthetők be: ${escapeHtml(this.state.categoriesError || "szolgáltatási hiba")} <button class="sm-btn sm-btn--quiet" type="button" data-action="retry-categories">Újrapróbálom</button></div>`;
-      return `<div class="sm-category-list">${this.state.categories.map((category) => {
+      const categories = [...this.state.categories].sort((a,b) => Number(listing.categorySlugs.includes(b.slug)) - Number(listing.categorySlugs.includes(a.slug)));
+      return `<p class="sm-notice sm-notice--blue" role="status">${listing.categorySlugs.length} / ${PLANS[this.state.draft.plan].categories} kategória kiválasztva · <span data-selected-subcategories-total>${listing.subcategories.length}</span> vállalt alkategória. A kijelölt szakmák és alkategóriáik a lista elején láthatók; további szakmákat az alattuk lévő jelölőnégyzetekkel adhat hozzá.</p>
+        <div class="sm-category-list">${categories.map((category) => {
         const checked = listing.categorySlugs.includes(category.slug);
         const sub = this.state.subcategories[category.slug];
         return `<label class="sm-category-item"><input type="checkbox" data-category-country="${listing.country}" data-category-slug="${attr(category.slug)}"${checked ? " checked" : ""}>${escapeHtml(category.name)}</label>
           ${checked ? `<div class="sm-subcats"><h4>${escapeHtml(category.name)} · alkategóriák</h4>
+            <p class="sm-help">Csak azokat a munkákat jelölje be, amelyeket ténylegesen vállal. Nem szükséges minden alkategóriát kiválasztani.</p>
+            <p class="sm-help" data-subcategory-count="${codeSafe(category.slug)}">${listing.subcategories.filter((item) => item.parentSlug === category.slug).length} vállalt alkategória kijelölve</p>
             ${!sub || sub.status === "loading" ? `<div class="sm-loading" role="status">Az alkategóriák betöltése…<div class="sm-skeleton"></div></div>`
               : sub.status === "error" ? `<div class="sm-notice sm-notice--error" role="alert">${escapeHtml(sub.message)} <button type="button" class="sm-btn sm-btn--quiet" data-action="retry-subcategories" data-slug="${attr(category.slug)}">Újrapróbálom</button></div>`
                 : sub.items.length ? `<div class="sm-subcat-grid">${sub.items.map((item) => `<label class="sm-check"><input type="checkbox" data-subcategory-country="${listing.country}" data-subcategory-parent="${attr(category.slug)}" data-subcategory-slug="${attr(item.slug)}"${listing.subcategories.some((selected) => selected.parentSlug === category.slug && selected.slug === item.slug) ? " checked" : ""}>${escapeHtml(item.name)}</label>`).join("")}</div>`
@@ -2121,7 +2133,12 @@
             <p><strong>Alapítás éve:</strong> ${escapeHtml(listing.foundedYear || "Nincs megadva")} · <strong>Videólinkek:</strong> ${listing.videos.enabled ? `${listing.videos.urls.length} hivatkozás` : "Nem jelennek meg"}</p>
             <p><strong>Sürgős kapcsolat:</strong> ${listing.sos.enabled ? ["phone", "email", "whatsapp", "viber"].filter((kind) => listing.sos.visibility[kind]).join(", ") || "nincs nyilvános elérhetőség" : "nincs beállítva"}</p>
             <p><strong>Kategóriák:</strong> ${escapeHtml(listing.categorySlugs.map(categoryName).join(", ") || "Nincs kiválasztva")}</p>
-            <p><strong>Alkategóriák:</strong> ${listing.subcategories.length} kiválasztva · <strong>Bemutatkozás:</strong> ${listing.shortBio.length} / 500 és ${listing.longBio.length} / 3000 karakter</p></section>`).join("")}
+            <p><strong>Vállalt alkategóriák:</strong> ${escapeHtml(listing.subcategories.map((selected) => {
+              const category = this.state.categories.find((item) => item.slug === selected.parentSlug);
+              const child = this.state.subcategories[selected.parentSlug]?.items.find((item) => item.slug === selected.slug);
+              return `${category?.name || selected.parentSlug}: ${child?.name || selected.slug}`;
+            }).join("; ") || "Nincs külön alkategória kijelölve; ez nem jelenti az összes munka vállalását.")}</p>
+            <p><strong>Bemutatkozás:</strong> ${listing.shortBio.length} / 500 és ${listing.longBio.length} / 3000 karakter</p></section>`).join("")}
           <section class="sm-review-block"><div class="sm-review-head"><h3>4. Képek és videó-hozzájárulások</h3><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="4">Szerkesztés</button></div>
             <p><strong>Feltöltött logó:</strong> ${this.state.media.some((item) => item.kind === "logo") ? "1" : "nincs"} · <strong>Fényképek:</strong> ${this.state.media.filter((item) => item.kind === "photo").length}</p>
             <p><strong>Videóközzétételi platformok:</strong> ${["facebook", "tiktok", "instagram", "youtube"].filter((name) => draft.video[name]).join(", ") || "nincs engedélyezett platform"} · <strong>Kommentek:</strong> ${draft.video.comments === "disable" ? "nélkül" : "engedélyezve"}</p>
