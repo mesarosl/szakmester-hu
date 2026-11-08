@@ -3,6 +3,14 @@ name: Szakmester registration roles and login methods
 description: Owner-approved distinction between master, worker and customer signup flows.
 ---
 
+## A magyar mesterregisztráció megjelenése
+
+A megbeszélt zöld megjelenés már az első, belépés előtti e-mailes lépéstől legyen látható, ne csak a részletes mesteradatlapnál.
+
+**Why:** A tulajdonos jelezte, hogy nem látja a korábbi zöld regisztrációs űrlapot, majd kifejezetten az „Igen, az első lépéstől” lehetőséget választotta.
+
+**How to apply:** A magyar mester e-mailes regisztráció, belépés és igazolólinkes folytatás is a meglévő zöld stílust kövesse. Ez nem engedély az e-mailes azonosítás elhagyására, mezők módosítására vagy más szerepkörök és országok áttervezésére.
+
 ## Három regisztrációs csoport
 
 A regisztráció folyamatában csak három csoport van: szakmesterek

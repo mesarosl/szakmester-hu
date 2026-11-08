@@ -10,6 +10,19 @@ function pmp_registration_text($value,int $limit): ?string {
     if($value===''||preg_match('/[\x00-\x1f\x7f]|@|https?:\/\/|www\.|(?:\+?\d[\s().-]*){7,}/iu',$value))return null;
     return mb_substr($value,0,$limit,'UTF-8');
 }
+/** Publication needs approved consent; a saved withdrawal takes effect immediately. */
+function pmp_registration_logo_allowed(array $row): bool {
+    if (($row['draft']['business']['logoPublicConsent']??false)!==true
+        || !is_string($row['ownerId']??null)) return false;
+    try {
+        return masterOnboardingWithDraft($row['ownerId'],static function(array &$current):array {
+            return [($current['draft']['business']['logoPublicConsent']??false)===true,false];
+        })===true;
+    } catch (Throwable) {
+        // Never serve an older public logo when current consent cannot be read.
+        return false;
+    }
+}
 /** Only approved snapshots, not later draft edits or private billing/account data. */
 function pmp_registered_masters(string $country): array {
     if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))define('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP',true);
@@ -81,6 +94,7 @@ function pmp_registered_masters(string $country): array {
                     || (($originalListing['sos']['enabled']??false)===true&&filter_var($originalListing['sos']['email']??'',FILTER_VALIDATE_EMAIL)!==false);
                 $item['gallery']=[];
                 $selected=is_array($listing['mediaIds']??null)?$listing['mediaIds']:[];
+                $logoAllowed=null;
                 foreach($row['mediaSnapshot']??[]as$media){
                     if(!is_array($media)||!is_string($media['id']??null)||!preg_match('/^[a-f0-9]{16,64}$/D',$media['id']))continue;
                     $kind=$media['kind']??'';
@@ -88,7 +102,12 @@ function pmp_registered_masters(string $country): array {
                     $path=$base?realpath($base.'/'.($media['file']??'')):false;
                     if(!$base||!$path||!str_starts_with($path,$base.DIRECTORY_SEPARATOR)||!is_file($path)||is_link($path))continue;
                     $url='https://www.szakmester.hu/php/hu-master-media.php?adId='.rawurlencode('master:'.registrationPublicId($row)).'&mediaId='.$media['id'];
-                    if($kind==='logo'&&(($draft['formVersion']??0)!==2||($draft['business']['logoPublicConsent']??false)===true)){$item['imageUrl']=$url;$item['imageType']='logo';}
+                    if($kind==='logo'){
+                        $logoAllowed??=pmp_registration_logo_allowed($row);
+                        if($logoAllowed){$item['imageUrl']=$url;$item['imageType']='logo';}
+                        // A private logo must not fall through into the reference gallery.
+                        continue;
+                    }
                     elseif($kind==='photo'&&($listing['websiteScreenshotMediaId']??'')===$media['id']&&in_array($media['id'],$selected,true))$item['websiteScreenshotUrl']=$url;
                     elseif(in_array($media['id'],$selected,true))$item['gallery'][]=['url'=>$url,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
                 }

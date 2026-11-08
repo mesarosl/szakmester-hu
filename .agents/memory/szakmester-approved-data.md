@@ -20,3 +20,11 @@ Street-level search must use a separately approved, explicitly public street fie
 **Why:** A registration address may identify a person's home; a request to filter by street is not permission to publish that address.
 
 **How to apply:** Keep private and public location fields separate in each country's profile model. Only index an optional public street after the account owner has chosen to show it and the market admin has approved that appearance.
+
+## Izolált regisztrációpróbák katalógusa
+
+Az elkülönített regisztrációs teszt a jóváhagyott élő, nyilvános kategória- és alkategória-katalógust használja, ne feltételezze, hogy a munkaterületi forrásmásolat tartalmazza az adminból kezelt tartalmat.
+
+**Why:** Egy helyi böngészős próba üres villanyszerelői alkategóriákat mutatott, miközben az éles nyilvános végpont tizenhárom alkategóriát szolgált ki. A tesztadat-hiányt külön kellett választani a termékhibától.
+
+**How to apply:** A nyilvános katalógus olvasási exportját vidd a teszthelyre; valódi felhasználói vagy számlázási adatot ne másolj. A gyökérben lévő natív PHP-belépőket és a szükséges nem PHP-s szolgáltatási adatokat is ellenőrizd a teszt indítása előtt.

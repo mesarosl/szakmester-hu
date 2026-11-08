@@ -1,0 +1,104 @@
+/* The approved master form's green paper palette, from the first email step.
+   Scoped to HU masters: other roles and countries retain their existing theme. */
+body[data-registration-theme="master-green"] {
+  --entry-ink: #263c32;
+  --entry-green: #315c43;
+  --entry-green-deep: #254632;
+  --entry-paper: #f1f8ed;
+  --entry-paper-light: #f9fcf4;
+  --entry-line: #b9cbb9;
+  background: #e2efdf;
+  color: var(--entry-ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+body[data-registration-theme="master-green"] header,
+body[data-registration-theme="master-green"] footer {
+  background: var(--entry-green-deep);
+  color: var(--entry-paper-light);
+}
+body[data-registration-theme="master-green"] header a,
+body[data-registration-theme="master-green"] footer a {
+  color: var(--entry-paper-light);
+}
+body[data-registration-theme="master-green"] main {
+  margin: 24px auto;
+  padding: clamp(19px, 4vw, 40px) clamp(19px, 5vw, 48px);
+  border: 1px solid #9eb59e;
+  border-radius: 1px;
+  background: var(--entry-paper);
+  box-shadow: 0 14px 35px #344b3620;
+}
+body[data-registration-theme="master-green"] h1,
+body[data-registration-theme="master-green"] h2 {
+  color: var(--entry-ink);
+}
+body[data-registration-theme="master-green"] h1 {
+  font-family: "Fraunces", Georgia, serif;
+}
+body[data-registration-theme="master-green"] a {
+  color: var(--entry-green);
+}
+body[data-registration-theme="master-green"] nav a {
+  border-color: #9eb59e;
+  background: var(--entry-paper-light);
+  color: var(--entry-ink);
+  font-weight: 700;
+}
+body[data-registration-theme="master-green"] nav a[aria-current] {
+  background: var(--entry-green);
+  border-color: var(--entry-green);
+  color: var(--entry-paper-light);
+}
+body[data-registration-theme="master-green"] form,
+body[data-registration-theme="master-green"] section {
+  border-color: var(--entry-line);
+  background-color: var(--entry-paper-light);
+  background-image: linear-gradient(#315c4307 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+body[data-registration-theme="master-green"] label {
+  color: #344b3c;
+  font-weight: 700;
+}
+body[data-registration-theme="master-green"] input:not([type="checkbox"]) {
+  border-color: #9eb79f;
+  border-radius: 0;
+  background: repeating-linear-gradient(to bottom, var(--entry-paper-light) 0, var(--entry-paper-light) 30px, #e7efe3 31px);
+  color: var(--entry-ink);
+}
+body[data-registration-theme="master-green"] input[type="checkbox"] {
+  accent-color: var(--entry-green);
+}
+body[data-registration-theme="master-green"] button {
+  border: 1px solid var(--entry-green);
+  border-radius: 0;
+  background: var(--entry-green);
+  color: var(--entry-paper-light);
+  font-weight: 800;
+}
+body[data-registration-theme="master-green"] button:hover:not(:disabled) {
+  background: var(--entry-green-deep);
+}
+body[data-registration-theme="master-green"] #registration-mode {
+  border-color: transparent;
+  background: none;
+  color: var(--entry-green);
+}
+body[data-registration-theme="master-green"] #registration-status:not(:empty) {
+  border-color: var(--entry-green);
+  background: #e5efe0;
+  color: #304938;
+}
+body[data-registration-theme="master-green"] :focus-visible {
+  outline-color: var(--entry-green);
+}
+@media (max-width: 480px) {
+  body[data-registration-theme="master-green"] main {
+    padding: 18px 12px;
+    margin: 16px auto;
+  }
+  body[data-registration-theme="master-green"] nav a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

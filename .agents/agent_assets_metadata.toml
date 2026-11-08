@@ -3473,3 +3473,17 @@ mtime_ms = 1794098130438
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/5cb86ff6-8235-4ba1-b238-dcb23478c74c/acb05d0b-3828-41b9-9a70-fec327e347d6"
 storage_version_token = "1794098205507103"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "6VSnelpGuEuBEjf65uE6v"
+uri = "file://generated-artifacts/registration-full-audit/szakmester-regisztracio-atnezes-2026-11-08.html"
+type = "html"
+title = "Szakmester.hu – regisztrációs ellenőrzési jelentés"
+description = "Lépésenkénti eredmények, a reprodukált logó-adatvédelmi hiba és a még nem igazolt teljes megjelenítés."
+logical_id = "a2ca5567-8310-4faf-940d-fd271e153be3"
+content_hash = "sha256:39e3aee4d232e47bb031581041e8b7c5bf51f1760d7b4c1c98a36cc3221cfaa3"
+size = 10812
+mtime_ms = 1794155572122
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a2ca5567-8310-4faf-940d-fd271e153be3/1464b2bc-948d-4374-9b8c-83de23d7de07"
+storage_version_token = "1794155580713110"
+content_type = "text/html"

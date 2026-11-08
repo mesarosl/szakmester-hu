@@ -20,6 +20,7 @@ try{
         if(!is_array($row)||($row['status']??'')!=='approved')return [null,false];
         $base=realpath(masterOnboardingDirectory($row['ownerId']));
         foreach($row['mediaSnapshot']??[]as$item)if(($item['id']??null)===$mediaId){
+            if(($item['kind']??'')==='logo'&&!pmp_registration_logo_allowed($row))return [null,false];
             $path=realpath($base.'/'.$item['file']);
             if($base&&$path&&str_starts_with($path,$base.DIRECTORY_SEPARATOR)&&!is_link($path)&&is_file($path))return [$path,false];
         }
