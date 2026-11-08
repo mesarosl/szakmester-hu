@@ -19,6 +19,12 @@ A tulajdonos Amazon/Temu-jellegű terméklistát és adatlapot kér: a termékek
 
 **How to apply:** Ne cseréld vissza a színenkénti nézeteket kollázsra. A kiválasztott színhez tartozó képek és a kosárba kerülő valódi méret–szín változat mindig egyezzenek. A négy képes kérés felülírja a korábbi háromképes megjelenítési korlátot.
 
+A tulajdonos ismételten kérte, hogy a termékek megnyíljanak: a teljes leírás és a szín-/méretválasztás a részletes termékadatlapon legyen elérhető, a kártya bármely részére kattintva is.
+
+**Why:** A terméklista meglévő képi és szöveges hivatkozásai mellett a kártya többi része nem nyitotta meg az adatlapot, így nem volt egyértelmű a részletes választási lehetőség.
+
+**How to apply:** A teljes termékkártya ugyanarra a valódi termékadatra vezessen. A terméklista rövidített leírása ne helyettesítse az adatlapon a teljes szöveget és a külön szín-/méretválasztókat.
+
 ## A webshop nyitó bemutatója
 
 A tulajdonos az infósáv alatti külön piactéri gyorsmenüsor eltávolítását kérte. Nagy képes slider mutassa be a „Bérlés” és „Online piac / Webshop” lehetőséget; alatta egy-két sor kisebb kép legyen festékről, ecsetekről, emelőről, autógumikról, izzókról, LED-csíkokról, létrákról, virágcserépről és fűnyíróról. Ezután következzenek a már meglévő termékek.
