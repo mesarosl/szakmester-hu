@@ -89,6 +89,14 @@ bérlési kérelmet továbbít a bérbeadónak, aki tájékoztatja a bérlőt a 
 **How to apply:** A beküldött kérelem ne jelenjen meg visszaigazolt foglalásként.
 Az eladási és bérlési értesítések Szakmester.hu eredetét külön jelezni kell.
 
+## A platform saját termékei nem új mesterregisztrációk
+
+A Szakmester saját márkás termékeihez elkülönített üzleti eladói azonosságot használj. Emiatt ne igazolj vagy hagyj jóvá korábbi mesterfiókot, és ne hozz létre kitalált szakembert vagy regisztrációs aktivitást.
+
+**Why:** A tulajdonos saját Szakmester-pólókat kért a webshopba. Ez termékértékesítési felhatalmazás, nem szakmai adatlapok moderációs jóváhagyása.
+
+**How to apply:** A saját termékek jelenjenek meg a meglévő piactéri és rendelési rendszerben, az üzleti eladó elérhetőségeivel; a valódi felhasználók fiókjai és jóváhagyásai maradjanak érintetlenek. A meg nem adott készlet vagy futárdíj nem lehet kitalált darabszám vagy ingyenes szállítás.
+
 ## Elnevezés és országos elhelyezés
 
 A magyar „Online piac és bérlés” oldal ne kapjon a többi oldaltól eltérő

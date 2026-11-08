@@ -38,7 +38,8 @@ function marketDispatch(array $ids,array $actor): array {
                 $zone=new DateTimeZone('Europe/Budapest');
                 $body.="Időszak: ".(new DateTimeImmutable('@'.$o['period']['from']))->setTimezone($zone)->format('Y-m-d H:i').' – '.(new DateTimeImmutable('@'.$o['period']['to']))->setTimezone($zone)->format('Y-m-d H:i')."\n";
             }
-            $body.="\nSzállítás: ".number_format($o['shippingCents']/100,2,',',' ')." Ft\nTájékoztató összeg: ".number_format($o['totalCents']/100,2,',',' ')." Ft\n";
+            $body.="\nÁtvétel: ".(($c['fulfillment']??'courier')==='pickup'?'személyes átvétel':'futár')."\n";
+            $body.="\nSzállítás: ".(!empty($o['shippingQuote'])?'a futárdíj külön egyeztetendő, nincs benne az összegben':number_format($o['shippingCents']/100,2,',',' ')." Ft")."\nTájékoztató összeg: ".number_format($o['totalCents']/100,2,',',' ')." Ft\n";
             $body.="\nKapcsolattartó: ".$c['name']."\nIgazolt e-mail-cím: ".$c['email']."\nTelefon: ".$c['phone']."\nCím / szállítási hely: ".$c['address']."\nMegjegyzés: ".$c['note'];
             $body.="\n\nKizárólag az Ön tételei szerepelnek ezen a lapon. Más eladók rendeléseit külön továbbítjuk.\nA végleges feltételeket közvetlenül egyeztesse a kérelmezővel. Nincs online fizetés.\nKezelés: https://www.szakmester.hu/master/dashboard.php\n";
             try{$sent=workerAccountMail($ready['to'],'Szakmester.hu – '.($o['kind']==='rental'?'bérlési kérelem':'rendelési lap').' – '.substr($id,0,10),$body);}

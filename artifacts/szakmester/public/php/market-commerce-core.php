@@ -98,6 +98,9 @@ function marketReserve(array &$state,array $in,array $buyer,array $accounts,arra
     $kind=$in['kind']??'';
     if(!in_array($kind,['sale','rental'],true))throw new InvalidArgumentException('Rendelést vagy bérlési kérelmet válasszon.');
     $customer=marketBuyerInput($in,$buyer);
+    $fulfillment=$in['fulfillment']??'courier';
+    if (!in_array($fulfillment,['courier','pickup'],true)) throw new InvalidArgumentException('Hibás átvételi mód.');
+    $customer['fulfillment']=$fulfillment;
     $fingerprint=hash('sha256',json_encode([$kind,$customer,$in['items']??null,$in['from']??null,$in['to']??null],JSON_THROW_ON_ERROR));
     if(isset($state['marketRequests'][$key])){
         $saved=$state['marketRequests'][$key];
@@ -108,7 +111,11 @@ function marketReserve(array &$state,array $in,array $buyer,array $accounts,arra
     if(count($recent)>=10)throw new DomainException('Óránként legfeljebb tíz rendelés vagy bérlési kérelem küldhető.');
     $items=$in['items']??null;
     if(!is_array($items)||!array_is_list($items)||count($items)<1||count($items)>100||($kind==='rental'&&count($items)!==1))throw new InvalidArgumentException('Üres vagy túl nagy kosár.');
-    if($kind==='sale'&&$customer['address']==='')throw new InvalidArgumentException('A kézbesítési címet is adja meg.');
+    if($kind==='sale'&&$customer['address']===''){
+        $pickup=$fulfillment==='pickup';
+        foreach($items as $item) if (!is_array($item)||!\Szakmester\PlatformShop\onRequest($state['products'][$item['id']??'']??[])) $pickup=false;
+        if(!$pickup)throw new InvalidArgumentException('A kézbesítési címet is adja meg.');
+    }
     $visible=suitePublicProducts($state,$accounts,$profiles,$kind,'');
     $allowed=array_column($visible,null,'id');$groups=[];$seen=[];
     $period=$kind==='rental'?marketRentalPeriod($in,$now):null;
@@ -120,13 +127,15 @@ function marketReserve(array &$state,array $in,array $buyer,array $accounts,arra
         if($quantity<1)throw new InvalidArgumentException('Legalább egy darab szükséges.');
         $variant=$item['variantId']??'';
         if(!is_string($variant))throw new InvalidArgumentException('Hibás változat.');
+        $onRequest=\Szakmester\PlatformShop\onRequest($state['products'][$id]??[]);
+        if($fulfillment==='pickup'&&!$onRequest)throw new InvalidArgumentException('Ehhez a termékhez a személyes átvételt az eladóval külön egyeztesse.');
         $variantIndex=null;$stock=(int)$p['stock'];$label='';
         if(!empty($p['variants'])){
             foreach($p['variants'] as $i=>$v)if($v['id']===$variant){$variantIndex=$i;$stock=$v['stock'];$label=trim($v['size'].' / '.$v['color'],' /');break;}
             if($variantIndex===null)throw new InvalidArgumentException('Válasszon meglévő méret–szín változatot.');
         }elseif($variant!=='')throw new InvalidArgumentException('Ez a termék nem rendelkezik ilyen változattal.');
         $lineKey=$id.':'.$variant;$seen[$lineKey]=($seen[$lineKey]??0)+$quantity;
-        if($seen[$lineKey]>$stock)throw new DomainException('Nincs elegendő készlet: '.$p['title'].' '.$label);
+        if(!$onRequest&&$seen[$lineKey]>$stock)throw new DomainException('Nincs elegendő készlet: '.$p['title'].' '.$label);
         $raw=$state['products'][$id];$seller=$raw['ownerId'];
         if($seller===$buyer['id'])throw new InvalidArgumentException('Saját ajánlatára nem küldhet kérelmet.');
         if(!filter_var($accounts[$seller]['email']??'',FILTER_VALIDATE_EMAIL))throw new DomainException('Az eladó értesítési címe nem elérhető.');
@@ -135,7 +144,8 @@ function marketReserve(array &$state,array $in,array $buyer,array $accounts,arra
         $groups[$seller]['items'][]=['id'=>$id,'title'=>$p['title'],'variantId'=>$variant,'variant'=>$label,'quantity'=>$quantity,
             'unitPrice'=>$p['price'],'amountCents'=>$amount,'units'=>$units,'rentalUnit'=>$p['rentalUnit']??'day'];
         $groups[$seller]['shippingCents']=max($groups[$seller]['shippingCents']??0,(int)round(($p['shippingFee']??0)*100));
-        if($kind==='sale'){
+        if($onRequest&&$fulfillment==='courier')$groups[$seller]['shippingQuote']=true;
+        if($kind==='sale'&&!$onRequest){
             if($variantIndex===null)$state['products'][$id]['stock']-=$quantity;
             else{$state['products'][$id]['variants'][$variantIndex]['stock']-=$quantity;$state['products'][$id]['stock']=array_sum(array_column($state['products'][$id]['variants'],'stock'));}
         }
@@ -173,6 +183,7 @@ function marketChangeStatus(array &$state,array $in,string $owner): void {
     if($status==='cancelled'&&$order['kind']==='sale')foreach($order['items'] as $line){
         if(!isset($state['products'][$line['id']]))continue;
         $p=&$state['products'][$line['id']];
+        if(\Szakmester\PlatformShop\onRequest($p)){unset($p);continue;}
         if($line['variantId']==='')$p['stock']+=$line['quantity'];
         else{
             $found=false;

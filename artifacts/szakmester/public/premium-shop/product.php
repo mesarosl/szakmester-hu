@@ -41,6 +41,9 @@ if(parse_url($videoUrl,PHP_URL_SCHEME)!=='https'||!preg_match('/(^|\.)((youtube\
 ?>
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $esc($base) ?>/favicon-32.png?v=letters-2">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= $esc($base) ?>/favicon-16.png?v=letters-2">
+<link rel="icon" type="image/svg+xml" href="<?= $esc($base) ?>/favicon.svg?v=letters-2">
 <?= $tags ?>
 <link rel="stylesheet" href="https://www.szakmester.hu/assets/index-DZWKaadK.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap">
@@ -60,6 +63,7 @@ if(parse_url($videoUrl,PHP_URL_SCHEME)!=='https'||!preg_match('/(^|\.)((youtube\
 <h1><?= $esc(mb_strtoupper($product['title'],'UTF-8')) ?></h1>
 <div class="sm-product-grid"><?php foreach($product['images'] as $image): ?><img src="<?= $esc($image['url']) ?>" width="<?= (int)$image['width'] ?>" height="<?= (int)$image['height'] ?>" alt="<?= $esc($product['title']) ?>" style="width:100%;height:auto" loading="lazy"><?php endforeach ?></div>
 <p style="white-space:pre-wrap"><?= $esc($product['description']) ?></p>
+<?php $onRequest=($product['madeToOrder']??false)===true; ?>
 <?= PremiumShopSeo::contextHtml($product,(string)$_SERVER['HTTP_HOST']) ?>
 <p class="sm-price"><?= $esc(number_format((float)$product['price'],0,',',' ')) ?> Ft<?= $product['trade_type']==='rental'?' / '.(($product['rentalUnit']??'day')==='hour'?'óra':'nap'):'' ?></p>
 <?php if((int)($product['commerceVersion']??0)===1): ?>
@@ -67,18 +71,19 @@ if(parse_url($videoUrl,PHP_URL_SCHEME)!=='https'||!preg_match('/(^|\.)((youtube\
 <h2>Ajánlat és termékadatok</h2>
 <div class="sm-commerce-facts">
 <?php foreach(['model'=>'Modell','dimensions'=>'Méretek','warranty'=>'Garancia','carrier'=>'Szállító','arrival'=>'Várható érkezés'] as $field=>$label): if(!empty($product[$field])): ?><span><?= $esc($label) ?> · <?= $esc($product[$field]) ?></span><?php endif; endforeach ?>
-<?php if(array_key_exists('stock',$product)): ?><span>Készlet · <?= (int)$product['stock'] ?></span><?php endif ?>
+<?php if($onRequest): ?><span>Rendelési igény · visszaigazolás szükséges</span><?php elseif(array_key_exists('stock',$product)): ?><span>Készlet · <?= (int)$product['stock'] ?></span><?php endif ?>
 <?php if(!empty($product['previousPrice'])&&(float)$product['previousPrice']>(float)$product['price']): ?><span class="sm-commerce-old-price">Korábban <?= $esc(number_format((float)$product['previousPrice'],0,',',' ')) ?> Ft</span><?php endif ?>
-<?php if(array_key_exists('shippingFee',$product)): ?><span>Szállítás · <?= $esc(number_format((float)$product['shippingFee'],0,',',' ')) ?> Ft</span><?php endif ?>
+<?php if(!empty($product['shippingQuote'])): ?><span>Futárdíj külön egyeztetendő · személyes átvétel is választható</span><?php elseif(array_key_exists('shippingFee',$product)): ?><span>Szállítás · <?= $esc(number_format((float)$product['shippingFee'],0,',',' ')) ?> Ft</span><?php endif ?>
 </div>
-<?php if(!empty($product['variants'])&&is_array($product['variants'])): ?><label class="sm-field"><span>Változat</span><select data-detail-variant><?php foreach($product['variants'] as $variant): ?><option value="<?= $esc($variant['id']??'') ?>" <?= (int)($variant['stock']??0)<1?'disabled':'' ?>><?= $esc(implode(' · ',array_filter([$variant['size']??'',$variant['color']??''])) ?: 'Alapváltozat') ?> · <?= (int)($variant['stock']??0)>0?'készlet: '.(int)$variant['stock']:'elfogyott' ?></option><?php endforeach ?></select></label><?php endif ?>
+<?php if(!empty($product['variants'])&&is_array($product['variants'])): ?><label class="sm-field"><span>Méret és szín</span><select data-detail-variant><?php foreach($product['variants'] as $variant): ?><option value="<?= $esc($variant['id']??'') ?>" <?= !$onRequest&&(int)($variant['stock']??0)<1?'disabled':'' ?>><?= $esc(implode(' · ',array_filter([$variant['size']??'',$variant['color']??''])) ?: 'Alapváltozat') ?><?= $onRequest?'':' · '.((int)($variant['stock']??0)>0?'készlet: '.(int)$variant['stock']:'elfogyott') ?></option><?php endforeach ?></select></label><?php endif ?>
 <label class="sm-field"><span>Mennyiség</span><input type="number" min="1" step="1" value="1" data-detail-quantity></label>
 <button class="sm-button" type="button" data-detail-add><?= $product['trade_type']==='rental'?'Bérleti ajánlat kérése':'Kosárba' ?></button>
-<p class="sm-field-hint">Ez ajánlatkérés, nem online fizetés és nem visszaigazolt foglalás. A készletet a szerver ellenőrzi.</p>
+<p class="sm-field-hint">Ez ajánlatkérés, nem online fizetés és nem visszaigazolt foglalás. <?= $onRequest?'A készletet, a pontos méretezést és az átvételt visszaigazoláskor egyeztetjük.':'A készletet a szerver ellenőrzi.' ?></p>
 <?php if($videoUrl!==''): ?><p><a href="<?= $esc($videoUrl) ?>" target="_blank" rel="noopener noreferrer">Termékvideó megtekintése</a></p><?php endif ?>
 </section>
 <?php else: ?><div class="sm-commerce-legacy-hint">Ez a régi hirdetés csak közvetlen kapcsolatfelvétellel érhető el; kosár és online ajánlatkérés nem aktív.</div><?php endif ?>
 <p><?= $esc($product['publicName']) ?> · <a href="tel:<?= $esc(preg_replace('/[^+0-9]/','',$product['publicPhone'])) ?>"><?= $esc($product['publicPhone']) ?></a></p>
+<?php if(!empty($product['publicEmail'])): ?><p><a href="mailto:<?= $esc($product['publicEmail']) ?>"><?= $esc($product['publicEmail']) ?></a></p><?php endif ?>
 <p>Az egyeztetés és a fizetés közvetlenül, külön megállapodással történik.</p>
 </article></main>
 <?php marketSiteRenderLegacyFooterExplainer($base); ?>

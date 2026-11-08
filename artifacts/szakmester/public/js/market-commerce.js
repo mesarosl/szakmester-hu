@@ -61,7 +61,7 @@
     } catch (_) { return []; }
   };
   let cart = readCart();
-  const saveCart = () => sessionStorage.setItem(cartKey, JSON.stringify(cart.map(({ id, variantId, quantity, title, variant, price, unit, trade_type, shippingFee, sellerKey }) => ({ id, variantId, quantity, title, variant, price, unit, trade_type, shippingFee, sellerKey }))));
+  const saveCart = () => sessionStorage.setItem(cartKey, JSON.stringify(cart.map(({ id, variantId, quantity, title, variant, price, unit, trade_type, shippingFee, sellerKey, madeToOrder, shippingQuote }) => ({ id, variantId, quantity, title, variant, price, unit, trade_type, shippingFee, sellerKey, madeToOrder, shippingQuote }))));
   const productId = (value) => /^[a-f\d]{32}$/i.test(String(value || ""));
   const root = document.createElement("div");
   root.id = "market-commerce-ui";
@@ -137,10 +137,33 @@
       : `<div class="sm-notice warn">Az ajánlat elküldéséhez ellenőrzött bejelentkezés szükséges. <a href="${esc(base)}/registration.php?country=hu&amp;role=megrendelo">Megrendelői regisztráció</a> · <a href="${esc(base)}/master/dashboard.php">Meglévő mesteri belépés</a></div>`;
     const history = account ? `<section class="sm-commerce-history"><h3>Korábbi ajánlatok</h3>${orders.buyerOrders.length ? orders.buyerOrders.map(orderMarkup).join("") : `<p class="sm-commerce-muted">Még nincs elküldött ajánlatod.</p>`}</section>` : "";
     body.innerHTML = `${errorMessage ? `<div class="sm-notice error" role="alert">${esc(errorMessage)}</div>` : ""}${loginNotice}${cart.length ? `<div class="sm-commerce-lines">${cart.map(cartLineMarkup).join("")}</div><div class="sm-commerce-total"><span>Termékek részösszege</span><strong>${money(subtotal * 100)}</strong><span>Szállítási becslés (eladónként)</span><strong>${money(shippingTotal * 100)}</strong><span>Ajánlat végösszege · becslés</span><strong>${money((subtotal + shippingTotal) * 100)}</strong></div><p class="sm-commerce-muted">A szállítás becslése eladónként a tételek legmagasabb szállítási díjával készül. A végleges díjat a hirdetővel egyeztetheted.</p><form class="sm-commerce-checkout" data-commerce-checkout><fieldset class="sm-commerce-fields" ${account ? "" : "disabled"}><h3>Ajánlatkérés adatai</h3><label class="sm-field"><span>Név</span><input name="buyerName" autocomplete="name" required maxlength="160" value="${esc(checkoutDraft.buyerName || "")}"></label><label class="sm-field"><span>Telefonszám</span><input name="buyerPhone" type="tel" autocomplete="tel" required maxlength="60" value="${esc(checkoutDraft.buyerPhone || "")}"></label><label class="sm-field"><span>Szállítási / egyeztetési cím</span><textarea name="address" autocomplete="street-address" rows="2" required maxlength="500">${esc(checkoutDraft.address || "")}</textarea></label><label class="sm-field"><span>Megjegyzés</span><textarea name="note" rows="2" maxlength="1500">${esc(checkoutDraft.note || "")}</textarea></label>${cart.some((item) => item.trade_type === "rental") ? `<fieldset class="sm-commerce-period"><legend>Bérlés kívánt időszaka</legend><label class="sm-field"><span>Kezdete</span><input type="datetime-local" name="from" required value="${esc(checkoutDraft.from || "")}"></label><label class="sm-field"><span>Vége</span><input type="datetime-local" name="to" required value="${esc(checkoutDraft.to || "")}"></label><p class="sm-field-hint">Az időpontokat Budapest helyi ideje szerint add meg. Ez csak bérleti igény, nem visszaigazolt foglalás.</p></fieldset>` : ""}<label class="sm-commerce-consent"><input name="consent" type="checkbox" required><span>Hozzájárulok, hogy a név, telefonszám, e-mail-cím, cím, megjegyzés és a kiválasztott tételek az érintett hirdető mesterekhez továbbítódjanak az ajánlat egyeztetéséhez. Több eladó esetén az adatokat a rendszer az egyes tételekhez tartozó eladókkal külön osztja meg.</span></label></fieldset><button class="sm-button" type="submit" ${account ? "" : "disabled"}>Ajánlatkérések elküldése</button><p class="sm-field-hint">Nincs online fizetés. Az egyeztetés és fizetés külön, közvetlenül a hirdetővel történik.</p></form>` : `<div class="sm-commerce-empty"><strong>A kosár még üres</strong><p>Válassz egy hirdetést a piactéren, majd add a kosárhoz.</p></div>`}${history}`;
+    configureFulfillment();
+  }
+  function configureFulfillment() {
+    const form = body.querySelector("[data-commerce-checkout]");
+    if (!form || !cart.some(item => item.shippingQuote === true)) return;
+    const allOwn = cart.every(item => item.madeToOrder === true);
+    const field = document.createElement("label");
+    field.className = "sm-field";
+    field.innerHTML = `<span>Átvétel</span><select name="fulfillment"><option value="courier">Futár – díja külön egyeztetendő</option>${allOwn ? '<option value="pickup">Személyes átvétel – futárdíj nélkül</option>' : ""}</select>`;
+    form.querySelector(".sm-commerce-fields").prepend(field);
+    const select = field.querySelector("select");
+    select.value = allOwn && checkoutDraft.fulfillment === "pickup" ? "pickup" : "courier";
+    const update = () => {
+      checkoutDraft.fulfillment = select.value;
+      const quote = select.value !== "pickup";
+      form.querySelector('[name="address"]').required = quote;
+      const totals = body.querySelector(".sm-commerce-total");
+      totals.querySelectorAll("strong")[1].textContent = quote ? "Külön egyeztetendő futárdíj" : "0 Ft";
+      totals.querySelectorAll("span")[2].textContent = quote
+        ? "Termékek és ismert díjak – futárdíj nélkül" : "Személyes átvétel · termékek összege";
+    };
+    select.addEventListener("change", update);
+    update();
   }
   function orderMarkup(order) {
     const items = Array.isArray(order.items) ? order.items.map((item) => `${esc(item.title)} ${esc(item.variant || "")} × ${Number(item.quantity)}`).join(", ") : "";
-    return `<article class="sm-commerce-order"><div class="sm-item-top"><strong>${order.kind === "rental" ? "Bérleti igény" : "Rendelési lap"} · #${esc(String(order.id).slice(0,8))}</strong><span class="sm-pill">${esc(statusLabel(order.status))}</span></div><p>${items}</p><p class="sm-meta">${date(order.createdAt)} · ${money(order.totalCents)} · ${esc(deliveryLabel(order.delivery))}</p>${order.delivery === "failed" ? `<button type="button" class="sm-button secondary" data-commerce-retry="${esc(order.id)}">Értesítés újraküldése</button>` : ""}</article>`;
+    return `<article class="sm-commerce-order"><div class="sm-item-top"><strong>${order.kind === "rental" ? "Bérleti igény" : "Rendelési lap"} · #${esc(String(order.id).slice(0,8))}</strong><span class="sm-pill">${esc(statusLabel(order.status))}</span></div><p>${items}</p><p class="sm-meta">${date(order.createdAt)} · ${money(order.totalCents)}${order.shippingQuote ? " + külön egyeztetendő futárdíj" : ""} · ${esc(deliveryLabel(order.delivery))}</p>${order.delivery === "failed" ? `<button type="button" class="sm-button secondary" data-commerce-retry="${esc(order.id)}">Értesítés újraküldése</button>` : ""}</article>`;
   }
   const statusLabel = (v) => ({ requested:"Visszaigazolásra vár", confirmed:"Eladó által megerősítve", cancelled:"Visszavonva", completed:"Teljesítve" }[v] || v);
   const deliveryLabel = (v) => ({pending:"E-mail továbbításra vár",sending:"E-mail küldése folyamatban",sent:"A levelezőszerver átvette",failed:"Az e-mail továbbítása sikertelen"}[v] || v);
@@ -169,7 +192,7 @@
     }
     const qty = Math.max(1, Math.floor(Number(quantity) || 1));
     const available = Number(variant ? variant.stock : product.stock);
-    if (!Number.isFinite(available) || available <= 0 || qty + Number(cart.find((item) => item.id === String(product.id) && String(item.variantId || "") === String(variant?.id || ""))?.quantity || 0) > available) {
+    if (product.madeToOrder !== true && (!Number.isFinite(available) || available <= 0 || qty + Number(cart.find((item) => item.id === String(product.id) && String(item.variantId || "") === String(variant?.id || ""))?.quantity || 0) > available)) {
       errorMessage = "A kért mennyiség nem érhető el a megadott készletből.";
       openPanel();
       return;
@@ -182,6 +205,7 @@
       price: Number(product.price) || 0, trade_type: product.trade_type === "rental" ? "rental" : "sale",
       unit: product.rentalUnit === "hour" ? "hour" : "day", shippingFee: Number(product.shippingFee) || 0,
       sellerKey: String(product.sellerKey || product.id),
+      madeToOrder: product.madeToOrder === true, shippingQuote: product.shippingQuote === true,
     };
     if (existing) {
       existing.quantity += qty;
@@ -297,7 +321,7 @@
         if (!group.length) continue;
         const kind = group[0].trade_type;
         const lines = group.map((item) => ({ id: item.id, variantId: item.variantId || "", quantity: Number(item.quantity) }));
-        const fingerprint = JSON.stringify([kind, lines, values.get("buyerName"), values.get("buyerPhone"), values.get("address"), values.get("note"), period]);
+        const fingerprint = JSON.stringify([kind, lines, values.get("buyerName"), values.get("buyerPhone"), values.get("address"), values.get("note"), values.get("fulfillment"), period]);
         const pending = await pendingKey(fingerprint);
         const key = pendingRequestKeys.get(fingerprint) || pending.key;
         pendingRequestKeys.set(fingerprint, key);
@@ -305,6 +329,7 @@
           action: "submit", requestKey: key, kind,
           buyerName: String(values.get("buyerName") || "").trim(), buyerPhone: String(values.get("buyerPhone") || "").trim(),
           address: String(values.get("address") || "").trim(), note: String(values.get("note") || "").trim(),
+          fulfillment: String(values.get("fulfillment") || "courier"),
           consent: true, items: lines, ...(kind === "rental" ? period : {})
         });
         pendingRequestKeys.delete(fingerprint);

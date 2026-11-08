@@ -7,6 +7,7 @@ require_once __DIR__.'/worker-account-core.php';
 require_once __DIR__.'/sos-core.php';
 require_once __DIR__.'/../services/PremiumShopCatalog.php';
 require_once __DIR__.'/../services/PremiumShopMedia.php';
+require_once __DIR__.'/../services/PlatformShop.php';
 
 function suiteMediaDirectory(): string {
     $root=workerAccountStorageDirectory();
@@ -93,6 +94,8 @@ function suiteId(array $in,string $key='id'): string {
 function suiteAccountMap(): array {
     $map=[];
     foreach (sosAccounts() as $a) if (is_array($a) && is_string($a['id'] ?? null)) $map[$a['id']]=$a;
+    $merchant=\Szakmester\PlatformShop\merchant();
+    if ($merchant) $map[$merchant['id']]=$merchant;
     return $map;
 }
 function suiteName(array $a): string {return trim((string)($a['firstName'] ?? '').' '.($a['lastName'] ?? '')) ?: 'Jóváhagyott mester';}
@@ -106,10 +109,19 @@ function suitePublicProducts(array $s,array $accounts,array $profiles,string $ty
     $out=[];
     foreach ($s['products'] as $p) {
         $a=$accounts[$p['ownerId']] ?? null;
-        if (!$a || !$p['published'] || !$p['available'] || !sosApproved($a,$profiles) || !marketSellerAllowed($s,$a,$p)) continue;
+        $platform=\Szakmester\PlatformShop\owns($p);
+        if (!$a || !$p['published'] || !$p['available']
+            || (!$platform && (!sosApproved($a,$profiles) || !marketSellerAllowed($s,$a,$p)))) continue;
         if ($type!=='all' && $p['trade_type']!==$type) continue;
         if ($query!=='' && mb_stripos($p['title'].' '.$p['description'],$query)===false) continue;
         $p['sellerKey']=hash('sha256','market-seller|'.$p['ownerId']);
+        $p['madeToOrder']=\Szakmester\PlatformShop\onRequest($p);
+        if ($platform) $p['publicEmail']=$a['email'];
+        if ($p['madeToOrder']) {
+            $p['stock']=null;
+            foreach ($p['variants'] as &$variant) $variant['stock']=null;
+            unset($variant);
+        }
         if (!empty($p['images']) && !empty($p['categoryName'])) {
             $p['images']=suitePublicMedia($p);
             $p['productUrl']=rtrim((string)($GLOBALS['sosPreviewBase'] ?? ''),'/').'/premium-shop/product.php?id='.$p['id'];

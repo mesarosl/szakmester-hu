@@ -38,6 +38,9 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $suiteEsc($suiteBasePath) ?>/favicon-32.png?v=letters-2">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= $suiteEsc($suiteBasePath) ?>/favicon-16.png?v=letters-2">
+<link rel="icon" type="image/svg+xml" href="<?= $suiteEsc($suiteBasePath) ?>/favicon.svg?v=letters-2">
 <?php
 require_once __DIR__.'/hu-route-integrity.php';
 $marketSeo = huAuditSpecialMetadata('/premium-shop/index.php', ['type'=>$suiteType]);

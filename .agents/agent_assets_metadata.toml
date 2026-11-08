@@ -3417,3 +3417,31 @@ mtime_ms = 1794095049078
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/1593566e-28bb-4118-beda-f0e568b640dd/9516ab27-0167-4a79-90e2-91cd8bdd1446"
 storage_version_token = "1794095098961620"
 content_type = "text/html"
+
+[[outputs]]
+id = "qYGXxyGLuhA7-Ud9XrGcl"
+uri = "file://artifacts/szakmester/public/images/webshop/szakmester-magyarorszag-kereknyaku-polo-negy-szin.webp"
+type = "image"
+title = "Szakmester kereknyakú póló – látványkép"
+description = "Fehér, fekete, sötétkék és narancssárga termék-látványkép; a méret és készlet egyeztetendő."
+logical_id = "4dca8fae-1346-47a2-853b-25bff4a048db"
+content_hash = "sha256:a6808484287e5912ee7f2088f07f03a8b1b0a3a2018fab8d6aa52f032825b864"
+size = 41970
+mtime_ms = 1794097202352
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/4dca8fae-1346-47a2-853b-25bff4a048db/4ddb19d7-dafb-4686-8f7a-0cdc19a5231f"
+storage_version_token = "1794097306642786"
+content_type = "image/webp"
+
+[[outputs]]
+id = "uDyZjAahcFYXEum5kdyoH"
+uri = "file://artifacts/szakmester/public/images/webshop/szakmester-magyarorszag-galleros-polo-negy-szin.webp"
+type = "image"
+title = "Szakmester galléros póló – látványkép"
+description = "A galléros modell négy színben, a Szakmester saját márkajelzésével. Termék-látványkép, nem készletfotó."
+logical_id = "032108c0-057e-47c7-9ded-3be0486a4ece"
+content_hash = "sha256:d306f68c6e7cf7e32483ffd483d460d9f79e0edb243d1ee90d9c0793f97e6476"
+size = 33094
+mtime_ms = 1794097202512
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/032108c0-057e-47c7-9ded-3be0486a4ece/1b58ec81-359c-4489-a965-6f759950eff8"
+storage_version_token = "1794097307503026"
+content_type = "image/webp"

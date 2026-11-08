@@ -37,6 +37,9 @@ $sosSiteHref = static function (string $route) use ($sosBasePath, $sosEsc): stri
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= $sosEsc($sosBasePath) ?>/favicon-32.png?v=letters-2">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= $sosEsc($sosBasePath) ?>/favicon-16.png?v=letters-2">
+<link rel="icon" type="image/svg+xml" href="<?= $sosEsc($sosBasePath) ?>/favicon.svg?v=letters-2">
 <title>SOS szakipari segítség – Szakmester.hu</title>
 <meta name="description" content="Kézi segítségkérés megosztása és 60 km-es körzeti értesítés a készenlétet vállaló, jóváhagyott szakemberek privát felületére.">
 <link rel="canonical" href="https://www.szakmester.hu/sos-mentoszolgalat.php">
