@@ -27,10 +27,12 @@ $commerceCss = __DIR__.'/../css/market-commerce.css';
 $commerceJs = __DIR__.'/../js/market-commerce.js';
 $siteShellCss = __DIR__.'/../css/market-site-shell.css';
 $siteShellJs = __DIR__.'/../js/market-site-shell.js';
+$storefrontCss = __DIR__.'/../css/market-storefront.css';
 $commerceCssVersion = is_file($commerceCss) ? (string)filemtime($commerceCss) : '1';
 $commerceJsVersion = is_file($commerceJs) ? (string)filemtime($commerceJs) : '1';
 $siteShellCssVersion = is_file($siteShellCss) ? (string)filemtime($siteShellCss) : '1';
 $siteShellJsVersion = is_file($siteShellJs) ? (string)filemtime($siteShellJs) : '1';
+$storefrontCssVersion = is_file($storefrontCss) ? (string)filemtime($storefrontCss) : '1';
 $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true) ? ($_GET['type'] ?? 'all') : 'all';
 ?>
 <!doctype html>
@@ -42,6 +44,7 @@ $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true)
 <link rel="icon" type="image/png" sizes="16x16" href="<?= $suiteEsc($suiteBasePath) ?>/favicon-16.png?v=letters-2">
 <link rel="icon" type="image/svg+xml" href="<?= $suiteEsc($suiteBasePath) ?>/favicon.svg?v=letters-2">
 <?php
+if(isset($marketCategoryTags)){echo $marketCategoryTags;}else{
 require_once __DIR__.'/hu-route-integrity.php';
 $marketSeo = huAuditSpecialMetadata('/premium-shop/index.php', ['type'=>$suiteType]);
 $marketCanon = 'https://www.szakmester.hu/premium-shop/index.php'.($suiteType === 'all' ? '' : '?type='.$suiteType);
@@ -58,6 +61,7 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= $suiteEsc($marketSeo['title']) ?>">
 <meta name="twitter:description" content="<?= $suiteEsc($marketSeo['description']) ?>">
+<?php } ?>
 <link rel="stylesheet" href="https://www.szakmester.hu/assets/index-DZWKaadK.css">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/platform-shell-v1.css?v=public-frame-1360-1">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/hu-audit-fixes.css?v=20261017-1">
@@ -65,6 +69,7 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/master-suite-integration.css?v=20261009">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/market-commerce.css?v=<?= $suiteEsc($commerceCssVersion) ?>">
 <link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/market-site-shell.css?v=<?= $suiteEsc($siteShellCssVersion) ?>">
+<link rel="stylesheet" href="<?= $suiteEsc($suiteBasePath) ?>/css/market-storefront.css?v=<?= $suiteEsc($storefrontCssVersion) ?>">
 <style data-platform-slogan-typeface>@font-face{font-family:"Szakmester Slogan Reference";font-style:normal;font-weight:700;font-display:swap;src:url("https://www.szakmester.hu/fonts/DancingScript-Bold.ttf") format("truetype")} [data-platform-slogan-font]{font-family:"Szakmester Slogan Reference",cursive!important;font-weight:700!important;font-style:normal!important;font-size:20px!important;line-height:28px!important;letter-spacing:normal!important;font-synthesis:none!important}</style>
 </head>
 <body class="market-site-body">
@@ -74,19 +79,16 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
   <?php marketSiteRenderUtilityNav($suiteBasePath); ?>
   <main class="sm-wrap market-site-main">
     <section class="sm-heading">
-      <div><p class="sm-eyebrow">Jóváhagyott mesterek hirdetései</p><h1>Online piac és bérlés</h1><p>Válaszd külön a bérelhető gépeket és eszközöket az eladó termékektől. Közvetlen kapcsolat a jóváhagyott hirdető mesterrel; egyeztetés és fizetés külön történik.</p></div>
+      <div><p class="sm-eyebrow"><?= isset($marketCategory)?$suiteEsc($marketCategory['main_block']):'Termékek és bérelhető eszközök' ?></p><h1><?= isset($marketCategory)?$suiteEsc($marketCategory['name']):'Online piac és bérlés' ?></h1><p><?= isset($marketCategoryDescription)?$suiteEsc($marketCategoryDescription):'Fedezze fel az eladó termékeket és bérelhető eszközöket. Képek, árak és közvetlen kapcsolat a hirdetővel.' ?></p></div>
     </section>
     <div class="sm-market-tools">
       <div class="sm-filter-group" role="group" aria-label="Hirdetések típusa">
-        <a href="?type=all" data-filter="all">Összes</a><a href="?type=sale" data-filter="sale">Eladó</a><a href="?type=rental" data-filter="rental">Bérlés</a>
+        <a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php" data-filter="all">Összes</a><a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=sale" data-filter="sale">Eladó</a><a href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=rental" data-filter="rental">Bérlés</a>
       </div>
-      <form class="sm-search-form" id="market-search"><input class="sm-search-input" type="search" name="q" placeholder="Keresés a hirdetések között" aria-label="Keresés a hirdetések között"><button class="sm-button" type="submit">Keresés</button></form>
+      <form class="sm-search-form" id="market-search"><input class="sm-search-input" type="search" name="q" placeholder="Termék vagy kategória keresése" aria-label="Termék vagy kategória keresése" autocomplete="off" aria-controls="market-categories" aria-expanded="false"><button class="sm-button" type="submit">Keresés</button><section id="market-categories" class="sm-category-suggestions" aria-label="Kategóriatalálatok" aria-live="polite" hidden></section></form>
     </div>
-    <section id="market-categories" class="sm-category-directories" aria-label="Kategóriák" aria-live="polite">
-      <div class="sm-loader" aria-label="Kategóriák betöltése"><div class="sm-skeleton"></div></div>
-    </section>
     <div class="sm-toolbar"><span class="sm-count" id="market-count" aria-live="polite"></span></div>
-    <section id="market-results" class="sm-product-grid" aria-live="polite"><div class="sm-loader"><div class="sm-skeleton"></div><div class="sm-skeleton"></div></div></section>
+    <section id="market-results" class="sm-product-grid" aria-live="polite"><?php if(isset($marketCategoryProducts)): ?><?= PremiumShopCategorySeo::productLinks($marketCategoryProducts,$suiteBasePath) ?><?php else: ?><div class="sm-loader"><div class="sm-skeleton"></div><div class="sm-skeleton"></div></div><?php endif ?></section>
   </main>
   <?php marketSiteRenderLegacyFooterExplainer($suiteBasePath); ?>
   <p class="market-site-footer-note">A hirdetővel történő egyeztetés és fizetés közvetlenül, külön megállapodás szerint zajlik.</p>

@@ -10,7 +10,7 @@ require_once __DIR__.'/../php/master-suite-core.php';
 try {
     sosContext();
     $id=suiteId($_GET);$index=$_GET['n'] ?? '';
-    if(!is_string($index)||!preg_match('/^[0-2]$/D',$index))throw new DomainException('BAD_INDEX');
+    if(!is_string($index)||!preg_match('/^(?:0|[1-9][0-9]?)$/D',$index))throw new DomainException('BAD_INDEX');
     if(!workerAccountStartSession())throw new DomainException('BAD_SESSION');
     $account=workerCurrentAccount('master');
     $product=suiteWithStore(static function(array &$state)use($id,$account):array {

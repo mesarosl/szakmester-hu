@@ -27,6 +27,8 @@ function suitePublicMedia(array $product): array {
     return array_map(static fn($image,$index)=>[
         'url'=>$base.'/premium-shop/image.php?id='.$product['id'].'&n='.$index.'&name='.rawurlencode($image['name']),
         'name'=>$image['name'],'width'=>$image['width'],'height'=>$image['height'],
+        'color'=>(string)($image['color']??''),'view'=>(string)($image['view']??''),
+        'alt'=>(string)($image['alt']??($product['title']??'Termékkép')),
     ],$product['images'] ?? [],array_keys($product['images'] ?? []));
 }
 

@@ -56,8 +56,11 @@ export function sosPreviewBridge({livePublicMarketplace=false}={}) {
           && ['products','categories'].includes(publicUrl.searchParams.get('action'));
         const publicProductRead=['/premium-shop/product.php','/premium-shop/image.php'].includes(publicUrl.pathname)
           && /^[a-f0-9]{32}$/.test(publicUrl.searchParams.get('id')||'');
+        const publicCategoryRead=publicUrl.pathname==='/premium-shop/category.php'
+          && /^[A-Z0-9_]{1,100}$/.test(publicUrl.searchParams.get('category')||'')
+          && ['sale','rental'].includes(publicUrl.searchParams.get('type'));
         if(livePublicMarketplace && base==='/szakmester' && publicUrl.origin==='https://www.szakmester.hu' && ['GET','HEAD'].includes(req.method)
-          && (publicMarketRead||publicProductRead)){
+          && (publicMarketRead||publicProductRead||publicCategoryRead)){
           try{
             const response=await fetch(publicUrl,{signal:AbortSignal.timeout(15000)});
             const type=response.headers.get('content-type')||'application/octet-stream';
@@ -72,7 +75,14 @@ export function sosPreviewBridge({livePublicMarketplace=false}={}) {
             }else if(type.includes('text/html')){
               const html=previewHtml(await response.text(),base)
                 .replaceAll('data-base=""',`data-base="${base}"`)
-                .replaceAll('data-commerce-endpoint="/php/',`data-commerce-endpoint="${base}/php/`);
+                .replaceAll('data-commerce-endpoint="/php/',`data-commerce-endpoint="${base}/php/`)
+                .replaceAll('https://www.szakmester.hu/fonts/DancingScript-Bold.ttf',`${base}/fonts/DancingScript-Bold.ttf`)
+                .replace(/(<script\b[^>]*id="market-product-json"[^>]*>)([\s\S]*?)(<\/script>)/g,(_,open,text,close)=>{
+                  const product=JSON.parse(text);
+                  if(product.productUrl?.startsWith('/'))product.productUrl=base+product.productUrl;
+                  for(const image of product.images||[])if(image.url?.startsWith('/'))image.url=base+image.url;
+                  return open+JSON.stringify(product).replaceAll('<','\\u003c')+close;
+                });
               bytes=Buffer.from(html);
             }else bytes=Buffer.from(await response.arrayBuffer());
             res.writeHead(response.status,{'content-type':type,'cache-control':'no-store','content-length':bytes.length});

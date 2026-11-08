@@ -12,34 +12,18 @@
   let category = root.dataset.category || new URLSearchParams(location.search).get("category") || "";
   let query = new URLSearchParams(location.search).get("q") || "";
   let requestSequence = 0;
+  let categorySearchOpen = false;
   const categoryData = { sale: null, rental: null };
   input.value = query;
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   const money = (amount) => `${new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 0 }).format(Number(amount) || 0)} Ft`;
-  const date = (epoch) => {
-    const parsed = Number(epoch);
-    if (!Number.isFinite(parsed) || parsed <= 0) return "";
-    return new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "short", day: "numeric" }).format(new Date(parsed * 1000));
-  };
-  const safeTel = (phone) => {
-    const value = String(phone || "").trim();
-    return /^[+()\d .-]{6,40}$/.test(value) ? value.replace(/[^\d+]/g, "") : "";
-  };
   const safeHref = (value) => {
     const url = String(value || "").trim();
     if (!url) return "";
     try {
       const parsed = new URL(url, window.location.href);
       return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : "";
-    } catch (_) { return ""; }
-  };
-  const safeVideoHref = (value) => {
-    const href = safeHref(value);
-    if (!href) return "";
-    try {
-      const parsed = new URL(href);
-      return parsed.protocol === "https:" && /(^|\.)((youtube\.com)|(youtu\.be)|(vimeo\.com))$/i.test(parsed.hostname) ? parsed.href : "";
     } catch (_) { return ""; }
   };
   function categorySymbol(icon = "") {
@@ -59,19 +43,18 @@
   }
   function productCard(product) {
     const rental = product.trade_type === "rental";
-    const phone = safeTel(product.publicPhone);
-    const images = Array.isArray(product.images) ? product.images.filter((image) => safeHref(image.url)) : [];
-    const imageMarkup = images.length ? `<div class="sm-market-gallery" aria-label="Termékképek">${images.map((image, index) => `<img src="${esc(safeHref(image.url))}" alt="${esc(image.name || `${product.title} — ${index + 1}. kép`)}" ${Number(image.width) > 0 ? `width="${Number(image.width)}"` : ""} ${Number(image.height) > 0 ? `height="${Number(image.height)}"` : ""} loading="lazy">`).join("")}</div>` : "";
     const href = safeHref(product.productUrl);
+    const images = Array.isArray(product.images) ? product.images.filter((image) => safeHref(image.url)) : [];
+    const cover = images[0];
+    const imageMarkup = cover ? `<${href ? "a" : "div"} class="sm-market-gallery" ${href ? `href="${esc(href)}"` : ""} aria-label="${esc(product.title)}"><img src="${esc(safeHref(cover.url))}" alt="${esc(cover.alt || cover.name || product.title)}" ${Number(cover.width) > 0 ? `width="${Number(cover.width)}"` : ""} ${Number(cover.height) > 0 ? `height="${Number(cover.height)}"` : ""} loading="lazy"></${href ? "a" : "div"}>` : `<div class="sm-market-gallery" aria-label="Nincs termékkép"></div>`;
     const title = href ? `<a href="${esc(href)}">${esc(product.title)}</a>` : esc(product.title);
-    const commerce = Number(product.commerceVersion) === 1;
-    const onRequest = product.madeToOrder === true;
-    const variants = Array.isArray(product.variants) ? product.variants : [];
-    const variantMarkup = commerce && variants.length ? `<label class="sm-field sm-commerce-variant"><span>Méret és szín</span><select data-market-variant="${esc(product.id)}">${variants.map((variant) => `<option value="${esc(variant.id)}" ${!onRequest && Number(variant.stock) < 1 ? "disabled" : ""}>${esc([variant.size, variant.color].filter(Boolean).join(" · ") || "Alapváltozat")}${onRequest ? "" : ` · ${Number(variant.stock) > 0 ? `készlet: ${Number(variant.stock)}` : "elfogyott"}`}</option>`).join("")}</select></label>` : "";
-    const videoHref = safeVideoHref(product.videoUrl);
-    const meta = commerce ? `<div class="sm-commerce-facts">${product.model ? `<span>Modell · ${esc(product.model)}</span>` : ""}${product.dimensions ? `<span>Méret · ${esc(product.dimensions)}</span>` : ""}${product.warranty ? `<span>Garancia · ${esc(product.warranty)}</span>` : ""}${product.carrier ? `<span>Szállító · ${esc(product.carrier)}</span>` : ""}${product.arrival ? `<span>Érkezés · ${esc(product.arrival)}</span>` : ""}${onRequest ? `<span>Rendelési igény · visszaigazolás szükséges</span>` : Number(product.stock) >= 0 ? `<span>Készlet · ${Number(product.stock)}</span>` : ""}${product.shippingQuote ? `<span>Futárdíj külön egyeztetendő · személyes átvétel is választható</span>` : Number(product.shippingFee) > 0 ? `<span>Szállítás · ${money(product.shippingFee)}</span>` : ""}${Number(product.previousPrice) > Number(product.price) ? `<span class="sm-commerce-old-price">Régi ár: ${money(product.previousPrice)}</span>` : ""}${product.publicEmail ? `<a href="mailto:${esc(product.publicEmail)}">${esc(product.publicEmail)}</a>` : ""}${videoHref ? `<a href="${esc(videoHref)}" target="_blank" rel="noopener noreferrer">Videó megtekintése</a>` : ""}</div>` : "";
-    const action = commerce ? `<div class="sm-commerce-quick">${variantMarkup}<label class="sm-field"><span>Mennyiség</span><input type="number" min="1" step="1" value="1" data-market-quantity="${esc(product.id)}"></label><button type="button" class="sm-button" data-market-add="${esc(product.id)}">${rental ? "Bérleti ajánlat kérése" : "Kosárba"}</button><span class="sm-field-hint">${onRequest ? "Méret–szín szerinti rendelési kérés. A készletet és az átvételt visszaigazoláskor egyeztetjük." : "Ajánlatkérés, nem online fizetés. A készletet a szerver ellenőrzi."}</span></div>` : `<span class="sm-field-hint">Régi hirdetés – online ajánlatkérés nem érhető el.</span>`;
-    return `<article class="sm-card sm-item market-product-card" data-product-id="${esc(product.id)}">${imageMarkup}<div class="sm-item-top"><div><span class="sm-pill">${rental ? "Bérelhető gép / eszköz" : "Eladó termék"}</span><h3 class="sm-market-title">${title}</h3></div><span class="sm-price">${money(product.price)}${rental ? `<small> / ${product.rentalUnit === "hour" ? "óra" : "nap"}</small>` : ""}</span></div><p>${esc(product.description || "A hirdető nem adott meg leírást.")}</p>${meta}<div class="sm-product-contact"><span><strong>${esc(product.publicName || "Hirdető mester")}</strong>${product.createdAt ? `<br><span class="sm-meta">${date(product.createdAt)}</span>` : ""}</span>${phone ? `<a href="tel:${esc(phone)}" aria-label="Hívás: ${esc(product.publicName || "hirdető")}">Kapcsolat · ${esc(product.publicPhone)}</a>` : `<span class="sm-field-hint">Nyilvános telefonszám nem érhető el</span>`}</div>${action}</article>`;
+    const colors = [...new Set((Array.isArray(product.images) ? product.images : []).map((image) => image.color).filter(Boolean))];
+    const colorMarkup = colors.length ? `<div class="sm-card-colors" aria-label="Elérhető színek">${colors.slice(0, 5).map((color) => `<span class="sm-card-color" data-color="${esc(color)}" role="img" aria-label="${esc(color)}"></span>`).join("")}${colors.length > 5 ? `<span class="sm-card-color-more">+${colors.length - 5}</span>` : ""}</div>` : "";
+    const previous = Number(product.previousPrice);
+    const price = `<div class="sm-card-price"><span class="sm-price">${money(product.price)}${rental ? `<small> / ${product.rentalUnit === "hour" ? "óra" : "nap"}</small>` : ""}</span>${previous > Number(product.price) ? `<del class="sm-commerce-old-price">${money(previous)}</del>` : ""}</div>`;
+    const description = product.description ? `<p class="sm-card-description">${esc(product.description)}</p>` : `<p class="sm-card-description"></p>`;
+    const link = href ? `<a class="sm-card-link" href="${esc(href)}">Részletek megtekintése</a>` : `<p>${esc(product.publicName || "")}${product.publicPhone ? ` · <a href="tel:${esc(String(product.publicPhone).replace(/[^+0-9]/g,""))}">${esc(product.publicPhone)}</a>` : ""}</p>`;
+    return `<article class="sm-card sm-item market-product-card" data-product-id="${esc(product.id)}">${imageMarkup}<div class="sm-card-content"><div class="sm-item-top"><span class="sm-pill">${rental ? "Bérelhető eszköz" : "Eladó termék"}</span><h3 class="sm-market-title">${title}</h3>${price}</div>${description}${colorMarkup}${link}</div></article>`;
   }
   async function fetchCategories(transactionType) {
     const response = await fetch(`${endpoint}?action=categories&transaction_type=${transactionType}`, { credentials: "include", headers: { Accept: "application/json" } });
@@ -79,22 +62,28 @@
     if (!response.ok || !data.ok) throw new Error(data.error || "A kategóriakatalógus most nem érhető el.");
     return Array.isArray(data.categories) ? data.categories : [];
   }
+  function categoryHref(sectionType, seedKey) {
+    const base = root.dataset.base || "";
+    return `${base}/premium-shop/category.php?type=${sectionType}&category=${encodeURIComponent(seedKey)}`;
+  }
   function renderCategoryDirectories() {
-    const sections = [
-      { type: "rental", title: "BÉRELHETŐ GÉPEK & ESZKÖZÖK", transactionType: "RENTAL" },
-      { type: "sale", title: "ELADÓ TERMÉKEK", transactionType: "SALE" }
-    ].filter((section) => type === "all" || type === section.type);
-    categoriesView.innerHTML = sections.map((section) => {
-      const data = categoryData[section.type];
-      const content = data?.error
-        ? `<div class="sm-category-unavailable" role="alert"><strong>A kategóriák nem érhetők el</strong><span>${esc(data.error)} Központi SQL-katalógus nélkül kategóriát nem jelenítünk meg.</span><button type="button" class="sm-button secondary" data-category-retry="${section.transactionType}">Újrapróbálás</button></div>`
-        : !data
-          ? `<div class="sm-loader" aria-label="Kategóriák betöltése"><div class="sm-skeleton"></div></div>`
-          : data.categories.length
-            ? `<div class="sm-category-list"><button type="button" class="sm-category-chip ${category === "" ? "is-active" : ""}" data-category="" aria-pressed="${category === ""}">Minden kategória</button>${data.categories.map((item) => `<button type="button" class="sm-category-chip ${category === item.seed_key ? "is-active" : ""}" data-category="${esc(item.seed_key)}" aria-pressed="${category === item.seed_key}">${categorySymbol(item.icon)}<span>${esc(item.name)}</span></button>`).join("")}</div>`
-            : `<p class="sm-category-empty">A központi katalógusban még nincs ehhez a típushoz kategória.</p>`;
-      return `<section class="sm-category-directory" aria-labelledby="category-${section.type}-heading"><div class="sm-category-heading"><p class="sm-eyebrow">${section.type === "rental" ? "Bérleti ajánlatok" : "Adásvétel"}</p><h2 id="category-${section.type}-heading">${section.title}</h2></div>${content}</section>`;
-    }).join("");
+    const normalize = (value) => String(value).normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("hu");
+    const term = normalize(input.value.trim());
+    categoriesView.hidden = !categorySearchOpen || !term;
+    input.setAttribute("aria-expanded", String(!categoriesView.hidden));
+    categoriesView.innerHTML = "";
+    if (categoriesView.hidden) return;
+    const branches = ["sale", "rental"].filter((branch) => type === "all" || type === branch);
+    const matches = branches.flatMap((branch) => (categoryData[branch]?.categories || [])
+      .filter((item) => normalize(item.name).includes(term)).map((item) => ({ ...item, branch })));
+    const links = matches.slice(0, 12).map((item) =>
+      `<a class="sm-category-link" href="${esc(categoryHref(item.branch, item.seed_key))}">${categorySymbol(item.icon)}<span>${esc(item.name)}</span><small>${item.branch === "rental" ? "Bérlés" : "Eladó"}</small></a>`).join("");
+    const failed = branches.find((branch) => categoryData[branch]?.error);
+    categoriesView.innerHTML = links
+      ? `<p class="sm-category-suggestion-heading">Kategóriatalálatok</p>${links}${matches.length > 12 ? '<p class="sm-category-search-hint">További találatokhoz pontosítsa a keresést.</p>' : ""}`
+      : failed ? `<p role="alert">A kategóriakereső most nem érhető el.</p><button type="button" class="sm-button secondary" data-category-retry="${failed === "sale" ? "SALE" : "RENTAL"}">Újrapróbálás</button>`
+      : branches.some((branch) => !categoryData[branch]) ? '<p>Kategóriák keresése…</p>'
+      : '<p class="sm-category-search-hint">Nincs ilyen kategória. A Keresés gombbal a termékek között kereshet.</p>';
   }
   async function loadCategories(transactionType) {
     const typeKey = transactionType === "RENTAL" ? "rental" : "sale";
@@ -144,24 +133,49 @@
     if (type === "all") params.delete("type"); else params.set("type", type);
     if (query) params.set("q", query); else params.delete("q");
     if (category) params.set("category", category); else params.delete("category");
-    const next = `${location.pathname}${params.toString() ? `?${params}` : ""}`;
+    const path = `${root.dataset.base || ""}/premium-shop/${category ? "category" : "index"}.php`;
+    const next = `${path}${params.toString() ? `?${params}` : ""}`;
     history.replaceState(null, "", next);
   }
   search.addEventListener("submit", (event) => {
     event.preventDefault();
+    categorySearchOpen = false;
+    renderCategoryDirectories();
     query = input.value.trim();
     syncUrl();
     load();
   });
-  document.querySelectorAll("[data-filter]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      type = link.dataset.filter;
-      category = "";
-      syncUrl();
+  input.addEventListener("input", () => {
+    categorySearchOpen = true;
+    renderCategoryDirectories();
+  });
+  input.addEventListener("focus", () => {
+    categorySearchOpen = true;
+    renderCategoryDirectories();
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      categorySearchOpen = false;
       renderCategoryDirectories();
-      load();
-    });
+    } else if (event.key === "ArrowDown" && !categoriesView.hidden) {
+      event.preventDefault();
+      categoriesView.querySelector("a")?.focus();
+    }
+  });
+  search.addEventListener("keydown", (event) => {
+    if(event.key === "Escape" && event.target !== input) {
+      categorySearchOpen = false;
+      renderCategoryDirectories();
+      input.focus();
+      categorySearchOpen = false;
+      renderCategoryDirectories();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!search.contains(event.target)) {
+      categorySearchOpen = false;
+      renderCategoryDirectories();
+    }
   });
   categoriesView.addEventListener("click", (event) => {
     const retry = event.target.closest("[data-category-retry]");
@@ -169,12 +183,6 @@
       loadCategories(retry.dataset.categoryRetry);
       return;
     }
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
-    category = button.dataset.category || "";
-    syncUrl();
-    renderCategoryDirectories();
-    load();
   });
   results.addEventListener("click", (event) => {
     if (event.target.closest("[data-market-retry]")) load();

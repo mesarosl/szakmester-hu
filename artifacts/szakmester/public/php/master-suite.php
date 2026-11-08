@@ -62,8 +62,15 @@ try {
             $accounts=suiteAccountMap();
             $products=suiteWithStore(static fn(array &$s): array=>suitePublicProducts($s,$accounts,$profiles,$type,trim($query)));
             $category=$_GET['category'] ?? '';
-            if(!is_string($category)||($category!==''&&!preg_match('/^SHOP(?:210|425)_[0-9]{3}$/D',$category)))throw new InvalidArgumentException('Hibás kategóriaszűrő.');
-            if($category!=='')$products=array_values(array_filter($products,static fn($p)=>($p['categoryKey'] ?? '')===$category));
+            if(!is_string($category)||strlen($category)>100||($category!==''&&!preg_match('/^[A-Z0-9_]+$/D',$category)))throw new InvalidArgumentException('Hibás kategóriaszűrő.');
+            if($category!==''){
+                $known=false;
+                foreach($type==='all'?['SALE','RENTAL']:[strtoupper($type)] as $branch){
+                    try{PremiumShopCatalog::category($category,$branch);$known=true;break;}catch(InvalidArgumentException $e){}
+                }
+                if(!$known)throw new InvalidArgumentException('Hibás kategóriaszűrő.');
+                $products=array_values(array_filter($products,static fn($p)=>($p['categoryKey'] ?? '')===$category));
+            }
             suiteReply(200,['ok'=>true,'products'=>$products,'total'=>count($products)]);
         }
         if ($action==='search') {

@@ -12,7 +12,7 @@
       const url = new URL(dashboard.dataset.endpoint, location.href);
       return `${url.origin}${url.pathname.replace(/master-suite\.php$/, "market-commerce.php")}`;
     })();
-  const base = market?.dataset.base || detail?.dataset.base || (() => {
+  const base = market?.dataset.base ?? detail?.dataset.base ?? (() => {
     const url = new URL(dashboard.dataset.endpoint, location.href);
     return url.pathname.replace(/\/php\/master-suite\.php$/, "");
   })();

@@ -39,3 +39,4 @@ Sitemap: https://www.szakmester.hu/slider-kepek-sitemap.php
 Disallow: /private/
 Disallow: /tmp/
 Sitemap: https://www.szakmester.hu/tippek-sitemap.php
+Sitemap: https://www.szakmester.hu/premium-shop/sitemap.php

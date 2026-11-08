@@ -11,6 +11,14 @@ A Szakmester-pólókon elöl kisebb melllogó, hátul nagyobb felirat legyen, mi
 
 **How to apply:** Új póló-látványképnél külön elöl- és hátulnézet mutassa ezeket az arányokat. A képi javítás ne módosítsa az árat, méreteket vagy a rendelés működését.
 
+## A termékek bemutatása
+
+A tulajdonos Amazon/Temu-jellegű terméklistát és adatlapot kér: a termékek legyenek előtérben. A kategóriák csak a keresőben, rákereséskor legyenek láthatók, ne külön felsorolásként vagy böngészhető kategóriablokként az oldalon. A szín és a méret külön legyen választható. Minden kiválasztott színhez négy önálló kép tartozzon: elölnézet, oldalnézet, hátulnézet és részlet. A leírás, régi és új ár maradjon látható.
+
+**Why:** A tulajdonos elutasította a nagy kategóriafalat és a színeket egyetlen képrácson összefogó pólóképeket, és ismételten külön termékképeket, szín- és méretválasztást kért. Külön pontosította, hogy a kategóriák csak kereséskor jelenjenek meg, ahogyan a többi oldalon.
+
+**How to apply:** Ne cseréld vissza a színenkénti nézeteket kollázsra. A kiválasztott színhez tartozó képek és a kosárba kerülő valódi méret–szín változat mindig egyezzenek. A négy képes kérés felülírja a korábbi háromképes megjelenítési korlátot.
+
 ## A webshop országjogosultsága
 
 Azt, hogy a mester melyik ország webshopjában értékesíthet, „Mindig a fiók

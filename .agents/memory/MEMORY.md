@@ -86,7 +86,7 @@
 - [Fiókazonosság két belépési úton](account-identity-parity.md) — külön alapfüggvények: az adatvédelmi javítást a régi és az e-mailes válaszban is igazolni kell.
 - [React és natív elemek](react-custom-element-properties.md) — React 19 írhat a korán definiált custom element getter-only propjára; az ilyen konfiguráció DOM-attribútum legyen.
 - [Prémium piactér katalógusa](premium-shop-catalog-approval.md) — az 5 főcsoport, 49 köztes csoport és 425 termékcsoport jóváhagyott; a jóváhagyás nem élesítés.
-- [Webshop és gépbérlés](webshop-marketplace-rules.md) — tulajdonosi 50/100/200 termékkeret, méret–szín változatok, eladónkénti rendelési lapok és külön bérlési kérelmek.
+- [Webshop és gépbérlés](webshop-marketplace-rules.md) — 50/100/200 keret, külön szín és méret, színenként négy önálló nézet; eladónkénti rendelési lapok.
 - [SOS működési irány](sos-service-scope.md) — kézi megosztás és valódi 60 km-es riasztás együtt; privát fiókértesítés nem telefonhívás vagy garantált kiérkezés.
 - [SOS képes történet](sos-image-direction.md) — kompakt egysoros képek; örömteli csapjavítás az eredeti szereplőkkel, a javított csap elzárt és száraz.
 - [Célzott képretus](image-retouch-fidelity.md) — az AI átkeretezhet; apró javításnál az eredeti kompozíció és szereplők maradjanak érintetlenek.
