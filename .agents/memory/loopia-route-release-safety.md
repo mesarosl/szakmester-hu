@@ -14,3 +14,9 @@ A HTTP-n ellenőrzött ideiglenes JS-fájl neve is .js-re végződjön. Nagy pri
 **Why:** A nem JS-végződésű stage-fájl kérésére a szerver 200-as HTML-választ adhatott a tényleges JS helyett; a nagy FTP-visszaolvasások pedig időkorlátba ütközhetnek.
 
 **How to apply:** A státuszkód mellett a teljes bájthash számít. A részek sorrendjét és eredeti összhashét őrizd meg, az átmeneti nyilvános stage-fájlt távolítsd el.
+
+A gyorsítótár-frissítést a ténylegesen kiadott HTML-ben és korábban megnyitott böngészővel is ellenőrizd, ne csak a PHP-forrás filemtime-paraméteréből következtesd.
+
+**Why:** A közös HTML-utófeldolgozás a JS-verzióparamétereket állandó értékre írhatja át. Emiatt az új fájl FTP-n és friss HTTP-kérésben helyes, de a visszatérő böngésző a régi működést futtatja.
+
+**How to apply:** Célzott új modulnál őrizd meg a valódi verziózott URL-t a globális átírás megváltoztatása nélkül. A cache ürítése csak diagnózis, nem a látogatók számára megfelelő javítás.

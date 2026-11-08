@@ -19,6 +19,14 @@ A tulajdonos Amazon/Temu-jellegű terméklistát és adatlapot kér: a termékek
 
 **How to apply:** Ne cseréld vissza a színenkénti nézeteket kollázsra. A kiválasztott színhez tartozó képek és a kosárba kerülő valódi méret–szín változat mindig egyezzenek. A négy képes kérés felülírja a korábbi háromképes megjelenítési korlátot.
 
+## A webshop nyitó bemutatója
+
+A tulajdonos az infósáv alatti külön piactéri gyorsmenüsor eltávolítását kérte. Nagy képes slider mutassa be a „Bérlés” és „Online piac / Webshop” lehetőséget; alatta egy-két sor kisebb kép legyen festékről, ecsetekről, emelőről, autógumikról, izzókról, LED-csíkokról, létrákról, virágcserépről és fűnyíróról. Ezután következzenek a már meglévő termékek.
+
+**Why:** A tulajdonos szerint hiányzott a képes bemutató, amelyből a látogató megérti, mire való ez az oldal.
+
+**How to apply:** Ez a külön gyorsmenüsor eltávolítására adott engedély, nem a főmenü módosítására. A bemutatóképek nem igazolnak készletet; a kategóriakatalógus és a tényleges termékek maradjanak meg.
+
 ## A webshop országjogosultsága
 
 Azt, hogy a mester melyik ország webshopjában értékesíthet, „Mindig a fiók
