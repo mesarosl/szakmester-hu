@@ -148,7 +148,7 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
 <?php if (!isset($marketCategory)): ?>
 <script src="market-intro.js?v=<?= $suiteEsc((string)filemtime(__DIR__.'/../premium-shop/market-intro.js')) ?>" defer></script>
 <?php endif; ?>
-<script src="<?= $suiteEsc($suiteBasePath) ?>/js/market-commerce.js?v=<?= $suiteEsc($commerceJsVersion) ?>" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/commerce-loader.js?v=1" data-commerce-version="<?= $suiteEsc(hash_file('sha256',$commerceJs)) ?>" defer></script>
 <script src="<?= $suiteEsc($suiteBasePath) ?>/js/market-site-shell.js?v=<?= $suiteEsc($siteShellJsVersion) ?>" defer></script>
 </body>
 </html>

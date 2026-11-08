@@ -14,7 +14,22 @@ async function post(role,payload,status=200,path=pub,csrf=null){
  const anonymous=await get("");assert.equal(anonymous.account,null);assert.equal(anonymous.buyerOrders.length,0);assert.equal(anonymous.sellerOrders.length,0);
  await post("",{action:"submit"},401);
  await post("buyer",{action:"submit"},403,pub,"invalid");
- const b=await get("buyer"),s1=await get("seller1"),s2=await get("seller2"),stranger=await get("stranger");
+ let b=await get("buyer");
+ assert.equal(b.account.role,"megrendelo");assert.equal(b.account.addressComplete,true);
+ assert.equal(b.account.savedAddress,"2222 Budapest, Vásárló utca 5.");
+ if(b.buyerOrders.length<2){
+  const list=(await get("buyer","/php/master-suite.php?action=products&type=sale")).products;
+  const a=list.find(p=>p.id==="a".repeat(32)),second=list.find(p=>p.id==="b".repeat(32));
+  const seeded=await post("buyer",{action:"submit",requestKey:require("node:crypto").randomBytes(16).toString("hex"),kind:"sale",
+   buyerName:b.account.name,buyerPhone:b.account.phone,addressMode:"saved",address:"Forged client address",note:"Only isolated fixture",consent:true,
+   items:[{id:a.id,variantId:a.variants[0].id,quantity:1},{id:second.id,variantId:"",quantity:1}]});
+  assert.equal(seeded.orders.length,2);
+  assert(seeded.orders.every(o=>o.customer.address===b.account.savedAddress),"Saved address must come from authenticated account");
+  b=await get("buyer");
+ }
+ const s1=await get("seller1"),s2=await get("seller2"),stranger=await get("stranger");
+ assert.equal(s1.account.role,"master");assert.equal(s1.account.savedAddress,"1111 Budapest, Mester utca 12.");
+ assert.equal(stranger.account.savedAddress,"");assert.equal(stranger.account.addressComplete,false);
  assert(b.buyerOrders.length>=2);assert(s1.sellerOrders.length>=1);assert(s2.sellerOrders.length>=1);
  assert.equal(s2.buyerOrders.length,0);assert.equal(stranger.sellerOrders.length,0);
  const first=s1.sellerOrders.find(o=>o.kind==="sale");

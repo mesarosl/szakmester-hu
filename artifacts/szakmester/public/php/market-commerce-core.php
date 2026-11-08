@@ -4,6 +4,7 @@ declare(strict_types=1);
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/master-suite-core.php';
+require_once __DIR__.'/market-buyer-contact.php';
 
 function marketGrant(array $state,array $account): array {
     $grant=$state['sellerGrants'][$account['id']]??[];
@@ -77,7 +78,15 @@ function marketBuyerInput(array $in,array $account): array {
     if(!$phone)throw new InvalidArgumentException('Érvényes kapcsolati telefonszám szükséges.');
     if(!filter_var($account['email']??'',FILTER_VALIDATE_EMAIL))throw new DomainException('Igazolt fiók szükséges.');
     if(($in['consent']??false)!==true)throw new InvalidArgumentException('Fogadja el az adatok továbbítását a kiválasztott eladóknak.');
-    return ['name'=>$name,'phone'=>$phone,'email'=>$account['email'],'address'=>marketText($in,'address',800),
+    $mode=$in['addressMode']??'other';
+    if(!in_array($mode,['saved','other'],true))throw new InvalidArgumentException('Válasszon szállítási címet.');
+    $address=marketText($in,'address',800);
+    if($mode==='saved'){
+        $contact=$account['checkoutContact']??null;
+        if(!is_array($contact)||empty($contact['addressComplete']))throw new InvalidArgumentException('Nincs teljes mentett cím. Adjon meg másik szállítási címet.');
+        $address=(string)$contact['savedAddress'];
+    }
+    return ['name'=>$name,'phone'=>$phone,'email'=>$account['email'],'address'=>$address,'addressMode'=>$mode,
         'note'=>marketText($in,'note',1500)];
 }
 function marketRentalPeriod(array $in,int $now): array {

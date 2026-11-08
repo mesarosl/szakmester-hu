@@ -68,8 +68,9 @@ try{
             }
             return $out;
         });
+        $contact=$actor?marketBuyerContact($actor):[];
         marketReply(array_merge(['ok'=>true,'csrf'=>$actor?($_SESSION['worker_csrf']??''):'',
-            'account'=>$actor?['id'=>$actor['id'],'name'=>suiteName($actor),'email'=>$actor['email']]:null],$data));
+            'account'=>$actor?array_merge(['id'=>$actor['id'],'name'=>suiteName($actor),'email'=>$actor['email'],'role'=>$actor['role']??''],$contact):null],$data));
     }
     if(($_SERVER['REQUEST_METHOD']??'')!=='POST')marketReply(['ok'=>false,'error'=>'POST szükséges.'],405);
     if(!$actor)marketReply(['ok'=>false,'error'=>'A beküldéshez lépjen be igazolt fiókjába.'],401);
@@ -84,6 +85,7 @@ try{
         $ids=suiteWithStore(static function(array &$s)use($in,$actor):array{
             $current=huLiveLaunchAccount(['master','worker','megrendelo']);
             if(!$current||$current['id']!==$actor['id'])throw new DomainException('A munkamenet megváltozott.');
+            if(($in['addressMode']??'other')==='saved')$current['checkoutContact']=marketBuyerContact($current);
             return marketReserve($s,$in,$current,suiteAccountMap(),sosLoadProfiles(),time());
         },true);
     }elseif($action==='retry'){

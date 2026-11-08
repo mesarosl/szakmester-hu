@@ -10,7 +10,7 @@ const fs=require("node:fs/promises"),path=require("node:path");
  const dir=root+"/private/accounts",suite=root+"/private/master-suite-data";
  await fs.mkdir(dir,{recursive:true,mode:0o700});await fs.mkdir(suite,{mode:0o700});
  const seller=id=>({id,role:"master",email:id+"@example.test",verified:true,sessionVersion:1,country:"hu",originDomain:"szakmester.hu",firstName:"QA",lastName:id});
- const accounts=[seller("seller1"),seller("seller2"),{...seller("buyer"),role:"megrendelo"},seller("stranger")];
+ const accounts=[{...seller("seller1"),phone:"+36301234567",city:"Budapest",zip:"1111",address:"Mester utca 12."},seller("seller2"),{...seller("buyer"),role:"megrendelo",phone:"+36301234567",city:"Budapest",zip:"2222",address:"Vásárló utca 5."},seller("stranger")];
  await fs.writeFile(dir+"/worker-accounts.json",JSON.stringify({version:1,accounts,rateLimits:[]}),{mode:0o600});
  await fs.writeFile(pub+"/admin-data/approved-masters.json",JSON.stringify(accounts.filter(a=>a.role==="master").map(a=>({ownerAccountId:a.id,approved:true,countryCode:"HU"}))));
  const base={title:"QA munkaruha",description:"Elkülönített teszttermék, soha nem kerül az éles oldalra.",trade_type:"sale",price:10000,published:true,available:true,images:[],
@@ -41,7 +41,9 @@ const fs=require("node:fs/promises"),path=require("node:path");
   if(!isAdmin()){http_response_code(403);exit;}echo '<!doctype html><html lang="hu"><meta charset="utf-8"><title>Elkülönített adminpróba</title>';
   require '${pub}/services/online-market/seller-grants.php';exit;}
  if($path==='/php/master-suite.php'&&($_GET['action']??'')==='categories'){header('Content-Type: application/json');echo json_encode(['ok'=>true,'categories'=>[['seed_key'=>'SHOP210_001','name'=>'QA kategória','main_block'=>'QA','transaction_type'=>$_GET['transaction_type']??'SALE']]]);exit;}
- if($path==='/'||$path==='/premium-shop/'||$path==='/premium-shop/index.php'){require '${pub}/premium-shop/index.php';exit;}
+ if($path==='/'||$path==='/premium-shop/'||$path==='/premium-shop/index.php'){
+  require '${pub}/php/sos-core.php';sosContext();$suiteBase='';
+  require '${pub}/php/master-suite-market-view.php';exit;}
  if(str_ends_with($path,'.php')&&is_file('${pub}'.$path)){require '${pub}'.$path;exit;}
  return false;
  `;

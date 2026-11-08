@@ -114,6 +114,12 @@ kifejezetten elkülönített eladói továbbítást kért.
 **How to apply:** Más eladó tételeit és megrendelőlapját ne küldd át.
 Az e-mailes rendelésközvetítés kérése önmagában nem online fizetés bevezetésének kérése.
 
+A vásárlói kosár mestereknek és egyszerűen regisztrált tagoknak is használható. A bejelentkezett fiókban megadott név, telefon és cím töltődjön be, de a vásárló választhasson másik szállítási címet. Minden érintett eladó kapja meg e-mailben a saját rendelését, azt, hogy ki rendelt, és hova kell küldenie.
+
+**Why:** A tulajdonos ezt külön kérte a hiányzó kosárrész pontosításakor.
+
+**How to apply:** A mentett cím kizárólag a hitelesített saját fiókból származzon. A másik cím csak az adott rendeléshez tartozzon, ne írja át a profilt. A csak települést tartalmazó adat nem teljes szállítási cím; ilyenkor kérj kiegészítést. Másik fiók belépésekor az előző vásárló címpiszkozata és hozzájárulása ne maradjon a felületen.
+
 A bérlési részben mesterek munkagépeket hirdethetnek óradíjjal vagy napi
 díjjal, szállítással, képekkel és megosztóról belinkelt videóval. A rendszer
 bérlési kérelmet továbbít a bérbeadónak, aki tájékoztatja a bérlőt a feltételekről.
