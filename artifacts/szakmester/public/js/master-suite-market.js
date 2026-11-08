@@ -43,7 +43,8 @@
   }
   function productCard(product) {
     const rental = product.trade_type === "rental";
-    const href = safeHref(product.productUrl);
+    const href = safeHref(product.productUrl || (/^[a-f0-9]{32}$/i.test(String(product.id || ""))
+      ? `${root.dataset.base || ""}/premium-shop/product.php?id=${encodeURIComponent(product.id)}` : ""));
     const images = Array.isArray(product.images) ? product.images.filter((image) => safeHref(image.url)) : [];
     const cover = images[0];
     const imageMarkup = cover ? `<${href ? "a" : "div"} class="sm-market-gallery" ${href ? `href="${esc(href)}"` : ""} aria-label="${esc(product.title)}"><img src="${esc(safeHref(cover.url))}" alt="${esc(cover.alt || cover.name || product.title)}" ${Number(cover.width) > 0 ? `width="${Number(cover.width)}"` : ""} ${Number(cover.height) > 0 ? `height="${Number(cover.height)}"` : ""} loading="lazy"></${href ? "a" : "div"}>` : `<div class="sm-market-gallery" aria-label="Nincs termékkép"></div>`;
@@ -54,7 +55,7 @@
     const price = `<div class="sm-card-price"><span class="sm-price">${money(product.price)}${rental ? `<small> / ${product.rentalUnit === "hour" ? "óra" : "nap"}</small>` : ""}</span>${previous > Number(product.price) ? `<del class="sm-commerce-old-price">${money(previous)}</del>` : ""}</div>`;
     const description = product.description ? `<p class="sm-card-description">${esc(product.description)}</p>` : `<p class="sm-card-description"></p>`;
     const link = href ? `<a class="sm-card-link" href="${esc(href)}">Részletek megtekintése</a>` : `<p>${esc(product.publicName || "")}${product.publicPhone ? ` · <a href="tel:${esc(String(product.publicPhone).replace(/[^+0-9]/g,""))}">${esc(product.publicPhone)}</a>` : ""}</p>`;
-    return `<article class="sm-card sm-item market-product-card" data-product-id="${esc(product.id)}">${imageMarkup}<div class="sm-card-content"><div class="sm-item-top"><span class="sm-pill">${rental ? "Bérelhető eszköz" : "Eladó termék"}</span><h3 class="sm-market-title">${title}</h3>${price}</div>${description}${colorMarkup}${link}</div></article>`;
+    return `<article class="sm-card sm-item market-product-card" data-product-id="${esc(product.id)}" data-product-href="${esc(href)}">${imageMarkup}<div class="sm-card-content"><div class="sm-item-top"><span class="sm-pill">${rental ? "Bérelhető eszköz" : "Eladó termék"}</span><h3 class="sm-market-title">${title}</h3>${price}</div>${description}${colorMarkup}${link}</div></article>`;
   }
   async function fetchCategories(transactionType) {
     const response = await fetch(`${endpoint}?action=categories&transaction_type=${transactionType}`, { credentials: "include", headers: { Accept: "application/json" } });
@@ -137,6 +138,12 @@
     const next = `${path}${params.toString() ? `?${params}` : ""}`;
     history.replaceState(null, "", next);
   }
+  results.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest("a,button,input,select,textarea")) return;
+    const card = event.target.closest("[data-product-href]");
+    if (card?.dataset.productHref) window.location.assign(card.dataset.productHref);
+  });
   search.addEventListener("submit", (event) => {
     event.preventDefault();
     categorySearchOpen = false;

@@ -13,6 +13,12 @@ A Szakmester-pólókon elöl kisebb melllogó, hátul nagyobb felirat legyen, mi
 
 ## A termékek bemutatása
 
+A terméklistában kisebb, kompakt kártyák kellenek; a termékre kattintva a bővebb adatlap nyíljon meg.
+
+**Why:** A tulajdonos túl nagynak találta a termékmegjelenítést, és jelezte, hogy nem tudja megnyitni a részleteket.
+
+**How to apply:** A kép, a kártya szöveges része és a részletek gomb is működő belépő legyen a teljes adatlapra; az éles asztali és mobilos kattintást is ellenőrizd.
+
 A tulajdonos Amazon/Temu-jellegű terméklistát és adatlapot kér: a termékek legyenek előtérben. A kategóriák csak a keresőben, rákereséskor legyenek láthatók, ne külön felsorolásként vagy böngészhető kategóriablokként az oldalon. A szín és a méret külön legyen választható. Minden kiválasztott színhez négy önálló kép tartozzon: elölnézet, oldalnézet, hátulnézet és részlet. A leírás, régi és új ár maradjon látható.
 
 **Why:** A tulajdonos elutasította a nagy kategóriafalat és a színeket egyetlen képrácson összefogó pólóképeket, és ismételten külön termékképeket, szín- és méretválasztást kért. Külön pontosította, hogy a kategóriák csak kereséskor jelenjenek meg, ahogyan a többi oldalon.

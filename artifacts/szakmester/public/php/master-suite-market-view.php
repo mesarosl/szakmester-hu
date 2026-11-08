@@ -32,7 +32,7 @@ $commerceCssVersion = is_file($commerceCss) ? (string)filemtime($commerceCss) : 
 $commerceJsVersion = is_file($commerceJs) ? (string)filemtime($commerceJs) : '1';
 $siteShellCssVersion = is_file($siteShellCss) ? (string)filemtime($siteShellCss) : '1';
 $siteShellJsVersion = is_file($siteShellJs) ? (string)filemtime($siteShellJs) : '1';
-$storefrontCssVersion = is_file($storefrontCss) ? (string)filemtime($storefrontCss) : '1';
+$storefrontCssVersion = is_file($storefrontCss) ? hash_file('sha256',$storefrontCss) : '1';
 $suiteType = in_array(($_GET['type'] ?? 'all'), ['all', 'sale', 'rental'], true) ? ($_GET['type'] ?? 'all') : 'all';
 ?>
 <!doctype html>
@@ -144,7 +144,7 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
   <p class="market-site-footer-note">A hirdetővel történő egyeztetés és fizetés közvetlenül, külön megállapodás szerint zajlik.</p>
   <?php marketSiteRenderFooter(); ?>
 </div>
-<script src="<?= $suiteEsc($suiteBasePath) ?>/js/master-suite-market.js?v=<?= $suiteEsc((string)(@filemtime(__DIR__.'/../js/master-suite-market.js') ?: 'shop-media-20261011')) ?>" defer></script>
+<script src="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/catalog-loader.js?v=1" data-catalog-version="<?= $suiteEsc(hash_file('sha256',__DIR__.'/../js/master-suite-market.js')) ?>" defer></script>
 <?php if (!isset($marketCategory)): ?>
 <script src="market-intro.js?v=<?= $suiteEsc((string)filemtime(__DIR__.'/../premium-shop/market-intro.js')) ?>" defer></script>
 <?php endif; ?>
