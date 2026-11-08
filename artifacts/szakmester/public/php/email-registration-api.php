@@ -7,6 +7,7 @@ require_once __DIR__.'/advertiser-details-core.php';
 require_once __DIR__.'/email-registration-context.php';
 require_once __DIR__.'/email-account-primitives.php';
 require_once __DIR__.'/email-registration-mailer.php';
+require_once __DIR__.'/registration-owner-notice.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
@@ -70,6 +71,7 @@ try {
     if($role==='advertiser' && $action==='start') emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     if($action==='status' && $_SERVER['REQUEST_METHOD']==='GET') {
         $account=emailRegistrationCurrentAccount($context,$role);
+        if ($context['country']==='hu') registrationOwnerNoticeDeliver();
         emailRegistrationReply(200,['ok'=>true,'csrfToken'=>$_SESSION['worker_csrf'],'account'=>$account,'country'=>$context['country'],'registrationEnabled'=>emailRegistrationEnabled()]);
     }
     if($_SERVER['REQUEST_METHOD']!=='POST') emailRegistrationReply(405,['ok'=>false,'code'=>'METHOD']);
@@ -154,6 +156,7 @@ try {
             $row['verified']=true; $row['onboardingPending']=false;
             $row['emailRegistrationTokenHash']=null; $row['emailRegistrationExpiresAt']=null;
             $row['updatedAt']=gmdate('c');
+            registrationOwnerNoticeQueue($row);
             return [['id'=>$id,'version'=>(int)$row['sessionVersion']],true];
         });
     } elseif($action==='login') {
@@ -173,6 +176,7 @@ try {
     $out=$out[0];
     if(isset($out['code'])) emailRegistrationReply($out['code']==='LIMIT'?429:422,['ok'=>false,'code'=>$out['code']]);
     if(!workerAccountRotateSession($out['id'],$out['version'])) emailRegistrationReply(503,['ok'=>false,'code'=>'SESSION']);
+    if ($context['country']==='hu') registrationOwnerNoticeDeliver();
     emailRegistrationReply(200,['ok'=>true]);
 } catch(Throwable $error) {
     error_log('Email registration request failed without exposing account data.');
