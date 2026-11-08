@@ -96,6 +96,12 @@ a másik kettő választását. A jóváhagyástól induló országos ajándékk
 és a magyar tulajdonosi meghívás kivételét az
 [Ajándék Profi aktiválása](master-gift-profi-activation.md) írja le.
 
+Az elmentett mesteradatlapnál a csomagválasztás külön is elérhető legyen, és a kiválasztott csomag rögtön a privát piszkozatba mentődjön. A piszkozat választása nem módosítja a már aktivált csomagot.
+
+**Why:** A csak a megnyitott lapon megőrzött választás újratöltéskor visszaállt a régi mentésre. A tulajdonos az elmentett adatlap csomagválasztását kifogásolta.
+
+**How to apply:** A visszatöltés a mentett választást tartsa meg, ne írja felül a Profi-ajándék alapértékével. Sikertelen mentés legyen látható és újrapróbálható; kisebb keret miatti adateltávolítás továbbra is külön megerősítést igényel.
+
 **Why:** A tulajdonos megkülönböztette a belső regisztrációt a nyilvános hirdetéstől, és részletesen megadta a Minimalista mezőit, a videós hozzájárulásokat és a QR-kód használatát.
 
 **How to apply:** A későbbi megvalósításnál ezt a leírást használd: már a Profi és Maximalista tulajdonos által megadott eltéréseit is tartalmazza. A belső számlázási adatok nem válnak automatikusan nyilvánossá.

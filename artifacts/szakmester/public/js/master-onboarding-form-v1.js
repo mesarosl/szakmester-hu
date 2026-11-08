@@ -464,6 +464,7 @@
         this.state.campaign = result.campaign && typeof result.campaign === "object" ? result.campaign : null;
         if (result.draft && typeof result.draft === "object" && account) this.mergeDraft(result.draft);
         else if (this.state.campaign?.giftAvailable === true) this.state.draft.plan = "profi";
+        this.state.planChoiceDirty = false;
         if (Array.isArray(result.media)) this.state.media = this.mediaWithBase(result.media);
         if (account && this.state.step === 0 && !this.state.token && !this.state.resetToken) this.state.step = 1;
         this.state.statusError = "";
@@ -592,13 +593,45 @@
         this.state.media.concat(this.state.localMedia).filter((item) => item.kind === "photo").length > PLANS[nextPlan].photos;
     }
 
-    choosePlan(plan) {
-      if (!PLANS[plan] || plan === this.state.draft.plan) return;
-      if (this.hasCategoryLimitConflict(plan)) {
+    async choosePlan(plan) {
+      if (this.state.busy || !PLANS[plan]) return;
+      if (plan === this.state.draft.plan && !this.state.planChoiceDirty) return;
+      if (plan !== this.state.draft.plan && this.hasCategoryLimitConflict(plan)) {
         this.state.pendingPlan = plan;
         this.state.showPlanConflict = true;
-      } else this.state.draft.plan = plan;
+        this.render();
+        return;
+      }
+      this.state.draft.plan = plan;
+      this.state.planChoiceDirty = true;
       this.render();
+      await this.savePlanChoice();
+    }
+
+    async savePlanChoice() {
+      if (this.state.preview || this.state.account?.verified !== true) return;
+      const epoch = this.authEpoch;
+      const selected = this.state.draft.plan;
+      this.state.busy = true;
+      this.state.error = "";
+      this.state.statusMessage = "A csomagválasztás mentése folyamatban.";
+      this.render();
+      try {
+        const result = await this.postJson("draft", { draft: this.buildDraftPayload() });
+        if (epoch !== this.authEpoch) return;
+        if (result.draft?.plan !== selected) throw new Error("A szerver nem igazolta vissza a kiválasztott csomagot.");
+        this.state.planChoiceDirty = false;
+        this.state.statusMessage = `A ${planName(selected)} csomag választását elmentettük a privát piszkozatba. A csomag még nincs aktiválva.`;
+      } catch (error) {
+        if (epoch !== this.authEpoch) return;
+        this.state.statusMessage = "";
+        this.state.error = `A csomagválasztás mentése nem sikerült. ${error instanceof Error ? error.message : "Próbálja újra."} A választást ezen a lapon megtartottuk; a mentés újrapróbálásához kattintson ismét a csomagra.`;
+      } finally {
+        if (epoch === this.authEpoch) {
+          this.state.busy = false;
+          this.render();
+        }
+      }
     }
 
     async resolvePlanConflict(accept) {
@@ -662,6 +695,10 @@
       this.state.busy = false;
       this.state.error = "";
       this.render();
+      if (accept && this.state.draft.plan === next) {
+        this.state.planChoiceDirty = true;
+        await this.savePlanChoice();
+      }
     }
 
     onError(message) {
@@ -1410,7 +1447,7 @@
         await this.loadStatus();
       } else if (action === "retry-categories") {
         await this.loadCategories();
-      } else if (action === "select-plan") this.choosePlan(button.dataset.plan);
+      } else if (action === "select-plan") await this.choosePlan(button.dataset.plan);
       else if (action === "resolve-plan") await this.resolvePlanConflict(button.dataset.accept === "yes");
       else if (action === "submit-application") await this.submitApplication();
       else if (action === "select-listing") {
@@ -1763,6 +1800,7 @@
       return `<section class="sm-owner-dashboard"><div class="sm-owner-heading"><span class="sm-kicker">Személyes mesterfelület</span><h2>Üdvözöljük, ${escapeHtml(this.state.account.username || this.state.account.email || "mester")}.</h2>
         <p>${approved ? `${escapeHtml(planName(tier))} csomag · jóváhagyott jogosultságok` : "A piszkozatban kiválasztott csomag még nem jogosultság. A szolgáltatásokat csak adminisztrátori jóváhagyás és aktiválás után nyithatja meg."}</p></div>
         <div class="sm-owner-actions"><button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="5">Hirdetés áttekintése / módosítása</button>
+          <button class="sm-btn sm-btn--quiet" type="button" data-action="edit-step" data-step="2">Csomagválasztás</button>
           <a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}master/dashboard.php`)}">Mesteri irányítópult</a>
           <a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}master/dashboard.php#elmentett-mesterek`)}">Elmentett mesterek</a></div>
         ${approved ? `<div class="sm-entitlement-list">${links.map((link) => `<div class="sm-entitlement${link.enabled ? " is-enabled" : ""}"><div><strong>${escapeHtml(link.title)}</strong><p>${escapeHtml(link.note)}</p></div>${link.enabled ? `<a class="sm-btn sm-btn--quiet" href="${attr(`${this.base}${link.href.replace(/^\/+/, "")}`)}">Megnyitás</a>` : `<span class="sm-entitlement-off">Nem aktív</span>`}</div>`).join("")}</div>` : ""}
@@ -1929,7 +1967,7 @@
       const item = PLANS[chosen];
       return `<div class="sm-notice">Havi tájékoztató csomagárak. A választás csak a privát kérelem része; az aktiválást kizárólag tulajdonosi jóváhagyás indíthatja el. A csomagjogosultságok csak aktív jóváhagyás után használhatók.</div>
         ${giftOnly ? `<div class="sm-notice sm-notice--blue"><strong>Profi · ${giftMonths} hónapos ajándék:</strong> A jogosultság kizárólag adminisztrátori jóváhagyással, aktiváláskor indul. Mindhárom csomag választható; az ajándékidő a Profi csomagra vonatkozik. ${this.state.campaign?.ownerInvitation ? "Tulajdonosi meghívó alapján." : Number.isFinite(Number(this.state.campaign?.remaining)) ? `Jelzett fennmaradó keret: ${escapeHtml(this.state.campaign.remaining)}.` : ""}</div>` : ""}
-        <div class="sm-choice-grid">${Object.entries(PLANS).map(([slug, plan]) => `<button type="button" class="sm-choice${giftOnly && slug === "profi" ? " sm-choice--gift" : ""}" data-action="select-plan" data-plan="${slug}" aria-pressed="${chosen === slug}">
+        <div class="sm-choice-grid">${Object.entries(PLANS).map(([slug, plan]) => `<button type="button" class="sm-choice${giftOnly && slug === "profi" ? " sm-choice--gift" : ""}" data-action="select-plan" data-plan="${slug}" aria-pressed="${chosen === slug}"${this.state.busy ? " disabled" : ""}>
           <span class="sm-choice-title">${plan.name}</span><span class="sm-choice-meta">${plan.price.toLocaleString("hu-HU")} Ft / hó${giftOnly && slug === "profi" ? ` · ${giftMonths} hónapos ajándék` : ""}</span>
           <span class="sm-choice-desc">${plan.description}</span>
           <span class="sm-choice-desc" style="margin-top:7px">${plan.categories} kategória és valamennyi alkategóriájuk · ${plan.countries === 0 ? "csak Magyarország" : plan.countries === 12 ? "minden meglévő ország" : `${plan.countries} további ország`} · ${plan.photos} kép + 1 opcionális logó · ${plan.socials === 1 ? "1 választott közösségi oldal; WhatsApp vagy Viber" : "valamennyi közösségi oldal; WhatsApp és Viber"}</span>
