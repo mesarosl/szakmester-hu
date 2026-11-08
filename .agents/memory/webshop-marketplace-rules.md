@@ -25,7 +25,9 @@ A tulajdonos az infósáv alatti külön piactéri gyorsmenüsor eltávolítás�
 
 A pontosított sorrend: két nagy sliderkép; közvetlenül alattuk a slider teljes szélességében kisebb képes csoportválasztók; ezek alatt a „Bérlés / Webshop – Online piac” választó, szűrők és kereső; végül a tényleges termékek.
 
-**Why:** A tulajdonos szerint hiányzott a képes bemutató, amelyből a látogató megérti, mire való ez az oldal.
+A legújabb pontosítás szerint a slider már ne legyen nagy: egyszerre két kép jelenjen meg, balra Webshop, jobbra Bérlések; alatta kis „Online piactér” szöveggel. A váltakozó képek mellett a két oldal rendeltetése maradjon állandó.
+
+**Why:** A tulajdonos szerint hiányzott a képes bemutató, amelyből a látogató megérti, mire való ez az oldal. Később az egyenként, túl nagy méretben megjelenő képek helyett két egyszerre látható, kisebb panelt kért.
 
 **How to apply:** Ez a külön gyorsmenüsor eltávolítására adott engedély, nem a főmenü módosítására. A bemutatóképek nem igazolnak készletet; a kategóriakatalógus és a tényleges termékek maradjanak meg.
 

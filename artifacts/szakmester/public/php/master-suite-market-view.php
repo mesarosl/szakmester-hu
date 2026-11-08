@@ -81,36 +81,23 @@ if (is_string($_GET['category'] ?? null) && preg_match('/^[A-Za-z0-9_-]{1,100}$/
     <?php if (!isset($marketCategory)): ?>
     <section class="market-intro" aria-label="Online piac és bérlés bemutató">
       <div class="market-intro-slider" data-market-slider aria-roledescription="diavetítés" aria-label="Szakmester piactér">
-        <div class="market-intro-slides">
-          <article class="market-intro-slide is-active" data-market-slide aria-roledescription="dia" aria-label="1 / 2" aria-hidden="false">
-            <img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/berles-hero-1440x840.webp" alt="Emelőgép egy felújítási munkaterületen, illusztráció" width="1440" height="840" fetchpriority="high">
-            <div class="market-intro-copy">
-              <p class="market-intro-kicker">Bérlés · Szakmester</p>
-              <h1>Béreljen eszközt<br><em>az elvégzendő munkához.</em></h1>
-              <p>Gépek és szerszámok mesterektől — keressen rá, egyeztessen közvetlenül a hirdetővel.</p>
-              <a class="market-intro-cta" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=rental">Bérelhető eszközök keresése <span aria-hidden="true">→</span></a>
-            </div>
-            <span class="market-intro-image-note">Illusztráció · nem hirdetés</span>
-          </article>
-          <article class="market-intro-slide" data-market-slide aria-roledescription="dia" aria-label="2 / 2" aria-hidden="true" inert>
-            <img src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/online-piac-hero-1440x840.webp" alt="Festékek, ecsetek és otthonfelújítási kellékek egy műhelyasztalon, illusztráció" width="1440" height="840" loading="lazy">
-            <div class="market-intro-copy">
-              <p class="market-intro-kicker">Szakmester · helyi piactér</p>
-              <h1>Online piac<br><em>és webshop.</em></h1>
-              <p>Keressen eladó termékeket a környékéről, és vegye fel közvetlenül a kapcsolatot a hirdetővel.</p>
-              <a class="market-intro-cta" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=sale">Eladó termékek böngészése <span aria-hidden="true">→</span></a>
-            </div>
-            <span class="market-intro-image-note">Illusztráció · nem hirdetés</span>
-          </article>
+        <div class="market-intro-panels">
+          <a class="market-intro-panel market-intro-panel-sale" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=sale" aria-label="Webshop – Online piac megnyitása">
+            <img data-market-image data-frame-one="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/online-piac-hero-1440x840.webp" data-frame-two="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/festek-480x480.webp" data-alt-one="Otthonfelújítási kellékek egy műhelyasztalon, illusztráció" data-alt-two="Festékesdoboz és ecset, illusztráció" src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/online-piac-hero-1440x840.webp" alt="Otthonfelújítási kellékek egy műhelyasztalon, illusztráció" width="1440" height="840" fetchpriority="high">
+            <div class="market-intro-panel-copy"><h1 class="market-intro-panel-label">Webshop</h1><span class="market-intro-panel-action">Termékek keresése <span aria-hidden="true">→</span></span></div>
+          </a>
+          <a class="market-intro-panel market-intro-panel-rental" href="<?= $suiteEsc($suiteBasePath) ?>/premium-shop/index.php?type=rental" aria-label="Bérlések böngészése">
+            <img data-market-image data-frame-one="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/berles-hero-1440x840.webp" data-frame-two="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/emelo-480x480.webp" data-alt-one="Emelőgép egy felújítási munkaterületen, illusztráció" data-alt-two="Emelőgép műtermi képe, illusztráció" src="<?= $suiteEsc($suiteBasePath) ?>/images/market-intro/berles-hero-1440x840.webp" alt="Emelőgép egy felújítási munkaterületen, illusztráció" width="1440" height="840" loading="lazy">
+            <div class="market-intro-panel-copy"><h2 class="market-intro-panel-label">Bérlések</h2><span class="market-intro-panel-action">Bérelhető eszközök <span aria-hidden="true">→</span></span></div>
+          </a>
         </div>
-        <div class="market-intro-controls" aria-label="Diavetítés vezérlése">
-          <button type="button" class="market-intro-arrow" data-market-prev aria-label="Előző dia">←</button>
-          <div class="market-intro-dots" role="group" aria-label="Dia kiválasztása">
-            <button type="button" data-market-dot="0" aria-label="1. dia: Bérlés" aria-current="true"></button>
-            <button type="button" data-market-dot="1" aria-label="2. dia: Online piac és webshop" aria-current="false"></button>
+        <div class="market-intro-underpanels">
+          <p class="market-intro-platform">Online piactér <span>· A képek illusztrációk, nem hirdetések</span></p>
+          <div class="market-intro-controls" aria-label="Képek váltása">
+            <button type="button" class="market-intro-arrow" data-market-prev aria-label="Előző képpár">←</button>
+            <button type="button" class="market-intro-arrow" data-market-next aria-label="Következő képpár">→</button>
+            <button type="button" class="market-intro-pause" data-market-pause aria-label="Képek váltásának szüneteltetése">Szünet</button>
           </div>
-          <button type="button" class="market-intro-arrow" data-market-next aria-label="Következő dia">→</button>
-          <button type="button" class="market-intro-pause" data-market-pause aria-label="Diavetítés szüneteltetése">Szünet</button>
         </div>
       </div>
       <section class="market-shortcuts" aria-labelledby="market-shortcuts-title">

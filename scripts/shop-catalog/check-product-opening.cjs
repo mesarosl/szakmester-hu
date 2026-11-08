@@ -9,7 +9,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   for(let i=0;i<60;i++){try{version=await(await fetch("http://127.0.0.1:19379/json/version")).json();break;}catch{await sleep(100);}}
   socket=new WebSocket(version.webSocketDebuggerUrl);await new Promise(r=>socket.addEventListener("open",r,{once:true}));
   let id=0;const jobs=new Map();
-  socket.addEventListener("message",e=>{const x=JSON.parse(e.data);if(jobs.has(x.id)){jobs.get(x.id)(x.result);jobs.delete(x.id);}});
+  socket.addEventListener("message",e=>{const x=JSON.parse(e.data);if(jobs.has(x.id)){jobs.get(x.id)(x.result);jobs.delete(x.id);}if(x.method==="Runtime.exceptionThrown")console.log("Browser exception",x.params.exceptionDetails.exception?.description||x.params.exceptionDetails.text);});
   const call=(method,params={},sessionId)=>new Promise(resolve=>{const n=++id;jobs.set(n,resolve);socket.send(JSON.stringify({id:n,method,params,...sessionId?{sessionId}:{}}));});
   const target=await call("Target.createTarget",{url:"about:blank"}),session=await call("Target.attachToTarget",{targetId:target.targetId,flatten:true});
   const c=(method,params)=>call(method,params,session.sessionId);
@@ -17,9 +17,23 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await c("Page.enable");await c("Runtime.enable");
   await c("Page.navigate",{url:"https://www.szakmester.hu/webshop"});await sleep(6000);
   console.log(JSON.stringify(await evaluate(`({url:location.href,products:document.querySelectorAll(".market-product-card").length,shortcuts:document.querySelectorAll(".market-shortcut").length,utilityNav:!!document.querySelector(".market-site-tools"),slides:document.querySelectorAll("[data-market-slide]").length})`)));
-  console.log("Slider controls",await evaluate(`(()=>{const slider=document.querySelector("[data-market-slider]");if(!slider)return null;const active=()=>[...slider.querySelectorAll("[data-market-slide]")].findIndex(s=>s.classList.contains("is-active"));const first=active();slider.querySelector("[data-market-next]").click();const next=active();slider.querySelector("[data-market-prev]").click();const previous=active();slider.querySelector("[data-market-pause]").click();return {first,next,previous,pause:slider.querySelector("[data-market-pause]").textContent}})()`));
+  const before=await evaluate(`(()=>{const slider=document.querySelector("[data-market-slider]");slider.querySelector("[data-market-pause]").click();return [...slider.querySelectorAll("[data-market-image]")].map(i=>i.src)})()`);
+  await evaluate(`document.querySelector("[data-market-next]").click()`);
+  for(let wait=0;wait<30;wait++){
+    await sleep(200);
+    if(await evaluate(`[...document.querySelectorAll("[data-market-image]")].every(i=>new URL(i.getAttribute("src"),location.href).pathname===new URL(i.dataset.frameTwo,location.href).pathname)`))break;
+  }
+  const paired=await evaluate(`({labels:[...document.querySelectorAll(".market-intro-panel-label")].map(e=>e.textContent),images:[...document.querySelectorAll("[data-market-image]")].map(i=>i.src),panels:[...document.querySelectorAll(".market-intro-panel")].map(e=>({href:e.href,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,height:e.getBoundingClientRect().height}))})`);
+  require("node:assert/strict").deepEqual(paired.labels,["Webshop","Bérlések"]);
+  require("node:assert/strict").notDeepEqual(paired.images,before);
+  require("node:assert/strict").equal(paired.panels[0].y,paired.panels[1].y);
+  console.log("Paired images switch, labels stay fixed",paired);
   await c("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
-  console.log("Mobile layout",await evaluate(`({width:innerWidth,documentWidth:document.documentElement.scrollWidth,shortcuts:[...document.querySelectorAll(".market-shortcut")].map(a=>({name:a.innerText,visible:a.getBoundingClientRect().right<=innerWidth&&a.getBoundingClientRect().left>=0}))})`));
+  const mobile=await evaluate(`({width:innerWidth,documentWidth:document.documentElement.scrollWidth,panels:[...document.querySelectorAll(".market-intro-panel")].map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,right:e.getBoundingClientRect().right,height:e.getBoundingClientRect().height})),rows:[...document.querySelectorAll(".market-shortcuts-row")].map(e=>({width:e.clientWidth,scrollable:e.scrollWidth>e.clientWidth}))})`);
+  require("node:assert/strict").equal(mobile.width,mobile.documentWidth);
+  require("node:assert/strict").equal(mobile.panels[0].y,mobile.panels[1].y);
+  require("node:assert/strict").ok(mobile.panels.every(p=>p.x>=0&&p.right<=mobile.width&&p.height<=180));
+  console.log("Mobile side-by-side panels",mobile);
   const point=await evaluate(`(()=>{const a=document.querySelector(".sm-market-gallery");a.scrollIntoView({block:"center"});const r=a.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,top:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,400)}})()`);
   console.log("Click target",point);
   await c("Input.dispatchMouseEvent",{type:"mousePressed",x:point.x,y:point.y,button:"left",clickCount:1});
