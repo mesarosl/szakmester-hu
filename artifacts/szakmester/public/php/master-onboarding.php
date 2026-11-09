@@ -40,13 +40,14 @@ try {
     $account = huLiveLaunchEnabled() ? huLiveLaunchAccount(['master','worker','megrendelo']) : workerCurrentAccount('master');
     if ($action === 'status' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         $saved = $account ? masterOnboardingWithDraft($account['id'], static fn(array &$state): array => [$state, false]) : ['draft' => null, 'media' => []];
-        if($account && !array_key_exists('advertiserDetails',$saved['draft'] ?? [])) {
-            $saved['draft'] ??= ['version'=>1];
+        if($account && is_array($saved['draft']??null) && !array_key_exists('advertiserDetails',$saved['draft'])) {
             $saved['draft']['advertiserDetails']=advertiserDetailsForOwner($account['id']);
         }
         masterOnboardingJson(200, [
             'csrfToken' => $_SESSION['worker_csrf'], 'account' => $account,
             'draft' => $saved['draft'], 'media' => masterOnboardingMediaList($saved['media']),
+            'businessVersion'=>masterBusinessVersion($saved),'businessSavedAt'=>$saved['businessRecord']['savedAt']??null,
+            'companyId'=>$saved['businessRecord']['id']??null,
             'application' => $account ? registrationApplication($account['id'], registrationCountry()) : null,
             'campaign' => registrationCampaign(registrationCountry(),$account),
             'publicationPaused' => !huLiveLaunchEnabled(),
@@ -195,21 +196,32 @@ try {
         masterOnboardingJson(429, ['error' => 'Túl sok mentési vagy képfeltöltési kérés. Próbálja később.']);
     }
     require __DIR__.'/master-form-actions.php';
+    if ($action === 'business') {
+        $result=masterOnboardingWithDraft($account['id'],static function(array &$state)use($request):array {
+            return [masterBusinessSave($state,$request),true];
+        });
+        masterOnboardingJson(200,$result);
+    }
     if ($action === 'submit') {
         $draft = masterOnboardingValidateDraft($request['draft'] ?? null);
         if (!array_key_exists('advertiserDetails',$draft)) $draft['advertiserDetails']=advertiserDetailsForOwner($account['id']);
-        masterOnboardingWithDraft($account['id'], static function (&$state) use ($draft) {
+        masterOnboardingWithDraft($account['id'], static function (&$state) use (&$draft) {
+            masterBusinessBindDraft($state,$draft);
+            masterPublicProfileMediaCheck($draft,$state['media']??[]);
             $state['draft'] = $draft; $state['savedAt'] = gmdate('c');
             return [true,true];
         });
         $application = registrationSubmit($account, $draft, registrationCountry());
+        $mail=registrationDeliverMail(1,$application['id']);
         masterOnboardingJson(200, ['application'=>$application, 'draft'=>$draft,
-            'message'=>'A kérelmet beküldtük ellenőrzésre. A csomag csak a főadmin jóváhagyása után aktiválódik.']);
+            'mail'=>$mail,'message'=>'A kérelmet beküldtük ellenőrzésre. A csomag csak a főadmin jóváhagyása után aktiválódik.']);
     }
     if ($action === 'draft') {
         $draft = masterOnboardingValidateDraft($request['draft'] ?? null);
         if (!array_key_exists('advertiserDetails',$draft)) $draft['advertiserDetails']=advertiserDetailsForOwner($account['id']);
-        masterOnboardingWithDraft($account['id'], static function (array &$state) use ($draft): array {
+        masterOnboardingWithDraft($account['id'], static function (array &$state) use (&$draft): array {
+            masterBusinessBindDraft($state,$draft);
+            masterPublicProfileMediaCheck($draft,$state['media']??[]);
             $state['draft'] = $draft;
             $state['savedAt'] = gmdate('c');
             return [true, true];
@@ -234,7 +246,7 @@ try {
     if ($action === 'upload') {
         $file = $_FILES['file'] ?? null;
         $kind = $request['kind'] ?? '';
-        if (!in_array($kind, ['logo', 'photo'], true) || !is_array($file) || ($file['error'] ?? -1) !== UPLOAD_ERR_OK
+        if (!in_array($kind, ['logo', 'photo','storefront'], true) || !is_array($file) || ($file['error'] ?? -1) !== UPLOAD_ERR_OK
             || ($file['size'] ?? 0) > 8 * 1024 * 1024 || !is_uploaded_file($file['tmp_name'] ?? '')) {
             masterOnboardingJson(422, ['error' => 'Legfeljebb 8 MB-os JPEG-, PNG- vagy WebP-képet töltsön fel.']);
         }
@@ -242,14 +254,14 @@ try {
         if (!$dimensions || !in_array($dimensions['mime'] ?? '', ['image/jpeg','image/png','image/webp'],true)) {
             throw new InvalidArgumentException('JPEG-, PNG- vagy WebP-képet töltsön fel.');
         }
-        $webp = ImageOptimizer::encode($file['tmp_name']);
+        $webp = ImageOptimizer::encode($file['tmp_name'],8388608,24000000,1200);
         $metadata = json_decode((string)($request['imageMetadata'] ?? '{}'), true);
         if (!is_array($metadata)) throw new InvalidArgumentException('Invalid image metadata.');
         $context = imageUploadContext($metadata, 'master');
         $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($kind, $webp, $context): array {
                 $count = count(array_filter($state['media'], static fn(array $row): bool => $row['kind'] === $kind));
                 // Registration allows eight reference photos, plus one separately counted logo.
-                if ($count >= ($kind === 'logo' ? 1 : 8)) throw new InvalidArgumentException('Legfeljebb 8 referenciafotó és 1 külön logó adható meg. A meglévő képeket nem töröltük.');
+                if ($count >= ($kind === 'photo' ? 8 : 1)) throw new InvalidArgumentException('Legfeljebb 8 referenciafotó, 1 külön logó és 1 üzletfotó adható meg. A meglévő képeket nem töröltük.');
                 $id = bin2hex(random_bytes(16));
                 $filename = $id . '.webp';
                 if ($context !== null) {
@@ -267,7 +279,8 @@ try {
         $id = is_string($request['id'] ?? null) ? $request['id'] : '';
         $approved=registrationApplication($account['id'],registrationCountry());
         $preserveApprovedFile=false;
-        if (($approved['status']??'')==='approved') foreach ($approved['mediaSnapshot']??[] as $image)
+        if (in_array($approved['status']??'',['pending','approved'],true))
+            foreach (array_merge($approved['mediaSnapshot']??[],$approved['pendingMediaSnapshot']??[]) as $image)
             if (($image['id']??'')===$id) $preserveApprovedFile=true;
         $removedFile = null;
         $media = masterOnboardingWithDraft($account['id'], static function (array &$state, string $directory) use ($id, &$removedFile): array {
@@ -290,6 +303,8 @@ try {
         masterOnboardingJson(200, ['media' => masterOnboardingMediaList($media)]);
     }
     masterOnboardingJson(404, ['error' => 'Ismeretlen űrlapművelet.']);
+} catch (MasterBusinessConflict $error) {
+    masterOnboardingJson(409,['error'=>$error->getMessage()]);
 } catch (InvalidArgumentException $error) {
     masterOnboardingJson(422, ['error' => $error->getMessage()]);
 } catch (Throwable $error) {

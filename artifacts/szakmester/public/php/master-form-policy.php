@@ -5,6 +5,8 @@ declare(strict_types=1);
 
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
+require_once __DIR__.'/master-business-record.php';
+require_once __DIR__.'/master-public-profile-fields.php';
 function masterFormPolicy(string $tier): array {
     $policies = [
         'minimalista'=>['price'=>1100,'photos'=>8,'socials'=>1,'categories'=>3,'countries'=>1,'ads'=>0,'products'=>0,'rentals'=>false],
@@ -56,6 +58,7 @@ function masterFormMapProof(array $listing,array $map): string {
 }
 
 function masterFormValidate(array $draft,bool $complete=false): void {
+    if ($complete) masterPublicProfileComplete($draft);
     $policy=masterFormPolicy($draft['plan']);
     foreach ($draft['listings']??[] as $listing) {
         if (!is_array($listing)) throw new InvalidArgumentException('Hibás hirdetési adatlap.');
@@ -131,6 +134,13 @@ function masterFormValidate(array $draft,bool $complete=false): void {
 
 /** All decisions are applied before building any public JSON or admin-preview projection. */
 function masterFormPublicListing(array $listing): array {
+    if (function_exists('masterPublicProfileContacts')&&isset($listing['phoneContacts'])) {
+        $listing['phoneContacts']=masterPublicProfileContacts($listing);
+        foreach (['viber','whatsapp'] as $channel) {
+            if (empty($listing[$channel])) foreach ($listing['phoneContacts'] as $contact)
+                if ($contact[$channel]) { $listing[$channel]=$contact['number'];break; }
+        }
+    }
     $visibility=$listing['visibility']??[];
     if (isset($listing['visibility'])) {
         foreach (['phone'=>['phones','phone'],'email'=>['publicEmail'],'whatsapp'=>['whatsapp'],'viber'=>['viber']] as $key=>$fields)
@@ -144,7 +154,9 @@ function masterFormPublicListing(array $listing): array {
             if (($sos['visibility'][$key]??false)!==true) $sos[$key]='';
         $listing['sos']=$sos;
     } else $listing['sos']=['enabled'=>false];
-    unset($listing['map']['proof'],$listing['messageEmail'],$listing['categorySuggestion']);
+    if (isset($listing['visibility'])&&($listing['visibility']['email']??false)!==true) $listing['publicEmailName']='';
+    unset($listing['map']['proof'],$listing['messageEmail'],$listing['categorySuggestion'],$listing['foreignCompany'],
+        $listing['businessRelationship'],$listing['consents'],$listing['translationConfirmed'],$listing['copiedFromCountry']);
     return $listing;
 }
 

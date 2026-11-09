@@ -1,4 +1,24 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+/* Long account e-mail addresses and phone labels must fit the native mobile account shell. */
+szakmester-registration-form .sm-request-fields { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+szakmester-registration-form h1,
+szakmester-registration-form h2,
+szakmester-registration-form h3,
+szakmester-registration-form .sm-header-actions,
+szakmester-registration-form strong { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  szakmester-registration-form .sm-review-head { flex-direction: column; align-items: flex-start; }
+  szakmester-registration-form .sm-review-head .sm-btn { flex-shrink: 0; min-width: 112px; width: auto; white-space: nowrap; }
+  szakmester-registration-form .sm-shell,
+  szakmester-registration-form .sm-card,
+  szakmester-registration-form .sm-content,
+  szakmester-registration-form .sm-grid,
+  szakmester-registration-form .sm-grid > * { min-width: 0; max-width: 100%; }
+  szakmester-registration-form .sm-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  szakmester-registration-form input,
+  szakmester-registration-form select,
+  szakmester-registration-form textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+}
 
 szakmester-registration-form {
   --sm-ink: #263c32;
@@ -162,6 +182,19 @@ szakmester-registration-form .sm-field-errors { margin:9px 0 0;padding-left:20px
 szakmester-registration-form .sm-final-actions { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px; }
 szakmester-registration-form .sm-final-actions small { flex-basis:100%;color:var(--sm-muted);text-align:right; }
 szakmester-registration-form .sm-campaign-remaining { font-weight:800; }
+szakmester-registration-form .sm-contact-note { margin:9px 0 0;padding:10px 12px;border-left:3px solid var(--sm-blue);background:var(--sm-blue-soft);color:#284b67;font-size:12px; }
+szakmester-registration-form .sm-phone-contact { grid-column:1/-1;padding:10px;border:1px solid #c5d1c1;background:#edf3e9; }
+szakmester-registration-form .sm-phone-contact .sm-grid { margin-top:8px; }
+szakmester-registration-form .sm-phone-contact .sm-grid .sm-field { font-size:12px; }
+szakmester-registration-form .sm-plan-details { margin:16px 0 20px;border:1px solid var(--sm-line);background:var(--sm-paper-light); }
+szakmester-registration-form .sm-plan-details>summary { padding:12px 15px;color:var(--sm-green);font-weight:800;cursor:pointer; }
+szakmester-registration-form .sm-plan-details[open]>summary { border-bottom:1px solid var(--sm-line);background:#e8f0e3; }
+szakmester-registration-form .sm-plan-details .sm-content { padding:16px; }
+szakmester-registration-form .sm-copy-listing { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:end;margin:12px 0;padding:15px;border:1px solid var(--sm-line);background:#e8f0e3; }
+szakmester-registration-form .sm-copy-listing .sm-help { grid-column:1/-1;margin:0; }
+szakmester-registration-form .sm-listing-consents { display:grid;gap:12px; }
+szakmester-registration-form .sm-listing-consents h3 { margin:0; }
+szakmester-registration-form .sm-listing-consents .sm-field { max-width:620px; }
 
 szakmester-registration-form .sm-decision-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0; }
 szakmester-registration-form .sm-decision { min-width:0;margin:0;padding:11px 13px 13px;border:1px solid #c5d1c1;background:#f8fbf4; }
@@ -219,6 +252,8 @@ szakmester-registration-form .sm-entitlement-off { color:var(--sm-red);font-size
   szakmester-registration-form .sm-final-actions .sm-btn { width:100%; }
   szakmester-registration-form .sm-final-actions small { text-align:left; }
   szakmester-registration-form .sm-private-logo,szakmester-registration-form .sm-category-suggestion { align-items:stretch;flex-direction:column; }
+  szakmester-registration-form .sm-copy-listing { grid-template-columns:1fr; }
+  szakmester-registration-form .sm-copy-listing .sm-help { grid-column:auto; }
   szakmester-registration-form .sm-progress-label { white-space:normal;line-height:1.2; }
   szakmester-registration-form .sm-hours-time .sm-control { min-width:104px; }
 }

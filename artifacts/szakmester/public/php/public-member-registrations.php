@@ -60,7 +60,8 @@ function pmp_registered_masters(string $country): array {
                     $item['email']=$listing['publicEmail']??'';
                     $item['registrationNumber']=$row['registrationNumber']??'';
                 }
-                foreach (['openingHours','sos','videos','socials','map','foundedYear','primaryColor','secondaryColor','colors'] as $key)
+                foreach (['openingHours','sos','videos','socials','map','foundedYear','primaryColor','secondaryColor','colors',
+                    'phoneContacts','publicEmailName','extras','embeddedVideoUrl'] as $key)
                     if (isset($listing[$key])) $item[$key]=$listing[$key];
                 // Both names belong to the approved public listing, never the current draft.
                 $item['socials']=array_replace(
@@ -109,6 +110,13 @@ function pmp_registered_masters(string $country): array {
                         // A private logo must not fall through into the reference gallery.
                         continue;
                     }
+                    elseif($kind==='monogram'&&empty($item['imageUrl'])
+                        &&($row['draft']['business']['recordVersion']??0)===1
+                        &&($originalListing['consents']['publication']??false)===true) {
+                        $item['imageUrl']=$url;$item['imageType']='logo';
+                    }
+                    elseif($kind==='storefront'&&($listing['storefrontMediaId']??'')===$media['id'])
+                        array_unshift($item['gallery'],['url'=>$url,'alt'=>'A hirdető jóváhagyott üzletfotója']);
                     elseif($kind==='photo'&&($listing['websiteScreenshotMediaId']??'')===$media['id']&&in_array($media['id'],$selected,true))$item['websiteScreenshotUrl']=$url;
                     elseif(in_array($media['id'],$selected,true))$item['gallery'][]=['url'=>$url,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
                 }

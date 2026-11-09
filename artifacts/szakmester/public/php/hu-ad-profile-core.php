@@ -40,6 +40,13 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
             if (($row['visibility'][$key]??false)!==true) foreach ($fields as $field) $safe[$field]=$field==='phones'?[]:'';
         if (($row['visibility']['email']??false)===true) $safe['email']=huAdText($row['email']??$row['publicEmail']??'',254);
     }
+    if (isset($row['phoneContacts'])&&function_exists('masterPublicProfileContacts'))
+        $safe['phoneContacts']=masterPublicProfileContacts($row);
+    $safe['publicEmailName']=$safe['email']!==''?huAdText($row['publicEmailName']??'',100):'';
+    $safe['extras']=[];
+    foreach (['cardPayment','guarantee','freeSurvey'] as $key)
+        if (($row['extras'][$key]??false)===true) $safe['extras'][$key]=true;
+    $safe['embeddedVideoUrl']=huAdWeb($row['embeddedVideoUrl']??'');
     foreach (['openingHours','sos','videos','socials','map','foundedYear','registrationNumber'] as $key)
         if (isset($row[$key])) $safe[$key]=$row[$key];
     $safe['socials']=[];

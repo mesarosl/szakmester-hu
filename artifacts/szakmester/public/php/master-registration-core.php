@@ -84,7 +84,17 @@ function registrationApplication(string $ownerId, string $country): ?array {
 
 function registrationSubmit(array $account, array $draft, string $country): array {
     masterFormValidate($draft,true);
-    $mediaSnapshot=masterOnboardingWithDraft($account['id'],static fn(array &$state):array=>[$state['media']??[],false]);
+    $private=masterOnboardingWithDraft($account['id'],static function(array &$state,string $directory)use(&$draft):array {
+        masterBusinessBindDraft($state,$draft);
+        masterPublicProfileMediaCheck($draft,$state['media']??[]);
+        if (($draft['business']['recordVersion']??0)===1) {
+            require_once __DIR__.'/master-registration-media.php';
+            masterRegistrationMonogram($state,$directory,$draft);
+        }
+        return [['media'=>$state['media']??[],'companyId'=>$state['businessRecord']['id']??null],true];
+    });
+    $mediaSnapshot=$private['media'];
+    $companyId=$private['companyId'];
     $draft['advertiserDetails']=advertiserDetailsValidate($draft['advertiserDetails'] ?? advertiserDetailsForOwner($account['id']));
     if (($draft['formVersion']??0)!==2) advertiserDetailsReady($draft['advertiserDetails']);
     if (($draft['terms']['accepted'] ?? false) !== true || ($draft['terms']['version'] ?? '') !== MASTER_REGISTRATION_TERMS) {
@@ -105,19 +115,22 @@ function registrationSubmit(array $account, array $draft, string $country): arra
     if (!array_filter($phones, static fn($phone)=>is_string($phone) && trim($phone) !== '') && !$emailContact) {
         throw new InvalidArgumentException('Adjon meg egy választott kapcsolati lehetőséget. Telefon helyett nyilvános e-mail is megadható.');
     }
-    return registrationWithStore(static function (&$state) use ($account,$draft,$country,$mediaSnapshot) {
+    return registrationWithStore(static function (&$state) use ($account,$draft,$country,$mediaSnapshot,$companyId) {
         $id = $country . ':' . $account['id'];
         $previous = $state['applications'][$id] ?? [];
         if (($draft['formVersion']??0)===2 && ($previous['status']??'')==='approved') {
             if (!empty($previous['reviewPending'])) throw new InvalidArgumentException('A módosítás már ellenőrzésre vár.');
             $row=$previous;
             $row['pendingDraft']=$draft;
+            if ($companyId!==null) $row['companyId']=$companyId;
             $row['pendingMediaSnapshot']=$mediaSnapshot;
             $row['reviewPending']=true;
             $row['revision']=(int)($row['revision']??0)+1;
             $row['updatedAt']=gmdate('c');
             $row['history'][]=['action'=>'submit-changes','at'=>gmdate('c')];
             $state['applications'][$id]=$row;
+            registrationQueue($state,$row,'Szakmester.hu – hirdetésmódosítás ellenőrzésre beküldve',
+                "A hirdetés módosítását megkaptuk. A korábbi jóváhagyott változat marad nyilvános az ellenőrzésig. A döntésről külön e-mailben értesítjük.");
             return [$row,true];
         }
         if (in_array($previous['status'] ?? '', ['approved','suspended','excluded'], true)) {
@@ -132,7 +145,10 @@ function registrationSubmit(array $account, array $draft, string $country): arra
             'submittedAt'=>gmdate('c'),'revision'=>(int)($previous['revision'] ?? 0)+1,
             'history'=>$previous['history'] ?? [],'reason'=>'','fields'=>'','note'=>''];
         $row['history'][] = ['action'=>'submit','at'=>gmdate('c')];
+        if ($companyId!==null) $row['companyId']=$companyId;
         $state['applications'][$id] = $row;
+        registrationQueue($state,$row,'Szakmester.hu – hirdetés ellenőrzésre beküldve',
+            "A nyilvános hirdetési adatlapot megkaptuk. A hirdetés jelenleg ellenőrzésre vár, még nem nyilvános. Az adminisztrátori döntés után külön értesítjük a publikálásról.\n\nSaját adatlap: https://www.szakmester.hu/mester-adatlap-feladas.php");
         return [$row,true];
     });
 }
@@ -246,11 +262,12 @@ function registrationReview(string $id, string $action, array $input, string $ac
 }
 
 /** Claim with a lease; never hold the data lock during SMTP. Failed mail remains retryable. */
-function registrationDeliverMail(int $limit = 20): array {
+function registrationDeliverMail(int $limit = 20,?string $applicationId=null): array {
     $counts = ['sent'=>0,'failed'=>0];
     for ($i=0;$i<$limit;$i++) {
-        $mail = registrationWithStore(static function (&$state) {
+        $mail = registrationWithStore(static function (&$state)use($applicationId) {
             foreach ($state['outbox'] as &$entry) {
+                if ($applicationId!==null&&($entry['applicationId']??'')!==$applicationId) continue;
                 if (($entry['status'] ?? '') === 'pending' || (($entry['status'] ?? '') === 'sending' && ($entry['leaseUntil'] ?? 0) < time())) {
                     $entry['status']='sending'; $entry['leaseUntil']=time()+300;
                     return [$entry,true];

@@ -24,8 +24,8 @@ if(!$account){header('Location: /registration.php?country=hu&role=master',true,3
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesteradatlap kitöltése és beküldése | Szakmester.hu</title><meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/css/email-registration.css?v=fluid-layout-a474f2f8c53c">
-<link rel="stylesheet" href="/css/master-onboarding-form-v1.css?v=fluid-layout-a474f2f8c53c">
-<script defer src="/registration-assets/country-picker-loader.js?v=1" data-registration-version="ff1c0c732da066251816fba4a6e08c920a95c453f9a715856368515b119296a0"></script>
+<link rel="stylesheet" href="/css/master-onboarding-form-v1.css?v=company-private-public-20261109">
+<script defer src="/registration-assets/country-picker-loader.js?v=1" data-registration-version="company-private-public-20261109"></script>
 <style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:calc(100% - 32px);max-width:none;margin:24px auto}footer{text-align:center;padding:24px}</style>
 <script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script></head><body><header><a href="/">Szakmester.hu</a><a href="/registration.php?country=hu&amp;role=<?= htmlspecialchars($account['role'],ENT_QUOTES,'UTF-8') ?>">Saját fiók</a></header>
 <main><h1>Mesteradatlap kitöltése és beküldése</h1>

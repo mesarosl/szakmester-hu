@@ -268,11 +268,14 @@
       const phones = unique([...(Array.isArray(record.phones) ? record.phones : []), record.phone]);
       const messenger = safeUrl(record.messenger || social.messenger);
       const rows = [
-        ["Telefonszámok", phones.map((value) => [value, phoneHref(value)])],
+        ["Telefonszámok", phones.map((value) => {
+          const person = (record.phoneContacts || []).find((row) => row.number === value);
+          return [person?.name ? `${person.name}: ${value}` : value, phoneHref(value)];
+        })],
         ["Viber", [[record.viber, phoneHref(record.viber) ? `viber://chat?number=${encodeURIComponent(text(record.viber).replace(/[^\d+]/g, ""))}` : ""]]],
         ["WhatsApp", [[record.whatsapp, phoneHref(record.whatsapp) ? `https://wa.me/${text(record.whatsapp).replace(/\D/g, "")}` : ""]]],
         ["Messenger", [[messenger, messenger]]],
-        ["E-mail", [[record.email, emailHref(record.email)]]],
+        ["E-mail", [[record.publicEmailName ? `${record.publicEmailName}: ${record.email}` : record.email, emailHref(record.email)]]],
         ["Weboldal", [[record.website, safeUrl(record.website)]]],
       ];
       rows.forEach(([label, values]) => {
@@ -283,6 +286,13 @@
         links.forEach(([value, href]) => row.append(link(value, href)));
         contactList.append(row);
       });
+      for (const person of Array.isArray(record.phoneContacts) ? record.phoneContacts : []) {
+        if (!phoneHref(person.number)) continue;
+        const row = node("div", "hu-ad-profile-v2-full-contact");
+        if (person.whatsapp) row.append(link(`${person.name || person.number} · WhatsApp`, `https://wa.me/${person.number.replace(/\D/g, "")}`));
+        if (person.viber) row.append(link(`${person.name || person.number} · Viber`, `viber://chat?number=${encodeURIComponent(person.number.replace(/[^\d+]/g, ""))}`));
+        if (row.childElementCount) contactList.append(row);
+      }
       const previous = contacts.querySelector(".hu-ad-detail__contact-list, .hu-ad-profile-v2-full-contacts");
       if (previous) previous.replaceWith(contactList);
       else contacts.append(contactList);
@@ -303,6 +313,15 @@
     }
     if (!gallery) { gallery = extraSection("Referenciamunkák"); missing(gallery, "A hirdető még nem tett közzé referenciaképet."); }
     if (!description) { description = extraSection("Bemutatkozás"); missing(description, text(record.description) || "A hirdető még nem adott meg bemutatkozást."); }
+    for (const [key,label] of [["cardPayment","Bankkártyás fizetés"],["guarantee","Garancia"],["freeSurvey","Ingyenes felmérés"]]) {
+      if (record.extras?.[key] === true && !description.querySelector(`[data-public-extra="${key}"]`)) {
+        const extra = node("p", "", label); extra.dataset.publicExtra = key; description.append(extra);
+      }
+    }
+    if (safeUrl(record.embeddedVideoUrl) && !description.querySelector("[data-public-embedded-video]")) {
+      const video = link("A hirdető videójának megnyitása", safeUrl(record.embeddedVideoUrl));
+      video.dataset.publicEmbeddedVideo = ""; description.append(video);
+    }
     if (!categories) { categories = extraSection("Szakmák és kategóriák"); missing(categories, "Nincs megadva nyilvános kategória."); }
 
     const dates = node("section", "hu-ad-profile-v2-extra hu-ad-profile-v2-dates");

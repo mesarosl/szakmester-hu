@@ -8,6 +8,8 @@ require_once __DIR__ . '/worker-account-core.php';
 require_once __DIR__ . '/advertiser-details-core.php';
 require_once __DIR__ . '/hu-ad-profile-core.php';
 require_once __DIR__ . '/master-form-policy.php';
+require_once __DIR__ . '/master-business-record.php';
+require_once __DIR__ . '/master-public-profile-fields.php';
 if(!defined('MASTER_ONBOARDING_NO_MEDIA_BOOTSTRAP'))
     require_once __DIR__ . '/image-upload-context.php';
 
@@ -63,6 +65,11 @@ function masterOnboardingValidateDraft(mixed $input): array
         ['modern_pop','acoustic','jazz','soul','dynamic','afro','traditional'], true)) {
         throw new InvalidArgumentException('Ismeretlen zenei stílus.');
     }
+    foreach ($clean['listings'] as &$publicListing) {
+        if (!is_array($publicListing)) throw new InvalidArgumentException('Hibás hirdetési adatlap.');
+        masterPublicProfileNormalize($publicListing);
+    }
+    unset($publicListing);
     $listings = $clean['listings'];
     $limit = $plan === 'maximalista' ? 13 : ($plan === 'profi' ? 4 : 1);
     if (count($listings) > $limit) throw new InvalidArgumentException('A csomag országkerete túllépve.');
