@@ -20,10 +20,10 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Regisztráció · <?= $huEsc($huBrand) ?></title>
-  <link rel="stylesheet" href="/css/common-registration-hu.css?v=role-groups-1">
+  <link rel="stylesheet" href="/css/common-registration-hu.css?v=account-activity-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
-  <script defer src="/js/common-registration-hu.js?v=1"></script>
+  <script defer src="/js/common-registration-hu.js?v=account-activity-1"></script>
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
@@ -133,6 +133,12 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
     <section id="account-panel" class="panel account-panel" hidden>
       <div class="success-banner"><span class="success-mark" aria-hidden="true">✓</span><div><p class="eyebrow">Sikeres regisztráció</p><h2>Fiókja elkészült.</h2><p>Az alapadatok privát fiókadatként maradnak kezelve.</p></div></div>
       <div class="account-top"><div><p class="eyebrow">Személyes fiók</p><h2 id="account-email-heading">Fiókadatok</h2></div><button id="logout-button" class="button button-secondary" type="button">Kilépés</button></div>
+      <section class="account-activity" aria-labelledby="account-activity-title">
+        <h3 id="account-activity-title">Hirdetéseim és megjelenéseim</h3>
+        <p class="results-note">Ugyanebből a fiókból mindhárom lehetőséget használhatja. Másnak feladott hirdetésnél is Ön fogadja a megkereséseket. A nyilvános megjelenéshez külön jóváhagyás szükséges.</p>
+        <button type="button" id="refresh-account-activity" class="button button-secondary">Hirdetések frissítése</button>
+        <div id="account-activity-groups" aria-live="polite"></div>
+      </section>
       <div id="account-photo" class="account-photo" hidden><img id="account-photo-image" alt="Privát profilkép"></div>
       <div id="account-selected-avatar" class="account-avatar" aria-label="Választott profilkép" hidden></div>
       <dl id="profile-details" class="profile-details"></dl>

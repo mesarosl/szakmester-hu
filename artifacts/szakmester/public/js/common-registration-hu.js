@@ -237,8 +237,55 @@
     const data = await jsonRequest("results");
     renderResults(Array.isArray(data.results) ? data.results : []);
   };
+  const activityKinds = {
+    master: { title: "Szakember / Cég regisztráció", href: "/mester-adatlap-feladas.php", action: "Szakember / Cég hirdetése" },
+    job: { title: "Megbízás / Feladat hirdetése", href: "/munka-feladas.php", action: "Új feladat feladása" },
+    worker: { title: "Álláskeresői profil / Hirdetés", href: "/munkakereso-jelentkezes.php", action: "Álláskeresői hirdetés feladása" }
+  };
+  const loadActivity = async () => {
+    const list = document.getElementById("account-activity-groups");
+    const refresh = document.getElementById("refresh-account-activity");
+    const ownerId = account?.id;
+    list.textContent = "Saját hirdetéseinek betöltése…"; refresh.disabled = true;
+    try {
+      const response = await fetch(new URL("../php/account-activity.php", endpoint), { credentials: "same-origin", cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok || !data.ok || data.account?.id !== ownerId || !Array.isArray(data.groups)) throw Error("ACTIVITY");
+      if (account?.id !== ownerId || accountPanel.hidden) return;
+      list.replaceChildren();
+      for (const kind of ["master", "job", "worker"]) {
+        const group = data.groups.find(row => row.kind === kind), config = activityKinds[kind];
+        const card = document.createElement("section"); card.className = "activity-card activity-" + kind;
+        const heading = document.createElement("h4"); heading.textContent = config.title; card.append(heading);
+        const summary = document.createElement("p");
+        summary.textContent = !group || group.error ? group?.error || "Az adatok nem érhetők el."
+          : `${group.count} hirdetés · ${group.publishedCount} nyilvános · ${group.placementCount} megjelenési hely`;
+        card.append(summary);
+        for (const item of group?.items || []) {
+          const entry = document.createElement("div"); entry.className = "activity-entry";
+          const title = document.createElement("strong"); title.textContent = item.title; entry.append(title);
+          const status = document.createElement("p");
+          const labels = { pending: "Jóváhagyásra vár", approved: "Jóváhagyott", rejected: "Elutasított", draft: "Piszkozat", suspended: "Szüneteltetett", excluded: "Kizárt", deleted: "Törölt" };
+          status.textContent = labels[item.status] || "Ellenőrzés alatt"; entry.append(status);
+          for (const place of item.placements || []) {
+            // Only server-generated, local public listing links are accepted.
+            if (typeof place.url !== "string" || !place.url.startsWith("/") || place.url.startsWith("//")) continue;
+            const link = document.createElement("a"); link.href = place.url; link.textContent = "Megtekintés: " + place.label; entry.append(link);
+          }
+          card.append(entry);
+        }
+        const create = document.createElement("a"); create.href = config.href; create.className = "activity-create"; create.textContent = config.action; card.append(create);
+        list.append(card);
+      }
+    } catch (_) {
+      if (account?.id === ownerId) list.textContent = "A hirdetések most nem tölthetők be. A Frissítés gombbal újrapróbálhatja; a mentett hirdetései nem változtak.";
+    } finally { refresh.disabled = false; }
+  };
+  document.getElementById("refresh-account-activity").addEventListener("click", loadActivity);
+  window.addEventListener("pageshow", event => { if (event.persisted && account && !accountPanel.hidden) loadActivity(); });
   const showAccount = async (success = false) => {
     showView(accountPanel); renderProfile();
+    await loadActivity();
     const photoBox = document.getElementById("account-photo");
     photoBox.hidden = !(profile && profile.hasPhoto);
     if (profile && profile.hasPhoto) {
@@ -326,7 +373,7 @@
   submitAction(document.getElementById("email-change-form"), "email-change", (form) => ({ email: form.elements.email.value.trim(), password: form.elements.password.value }), async () => { await loadStatus(); document.getElementById("email-change-form").reset(); showMessage("Ha az új cím használható, elküldtük a megerősítő levelet. A címváltás csak a levélben található hivatkozással fejeződik be.", "success"); });
   document.getElementById("logout-button").addEventListener("click", async () => {
     if (busy) return; setBusy(true);
-    try { await jsonRequest("logout", {}); account = null; profile = null; showView(startPanel); showMessage("Sikeresen kilépett.", "success"); }
+    try { await jsonRequest("logout", {}); account = null; profile = null; document.getElementById("account-activity-groups").replaceChildren(); showView(startPanel); showMessage("Sikeresen kilépett.", "success"); }
     catch (error) { showMessage(errorCopy[error.message] || errorCopy.STORAGE, "error"); }
     finally { setBusy(false); }
   });

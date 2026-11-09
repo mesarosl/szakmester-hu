@@ -19,7 +19,7 @@ header('X-Robots-Tag: noindex, follow');
 header('X-Content-Type-Options: nosniff');
 if (!huLiveLaunchEnabled()) { http_response_code(404); exit; }
 try {
-    $account=huLiveLaunchAccount(['megrendelo','master']);
+    $account=huLiveLaunchAccount(['megrendelo','master','worker']);
     $categories=json_decode((string)file_get_contents(__DIR__.'/data/categories.json'),true,512,JSON_THROW_ON_ERROR);
 } catch(Throwable $e) { http_response_code(503); echo 'Az űrlap átmenetileg nem érhető el; nem mentettünk adatot.'; exit; }
 $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
@@ -54,15 +54,16 @@ $esc=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8
 <label>Befejezés időpontja<input name="deadlineTime" type="time" required></label>
 <label>A teljes munkára szánt hozzávetőleges összeg (Ft, nem kötelező)<input name="budgetHuf" type="number" min="1" max="2000000000" step="1" inputmode="numeric"></label>
 <p>Ha nem ad meg összeget, a hirdetés „Ajánlatokat vár” jelzéssel jelenik meg. Gondolja át a keretet: a munkához képest túl alacsony összeg miatt a legjobban megfelelő mesterek közül kevesebben jelentkezhetnek. A végleges díjról közvetlenül egyeznek meg.</p>
-<label>Nyilvános kapcsolattartó neve<input name="posterName" required minlength="2" maxlength="120"></label>
+<p>A megkereséseket Ön, a fióktulajdonos fogadja. Az elérhetőségeket a saját fiókjából használjuk akkor is, ha más részére keres szakembert.</p>
+<label>Nyilvános kapcsolattartó neve<input name="posterName" required minlength="2" maxlength="120" readonly value="<?= $esc(trim($account['lastName'].' '.$account['firstName'])) ?>"></label>
 <fieldset><legend>Kapcsolattartás – csak a kipipált elérhetőségek jelenhetnek meg</legend>
-<label>Telefonszám<input name="phone" type="tel" required maxlength="40"></label>
+<label>Telefonszám<input name="phone" type="tel" required maxlength="40" readonly value="<?= $esc($account['phone']) ?>"></label>
 <label class="consent"><input name="publicContacts" value="phone" type="checkbox"><span>Ez a telefonszám megjelenhet a hirdetésre jogosult érdeklődőknek.</span></label>
-<label>E-mail-cím (nem kötelező)<input name="email" type="email" maxlength="254"></label>
+<label>E-mail-cím<input name="email" type="email" maxlength="254" readonly value="<?= $esc($account['email']) ?>"></label>
 <label class="consent"><input name="publicContacts" value="email" type="checkbox"><span>Ez az e-mail-cím megjelenhet.</span></label>
-<label>WhatsApp-telefonszám<input name="whatsapp" type="tel" maxlength="40"></label>
+<label>WhatsApp-telefonszám<input name="whatsapp" type="tel" maxlength="40" readonly value="<?= $esc($account['phone']) ?>"></label>
 <label class="consent"><input name="publicContacts" value="whatsapp" type="checkbox"><span>A WhatsApp-kapcsolat megjelenhet.</span></label>
-<label>Viber-telefonszám<input name="viber" type="tel" maxlength="40"></label>
+<label>Viber-telefonszám<input name="viber" type="tel" maxlength="40" readonly value="<?= $esc($account['phone']) ?>"></label>
 <label class="consent"><input name="publicContacts" value="viber" type="checkbox"><span>A Viber-kapcsolat megjelenhet.</span></label>
 <label class="consent"><input name="allowMessages" type="checkbox"><span>Kérek üzeneteket az oldalon keresztül az adatlapomhoz hozzáférő, igazolt bejelentkezett tagoktól. Az üzeneteket a fiókom e-mail-címére kérem; ehhez az e-mail-címemet nem kell nyilvánossá tennem.</span></label>
 <p>A nem kiválasztott elérhetőségek privátak maradnak. A bejelentkezett szakmesterek azonnal hozzáférnek a jóváhagyott hirdetéshez és az itt engedélyezett kapcsolatokhoz. Mások az elsőbbségi idő alatt csak a munka ismertetését látják.</p></fieldset>

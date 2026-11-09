@@ -37,7 +37,7 @@ try {
         masterOnboardingJson(503, ['error' => 'A biztonságos űrlapszolgáltatás csak az éles HTTPS-oldalon érhető el. Az előnézet nem ment adatot.']);
     }
     $action = is_string($_GET['action'] ?? null) ? $_GET['action'] : 'status';
-    $account = workerCurrentAccount('master');
+    $account = huLiveLaunchEnabled() ? huLiveLaunchAccount(['master','worker','megrendelo']) : workerCurrentAccount('master');
     if ($action === 'status' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         $saved = $account ? masterOnboardingWithDraft($account['id'], static fn(array &$state): array => [$state, false]) : ['draft' => null, 'media' => []];
         if($account && !array_key_exists('advertiserDetails',$saved['draft'] ?? [])) {

@@ -19,7 +19,13 @@ Egy regisztrált ember vagy cég többféle hirdetést is kezelhessen a saját p
 
 **Why:** A tulajdonos példája szerint a szolgáltató cég kertészt is kereshet, illetve olyan ismerősének is feladhat hirdetést, aki nem tud regisztrálni.
 
-**How to apply:** A regisztrációnál választott csoport ne zárja ki a másik két használatot. A más nevében feladott hirdetés kapcsolati adatainak szabályát külön egyeztetni kell; meglévő különálló fiókok automatikus összevonása ebből nem következik.
+**How to apply:** A regisztrációnál választott csoport ne zárja ki a másik két használatot. Meglévő különálló fiókok automatikus összevonása ebből nem következik.
+
+Más nevében feladott hirdetésnél is **mindig a fióktulajdonos** fogadja a megkereséseket, nem választható másik kapcsolattartó.
+
+**Why:** A tulajdonos a kapcsolattartási kérdésnél kifejezetten a „Mindig a fióktulajdonos” választ adta.
+
+**How to apply:** A hirdetett ismerős és a feladó külön személy lehet, de a hirdetés tulajdonjoga és kapcsolattartása a bejelentkezett fióknál marad; a szerver se fogadjon el idegen kapcsolattartót.
 
 A közös űrlap választóinak jóváhagyott neve, sorrendje és színe:
 1. „Szakember / Cég regisztráció” — sötétkék. „Vállalkozóknak és mestereknek, akik szolgáltatást kínálnak.”

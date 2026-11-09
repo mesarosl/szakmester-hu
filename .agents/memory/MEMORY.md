@@ -96,6 +96,7 @@
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.
 - [Átlátszó böngészős kimentés](chromium-transparent-capture.md) — nagy felbontáshoz deviceScaleFactor; a CDP clip.scale ellapíthatja az alfát és eltérő méretet adhat.
 - [Browser testing targets](browser-testing-targets.md) — Chromium discovery may list extension backgrounds before actual pages; select the page explicitly.
+- [Natív PHP-próbák](native-php-fixture-fidelity.md) — a router fájlazonossága és a lemezen hash-elt assetek is számítanak; a 200-as válasz lehet teljesen üres.
 - [Közös országos partnerségi adattár](global-partnership-storage.md) — egy központi adatbázis minden jelenlegi és jövőbeli országnak; a fejlesztői tábla nem éles Loopia-bekötés.
 - [Azonos logók és ®](wordmark-consistency.md) — minden országos oldalszakaszban azonos betűcsalád és vastagság; a tulajdonos ismételten a kis körbe zárt R-t kérte.
 - [Közös szlogen-autorítás](slogan-routing.md) — pontos HTTP_HOST-tokenek; a központi export célországot használ, a sikeres FTP-feltöltés nem éles HTTP-bizonyíték.

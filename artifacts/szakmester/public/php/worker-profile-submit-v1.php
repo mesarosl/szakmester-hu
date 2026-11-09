@@ -68,12 +68,14 @@ function workerProfileSubmitV1Validate(array &$data, array $account): ?string
         || strtolower(trim($data['email'])) !== $accountEmail)) {
         return 'A profilhoz a belépési fiók igazolt e-mail-címe tartozik.';
     }
-    if (trim($data['firstName']) !== trim($accountFirstName)
-        || trim($data['lastName']) !== trim($accountLastName)) {
+    if (($data['onBehalf']??false)!==true && (trim($data['firstName']) !== trim($accountFirstName)
+        || trim($data['lastName']) !== trim($accountLastName))) {
         return 'A valódi név a belépési fiókból származik; lépjen ki, majd jelentkezzen be újra.';
     }
-    $data['firstName'] = trim($accountFirstName);
-    $data['lastName'] = trim($accountLastName);
+    if(($data['onBehalf']??false)!==true){
+        $data['firstName'] = trim($accountFirstName);
+        $data['lastName'] = trim($accountLastName);
+    }
 
     if (($data['phone']!=='' && strlen(preg_replace('/\D/', '', $data['phone'])) < 6)
         || mb_strlen($data['bio'], 'UTF-8') < 200) {
@@ -186,7 +188,7 @@ function workerProfileSubmitV1Validate(array &$data, array $account): ?string
         return 'Magyarországi megye választásához jelölje meg Magyarországot célországként.';
     }
 
-    $localizedBios = $data['localizedBios'] ?? null;
+    $localizedBios = $data['localizedBios'] ?? [];
     if (!is_array($localizedBios)) {
         return 'Adja meg külön az osztrák és német megjelenéshez szükséges bemutatkozó szöveget.';
     }
@@ -317,7 +319,10 @@ function workerProfileSubmitV1SavePending(array $data, ?string $adminDirectory =
             $nextId = max($nextId, $existing['id'] + 1);
         }
         if ($pendingIndex === null && ($existing['status'] ?? '') === 'pending'
-            && ($existing['workerAccountId'] ?? null) === $accountId) {
+            && ($existing['workerAccountId'] ?? null) === $accountId
+            && (($data['onBehalf']??false)===true
+                ? ($existing['clientListingId']??null)===($data['clientListingId']??'')
+                : ($existing['onBehalf']??false)!==true)) {
             $pendingIndex = $index;
         }
     }
@@ -510,7 +515,8 @@ function workerProfileSubmitV1Run(): void
     if (!workerAccountStartSession()) {
         workerProfileSubmitV1Respond(503, ['error' => 'A biztonságos munkakeresői munkamenet nem érhető el.']);
     }
-    $account = workerCurrentAccount();
+    require_once __DIR__.'/hu-live-launch.php';
+    $account = huLiveLaunchEnabled() ? huLiveLaunchAccount(['master','worker','megrendelo']) : workerCurrentAccount();
     if (!is_array($account) || ($account['verified'] ?? null) !== true) {
         workerProfileSubmitV1Respond(401, ['error' => 'Jelentkezéshez igazolt munkakeresői fiókba kell belépni.']);
     }
@@ -539,17 +545,33 @@ function workerProfileSubmitV1Run(): void
         'subcategories', 'workTypes', 'workerStatus', 'workCountries', 'workCounties',
         'bio', 'localizedBios', 'careerChange', 'iconId', 'photoId',
         'publicSearchConsent', 'website', 'csrfToken', 'advertiserDetails',
+        'onBehalf', 'subjectConsent', 'clientListingId', 'experienceDescription',
     ];
     foreach (array_keys($data) as $field) {
         if (!in_array($field, $allowedFields, true)) {
             workerProfileSubmitV1Respond(422, ['error' => 'A nyilvános profilban csak a megadott bemutatkozó adatok adhatók meg. Önéletrajzot vagy más fájlt ne küldjön.']);
         }
     }
+    if(isset($data['onBehalf'])&&!is_bool($data['onBehalf']))workerProfileSubmitV1Respond(422,['error'=>'Érvénytelen feladási mód.']);
+    if(isset($data['experienceDescription'])&&(!is_string($data['experienceDescription'])||mb_strlen($data['experienceDescription'])>3000||!workerProfileSubmitV1PublicTextSafe($data['experienceDescription'])))
+        workerProfileSubmitV1Respond(422,['error'=>'A tapasztalat leírása legfeljebb 3000 karakteres lehet, elérhetőségek nélkül.']);
+    if(($data['onBehalf']??false)===true && (($data['subjectConsent']??false)!==true
+        ||!is_string($data['clientListingId']??null)||!preg_match('/^[a-f0-9]{32}$/D',$data['clientListingId'])))
+        workerProfileSubmitV1Respond(422,['error'=>'Másnak csak a hozzájárulásával adhat fel hirdetést.']);
+    $data['email']=$account['email'];$data['phone']=$account['phone'];
+    if (!array_key_exists('advertiserDetails',$data)) $data['advertiserDetails']=advertiserDetailsForOwner($account['id']);
+    if(is_array($data['advertiserDetails']['contacts']??null)){
+        foreach($data['advertiserDetails']['contacts'] as &$contact){
+            if(!is_array($contact))continue;
+            foreach(['email','phone','whatsapp','viber'] as $key)if(($contact[$key]??'')!=='')$contact[$key]=$key==='email'?$account['email']:$account['phone'];
+            // Do not publish a third party's social account as a contact.
+            $contact['social']=[];
+        }unset($contact);
+    }
     if (array_key_exists('photoId', $data) && array_key_exists('iconId', $data)) {
         workerProfileSubmitV1Respond(422, ['error' => 'Válassz pontosan egy fényképet vagy profilikont.']);
     }
     unset($data['website'], $data['csrfToken']);
-    if (!array_key_exists('advertiserDetails',$data)) $data['advertiserDetails']=advertiserDetailsForOwner($account['id']);
 
     if (!workerProfileSubmitV1AllowSubmission()) {
         header('Retry-After: 3600');
@@ -593,9 +615,14 @@ function workerProfileSubmitV1Run(): void
         'workCountries' => $data['workCountries'],
         'workCounties' => $data['workCounties'],
         'bio' => $data['bio'],
+        'experienceDescription' => $data['experienceDescription']??'',
         'localizedBios' => $data['localizedBios'],
         'originCountry' => 'HU',
         'workerAccountId' => $data['workerAccountId'],
+        'onBehalf' => ($data['onBehalf']??false)===true,
+        'clientListingId' => ($data['onBehalf']??false)===true?$data['clientListingId']:'',
+        'subjectConsentAt' => ($data['onBehalf']??false)===true?gmdate('c'):null,
+        'contactOwner' => 'account_owner',
         'publicProfileVersion' => 3,
         'advertiserDetails' => $data['advertiserDetails'],
         'publicSearchConsent' => true,

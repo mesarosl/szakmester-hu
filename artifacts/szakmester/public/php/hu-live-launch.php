@@ -26,7 +26,7 @@ function huLiveLaunchAccount(array $roles): ?array {
     return is_array($result)&&is_array($result[0]??null)?$result[0]:null;
 }
 function huLiveLaunchJobAuthorize(): array {
-    $account = huLiveLaunchAccount(['megrendelo','master']);
+    $account = huLiveLaunchAccount(['megrendelo','master','worker']);
     if (!$account) {
         http_response_code(401);
         echo json_encode(['error'=>'Munkahirdetéshez lépjen be az igazolt munkát feladó vagy mesterfiókjába.'], JSON_UNESCAPED_UNICODE); exit;
@@ -39,7 +39,7 @@ function huLiveLaunchJobAuthorize(): array {
 function huLiveLaunchWorkerAuthorize(): array {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, private');
-    $account=huLiveLaunchAccount(['worker']);
+    $account=huLiveLaunchAccount(['worker','master','megrendelo']);
     if(!$account){http_response_code(401);echo '{"error":"Lépjen be az igazolt munkakeresői fiókjába."}';exit;}
     if(!workerAccountSameOriginRequest()||!workerValidCsrf((string)($_SERVER['HTTP_X_CSRF_TOKEN']??''))){
         http_response_code(403);echo '{"error":"A beküldési munkamenet lejárt. Frissítse az oldalt; a fiókadatai megmaradtak."}';exit;
@@ -83,6 +83,11 @@ function huLiveLaunchWorkerWithinLimit(): bool {
 }
 function huLiveLaunchJobInput(array $input, array $account, array $categories): array {
     if (($input['consent'] ?? false) !== true) throw new InvalidArgumentException('A közzétételi és adatkezelési hozzájárulás szükséges.');
+    // The posting account is always the contact, even when arranging work for someone else.
+    $input['email']=$account['email'];
+    $input['phone']=$account['phone'];
+    $input['posterName']=trim($account['lastName'].' '.$account['firstName']);
+    foreach(['whatsapp','viber'] as $contactKey)if(!empty($input[$contactKey]))$input[$contactKey]=$account['phone'];
     $data=[];
     foreach (['title'=>180,'description'=>8000,'category'=>180,'city'=>120,'county'=>120,
         'startDate'=>10,'deadline'=>10,'posterName'=>120,'phone'=>40,'email'=>254,'workConstraints'=>1000] as $key=>$limit) {

@@ -1,4 +1,19 @@
 .account-photo{margin:18px 0}.account-photo img{width:80px;height:80px;border:1px solid #b9cbb9;object-fit:cover}.account-avatar{width:80px;height:80px;margin:18px 0}.account-avatar svg{width:100%;height:100%}
+.account-activity{margin:26px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.account-panel .account-top{flex-wrap:wrap;min-width:0}
+.account-panel .account-top>div{min-width:0;flex:1 1 180px}
+.account-panel #account-email-heading{overflow-wrap:anywhere;word-break:break-word}
+.account-panel .account-top .button{max-width:100%}
+.account-activity h3{margin-top:0;font-size:1.2rem}
+#account-activity-groups{display:grid;gap:16px;margin-top:18px}
+.activity-card{padding:20px;background:var(--activity-bg);color:var(--activity-ink);min-width:0;overflow-wrap:anywhere}
+.activity-master{--activity-bg:#10264e;--activity-ink:#fff}
+.activity-job{--activity-bg:#a6dcf5;--activity-ink:#102b43}
+.activity-worker{--activity-bg:#f97316;--activity-ink:#241307}
+.activity-card h4{margin:0 0 10px;font-size:1rem}.activity-card p{font-size:.87rem;line-height:1.5}
+.activity-card a{color:inherit;font-weight:700;display:block;margin-top:8px}
+.activity-entry{padding:14px 0;border-top:1px solid currentColor}.activity-entry p{margin:6px 0}
+.activity-card .activity-create{display:inline-block;border:1px solid currentColor;padding:10px 12px;margin-top:14px;min-height:44px}
 .role-nav.registration-role-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
 .role-nav.registration-role-nav a[data-role-choice]{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px 16px;border:2px solid transparent;background:var(--role-bg);color:var(--role-ink);text-decoration:none;line-height:1.45;transition:box-shadow .15s,border-color .15s}
 .role-nav.registration-role-nav a[data-role-choice="master"]{--role-bg:#10264e;--role-ink:#fff;--role-outline:#10264e}

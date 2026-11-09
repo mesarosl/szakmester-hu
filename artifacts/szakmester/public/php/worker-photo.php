@@ -5,6 +5,7 @@ declare(strict_types=1);
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/worker-photo-core.php';
+require_once __DIR__ . '/hu-live-launch.php';
 require_once __DIR__ . '/image-upload-context.php';
 
 function workerPhotoJson(int $status, array $payload): never
@@ -34,7 +35,7 @@ function workerPhotoServe(string $photoId, bool $preview): never
             http_response_code(404);
             exit;
         }
-        $account = workerCurrentAccount();
+        $account = huLiveLaunchEnabled() ? huLiveLaunchAccount(['master','worker','megrendelo']) : workerCurrentAccount();
         if (!is_array($account) || ($account['verified'] ?? null) !== true
             || !workerPhotoOwnedByAccount($photoId, (string)($account['id'] ?? ''))) {
             http_response_code(404);
@@ -79,7 +80,7 @@ if (!workerPhotoRequestIsHttps()) {
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if ($method === 'GET') {
     if (isset($_GET['references'])) {
-        if (!workerAccountStartSession() || !($owner = workerCurrentAccount('worker')) || ($owner['verified']??false)!==true) {
+        if (!workerAccountStartSession() || !($owner = huLiveLaunchEnabled() ? huLiveLaunchAccount(['master','worker','megrendelo']) : workerCurrentAccount('worker')) || ($owner['verified']??false)!==true) {
             workerPhotoJson(401, ['error'=>'A privát referenciaképekhez be kell jelentkezni.']);
         }
         $items = workerPhotoWithManifest(static function(array &$rows)use($owner):array{
@@ -116,7 +117,7 @@ if (!function_exists('workerAccountStartSession')
     || !function_exists('workerValidCsrf')) {
     workerPhotoJson(503, ['error' => 'A biztonságos munkakeresői fiókszolgáltatás jelenleg nem érhető el.']);
 }
-$account = workerCurrentAccount();
+$account = huLiveLaunchEnabled() ? huLiveLaunchAccount(['master','worker','megrendelo']) : workerCurrentAccount();
 if (!is_array($account) || ($account['verified'] ?? null) !== true
     || !is_string($account['id'] ?? null)) {
     workerPhotoJson(401, ['error' => 'Képet csak igazolt, bejelentkezett munkakeresői fiókból tölthet fel.']);

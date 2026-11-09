@@ -9,7 +9,8 @@ ob_start(static function(string $html):string {
  $tag='<script defer data-section-review-loader src="/js/section-review.js?v=hu-labels-off-20261102"></script>';
  return str_ireplace("</body>",$tag."</body>",$html);
 });
-require_once __DIR__ . '/php/registration-page-gate.php';
+require_once __DIR__ . '/php/hu-live-launch.php';
+if(!huLiveLaunchAccount(['master','worker','megrendelo']))require_once __DIR__ . '/php/registration-page-gate.php';
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store, private');
@@ -24,7 +25,7 @@ header('X-Content-Type-Options: nosniff');
   <title>Munkakereső jelentkezés | Szakmester.hu</title>
   <meta name="description" content="Adja meg, milyen munkát és hol vállalna. A profil kizárólag adminisztrátori jóváhagyás után jelenhet meg.">
   <link rel="stylesheet" href="/css/worker-register-live-v1.css">
-  <script defer src="/js/hu-worker-intake-bridge.js?v=1"></script>
+  <script defer src="/js/hu-worker-intake-bridge.js?v=account-contact-2"></script>
   <script defer src="/js/worker-register-live-v1.js?professions=3ad071706f5a&privacy=2"></script>
 <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
 <script defer src="/js/public-launch-v1.js?v=hu-open-543b883b7f92"></script>
@@ -45,11 +46,15 @@ header('X-Content-Type-Options: nosniff');
       <form id="worker-registration" novalidate>
         <div class="register-section">
           <h2>1. Kapcsolattartási adatok</h2>
+          <p class="register-help">A hirdetés a saját fiókjához tartozik. A megkereséseket mindig Ön fogadja a saját e-mail-címén és telefonszámán; más személy belépése vagy külön regisztrációja nem szükséges.</p>
+          <label class="register-block"><input type="checkbox" name="onBehalf"> Másnak, például egy ismerősömnek adom fel ezt az álláskeresői hirdetést.</label>
+          <label class="register-block" hidden><input type="checkbox" name="subjectConsent"> Az érintett hozzájárult, hogy nevében feladjam a hirdetést és kezeljem az állásajánlatokat.</label>
           <p class="register-help">A telefonszám és az e-mail-cím nem kerül a nyilvános keresőbe. Ezen a felületen jelentkezést küld be, nem belépési fiókot hoz létre.</p>
           <div class="register-grid">
             <label>Vezetéknév <input name="lastName" autocomplete="family-name" maxlength="80" required></label>
             <label>Keresztnév <input name="firstName" autocomplete="given-name" maxlength="80" required></label>
             <label>Választott nyilvános név (nem kötelező) <input name="displayName" maxlength="100" placeholder="Becenév is lehet"></label>
+            <label>Nyilvános profil ikonja<select name="publicProfileIcon" required><option value="">Válasszon ikont</option><?php for($icon=1;$icon<=20;$icon++):?><option value="worker-<?= str_pad((string)$icon,2,'0',STR_PAD_LEFT) ?>"><?= $icon ?>. profilikon</option><?php endfor;?></select></label>
             <label>Születési dátum <input type="date" name="birthDate" required></label><p>A születési dátum privát. A nyilvános hirdetésben csak az életkor (években) jelenik meg; a választott név és a nyilvános kapcsolatok nem kötelezők.</p>
             <label>E-mail-cím <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
             <label>Telefonszám (nem kötelező) <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
@@ -81,7 +86,7 @@ header('X-Content-Type-Options: nosniff');
             <label><input type="checkbox" name="workTypes" value="occasional"> Alkalmi munka</label>
           </fieldset>
           <label class="register-block">Milyen munkát szeretne végezni?
-            <textarea name="bio" rows="4" minlength="15" maxlength="1500" required placeholder="Írja le röviden, milyen feladatokat vállalna."></textarea>
+            <textarea name="bio" rows="4" minlength="200" maxlength="1500" required placeholder="Legalább 200 karakterben írja le, milyen feladatokat vállalna."></textarea>
           </label>
           <label class="register-block">Tapasztalat (nem kötelező)
             <textarea name="experienceDescription" rows="3" maxlength="3000" placeholder="Korábbi munkák, tapasztalatok..."></textarea>
