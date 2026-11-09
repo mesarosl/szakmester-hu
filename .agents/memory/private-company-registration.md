@@ -14,3 +14,9 @@ A rendelés után megőrzendő e-mail-címek és telefonszámok a vásárló el�
 **Why:** A tulajdonos a pontosító kérdésre az „A vásárlóét” választ adta.
 
 **How to apply:** Ezeket ne keverd össze a vállalkozás hivatalos, belső kapcsolattartási adataival.
+
+A hivatalos, privát cégadatok mentése után külön lépésben következzen a nyilvános adatok és a látható hirdetési adatlap összeállítása.
+
+**Why:** A tulajdonos kifejezetten ezt a sorrendet kérte: „ha ezt a lépést elmenti az ügyfél akkor áttérünk a rendes nyilvános adatokra”.
+
+**How to apply:** A két adatblokk maradjon elkülönítve és ugyanahhoz a vállalkozáshoz kapcsolva. Az első lépés mentése önmagában ne tegyen közzé hirdetést.
