@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
-require_once __DIR__ . '/worker-account-core.php';
+// Email and legacy entry points have separate primitive loaders.
+if (!function_exists('workerAccountWithStore')) require_once __DIR__ . '/worker-account-core.php';
 require_once __DIR__ . '/profile-read-guard.php';
 
 function workerQuizCategories(): array {

@@ -56,17 +56,33 @@ a megjelenés elkülönítését, valamint az ezt magyarázó tájékoztatást.
 elérhető a közös felületen. A belső adatokból ne készíts automatikusan
 nyilvános adatlapot vagy hirdetést.
 
-Saját profilkép feltöltése választható. Aki nem tölt fel magáról képet,
-33 választható arcikonból választhasson. A készlet rövid és hosszú hajú,
-férfi és női, valamint bajszos férfi megjelenéseket is tartalmazzon,
-sértő vagy gúnyos ábrázolások nélkül.
+Az alapregisztrációban 20 ikon és 20 illusztrált arc közül lehessen
+választani, illetve saját fényképet feltölteni. Ez felülírja a korábbi
+33 arcikonos darabszámot.
 
-**Why:** A tulajdonos pontosan 33 ilyen arcikont kért, hogy ne legyen
-kötelező saját fotót feltölteni, és senkit ne sértsen az ábrázolás.
+**Why:** A tulajdonos a közös alapregisztráció pontosításakor kifejezetten
+„20 ikon illetve 20 arc”, illetve saját fénykép lehetőségét kérte.
 
 **How to apply:** A saját kép és a választott arcikon alternatíva.
 Az ikon kiválasztása a felhasználó döntése legyen; ne következtess
 automatikusan a megjelenésére a regisztrációs adataiból.
+
+## Közös alapregisztráció
+
+A minden szerepkörre vonatkozó első lépés: e-mail-cím bekérése, levélben
+érkező link, majd privát név, teljes születési dátum, ország, megye,
+település, utca, házszám, egy telefonszám és a választott profilkép.
+Belépéskor ezek a mentett adatok és a saját mentett gyakorlóteszt-eredmények
+jelenjenek meg. Telefonszám-módosítás, jelszóigénylés és regisztrációs
+e-mail-csere legyen elérhető; teszteredmény csak a felhasználó döntésére
+kerülhet jelentkezéshez vagy más címzetthez.
+
+**Why:** A tulajdonos ezt az első, mindenkire vonatkozó regisztrációs
+részt külön részletezte, majd ennek átalakítását és bemutatását kérte.
+
+**How to apply:** A pontos pontokat a
+`docs/szakmester-kozos-alapregisztracio.md` tartalmazza. Ez nem engedély
+a csomagok vagy nyilvános hirdetési folyamat újabb áttervezésére.
 
 A mesterek külön regisztrációs folyamatot használnak. A tulajdonos részletezése szerint az e-mailes út sorrendje: e-mail-cím, levélben küldött regisztrációs link, felhasználónév és jelszó létrehozása/mentése, belső vállalkozási és számlázási adatok mentése, csomagtájékoztató és választás, végül csomagfüggő nyilvános adatlap. Egyelőre mindenki kizárólag e-mailen keresztül regisztrál, szerepkörtől függetlenül. A Facebook- és Google-regisztráció később kerül a regisztrációs oldalra; a korábbi közösségi regisztrációs engedélyezés jelenleg nem érvényes.
 

@@ -67,6 +67,10 @@ try {
     $role=$_GET['role'] ?? 'master';
     if(!is_string($role)||!in_array($role,['master','worker','megrendelo','advertiser'],true)) emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     $action=$_GET['action'] ?? 'status';
+    if ($context['country']==='hu') {
+        require_once __DIR__.'/common-registration-core.php';
+        huBasicDispatch($context,$role,is_string($action)?$action:'');
+    }
     // No new advertiser signup. Preserve existing accounts and login/verification.
     if($role==='advertiser' && $action==='start') emailRegistrationReply(422,['ok'=>false,'code'=>'ROLE']);
     if($action==='status' && $_SERVER['REQUEST_METHOD']==='GET') {

@@ -14,6 +14,17 @@ ob_start(static function(string $html):string {
 require_once __DIR__.'/php/email-registration-context.php';
 try {$context=emailRegistrationContext();$copy=emailRegistrationCopy($context['locale']);}
 catch(Throwable $e){http_response_code(404);exit;}
+if($context['country']==='hu') {
+    $role=$_GET['role']??'master';
+    if(!is_string($role)||!in_array($role,['master','worker','megrendelo'],true))$role='master';
+    header('Cache-Control: no-store, private');
+    header('Referrer-Policy: no-referrer');
+    header('X-Frame-Options: DENY');
+    header('X-Content-Type-Options: nosniff');
+    header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    require __DIR__.'/registration-hu.php';
+    exit;
+}
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
