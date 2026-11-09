@@ -13,6 +13,14 @@ A megbeszélt zöld megjelenés már az első, belépés előtti e-mailes lépé
 
 ## Három regisztrációs csoport
 
+### Többféle hirdetés egy saját profilban
+
+Egy regisztrált ember vagy cég többféle hirdetést is kezelhessen a saját profiljában: szolgáltatást kínálhat, elvégzendő feladatot adhat fel, és ismerősének is kereshet munkát. Belépés után a három jóváhagyott színnel lássa, hová tett fel hirdetést, hány hirdetése van és hány helyen szerepel; ezekhez ellenőrizhető linkek tartozzanak.
+
+**Why:** A tulajdonos példája szerint a szolgáltató cég kertészt is kereshet, illetve olyan ismerősének is feladhat hirdetést, aki nem tud regisztrálni.
+
+**How to apply:** A regisztrációnál választott csoport ne zárja ki a másik két használatot. A más nevében feladott hirdetés kapcsolati adatainak szabályát külön egyeztetni kell; meglévő különálló fiókok automatikus összevonása ebből nem következik.
+
 A közös űrlap választóinak jóváhagyott neve, sorrendje és színe:
 1. „Szakember / Cég regisztráció” — sötétkék. „Vállalkozóknak és mestereknek, akik szolgáltatást kínálnak.”
 2. „Megbízás / Feladat hirdetése” — világoskék. „Magánszemélyeknek és cégeknek, akik elvégzendő munkára keresnek szakit.”
