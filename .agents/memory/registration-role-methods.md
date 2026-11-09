@@ -13,6 +13,15 @@ A megbeszélt zöld megjelenés már az első, belépés előtti e-mailes lépé
 
 ## Három regisztrációs csoport
 
+A közös űrlap választóinak jóváhagyott neve, sorrendje és színe:
+1. „Szakember / Cég regisztráció” — sötétkék. „Vállalkozóknak és mestereknek, akik szolgáltatást kínálnak.”
+2. „Megbízás / Feladat hirdetése” — világoskék. „Magánszemélyeknek és cégeknek, akik elvégzendő munkára keresnek szakit.”
+3. „Álláskeresői profil / Hirdetés” — narancssárga. „Munkavállalóknak, akik alkalmazotti állást keresnek.”
+
+**Why:** A tulajdonos a korábbi neveket nem megfelelőnek találta, ezeket a fő megnevezéseket és színeket adta meg, a magyarázatokat a címek alá kérte.
+
+**How to apply:** A magyarázat mindhárom választónál látható legyen, ne csak rámutatásra. A megadott alternatív címek nem további regisztrációs szerepkörök.
+
 A regisztráció folyamatában csak három csoport van: szakmesterek
 regisztrációja, munkafeladás és munkakeresők regisztrációja. Nem négy.
 Ez minden országos regisztrációs oldalon és az új fiókot indító API-műveleten is érvényes; a régi fiókok törlése nélkül.

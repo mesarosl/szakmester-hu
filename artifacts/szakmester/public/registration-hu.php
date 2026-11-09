@@ -5,7 +5,12 @@ if(!isset($context)||($context['country']??'')!=='hu'){http_response_code(404);e
 $huRole = isset($role) && in_array($role, ['master', 'worker', 'megrendelo'], true) ? $role : 'master';
 $huBrand = isset($context['brand']) && is_string($context['brand']) ? $context['brand'] : 'Szakmester.hu';
 $huHome = isset($home) && is_string($home) ? $home : '/';
-$huRoleNames = ['master' => 'Szakember', 'worker' => 'Munkakereső', 'megrendelo' => 'Munkát kínáló'];
+$huRoleNames = ['master' => 'Szakember / Cég regisztráció', 'megrendelo' => 'Megbízás / Feladat hirdetése', 'worker' => 'Álláskeresői profil / Hirdetés'];
+$huRoleDescriptions = [
+    'master' => 'Vállalkozóknak és mestereknek, akik szolgáltatást kínálnak.',
+    'megrendelo' => 'Magánszemélyeknek és cégeknek, akik elvégzendő munkára keresnek szakit.',
+    'worker' => 'Munkavállalóknak, akik alkalmazotti állást keresnek.',
+];
 $huRoleName = $huRoleNames[$huRole];
 $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?><!doctype html>
@@ -15,7 +20,7 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Regisztráció · <?= $huEsc($huBrand) ?></title>
-  <link rel="stylesheet" href="/css/common-registration-hu.css?v=1">
+  <link rel="stylesheet" href="/css/common-registration-hu.css?v=role-groups-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
   <script defer src="/js/common-registration-hu.js?v=1"></script>
@@ -39,10 +44,16 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
       <p class="eyebrow">Közös alapregisztráció</p>
       <h1>Regisztráció</h1>
       <p class="intro-copy">Ugyanazokkal az alapadatokkal csatlakozhat szakemberként, munkakeresőként vagy munkát kínálóként. Az itt megadott személyes adatok privát fiókadatok.</p>
-      <nav class="role-nav" aria-label="Regisztráció típusa">
-        <a href="?role=master" <?= $huRole === 'master' ? 'aria-current="page"' : '' ?>>Szakember</a>
-        <a href="?role=worker" <?= $huRole === 'worker' ? 'aria-current="page"' : '' ?>>Munkakereső</a>
-        <a href="?role=megrendelo" <?= $huRole === 'megrendelo' ? 'aria-current="page"' : '' ?>>Munkát kínáló</a>
+      <nav class="role-nav registration-role-nav" aria-label="Regisztráció típusa">
+        <?php foreach($huRoleNames as $choice=>$title):
+          $choiceQuery=['role'=>$choice];
+          if(($_GET['view']??'')==='form')$choiceQuery['view']='form';
+        ?>
+        <a href="?<?= $huEsc(http_build_query($choiceQuery)) ?>" data-role-choice="<?= $huEsc($choice) ?>" <?= $huRole === $choice ? 'aria-current="page"' : '' ?>>
+          <strong class="registration-role-title"><?= $huEsc($title) ?></strong>
+          <span class="registration-role-description"><?= $huEsc($huRoleDescriptions[$choice]) ?></span>
+        </a>
+        <?php endforeach; ?>
       </nav>
       <p class="role-caption">Most ezt választotta: <strong><?= $huEsc($huRoleName) ?></strong></p>
     </section>
