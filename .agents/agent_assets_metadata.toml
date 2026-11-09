@@ -3487,3 +3487,31 @@ mtime_ms = 1794155572122
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/a2ca5567-8310-4faf-940d-fd271e153be3/1464b2bc-948d-4374-9b8c-83de23d7de07"
 storage_version_token = "1794155580713110"
 content_type = "text/html"
+
+[[outputs]]
+id = "GZNA-fvg-JssOwtzClrKk"
+uri = "file://generated-artifacts/registration-review/cegadatok-elonezet.png"
+type = "image"
+title = "Cégadatok – az űrlap képi előnézete"
+description = "A szakember-regisztráció első, nem nyilvános cégadatblokkja átnézésre."
+logical_id = "adb65c47-7cd4-432d-953d-046b18b60726"
+content_hash = "sha256:2778cbea547028849dc310af9f9c12bd670b8899eb0bfb44e7e6c44a295b32a6"
+size = 345030
+mtime_ms = 1794231678233
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/adb65c47-7cd4-432d-953d-046b18b60726/20ef3815-97e7-4d86-8dfb-d44ad6e42110"
+storage_version_token = "1794231685057132"
+content_type = "image/png"
+
+[[outputs]]
+id = "19e92JyGpPiDGc-eIWvD3"
+uri = "file://generated-artifacts/registration-review/cegadatok-elonezet.html"
+type = "html"
+title = "Megnyitható, kitölthető űrlapelőnézet"
+description = "A külön számlázási cím kipróbálható. Az előnézet nem ment és nem küld be adatokat; az éles regisztráció nem változott."
+logical_id = "916c4018-be55-4060-bffc-12802725cfb7"
+content_hash = "sha256:6dc8e515fe40c4a103043b02acaae3d4ff4d9f63d44cb85ee1f72243f6e6c889"
+size = 19616
+mtime_ms = 1794231660145
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/916c4018-be55-4060-bffc-12802725cfb7/5261a96d-5e07-482a-b9ce-203ad7b593ba"
+storage_version_token = "1794231686383012"
+content_type = "text/html"
