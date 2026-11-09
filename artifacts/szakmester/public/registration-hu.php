@@ -16,13 +16,24 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
   <meta name="robots" content="noindex,nofollow">
   <title>Regisztráció · <?= $huEsc($huBrand) ?></title>
   <link rel="stylesheet" href="/css/common-registration-hu.css?v=1">
+  <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
+  <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
   <script defer src="/js/common-registration-hu.js?v=1"></script>
+  <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
-  <header class="site-header">
-    <a class="wordmark" href="<?= $huEsc($huHome) ?>" aria-label="Szakmester.hu főoldal"><span class="wordmark-mark" aria-hidden="true">S</span><span><?= $huEsc($huBrand) ?></span></a>
-    <a class="header-home" href="<?= $huEsc($huHome) ?>">Vissza a főoldalra</a>
-  </header>
+  <div class="registration-site-header"><?php
+    // Use the existing native site header, including its original wordmark and menus.
+    // Its legacy inline font declaration is replaced by the scoped external CSS,
+    // so the registration page keeps its strict Content Security Policy.
+    $registrationHeader=file_get_contents(__DIR__.'/php/templates/market-site-header.html');
+    if(!is_string($registrationHeader))throw new RuntimeException('A közös fejléc nem olvasható.');
+    // Keep the native snapshot aligned with the current, published HU main menu.
+    $registrationHeader=preg_replace('~<a\b[^>]*href="/(?:\#/)?szakember-kategoria-mester-kategoriak-mestersegek-leirasai/?\"[^>]*>Kategóriák</a>~u','',$registrationHeader);
+    $registrationHeader=preg_replace('~<a\b([^>]*?)href="[^"]*"([^>]*?)>Munkát keresők</a>~u','<a $1href="/#/allasborze-allashirdetesek-allas-kereses"$2>Állásbörze</a>',$registrationHeader);
+    $registrationHeader=str_replace('Mesterek hirdetései','Szakember hirdetések',$registrationHeader);
+    echo preg_replace('/\sstyle="[^"]*"/u','',$registrationHeader);
+  ?></div>
   <main class="page-shell">
     <section class="intro">
       <p class="eyebrow">Közös alapregisztráció</p>

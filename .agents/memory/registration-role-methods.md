@@ -69,6 +69,12 @@ automatikusan a megjelenésére a regisztrációs adataiból.
 
 ## Közös alapregisztráció
 
+A közös regisztrációs űrlapon is az oldal rendes logója és főfejléce jelenjen meg, ne külön kitalált regisztrációs márkajelzés.
+
+**Why:** A tulajdonos a bemutatott űrlapon kifejezetten a „mi rendes logónk és a mi fejlécünk” használatát kérte.
+
+**How to apply:** A tényleges éles magyar fejléc legyen a referencia; az űrlap mezői és működése ettől nem változhat.
+
 A minden szerepkörre vonatkozó első lépés: e-mail-cím bekérése, levélben
 érkező link, majd privát név, teljes születési dátum, ország, megye,
 település, utca, házszám, egy telefonszám és a választott profilkép.
