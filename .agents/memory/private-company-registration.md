@@ -1,0 +1,16 @@
+---
+name: Hivatalos cégadatok a regisztráció első oszlopában
+description: A szakember-regisztráció privát cégazonossága és kapcsolata a webshophoz, illetve a más országos hirdetésekhez.
+---
+
+A szakember-regisztráció első oszlopa a hivatalos cégadatoké. Ezeket az oldal nem jelenítheti meg nyilvánosan; a regisztrációhoz és a cég azonosításához szükségesek. A csomagtól függő webshopot és ugyanennek a cégnek a más országos hirdetéseit is a megfelelő vállalkozáshoz kell kötni.
+
+**Why:** A tulajdonos kifejezetten azzal indokolta a privát adatblokkot, hogy a rendszer webshop vagy más országos hirdetés esetén is tudja, kihez tartozik a cég.
+
+**How to apply:** A hivatalos adatokat ne másold automatikusan a nyilvános márkanév, hirdetési cím vagy ügyfélszolgálati elérhetőség helyére. Ez az adatkapcsolati igény nem utasítás webshop, rendelési folyamat vagy testvéroldal mostani elindítására.
+
+A rendelés után megőrzendő e-mail-címek és telefonszámok a vásárló elérhetőségei.
+
+**Why:** A tulajdonos a pontosító kérdésre az „A vásárlóét” választ adta.
+
+**How to apply:** Ezeket ne keverd össze a vállalkozás hivatalos, belső kapcsolattartási adataival.

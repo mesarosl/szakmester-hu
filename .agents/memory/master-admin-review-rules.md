@@ -163,3 +163,11 @@ Az egyszerű adatjavítás ne indítsa el a korábbi, függő értesítések ké
 **Why:** Az ellenőrzés során egy cégnév javítása a kezelő külön küldési művelete nélkül újrapróbálta a függő leveleket.
 
 **How to apply:** A korrekció mentését válaszd el az elbírálási intézkedések és a kifejezett értesítésküldés mellékhatásaitól.
+
+## Saját hirdetések utólagos javítása
+
+A tulajdonos a saját fiókjából javíthassa a szakember/cég-, megbízás- és álláskeresői hirdetése szövegét, adatait és képeit. A módosítás csak a főadmin jóváhagyása után válhat nyilvánossá; addig a korábbi jóváhagyott hirdetés maradjon meg. Elutasításkor ne kelljen az eredeti hirdetést visszamásolni vagy más közben végzett javítást felülírni.
+
+**Why:** A felhasználó a „Csak jóváhagyás után” lehetőséget választotta, és kifejezetten kérte a korábbi változat megmaradását elutasításkor.
+
+**How to apply:** A főadmin kapjon értesítési linket, amely belépés után felugró ablakban mutatja a régi és az új értékeket, a törölt részeket és a képcseréket. A főadmin maga is javíthassa és privát módon menthesse a javaslatot, külön jóváhagyással vagy elutasítással. A link önmagában ne adjon hozzáférést. Az elbírálás ne írja felül az időközben módosult hirdetést, a csomagot, a fiókazonosságot vagy a kapcsolati hozzájárulás visszavonását. Ez a kiadás csak a magyar oldalra vonatkozik.

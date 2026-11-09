@@ -1,6 +1,16 @@
 <?php
 declare(strict_types=1);
 
+function publicWorkerRevisionPhoto(array $public,array $worker,string $market): array {
+    if($market!=='HU'||!array_key_exists('revisionImages',$worker))return $public;
+    unset($public['avatarUrl']);
+    $photo=$worker['revisionImages'][0]??null;
+    if(is_string($photo)&&preg_match('~^/php/(?:ad-revision-media|worker-photo)\.php\?id=[a-f0-9]{32}$~D',$photo))
+        $public['avatarUrl']=$photo;
+    else $public['iconId']=$worker['publicProfileIcon']??'worker-01';
+    return $public;
+}
+
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__ . '/advertiser-details-core.php';
@@ -239,7 +249,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
             $public['iconId'] = $iconId;
         }
         if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
-        $public = publicWorkerPublicationMetadata($public, $worker);
+        $public = publicWorkerPublicationMetadata(publicWorkerRevisionPhoto($public,$worker,$market), $worker);
         return $includeResults ? workerQuizAttachPublicResults($public, $worker, $market) : $public;
     }
     if ($market !== 'HU') return null;
@@ -259,7 +269,7 @@ function projectPublicWorker(array $worker, ?array $allowedCountries = null, str
         'experienceDescription' => publicWorkerSafeText($worker['experienceDescription'] ?? '', 3000),
     ];
     if (is_int($worker['id'] ?? null) && $worker['id'] > 0) $public['id'] = $worker['id'];
-    $public = publicWorkerPublicationMetadata($public, $worker);
+    $public = publicWorkerPublicationMetadata(publicWorkerRevisionPhoto($public,$worker,$market), $worker);
     return $includeResults ? workerQuizAttachPublicResults($public, $worker, $market) : $public;
 }
 

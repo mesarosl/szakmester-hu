@@ -200,7 +200,10 @@ if (isset($_POST['login_pw'])) {
     $credentials = adminCredentials();
     if ($role === 'admin' && $credentials && password_verify($pw, $credentials['passwordHash'])) {
         setCookieHeader(adminToken());
-        header('Location: ' . SITE_URL . '/admin/');
+        $reviewReturn=(($_GET['tab']??'')==='ad-changes'&&is_string($_GET['request']??null)
+            &&preg_match('/^[a-f0-9]{32}$/D',$_GET['request']))
+            ?'?tab=ad-changes&request='.rawurlencode($_GET['request']):'';
+        header('Location: ' . SITE_URL . '/admin/'.$reviewReturn);
         exit;
     }
 
@@ -708,6 +711,7 @@ $id     = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $msg    = '';
 $msgType = 'success';
 require __DIR__.'/person-moderation-controller.php';
+require __DIR__.'/ad-revisions-controller.php';
 // PLATFORM_HEART_CONTROLLER_V1: owner-only; no changes to existing admin routes.
 if ($tab === 'platform-heart') require __DIR__.'/platform-heart-controller.php';
 
@@ -717,6 +721,7 @@ if ($tab === 'category-manager') {
     require dirname(rtrim(DATA_DIR, '/')) . '/admin/category-manager/bootstrap.php';
 }
 $tabPerms = [
+    'ad-changes' => 'admin_only',
     'ai' => 'admin_only',
     'master-registration' => 'admin_only',
     'online-market' => 'admin_only',
@@ -3043,6 +3048,7 @@ function selField(array $opts, string $name, string $sel, string $lbl, bool $req
     <div style="font-size:.65rem;color:rgba(255,255,255,.35);margin-top:.1rem">Admin Panel v4</div>
   </div>
   <nav class="mt-1">
+    <?php if (isAdmin()): ?><a href="?tab=ad-changes" class="<?= $tab==='ad-changes'?'active':'' ?>">Hirdetések javításai <span class="badge-cnt"><?= $adRevPendingCount===null?'–':$adRevPendingCount ?></span></a><?php endif; ?>
     <?php if (isAdmin()): ?><a href="?tab=online-market" class="<?= $tab==='online-market'?'active':'' ?>">Online piac és bérlés</a><?php endif; ?>
     <a href="?tab=dashboard" class="<?= $tab==='dashboard'?'active':'' ?>">📊 Dashboard</a>
     <?php if (isAdmin()): ?>
@@ -3959,6 +3965,8 @@ elseif ($tab === 'platform-heart' && isAdmin()):
   require __DIR__.'/platform-heart-view.php';
 elseif ($tab === 'owner-overview' && isAdmin()):
   require __DIR__.'/../services/adriagroup/overview-ui/panel.php';
+elseif ($tab === 'ad-changes' && isAdmin()):
+  require __DIR__.'/ad-revisions-panel.php';
 elseif ($tab === 'master-registration' && isAdmin()):
   require __DIR__ . '/master-registration-controller.php';
   require __DIR__ . '/master-registration-panel.php';

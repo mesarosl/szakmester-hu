@@ -267,6 +267,9 @@
           const status = document.createElement("p");
           const labels = { pending: "Jóváhagyásra vár", approved: "Jóváhagyott", rejected: "Elutasított", draft: "Piszkozat", suspended: "Szüneteltetett", excluded: "Kizárt", deleted: "Törölt" };
           status.textContent = labels[item.status] || "Ellenőrzés alatt"; entry.append(status);
+          if (typeof item.editUrl === "string" && item.editUrl.startsWith("/hirdetes-szerkesztes.php?")) {
+            const edit = document.createElement("a"); edit.href = item.editUrl; edit.textContent = "Szerkesztés / javítás"; entry.append(edit);
+          }
           for (const place of item.placements || []) {
             // Only server-generated, local public listing links are accepted.
             if (typeof place.url !== "string" || !place.url.startsWith("/") || place.url.startsWith("//")) continue;

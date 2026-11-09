@@ -46,6 +46,7 @@ function pmp_registered_masters(string $country): array {
                 $originalListing=$listing;
                 $listing=masterFormPublicListing($listing);
                 $details=advertiserDetailsPublic($row['draft']['advertiserDetails']??null,$country);
+                if(is_string($listing['revisionDisplayName']??null))$details['publicName']=$listing['revisionDisplayName'];
                 if (isset($listing['visibility'])) {
                     $details['contacts']=[];
                     foreach (['email'=>'publicEmail','phone'=>'phone','whatsapp'=>'whatsapp','viber'=>'viber'] as $key=>$source)
@@ -110,6 +111,13 @@ function pmp_registered_masters(string $country): array {
                     }
                     elseif($kind==='photo'&&($listing['websiteScreenshotMediaId']??'')===$media['id']&&in_array($media['id'],$selected,true))$item['websiteScreenshotUrl']=$url;
                     elseif(in_array($media['id'],$selected,true))$item['gallery'][]=['url'=>$url,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
+                }
+                if(array_key_exists('revisionImages',$originalListing)){
+                    $item['gallery']=[];
+                    foreach(is_array($originalListing['revisionImages'])?$originalListing['revisionImages']:[] as $image){
+                        if(is_string($image)&&preg_match('~^(?:https://www\.szakmester\.hu)?/php/(?:ad-revision-media|hu-master-media)\.php\?~D',$image))
+                            $item['gallery'][]=['url'=>$image,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
+                    }
                 }
                 $items[]=$item;break;
             }

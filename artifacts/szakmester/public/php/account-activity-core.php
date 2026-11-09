@@ -16,7 +16,7 @@ function huActivityRead(string $path, bool $optional=true): array {
 function huActivityOwned(array $row,string $owner,string $field): bool {
     return is_string($row[$field]??null)&&hash_equals($owner,$row[$field]);
 }
-function huActivityItem(array $row,string $kind,bool $published): array {
+function huActivityItem(array $row,string $kind,bool $published,string $bucket='approved'): array {
     $id=(string)($row['id']??'');
     $title=$kind==='master'?(string)($row['draft']['business']['companyName']??$row['draft']['business']['name']??'Szakember / Cég hirdetése')
         :($kind==='worker'?(string)($row['displayName']??'Álláskeresői hirdetés'):(string)($row['title']??'Feladott feladat'));
@@ -29,6 +29,7 @@ function huActivityItem(array $row,string $kind,bool $published): array {
         default=>'/#/munkaborze-hirdetesek_mestereknek_munkafeladatok_csinald_meg_javitasok?job='.rawurlencode($id),
     };
     return ['id'=>$id,'title'=>mb_substr(strip_tags($title),0,180),'status'=>$status,
+        'editUrl'=>'/hirdetes-szerkesztes.php?'.http_build_query(['kind'=>$kind,'id'=>$id,'bucket'=>$bucket]),
         'published'=>$published,'url'=>$published?$path:null,'onBehalf'=>($row['onBehalf']??false)===true,
         'placements'=>$published?[['label'=>'Magyarország · Szakmester.hu','url'=>$path]]:[]];
 }
@@ -43,12 +44,12 @@ function huActivityProject(string $owner,string $kind,array $pending,array $appr
             &&($row['package']['active']??true)!==false
             &&(!isset($row['package']['endsAt'])||strtotime($row['package']['endsAt'])>time());
         if(array_key_exists('_activityPublished',$row))$published=$row['_activityPublished']===true;
-        $items['approved:'.(string)($row['id']??'')]=huActivityItem($row,$kind,$published);
+        $items['approved:'.(string)($row['id']??'')]=huActivityItem($row,$kind,$published,$kind==='master'&&($row['status']??'')!=='approved'?'pending':'approved');
     }
     foreach($pending as $row){
         if(!is_array($row)||!huActivityOwned($row,$owner,$field)||isset($publishedPending[(string)($row['id']??'')]))continue;
         if(($row['status']??'pending')==='approved')continue;
-        $items['pending:'.(string)($row['id']??'')]=huActivityItem($row,$kind,false);
+        $items['pending:'.(string)($row['id']??'')]=huActivityItem($row,$kind,false,'pending');
     }
     $items=array_values($items);
     return ['kind'=>$kind,'count'=>count($items),'publishedCount'=>count(array_filter($items,static fn($r)=>$r['published'])),

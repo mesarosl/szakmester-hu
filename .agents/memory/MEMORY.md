@@ -93,6 +93,7 @@
 - [Loopia tárolási képességek](loopia-storage-capabilities.md) — éles driver, SQL-host és teljes felhasználónév; az igazolt alkalmazáskonfiguráció előzze meg a régi bekért mezőket.
 - [Űrlapfrissítési határok](form-refresh-boundaries.md) — fókuszváltás ne törölje a bevitelt; fiók- vagy jogosultságváltás viszont ürítse a régi felületet.
 - [Privát adatlap piszkozatként](private-profile-drafts.md) — üres idősáv ne kapjon mintaidőt; a privát kapcsolati mentés ne követeljen nyilvános megjelenítést.
+- [Privát cégadatok](private-company-registration.md) — a regisztráció első oszlopa nem nyilvános; a webshop és a más országos hirdetés is a megfelelő céghez kapcsolódjon.
 - [Nyomdai logók jóváhagyási határa](print-logo-scope.md) — a központi logótár nem engedély országindításra, domain-hozzárendelésre vagy nyilvános fejléclogócserére.
 - [Átlátszó böngészős kimentés](chromium-transparent-capture.md) — nagy felbontáshoz deviceScaleFactor; a CDP clip.scale ellapíthatja az alfát és eltérő méretet adhat.
 - [Browser testing targets](browser-testing-targets.md) — Chromium discovery may list extension backgrounds before actual pages; select the page explicitly.
