@@ -20,10 +20,10 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Regisztráció · <?= $huEsc($huBrand) ?></title>
-  <link rel="stylesheet" href="/css/common-registration-hu.css?v=account-tabs-20261110-1">
+  <link rel="stylesheet" href="/css/common-registration-hu.css?v=package-access-20261110-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
-  <script defer src="/js/common-registration-hu.js?v=account-tabs-20261110-1"></script>
+  <script defer src="/js/common-registration-hu.js?v=package-access-20261110-1"></script>
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
@@ -133,12 +133,14 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
     <section id="account-panel" class="panel account-panel" hidden>
       <div class="success-banner"><span class="success-mark" aria-hidden="true">✓</span><div><p class="eyebrow">Személyes fiók</p><h2>Üdvözöljük a fiókjában.</h2><p>Profilja és hirdetései egy helyen, saját hozzáféréssel.</p></div></div>
       <div class="account-top"><div><p class="eyebrow">Személyes fiók</p><h2 id="account-email-heading">Fiókadatok</h2></div><button id="logout-button" class="button button-secondary" type="button">Kilépés</button></div>
+      <p id="account-package-status" class="service-entitlement" role="status" aria-live="polite">Csomagjogosultságok ellenőrzése…</p>
+      <p><a href="/mester-adatlap-feladas.php">Minimalista, Profi vagy Maximalista csomag kiválasztása / módosítása</a></p>
       <nav id="account-tabs" class="account-tabs" role="tablist" aria-label="Fiók fülek" aria-orientation="horizontal">
         <button id="tab-profile" class="account-tab" type="button" role="tab" aria-controls="panel-profile">Saját profil</button>
         <button id="tab-ads" class="account-tab" type="button" role="tab" aria-controls="panel-ads">Hirdetéseim</button>
-        <button id="tab-b2b" class="account-tab" type="button" role="tab" aria-controls="panel-b2b">Szakember hirdetések</button>
-        <button id="tab-shop" class="account-tab" type="button" role="tab" aria-controls="panel-shop">Webshop</button>
-        <button id="tab-rental" class="account-tab" type="button" role="tab" aria-controls="panel-rental">Bérlés</button>
+        <button id="tab-b2b" class="account-tab" type="button" role="tab" aria-controls="panel-b2b" disabled aria-disabled="true">Szakember hirdetések</button>
+        <button id="tab-shop" class="account-tab" type="button" role="tab" aria-controls="panel-shop" disabled aria-disabled="true">Webshop</button>
+        <button id="tab-rental" class="account-tab" type="button" role="tab" aria-controls="panel-rental" disabled aria-disabled="true">Bérlés</button>
         <button id="tab-tools" class="account-tab" type="button" role="tab" aria-controls="panel-tools">Biztonság és fiók</button>
         <button id="tab-results" class="account-tab" type="button" role="tab" aria-controls="panel-results">Eredmények</button>
       </nav>

@@ -72,6 +72,8 @@ function masterFormValidate(array $draft,bool $complete=false): void {
             foreach ($listing[$alias]??[] as $name=>$value) {
                 if (!is_string($value)) throw new InvalidArgumentException('Hibás közösségi hivatkozás.');
                 if (trim($value)==='') continue;
+                if ($draft['plan']==='minimalista'&&!in_array($name,['facebook','instagram','tiktok','youtube'],true))
+                    throw new InvalidArgumentException('Minimalista csomagban Facebook, Instagram, TikTok vagy YouTube választható.');
                 if (!masterFormWeb($value)) throw new InvalidArgumentException('Érvényes közösségi hivatkozás szükséges.');
                 if (isset($profiles[$name])&&$profiles[$name]!==$value) throw new InvalidArgumentException('Eltérő közösségi hivatkozások ugyanahhoz a felülethez.');
                 $profiles[$name]=$value;

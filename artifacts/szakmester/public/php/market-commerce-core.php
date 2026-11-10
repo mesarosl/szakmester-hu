@@ -7,9 +7,11 @@ require_once __DIR__.'/master-suite-core.php';
 require_once __DIR__.'/market-buyer-contact.php';
 
 function marketGrant(array $state,array $account): array {
+    require_once __DIR__.'/account-package-access.php';
     $grant=$state['sellerGrants'][$account['id']]??[];
     $origin=strtolower((string)($account['country']??''));
-    $enabled=($grant['enabled']??false)===true&&$origin==='hu'&&($account['originDomain']??'')==='szakmester.hu';
+    $enabled=($grant['enabled']??false)===true&&$origin==='hu'&&($account['originDomain']??'')==='szakmester.hu'
+        &&huPackageActiveTier($account)!=='';
     return ['enabled'=>$enabled,'saleLimit'=>(int)($grant['saleLimit']??0),'rentalLimit'=>(int)($grant['rentalLimit']??0)];
 }
 function marketSellerAllowed(array $state,array $account,array $product): bool {

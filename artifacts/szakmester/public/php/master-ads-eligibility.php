@@ -40,6 +40,7 @@ function masterAdsTier(string $email, ?array $packages = null): string
         require_once __DIR__.'/master-registration-core.php';
         $registration = registrationPackageForEmail($email);
         if ($registration['managed']) return in_array($registration['package']['tier'] ?? '', ['profi','maximalista'],true)
+            && !in_array($registration['package']['active'] ?? true,[false,0,'0','false','inactive','no'],true)
             ? $registration['package']['tier'] : 'none';
     }
     $today = gmdate('Y-m-d');
@@ -52,6 +53,7 @@ function masterAdsTier(string $email, ?array $packages = null): string
     if (count($matches) !== 1) return 'none';
     $package = $matches[0];
     return in_array($package['tier'] ?? null, ['profi', 'maximalista'], true)
+            && !in_array($package['active'] ?? true,[false,0,'0','false','inactive','no'],true)
             && masterAdsDate($package['startsAt'] ?? null)
             && masterAdsDate($package['endsAt'] ?? null)
             && $package['startsAt'] <= $today && $package['endsAt'] >= $today

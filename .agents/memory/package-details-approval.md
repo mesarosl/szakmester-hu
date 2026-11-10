@@ -83,3 +83,17 @@ nem megfelelően szerepel; a rövidített adatlap nem helyettesíti a kért
 szövegét vesd össze az eredeti regisztrációs és a későbbi webshopos
 utasításokkal is. Ne csak az adatfájl vagy az egyetlen árjegyzékoldal
 betöltését ellenőrizd.
+
+## Csomaghoz igazodó inaktív lehetőségek
+
+A jogosultságok forrása az oldalon szereplő Minimalista, Profi és
+Maximalista csomagleírás. Csomagválasztáskor a nem engedélyezett
+lehetőségek maradjanak láthatók, de legyenek inaktívak és ne nyíljanak meg.
+
+**Why:** A tulajdonos kifejezetten az oldalon lévő három csomagból kérte
+kivenni a feltételeket és azok alapján letiltani a nem járó lehetőségeket.
+
+**How to apply:** A kitölthető adatlapot a kiválasztott csomag korlátozza;
+a működő szolgáltatásokhoz aktív, jóváhagyott jogosultság kell. A webshopot
+ne sorold automatikusan a Maximalistához, a termék- és bérlési keretet
+pedig ne add meg pusztán egy csomagkártyára kattintás miatt.

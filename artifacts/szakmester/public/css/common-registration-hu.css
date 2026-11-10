@@ -2,6 +2,7 @@
 .account-tabs{display:flex;gap:8px;overflow-x:auto;margin:22px 0;padding:0 0 10px;border-bottom:1px solid var(--line);scrollbar-width:thin}
 .account-tab{flex:0 0 auto;min-height:44px;padding:10px 14px;border:1px solid #afc1ad;background:var(--light);color:var(--ink);font-weight:700}
 .account-tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:var(--light)}
+.account-tab:disabled,.service-link[aria-disabled=true]{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
 .account-tab:focus-visible,.service-link:focus-visible{outline:3px solid #648568;outline-offset:3px}
 .account-tab-panel{min-width:0}
 .profile-editor{margin:22px 0;padding:20px;border:1px solid #d0ddce;background:#f7fbf4}

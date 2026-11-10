@@ -476,6 +476,7 @@
         this.state.account = account;
         this.state.publicationPaused = result.publicationPaused === true;
         this.state.application = result.application && typeof result.application === "object" ? result.application : null;
+        this.state.packageAccess = result.access && typeof result.access === "object" ? result.access : null;
         this.state.campaign = result.campaign && typeof result.campaign === "object" ? result.campaign : null;
         if (!preserveEdits) {
           this.state.businessVersion = asText(result.businessVersion);
@@ -633,6 +634,7 @@
       const cap = PLANS[nextPlan].categories;
       const countryCap = PLANS[nextPlan].countries;
       return this.state.draft.listings.some((row) => row.categorySlugs.length > cap ||
+        (nextPlan === "minimalista" && asText(row.socials.twitter).trim()) ||
         Object.values(row.socials).filter((value) => asText(value).trim()).length > PLANS[nextPlan].socials ||
         (nextPlan === "minimalista" && asText(row.whatsapp).trim() && asText(row.viber).trim())) ||
         selectedListingCount(this.state.draft) > countryCap ||
@@ -723,6 +725,7 @@
             let keptSocial = 0;
             for (const platform of ["facebook", "tiktok", "instagram", "twitter", "youtube"]) {
               if (!asText(row.socials[platform]).trim()) continue;
+              if (next === "minimalista" && platform === "twitter") { row.socials[platform] = ""; continue; }
               if (keptSocial >= PLANS[next].socials) row.socials[platform] = "";
               else keptSocial += 1;
             }
@@ -1910,7 +1913,7 @@
       return `<p class="sm-help">${limit === 1 ? "Egy közösségi oldalt választhat. Másik választásához először ürítse a kitöltött hivatkozást." : "Valamennyi megadott közösségi oldal használható."}</p><div class="sm-grid">${["facebook", "tiktok", "instagram", "twitter", "youtube"].map((name) =>
         this.field(name[0].toUpperCase() + name.slice(1), `listings.${listing.country}.socials.${name}`, listing.socials[name], {
           type: "url", placeholder: "https://…", help: "A nyilvános adatlap hivatkozása.",
-          packageGroup: "social", disabled: !asText(listing.socials[name]).trim() && used >= limit,
+          packageGroup: "social", disabled: (this.state.draft.plan === "minimalista" && name === "twitter") || (!asText(listing.socials[name]).trim() && used >= limit),
         })).join("")}</div><p class="sm-help">A profiloldal megnyitásával másolja ki a pontos hivatkozást: Megosztás → Hivatkozás másolása. A YouTube-csatorna is közösségi oldal; a konkrét videó hivatkozása a videómezőben adható meg.</p>`;
     }
 
@@ -1922,7 +1925,8 @@
         const social = input.dataset.packageGroup === "social";
         const values = social ? Object.values(listing.socials) : [listing.whatsapp, listing.viber];
         const limit = social ? PLANS[this.state.draft.plan].socials : this.state.draft.plan === "minimalista" ? 1 : 2;
-        input.disabled = !input.value.trim() && values.filter((value) => asText(value).trim()).length >= limit;
+        input.disabled = (social && this.state.draft.plan === "minimalista" && input.dataset.model.endsWith(".twitter"))
+          || (!input.value.trim() && values.filter((value) => asText(value).trim()).length >= limit);
       }
     }
 
@@ -2008,13 +2012,14 @@
 
     renderOwnerDashboard() {
       const app = this.state.application || {};
-      const approved = app.status === "approved";
-      const tier = approved ? (app.package?.tier || "") : "";
+      const access = this.state.packageAccess;
+      const approved = Boolean(access?.activePlan);
+      const tier = access?.activePlan || "";
       const entitlements = approved ? PLANS[tier] : null;
       const links = approved ? [
-        { title: "Saját hirdetések és munkák", href: "/hirdetes-feladasa", enabled: entitlements?.ownAds > 0, note: entitlements?.ownAds ? `${entitlements.ownAds} aktív saját B2B hirdetés` : "Ehhez a csomaghoz nem tartozik saját B2B hirdetés." },
-        { title: "Bérbeadás", href: "/premium-shop/index.php?type=rental", enabled: Boolean(entitlements), note: "Külön, főadmin által beállított bérlési keret; a felület ellenőrzi a tényleges jogosultságot." },
-        { title: "Webshop", href: "/premium-shop/index.php", enabled: Boolean(entitlements), note: "Megvásárolt csomaghoz, a regisztráció eredeti országában; az 50/100/200 termékes keretet a főadmin állítja be." },
+        { title: "Saját hirdetések és munkák", href: "/hirdetes-feladasa", enabled: access?.services?.b2b === true, note: entitlements?.ownAds ? `${entitlements.ownAds} aktív saját B2B hirdetés` : "Ehhez a csomaghoz nem tartozik saját B2B hirdetés." },
+        { title: "Bérbeadás", href: "/master/dashboard.php?section=products&type=rental", enabled: access?.services?.rental === true, note: access?.services?.rental ? `Engedélyezett bérlési keret: ${access.rentalLimit}.` : "Nem aktív: külön főadmin által beállított bérlési keret szükséges." },
+        { title: "Webshop", href: "/master/dashboard.php?section=products&type=sale", enabled: access?.services?.shop === true, note: access?.services?.shop ? `Engedélyezett termékkeret: ${access.saleLimit}.` : "Nem aktív: megvásárolt csomag és külön főadmin-termékkeret szükséges." },
         { title: "Mesteri felület", href: "/master/dashboard.php", enabled: true, note: "Saját felület és elérhető fiókeszközök." },
       ] : [];
       return `<section class="sm-owner-dashboard"><div class="sm-owner-heading"><span class="sm-kicker">Személyes mesterfelület</span><h2>Üdvözöljük, ${escapeHtml(this.state.account.username || this.state.account.email || "mester")}.</h2>
@@ -2209,7 +2214,7 @@
       const chosen = new Set(draft.listings.map((item) => item.country));
       const supported = COUNTRIES;
       const listing = this.listing || blankListing("HU");
-      const canAddForeign = draft.plan === "maximalista" || draft.plan === "profi";
+      const canAddForeign = draft.listings.filter((row) => row.country !== "HU").length < plan.countries;
       return `<div class="sm-notice sm-notice--blue">A kiválasztott ország külön hirdetési adatlapot nyit meg, saját címmel, kapcsolatokkal, nyitvatartással, bemutatkozással és kategóriákkal. A csomagkeret: ${plan.countries === 0 ? "0 további ország" : plan.countries === 3 ? "legfeljebb 3 további ország" : "minden jelenleg elérhető ország"}.</div>
         <details class="sm-plan-details"><summary>Csomag kiválasztása vagy módosítása</summary><div class="sm-content">${this.renderPlans()}</div></details>
         <div class="sm-grid">

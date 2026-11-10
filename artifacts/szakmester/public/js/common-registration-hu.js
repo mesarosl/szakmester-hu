@@ -14,6 +14,8 @@
   const tokenPanel = document.getElementById("token-panel");
   let csrfToken = "";
   let account = null;
+  let packageAccess = null;
+  let packageAccessEpoch = 0;
   let profile = null;
   let registrationEnabled = true;
   let busy = false;
@@ -197,8 +199,51 @@
     });
   };
   const accountTabNames = ["profile","ads","b2b","shop","rental","tools","results"];
+  const packageTabNames = ["b2b","shop","rental"];
+  const tabAllowed = (name) => !packageTabNames.includes(name) || packageAccess?.services?.[name] === true;
+  const renderPackageAccess = () => {
+    packageTabNames.forEach((name) => {
+      const allowed = tabAllowed(name);
+      const tab = document.getElementById(`tab-${name}`);
+      tab.disabled = !allowed;
+      tab.setAttribute("aria-disabled", String(!allowed));
+      tab.title = allowed ? "" : "A csomaghoz tartozó aktív jogosultság vagy külön főadmin-keret szükséges.";
+      document.querySelectorAll(`#panel-${name} a.service-link`).forEach((link) => {
+        // Public browsing is not a paid account capability.
+        if ((link.getAttribute("href") || link.dataset.accessHref || "").includes("premium-shop/index.php")) return;
+        if (!allowed && link.hasAttribute("href")) { link.dataset.accessHref = link.getAttribute("href"); link.removeAttribute("href"); }
+        if (allowed && link.dataset.accessHref) link.setAttribute("href", link.dataset.accessHref);
+        link.setAttribute("aria-disabled", String(!allowed)); link.tabIndex = allowed ? 0 : -1;
+      });
+    });
+    const names = { minimalista: "Minimalista", profi: "Profi", maximalista: "Maximalista" };
+    const note = document.getElementById("account-package-status");
+    if (note) note.textContent = packageAccess
+      ? names[packageAccess.activePlan]
+        ? `Aktív csomag: ${names[packageAccess.activePlan]}. B2B-keret: ${packageAccess.rules.b2b}. Webshop: ${packageAccess.services.shop ? packageAccess.saleLimit + " termék" : "nem aktív"}. Bérbeadás: ${packageAccess.services.rental ? packageAccess.rentalLimit + " hirdetés" : "nem aktív"}.`
+        : "Még nincs aktív, jóváhagyott szakembercsomagja. A csomaghoz kötött fülek inaktívak; a saját profil és hirdetései továbbra is elérhetők."
+      : "Csomagjogosultságok ellenőrzése. Az ellenőrzésig a csomaghoz kötött fülek inaktívak.";
+    const selected = accountTabNames.find((name) => document.getElementById(`tab-${name}`).getAttribute("aria-selected") === "true");
+    if (selected && !tabAllowed(selected)) activateAccountTab("profile");
+  };
+  const loadPackageAccess = async () => {
+    const ownerId = account?.id, epoch = ++packageAccessEpoch;
+    packageAccess = null; renderPackageAccess();
+    if (!ownerId) return;
+    try {
+      const response = await fetch(new URL("../php/account-entitlements.php", endpoint), { credentials: "same-origin", cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok || !data.ok || data.accountId !== ownerId) throw Error("ACCESS");
+      if (epoch !== packageAccessEpoch || account?.id !== ownerId) return;
+      packageAccess = data.access; renderPackageAccess();
+    } catch (_) {
+      if (epoch !== packageAccessEpoch || account?.id !== ownerId) return;
+      document.getElementById("account-package-status").textContent = "A csomagjogosultságok most nem ellenőrizhetők. A védett fülek inaktívak; próbálja újra az oldal frissítésével.";
+    }
+  };
   const activateAccountTab = (name, persist = true, focus = false) => {
     if (!accountTabNames.includes(name)) name = "profile";
+    if (!tabAllowed(name)) name = "profile";
     accountTabNames.forEach((key) => {
       const tab = document.getElementById(`tab-${key}`);
       const panel = document.getElementById(`panel-${key}`);
@@ -221,15 +266,16 @@
       const tab = document.getElementById(`tab-${name}`);
       tab.addEventListener("click", () => activateAccountTab(name));
       tab.addEventListener("keydown", (event) => {
-        const current = accountTabNames.indexOf(name);
+        const enabledTabs = accountTabNames.filter(tabAllowed);
+        const current = enabledTabs.indexOf(name);
         let next = current;
-        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % accountTabNames.length;
-        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + accountTabNames.length) % accountTabNames.length;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % enabledTabs.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + enabledTabs.length) % enabledTabs.length;
         else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = accountTabNames.length - 1;
+        else if (event.key === "End") next = enabledTabs.length - 1;
         else return;
         event.preventDefault();
-        const target = accountTabNames[next];
+        const target = enabledTabs[next];
         activateAccountTab(target, true, true);
       });
     });
@@ -465,7 +511,8 @@
     } finally { refresh.disabled = false; }
   };
   document.getElementById("refresh-account-activity").addEventListener("click", loadActivity);
-  window.addEventListener("pageshow", () => { if (account && !accountPanel.hidden) loadActivity(); });
+  window.addEventListener("pageshow", () => { if (account && !accountPanel.hidden) { loadActivity(); loadPackageAccess(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && account && !accountPanel.hidden) loadPackageAccess(); });
   const showAccount = async (success = false) => {
     const ownerId = account?.id;
     showView(accountPanel); renderProfile();
@@ -497,6 +544,7 @@
     try { await loadResults(); } catch (error) { const list = document.getElementById("results-list"); list.innerHTML = ""; const retry = document.createElement("button"); retry.type = "button"; retry.className = "button button-secondary"; retry.textContent = "Eredmények újrapróbálása"; retry.addEventListener("click", () => loadResults().catch(() => showMessage(errorCopy.STORAGE, "error"))); list.append(retry); }
   };
   const clearPrivateAccountUi = () => {
+    packageAccess = null; ++packageAccessEpoch; renderPackageAccess();
     profileFormDirty = false; profilePhotoData = ""; profileAvatar = "";
     document.getElementById("profile-edit-form").reset();
     document.getElementById("profile-photo-preview").removeAttribute("src");
@@ -523,6 +571,8 @@
     const nextAccount = data.account || null;
     if (account?.id !== nextAccount?.id) clearPrivateAccountUi();
     account = nextAccount; profile = data.profile || null;
+    packageAccess = null; ++packageAccessEpoch; renderPackageAccess();
+    if (account) void loadPackageAccess();
     if (demo) { showView(completePanel); document.getElementById("demo-warning").hidden = false; document.querySelector("#complete-form button[type=submit]").disabled = true; document.querySelectorAll("#complete-form input,#complete-form select").forEach((el) => { el.disabled = true; }); return; }
     if (account) { await showAccount(false); return; }
     if (privateTokens.email_start) { showView(completePanel); return; }

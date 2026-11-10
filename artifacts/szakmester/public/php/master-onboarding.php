@@ -49,6 +49,10 @@ try {
             'businessVersion'=>masterBusinessVersion($saved),'businessSavedAt'=>$saved['businessRecord']['savedAt']??null,
             'companyId'=>$saved['businessRecord']['id']??null,
             'application' => $account ? registrationApplication($account['id'], registrationCountry()) : null,
+            'access' => $account && huLiveLaunchEnabled() ? (static function()use($account) {
+                require_once __DIR__.'/account-package-access.php';
+                return huAccountPackageAccess($account);
+            })() : null,
             'campaign' => registrationCampaign(registrationCountry(),$account),
             'publicationPaused' => !huLiveLaunchEnabled(),
             'imageUploadAvailable' => function_exists('imagewebp'),
