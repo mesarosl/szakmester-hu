@@ -3515,3 +3515,59 @@ mtime_ms = 1794231660145
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/916c4018-be55-4060-bffc-12802725cfb7/5261a96d-5e07-482a-b9ce-203ad7b593ba"
 storage_version_token = "1794231686383012"
 content_type = "text/html"
+
+[[outputs]]
+id = "UQI7WC3fMwzia0kYfuee5"
+uri = "file://generated-artifacts/registration-review/regisztracio-lepesrol-lepesre.html"
+type = "html"
+title = "Regisztráció — minden lépés, 24 képpel"
+description = "Megnyitható képes útmutató: általános regisztráció, összes privát hivatalos cégadat, külön számlázás, nyilvános adatlap, média, összegzés és ellenőrzési eredmények. Csak próbaadatok."
+logical_id = "34cb2611-411b-4f97-b0a5-51993a62fefb"
+content_hash = "sha256:361df9480523bd43eec14c4372e3d75e20682e22a7c6bbeda4b2aaa766e33ebf"
+size = 4663716
+mtime_ms = 1794310223129
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/34cb2611-411b-4f97-b0a5-51993a62fefb/90a34a6a-ac91-472b-970c-19157e550573"
+storage_version_token = "1794310236259069"
+content_type = "text/html"
+
+[[outputs]]
+id = "RHgZ18AUM4560gyByEkGl"
+uri = "file://generated-artifacts/registration-review/03-privat-cegazonositas-es-cim.png"
+type = "image"
+title = "Privát cégadatok 1 — hivatalos azonosítás"
+description = "A tényleges szakember/cég űrlap hivatalos azonosító mezői. Kitalált próbaadatok; ezek nem kerülnek automatikusan a hirdetésbe."
+logical_id = "7e19c347-3b0b-4e2b-91f2-e1ff8b5e0bce"
+content_hash = "sha256:83725bab23551ead9f3a9961b97ee821cfb9fff2398f73025d8316cb061fc0b7"
+size = 185344
+mtime_ms = 1794309171701
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7e19c347-3b0b-4e2b-91f2-e1ff8b5e0bce/e82638b8-3c88-47dd-a016-106e8f138794"
+storage_version_token = "1794310237377021"
+content_type = "image/png"
+
+[[outputs]]
+id = "_e4ZOd_UWMPVMqFkpvsGw"
+uri = "file://generated-artifacts/registration-review/04-privat-kulon-szamlazasi-cim.png"
+type = "image"
+title = "Privát cégadatok 2 — székhely és számlázás"
+description = "A székhely és a külön megadható számlázási adatok képe, kizárólag próbaadatokkal."
+logical_id = "091cf34b-e732-4318-808e-54ef7eabcc23"
+content_hash = "sha256:fea3ee251f3e0db90534c963224e829c31f446e1c095aa058a3ead08b4b1cbf5"
+size = 119688
+mtime_ms = 1794309171813
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/091cf34b-e732-4318-808e-54ef7eabcc23/3173fe80-5d63-4b60-8740-c37ad5191845"
+storage_version_token = "1794310238597621"
+content_type = "image/png"
+
+[[outputs]]
+id = "yfzNtAUDKYi3Buos-7TQV"
+uri = "file://generated-artifacts/registration-review/05-privat-kapcsolatok-es-nyilatkozatok.png"
+type = "image"
+title = "Privát cégadatok 3 — kapcsolatok és nyilatkozatok"
+description = "Belső elérhetőségek, kötelező nyilatkozatok és a tényleges mentés. Az összes további lépés a 24 képes útmutatóban található."
+logical_id = "6f9b7b42-abd4-45d0-987f-ef8f594cfc39"
+content_hash = "sha256:b6b9c59554927dd8c5226e562786266fd3e7bdb3a7db5901bf6eccf3c4a2852f"
+size = 145032
+mtime_ms = 1794309171921
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6f9b7b42-abd4-45d0-987f-ef8f594cfc39/e781be23-25b8-416b-8970-42beb3d3f547"
+storage_version_token = "1794310239655536"
+content_type = "image/png"
