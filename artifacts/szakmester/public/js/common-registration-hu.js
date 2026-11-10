@@ -20,6 +20,11 @@
   let selectedAvatar = "";
   let photoData = "";
   let photoObjectUrl = "";
+  let profileFormDirty = false;
+  let profileAvatar = "";
+  let profilePhotoData = "";
+  let activitySelectedKind = "master";
+  let activityLoaded = false;
   const url = new URL(window.location.href);
   const privateTokens = {
     email_start: url.searchParams.get("email_start") || "",
@@ -37,7 +42,9 @@
     INPUT: "Ellenőrizze a megadott adatokat, majd próbálja újra.",
     BIRTH: "Adjon meg érvényes születési dátumot.",
     PHOTO: "A profilkép nem megfelelő. JPG, PNG vagy WEBP képet válasszon, legfeljebb 2 MB méretben.",
-    LOGIN: "A belépés nem sikerült. Ellenőrizze az e-mail-címet és a jelszót.",
+    LOGIN: "A belépés nem sikerült. Ellenőrizze az e-mail-címet vagy telefonszámot és a jelszót.",
+    PHONE_IN_USE: "Ezt a telefonszámot már egy másik fiók használja. Adjon meg másik telefonszámot.",
+    PASSWORD: "A jelenlegi jelszó nem megfelelő. Ellenőrizze, majd próbálja újra.",
     TOKEN: "A biztonsági hivatkozás érvénytelen vagy lejárt. Kérjen új levelet.",
     MAIL: "A levelet most nem sikerült elküldeni. Próbálja meg később.",
     LIMIT: "Túl sok próbálkozás történt. Várjon egy kicsit, majd próbálja újra.",
@@ -54,6 +61,7 @@
   const clearMessage = () => { statusBox.textContent = ""; statusBox.removeAttribute("data-kind"); };
   const setBusy = (value) => {
     busy = value;
+    document.querySelectorAll("#profile-edit-form input,#profile-edit-form select").forEach((input) => { input.disabled = value; });
     document.querySelectorAll("button[type=submit],#logout-button").forEach((button) => {
       button.disabled = value || (!registrationEnabled && Boolean(button.closest("#start-form"))) || (demo && Boolean(button.closest("#complete-form")));
     });
@@ -188,6 +196,92 @@
       } catch (_) { error.textContent = errorCopy.PHOTO; }
     });
   };
+  const accountTabNames = ["profile","ads","b2b","shop","rental","tools","results"];
+  const activateAccountTab = (name, persist = true, focus = false) => {
+    if (!accountTabNames.includes(name)) name = "profile";
+    accountTabNames.forEach((key) => {
+      const tab = document.getElementById(`tab-${key}`);
+      const panel = document.getElementById(`panel-${key}`);
+      const active = key === name;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+    });
+    if (persist) persistAccountState(name, activitySelectedKind);
+    if (focus) document.getElementById(`tab-${name}`).focus();
+  };
+  const initAccountTabs = () => {
+    const hashState = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const queryTab = new URLSearchParams(window.location.search).get("accountTab");
+    const hashTab = hashState.get("account-tab");
+    const hashKind = hashState.get("activity-kind");
+    if (["master","job","worker"].includes(hashKind)) activitySelectedKind = hashKind;
+    const initial = accountTabNames.includes(hashTab) ? hashTab : accountTabNames.includes(queryTab) ? queryTab : "profile";
+    accountTabNames.forEach((name) => {
+      const tab = document.getElementById(`tab-${name}`);
+      tab.addEventListener("click", () => activateAccountTab(name));
+      tab.addEventListener("keydown", (event) => {
+        const current = accountTabNames.indexOf(name);
+        let next = current;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % accountTabNames.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + accountTabNames.length) % accountTabNames.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = accountTabNames.length - 1;
+        else return;
+        event.preventDefault();
+        const target = accountTabNames[next];
+        activateAccountTab(target, true, true);
+      });
+    });
+    activateAccountTab(initial, false);
+  };
+  const initProfileEditor = () => {
+    const form = document.getElementById("profile-edit-form");
+    const country = form.elements.residenceCountry;
+    Array.from(document.querySelector("#complete-form [name=residenceCountry]").options).slice(1).forEach((option) => appendOption(country, option.value, option.textContent));
+    const makeProfileChoices = (kind, holder, prefix, label) => {
+      for (let i = 1; i <= 20; i += 1) {
+        const id = `${prefix}-${i}`;
+        const choice = document.createElement("label"); choice.className = "avatar-choice";
+        const input = document.createElement("input"); input.type = "radio"; input.name = "profile-avatar-choice"; input.value = id; input.setAttribute("aria-label", `${label} ${i}`);
+        input.addEventListener("change", () => {
+          profileAvatar = id; profilePhotoData = "";
+          document.getElementById("profile-avatar-id").value = id;
+          document.getElementById("profile-avatar-error").textContent = "";
+          document.getElementById("profile-photo-preview").hidden = true;
+          document.getElementById("profile-photo-current").hidden = true;
+          profileFormDirty = true;
+        });
+        choice.append(input); choice.insertAdjacentHTML("beforeend", svg(kind, i - 1)); holder.append(choice);
+      }
+    };
+    makeProfileChoices("icon", document.getElementById("profile-avatar-icons"), "icon", "Ikon");
+    makeProfileChoices("face", document.getElementById("profile-avatar-faces"), "face", "Illusztrált arc");
+    const panels = { icons: document.getElementById("profile-avatar-icons"), faces: document.getElementById("profile-avatar-faces"), upload: document.getElementById("profile-avatar-upload") };
+    document.querySelectorAll("[data-profile-avatar-tab]").forEach((tab) => tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-profile-avatar-tab]").forEach((item) => item.classList.toggle("is-active", item === tab));
+      Object.entries(panels).forEach(([key, panel]) => { panel.hidden = key !== tab.dataset.profileAvatarTab; });
+    }));
+    document.getElementById("profile-photo-file").addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0]; if (!file) return;
+      const error = document.getElementById("profile-avatar-error");
+      if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) { error.textContent = errorCopy.PHOTO; event.target.value = ""; return; }
+      try {
+        const photoOwner = account?.id;
+        const selectedPhoto = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+        if (!photoOwner || account?.id !== photoOwner) return;
+        profilePhotoData = selectedPhoto;
+        profileAvatar = "photo"; document.getElementById("profile-avatar-id").value = "photo"; error.textContent = "";
+        form.querySelectorAll('input[name="profile-avatar-choice"]').forEach((input) => { input.checked = false; });
+        const preview = document.getElementById("profile-photo-preview"); preview.src = profilePhotoData; preview.hidden = false;
+        document.getElementById("profile-photo-current").hidden = true;
+        document.getElementById("profile-photo-name").textContent = file.name;
+        profileFormDirty = true;
+      } catch (_) { error.textContent = errorCopy.PHOTO; }
+    });
+    form.addEventListener("input", () => { profileFormDirty = true; });
+    form.addEventListener("change", () => { profileFormDirty = true; });
+  };
   const renderProfile = () => {
     const details = document.getElementById("profile-details"); details.replaceChildren();
     const avatarBox = document.getElementById("account-selected-avatar");
@@ -205,7 +299,21 @@
       dt.textContent = label; dd.textContent = value === null || value === undefined || value === "" ? "Nincs megadva" : String(value); row.append(dt,dd); details.append(row);
     });
     document.getElementById("account-email-heading").textContent = account && account.email ? account.email : "Fiókadatok";
-    const phone = document.querySelector("#phone-form [name=phone]"); phone.value = profile && profile.phone ? profile.phone : "";
+    const phone = document.querySelector("#phone-form [name=phone]");
+    if (document.activeElement !== phone) phone.value = profile && profile.phone ? profile.phone : "";
+    const editor = document.getElementById("profile-edit-form");
+    if (profile && editor && !profileFormDirty && !editor.contains(document.activeElement)) {
+      ["firstName","lastName","birthDate","residenceCountry","county","city","street","houseNumber","phone"].forEach((key) => {
+        if (editor.elements[key]) editor.elements[key].value = profile[key] || "";
+      });
+      profileAvatar = profile.avatarId || "";
+      document.getElementById("profile-avatar-id").value = profileAvatar;
+      editor.querySelectorAll('input[name="profile-avatar-choice"]').forEach((input) => { input.checked = input.value === profileAvatar; });
+      document.getElementById("profile-photo-current").hidden = !profile.hasPhoto;
+      document.getElementById("profile-photo-name").textContent = "A jelenlegi profilkép megtartható.";
+      document.getElementById("profile-photo-preview").hidden = true;
+      document.getElementById("profile-avatar-error").textContent = "";
+    }
   };
   const resultText = (item) => {
     const date = item.completedAt ? new Date(item.completedAt).toLocaleString("hu-HU") : "Dátum nincs megadva";
@@ -234,82 +342,187 @@
     });
   };
   const loadResults = async () => {
+    const ownerId = account?.id;
     const data = await jsonRequest("results");
+    if (!ownerId || account?.id !== ownerId || accountPanel.hidden) return;
     renderResults(Array.isArray(data.results) ? data.results : []);
   };
   const activityKinds = {
-    master: { title: "Szakember / Cég regisztráció", href: "/mester-adatlap-feladas.php", action: "Szakember / Cég hirdetése" },
-    job: { title: "Megbízás / Feladat hirdetése", href: "/munka-feladas.php", action: "Új feladat feladása" },
-    worker: { title: "Álláskeresői profil / Hirdetés", href: "/munkakereso-jelentkezes.php", action: "Álláskeresői hirdetés feladása" }
+    master: { title: "Szakember / Cég", fullTitle: "Szakember / Cég regisztráció", href: "/mester-adatlap-feladas.php", action: "Szakember / Cég hirdetése" },
+    job: { title: "Munkák / feladatok", fullTitle: "Megbízás / Feladat hirdetése", href: "/munka-feladas.php", action: "Új feladat feladása" },
+    worker: { title: "Álláskereső", fullTitle: "Álláskeresői profil / Hirdetés", href: "/munkakereso-jelentkezes.php", action: "Álláskeresői hirdetés feladása" }
+  };
+  const activityKindOrder = ["master", "job", "worker"];
+  const persistAccountState = (outer = "ads", kind = activitySelectedKind) => {
+    const safeOuter = accountTabNames.includes(outer) ? outer : "profile";
+    const safeKind = activityKindOrder.includes(kind) ? kind : "master";
+    window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}#account-tab=${safeOuter}&activity-kind=${safeKind}`);
+  };
+  const activateActivityKind = (kind, persist = true, focus = false) => {
+    if (!activityKindOrder.includes(kind)) kind = "master";
+    activitySelectedKind = kind;
+    activityKindOrder.forEach((key) => {
+      const tab = document.getElementById(`activity-tab-${key}`);
+      const panel = document.getElementById(`activity-panel-${key}`);
+      if (!tab || !panel) return;
+      const active = key === kind;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+    });
+    if (persist) persistAccountState("ads", kind);
+    if (focus) document.getElementById(`activity-tab-${kind}`)?.focus();
+  };
+  const initActivityTabs = () => {
+    const tablist = document.getElementById("activity-kind-tabs");
+    const panels = document.getElementById("activity-kind-panels");
+    activityKindOrder.forEach((kind) => {
+      const config = activityKinds[kind];
+      const tab = document.createElement("button");
+      tab.type = "button"; tab.id = `activity-tab-${kind}`; tab.className = `activity-kind-tab activity-kind-${kind}`;
+      tab.dataset.kind = kind; tab.setAttribute("role", "tab"); tab.setAttribute("aria-controls", `activity-panel-${kind}`);
+      const label = document.createElement("span"); label.textContent = config.title;
+      const count = document.createElement("span"); count.id = `activity-count-${kind}`; count.className = "activity-kind-count"; count.textContent = "0"; count.setAttribute("aria-label", "Hirdetések száma");
+      tab.append(label, count);
+      tab.addEventListener("click", () => activateActivityKind(kind));
+      tab.addEventListener("keydown", (event) => {
+        const current = activityKindOrder.indexOf(kind);
+        let next = current;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % activityKindOrder.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + activityKindOrder.length) % activityKindOrder.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = activityKindOrder.length - 1;
+        else return;
+        event.preventDefault();
+        activateActivityKind(activityKindOrder[next], true, true);
+      });
+      tablist.append(tab);
+      const panel = document.createElement("section");
+      panel.id = `activity-panel-${kind}`; panel.className = `activity-kind-panel activity-${kind}`;
+      panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", tab.id); panel.tabIndex = 0;
+      const loading = document.createElement("p"); loading.className = "activity-pending"; loading.textContent = "A hirdetési adatok betöltése folyamatban.";
+      panel.append(loading); panels.append(panel);
+    });
+    activateActivityKind(activitySelectedKind, false);
+  };
+  const renderActivityGroups = (groups) => {
+    const labels = { pending: "Jóváhagyásra vár", approved: "Jóváhagyott", rejected: "Elutasított", draft: "Piszkozat", suspended: "Szüneteltetett", excluded: "Kizárt", deleted: "Törölt" };
+    activityKindOrder.forEach((kind) => {
+      const group = groups.find((row) => row && row.kind === kind);
+      const config = activityKinds[kind];
+      const panel = document.getElementById(`activity-panel-${kind}`);
+      const items = Array.isArray(group?.items) ? group.items : [];
+      const countValue = Number(group?.count);
+      const count = Number.isFinite(countValue) && group?.count !== null && group?.count !== undefined ? countValue : items.length;
+      document.getElementById(`activity-count-${kind}`).textContent = String(count);
+      document.getElementById(`activity-tab-${kind}`).setAttribute("aria-label", `${config.title}, ${count} hirdetés`);
+      panel.replaceChildren();
+      if (!group) {
+        const unavailable = document.createElement("p"); unavailable.className = "activity-group-error"; unavailable.textContent = "A kategória adatai nem érhetők el. Próbálja meg frissíteni."; panel.append(unavailable);
+      } else {
+        if (group.error) {
+          const error = document.createElement("p"); error.className = "activity-group-error"; error.textContent = String(group.error); panel.append(error);
+        }
+        const summary = document.createElement("p"); summary.className = "activity-kind-summary";
+        summary.textContent = `${count} hirdetés · ${Number(group.publishedCount) || 0} nyilvános · ${Number(group.placementCount) || 0} megjelenési hely`;
+        panel.append(summary);
+        items.forEach((item) => {
+          const entry = document.createElement("article"); entry.className = "activity-entry";
+          const title = document.createElement("strong"); title.textContent = item.title || "Cím nélküli hirdetés"; entry.append(title);
+          const status = document.createElement("p"); status.textContent = labels[item.status] || "Ellenőrzés alatt"; entry.append(status);
+          if (typeof item.editUrl === "string" && item.editUrl.startsWith("/hirdetes-szerkesztes.php?")) {
+            const edit = document.createElement("a"); edit.href = item.editUrl; edit.textContent = "Szerkesztés / javítás"; entry.append(edit);
+          }
+          for (const place of Array.isArray(item.placements) ? item.placements : []) {
+            if (typeof place.url !== "string" || !place.url.startsWith("/") || place.url.startsWith("//")) continue;
+            const link = document.createElement("a"); link.href = place.url; link.textContent = "Megtekintés: " + (place.label || "Hirdetés"); entry.append(link);
+          }
+          panel.append(entry);
+        });
+        if (!items.length && !group.error) {
+          const empty = document.createElement("p"); empty.className = "activity-empty"; empty.textContent = "Ebben a hirdetéstípusban még nincs saját hirdetése."; panel.append(empty);
+        }
+      }
+      const create = document.createElement("a"); create.href = config.href; create.className = "activity-create"; create.textContent = config.action; panel.append(create);
+    });
+    activityLoaded = true;
+    activateActivityKind(activitySelectedKind, false);
   };
   const loadActivity = async () => {
-    const list = document.getElementById("account-activity-groups");
+    const status = document.getElementById("activity-load-status");
     const refresh = document.getElementById("refresh-account-activity");
     const ownerId = account?.id;
-    list.textContent = "Saját hirdetéseinek betöltése…"; refresh.disabled = true;
+    status.textContent = "Saját hirdetéseinek betöltése…"; refresh.disabled = true;
     try {
       const response = await fetch(new URL("../php/account-activity.php", endpoint), { credentials: "same-origin", cache: "no-store" });
       const data = await response.json();
       if (!response.ok || !data.ok || data.account?.id !== ownerId || !Array.isArray(data.groups)) throw Error("ACTIVITY");
       if (account?.id !== ownerId || accountPanel.hidden) return;
-      list.replaceChildren();
-      for (const kind of ["master", "job", "worker"]) {
-        const group = data.groups.find(row => row.kind === kind), config = activityKinds[kind];
-        const card = document.createElement("section"); card.className = "activity-card activity-" + kind;
-        const heading = document.createElement("h4"); heading.textContent = config.title; card.append(heading);
-        const summary = document.createElement("p");
-        summary.textContent = !group || group.error ? group?.error || "Az adatok nem érhetők el."
-          : `${group.count} hirdetés · ${group.publishedCount} nyilvános · ${group.placementCount} megjelenési hely`;
-        card.append(summary);
-        for (const item of group?.items || []) {
-          const entry = document.createElement("div"); entry.className = "activity-entry";
-          const title = document.createElement("strong"); title.textContent = item.title; entry.append(title);
-          const status = document.createElement("p");
-          const labels = { pending: "Jóváhagyásra vár", approved: "Jóváhagyott", rejected: "Elutasított", draft: "Piszkozat", suspended: "Szüneteltetett", excluded: "Kizárt", deleted: "Törölt" };
-          status.textContent = labels[item.status] || "Ellenőrzés alatt"; entry.append(status);
-          if (typeof item.editUrl === "string" && item.editUrl.startsWith("/hirdetes-szerkesztes.php?")) {
-            const edit = document.createElement("a"); edit.href = item.editUrl; edit.textContent = "Szerkesztés / javítás"; entry.append(edit);
-          }
-          for (const place of item.placements || []) {
-            // Only server-generated, local public listing links are accepted.
-            if (typeof place.url !== "string" || !place.url.startsWith("/") || place.url.startsWith("//")) continue;
-            const link = document.createElement("a"); link.href = place.url; link.textContent = "Megtekintés: " + place.label; entry.append(link);
-          }
-          card.append(entry);
-        }
-        const create = document.createElement("a"); create.href = config.href; create.className = "activity-create"; create.textContent = config.action; card.append(create);
-        list.append(card);
-      }
+      renderActivityGroups(data.groups);
+      status.textContent = activityLoaded ? "A hirdetési adatok frissültek." : "";
     } catch (_) {
-      if (account?.id === ownerId) list.textContent = "A hirdetések most nem tölthetők be. A Frissítés gombbal újrapróbálhatja; a mentett hirdetései nem változtak.";
+      if (account?.id === ownerId) status.textContent = "A hirdetések most nem tölthetők be. A megjelenített adatok változatlanok; Frissítés gombbal újrapróbálhatja.";
     } finally { refresh.disabled = false; }
   };
   document.getElementById("refresh-account-activity").addEventListener("click", loadActivity);
-  window.addEventListener("pageshow", event => { if (event.persisted && account && !accountPanel.hidden) loadActivity(); });
+  window.addEventListener("pageshow", () => { if (account && !accountPanel.hidden) loadActivity(); });
   const showAccount = async (success = false) => {
+    const ownerId = account?.id;
     showView(accountPanel); renderProfile();
     await loadActivity();
+    if (!ownerId || account?.id !== ownerId || accountPanel.hidden) return;
     const photoBox = document.getElementById("account-photo");
     photoBox.hidden = !(profile && profile.hasPhoto);
     if (profile && profile.hasPhoto) {
       try {
         const photoUrl = new URL(endpoint.href); photoUrl.searchParams.set("action", "photo");
         const photoResponse = await fetch(photoUrl.href, { credentials: "same-origin", cache: "no-store" });
+        if (account?.id !== ownerId || accountPanel.hidden) return;
         if (photoResponse.ok && photoResponse.headers.get("content-type")?.startsWith("image/")) {
           if (photoObjectUrl) URL.revokeObjectURL(photoObjectUrl);
           photoObjectUrl = URL.createObjectURL(await photoResponse.blob());
-          document.getElementById("account-photo-image").src = photoObjectUrl;
+            document.getElementById("account-photo-image").src = photoObjectUrl;
+            const currentHolder = document.getElementById("profile-photo-current");
+            currentHolder.replaceChildren();
+            const currentImage = document.createElement("img");
+            currentImage.className = "profile-avatar-current";
+            currentImage.alt = "Jelenlegi privát profilkép";
+            currentImage.src = photoObjectUrl;
+            currentHolder.append(currentImage);
+            if (!profileFormDirty && profile.avatarId === "photo") currentHolder.hidden = false;
         } else photoBox.hidden = true;
       } catch (_) { photoBox.hidden = true; }
     }
     if (success) showMessage("Sikeres regisztráció. Fiókja elkészült, a mentett adatok ezen az oldalon tekinthetők meg.", "success");
     try { await loadResults(); } catch (error) { const list = document.getElementById("results-list"); list.innerHTML = ""; const retry = document.createElement("button"); retry.type = "button"; retry.className = "button button-secondary"; retry.textContent = "Eredmények újrapróbálása"; retry.addEventListener("click", () => loadResults().catch(() => showMessage(errorCopy.STORAGE, "error"))); list.append(retry); }
   };
+  const clearPrivateAccountUi = () => {
+    profileFormDirty = false; profilePhotoData = ""; profileAvatar = "";
+    document.getElementById("profile-edit-form").reset();
+    document.getElementById("profile-photo-preview").removeAttribute("src");
+    document.getElementById("profile-photo-preview").hidden = true;
+    document.getElementById("profile-photo-current").replaceChildren();
+    document.getElementById("profile-photo-current").hidden = true;
+    document.getElementById("account-photo-image").removeAttribute("src");
+    document.getElementById("account-photo").hidden = true;
+    document.getElementById("account-selected-avatar").replaceChildren();
+    document.getElementById("profile-details").replaceChildren();
+    document.getElementById("results-list").replaceChildren();
+    activityLoaded = false;
+    activityKindOrder.forEach((kind) => {
+      document.getElementById(`activity-panel-${kind}`)?.replaceChildren();
+      const count = document.getElementById(`activity-count-${kind}`);
+      if (count) count.textContent = "0";
+    });
+    if (photoObjectUrl) { URL.revokeObjectURL(photoObjectUrl); photoObjectUrl = ""; }
+  };
   const loadStatus = async () => {
     const data = await jsonRequest("status");
     csrfToken = data.csrfToken || csrfToken;
     registrationEnabled = data.registrationEnabled !== false;
-    account = data.account || null; profile = data.profile || null;
+    const nextAccount = data.account || null;
+    if (account?.id !== nextAccount?.id) clearPrivateAccountUi();
+    account = nextAccount; profile = data.profile || null;
     if (demo) { showView(completePanel); document.getElementById("demo-warning").hidden = false; document.querySelector("#complete-form button[type=submit]").disabled = true; document.querySelectorAll("#complete-form input,#complete-form select").forEach((el) => { el.disabled = true; }); return; }
     if (account) { await showAccount(false); return; }
     if (privateTokens.email_start) { showView(completePanel); return; }
@@ -354,7 +567,7 @@
     showMessage("Ha a megadott cím fogadhat regisztrációs levelet, hamarosan megérkezik. Kérjük, ellenőrizze a beérkező leveleket és a levélszemét mappát.", "success");
     document.getElementById("start-form").reset();
   });
-  submitAction(document.getElementById("login-form"), "login", (form) => ({ email: form.elements.email.value.trim(), password: form.elements.password.value }), async () => { await loadStatus(); });
+  submitAction(document.getElementById("login-form"), "login", (form) => ({ identifier: form.elements.identifier.value.trim(), password: form.elements.password.value }), async () => { await loadStatus(); });
   document.getElementById("complete-form").addEventListener("submit", async (event) => {
     event.preventDefault(); const form = event.currentTarget;
     if (demo || busy || !form.reportValidity()) return;
@@ -372,11 +585,47 @@
     finally { setBusy(false); }
   });
   submitAction(document.getElementById("phone-form"), "profile", (form) => ({ phone: form.elements.phone.value.trim() }), async () => { await loadStatus(); showMessage("A telefonszám mentése sikerült.", "success"); });
+  submitAction(document.getElementById("profile-edit-form"), "profile-save", (form) => {
+    const payload = {
+      firstName: form.elements.firstName.value.trim(),
+      lastName: form.elements.lastName.value.trim(),
+      birthDate: form.elements.birthDate.value,
+      residenceCountry: form.elements.residenceCountry.value,
+      county: form.elements.county.value.trim(),
+      city: form.elements.city.value.trim(),
+      street: form.elements.street.value.trim(),
+      houseNumber: form.elements.houseNumber.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      avatarId: profileAvatar || profile?.avatarId || ""
+    };
+    if (payload.avatarId === "photo" && profilePhotoData) payload.photoData = profilePhotoData;
+    return payload;
+  }, async () => {
+    profileFormDirty = false;
+    profilePhotoData = "";
+    document.getElementById("profile-edit-form").reset();
+    await loadStatus();
+    showMessage("A profiladatok mentése sikerült.", "success");
+  });
+  document.getElementById("password-change-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (busy || !form.reportValidity()) return;
+    if (form.elements.password.value.length < 12) { showMessage("Az új jelszó legalább 12 karakter legyen.", "error"); return; }
+    if (form.elements.password.value !== form.elements.confirm.value) { showMessage("A két új jelszó nem egyezik.", "error"); return; }
+    clearMessage(); setBusy(true);
+    try {
+      await jsonRequest("password-change", { currentPassword: form.elements.currentPassword.value, password: form.elements.password.value });
+      form.reset();
+      showMessage("A jelszó módosítása sikerült. Ez a munkamenet aktív maradt; a többi munkamenet kijelentkezett.", "success");
+    } catch (error) { showMessage(errorCopy[error.message] || errorCopy.STORAGE, "error"); }
+    finally { setBusy(false); }
+  });
   submitAction(document.getElementById("reset-request-form"), "reset-request", () => ({ email: account && account.email }), async () => { await loadStatus(); showMessage(account && account.role === "master" ? "Ha a fiókhoz tartozó cím fogadhat levelet, elküldtük a jelszó-visszaállítás megerősítő hivatkozását. A visszaállító link a megerősítés után 35 perccel válik elérhetővé." : "Ha a fiókhoz tartozó cím fogadhat levelet, elküldtük a jelszó-visszaállító hivatkozást.", "success"); });
   submitAction(document.getElementById("email-change-form"), "email-change", (form) => ({ email: form.elements.email.value.trim(), password: form.elements.password.value }), async () => { await loadStatus(); document.getElementById("email-change-form").reset(); showMessage("Ha az új cím használható, elküldtük a megerősítő levelet. A címváltás csak a levélben található hivatkozással fejeződik be.", "success"); });
   document.getElementById("logout-button").addEventListener("click", async () => {
     if (busy) return; setBusy(true);
-    try { await jsonRequest("logout", {}); account = null; profile = null; document.getElementById("account-activity-groups").replaceChildren(); showView(startPanel); showMessage("Sikeresen kilépett.", "success"); }
+    try { await jsonRequest("logout", {}); clearPrivateAccountUi(); account = null; profile = null; showView(startPanel); showMessage("Sikeresen kilépett.", "success"); }
     catch (error) { showMessage(errorCopy[error.message] || errorCopy.STORAGE, "error"); }
     finally { setBusy(false); }
   });
@@ -421,7 +670,7 @@
   submitAction(document.getElementById("guest-reset-form"), "reset-request", (form) => ({email:form.elements.email.value.trim()}), async () => {
     showMessage("Ha a megadott címhez tartozik fiók, elküldtük a jelszó megújításához szükséges levelet.", "success");
   });
-  initDateAndCountries(); initAvatar();
+  initDateAndCountries(); initAvatar(); initAccountTabs(); initActivityTabs(); initProfileEditor();
   const tokenAction = initToken();
   loadStatus().then(() => {
     if (tokenAction) showView(tokenPanel);

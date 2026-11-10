@@ -8,7 +8,9 @@
   const accountStatus = document.getElementById("suite-account-status");
   const tabs = [...root.querySelectorAll("[data-tab]")];
   let context = null;
-  let activeTab = "sos";
+  const entryQuery = new URLSearchParams(window.location.search);
+  const entrySection = entryQuery.get("section");
+  let activeTab = ["sos", "brigades", "products"].includes(entrySection) ? entrySection : "sos";
   let busy = false;
   let searchTimer = 0;
   let formDirty = false;
@@ -237,6 +239,15 @@
     panel.innerHTML = activeTab === "sos" ? sosView() : activeTab === "brigades" ? brigadesView() : productsView();
     panel.querySelectorAll('form[data-form="product-save"]').forEach((form) => {
       const product = context?.products?.find((item) => String(item.id) === form.dataset.editId);
+      const entryType = entryQuery.get("type");
+      if (!product && ["sale", "rental"].includes(entryType)) {
+        const tradeType = form.querySelector('[name="trade_type"]');
+        if (tradeType) tradeType.value = entryType;
+        const priceLabel = form.querySelector("#price-label");
+        if (priceLabel) priceLabel.textContent = entryType === "rental"
+          ? (form.querySelector('[name="rentalUnit"]')?.value === "hour" ? "Óradíj (Ft)" : "Napidíj (Ft)")
+          : "Ár (Ft)";
+      }
       populateProductCategories(form, product?.category_key || product?.categoryKey || "");
       paintImagePreviews(form);
     });

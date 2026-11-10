@@ -20,10 +20,10 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Regisztráció · <?= $huEsc($huBrand) ?></title>
-  <link rel="stylesheet" href="/css/common-registration-hu.css?v=account-activity-1">
+  <link rel="stylesheet" href="/css/common-registration-hu.css?v=account-tabs-20261110-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
-  <script defer src="/js/common-registration-hu.js?v=ad-revisions-1"></script>
+  <script defer src="/js/common-registration-hu.js?v=account-tabs-20261110-1"></script>
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
@@ -67,13 +67,13 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
         <button class="button button-primary field-wide" type="submit">Regisztrációs levél kérése</button>
       </form>
       <div class="divider"><span>már van fiókja?</span></div>
-      <button id="show-login" class="text-button" type="button">Belépés e-mail-címmel</button>
+      <button id="show-login" class="text-button" type="button">Belépés</button>
     </section>
 
     <section id="login-panel" class="panel" hidden>
       <div class="section-heading"><span class="step-number">↗</span><div><p class="eyebrow">Visszatérés</p><h2>Belépés</h2></div></div>
       <form id="login-form" class="form-grid">
-        <label class="field field-wide">E-mail-cím<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label class="field field-wide">E-mail-cím vagy telefonszám<input name="identifier" type="text" autocomplete="username" required maxlength="200"></label>
         <label class="field field-wide">Jelszó<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
         <button class="button button-primary field-wide" type="submit">Belépés</button>
       </form>
@@ -131,24 +131,86 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
     </section>
 
     <section id="account-panel" class="panel account-panel" hidden>
-      <div class="success-banner"><span class="success-mark" aria-hidden="true">✓</span><div><p class="eyebrow">Sikeres regisztráció</p><h2>Fiókja elkészült.</h2><p>Az alapadatok privát fiókadatként maradnak kezelve.</p></div></div>
+      <div class="success-banner"><span class="success-mark" aria-hidden="true">✓</span><div><p class="eyebrow">Személyes fiók</p><h2>Üdvözöljük a fiókjában.</h2><p>Profilja és hirdetései egy helyen, saját hozzáféréssel.</p></div></div>
       <div class="account-top"><div><p class="eyebrow">Személyes fiók</p><h2 id="account-email-heading">Fiókadatok</h2></div><button id="logout-button" class="button button-secondary" type="button">Kilépés</button></div>
-      <section class="account-activity" aria-labelledby="account-activity-title">
-        <h3 id="account-activity-title">Hirdetéseim és megjelenéseim</h3>
-        <p class="results-note">Ugyanebből a fiókból mindhárom lehetőséget használhatja. Másnak feladott hirdetésnél is Ön fogadja a megkereséseket. A nyilvános megjelenéshez külön jóváhagyás szükséges.</p>
-        <button type="button" id="refresh-account-activity" class="button button-secondary">Hirdetések frissítése</button>
-        <div id="account-activity-groups" aria-live="polite"></div>
+      <nav id="account-tabs" class="account-tabs" role="tablist" aria-label="Fiók fülek" aria-orientation="horizontal">
+        <button id="tab-profile" class="account-tab" type="button" role="tab" aria-controls="panel-profile">Saját profil</button>
+        <button id="tab-ads" class="account-tab" type="button" role="tab" aria-controls="panel-ads">Hirdetéseim</button>
+        <button id="tab-b2b" class="account-tab" type="button" role="tab" aria-controls="panel-b2b">Szakember hirdetések</button>
+        <button id="tab-shop" class="account-tab" type="button" role="tab" aria-controls="panel-shop">Webshop</button>
+        <button id="tab-rental" class="account-tab" type="button" role="tab" aria-controls="panel-rental">Bérlés</button>
+        <button id="tab-tools" class="account-tab" type="button" role="tab" aria-controls="panel-tools">Biztonság és fiók</button>
+        <button id="tab-results" class="account-tab" type="button" role="tab" aria-controls="panel-results">Eredmények</button>
+      </nav>
+      <section id="panel-profile" class="account-tab-panel" role="tabpanel" aria-labelledby="tab-profile" tabindex="0">
+        <section class="account-profile-section" aria-labelledby="profile-title">
+          <div class="account-top"><div><p class="eyebrow">Privát fiókadatok</p><h2 id="profile-title">Saját profil</h2></div></div>
+          <div id="account-photo" class="account-photo" hidden><img id="account-photo-image" alt="Privát profilkép"></div>
+          <div id="account-selected-avatar" class="account-avatar" aria-label="Választott profilkép" hidden></div>
+          <dl id="profile-details" class="profile-details"></dl>
+          <form id="profile-edit-form" class="profile-editor">
+            <h3>Adatok szerkesztése</h3>
+            <div class="form-grid">
+              <label class="field">Keresztnév<input name="firstName" autocomplete="given-name" required maxlength="80"></label>
+              <label class="field">Vezetéknév<input name="lastName" autocomplete="family-name" required maxlength="80"></label>
+              <label class="field field-wide">Születési dátum<input name="birthDate" type="date" required></label>
+              <label class="field field-wide">Lakóhely országa<select name="residenceCountry" autocomplete="country" required><option value="">Válasszon országot</option></select></label>
+              <label class="field">Megye<input name="county" autocomplete="address-level1" required maxlength="100"></label>
+              <label class="field">Település<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+              <label class="field">Közterület neve<input name="street" autocomplete="address-line1" required maxlength="120"></label>
+              <label class="field">Házszám<input name="houseNumber" required maxlength="30"></label>
+              <label class="field field-wide">Telefonszám<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+            </div>
+            <fieldset class="avatar-field">
+              <legend>Profilkép</legend>
+              <p>Válasszon ikont, illusztrált arcot vagy töltsön fel új képet. JPG, PNG vagy WEBP, legfeljebb 2 MB.</p>
+              <div class="profile-avatar-current" id="profile-photo-current" hidden></div>
+              <div class="avatar-tabs" role="group" aria-label="Profilkép típusa">
+                <button type="button" class="avatar-tab is-active" data-profile-avatar-tab="icons">Ikonok</button>
+                <button type="button" class="avatar-tab" data-profile-avatar-tab="faces">Illusztrált arcok</button>
+                <button type="button" class="avatar-tab" data-profile-avatar-tab="upload">Saját kép</button>
+              </div>
+              <div id="profile-avatar-icons" class="avatar-grid" role="radiogroup" aria-label="Választható ikonok"></div>
+              <div id="profile-avatar-faces" class="avatar-grid" role="radiogroup" aria-label="Választható illusztrált arcok" hidden></div>
+              <div id="profile-avatar-upload" class="upload-area" hidden><label class="upload-button">Új kép kiválasztása<input id="profile-photo-file" type="file" accept="image/jpeg,image/png,image/webp"></label><span id="profile-photo-name">A jelenlegi profilkép megtartható.</span><img id="profile-photo-preview" alt="Az új profilkép előnézete" hidden></div>
+              <input type="hidden" name="avatarId" id="profile-avatar-id">
+              <p id="profile-avatar-error" class="field-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="profile-editor-actions"><button class="button button-primary" type="submit">Profil mentése</button><span class="results-note">Elérhetőségei és címe privátak, nem kerülnek automatikusan a hirdetésekbe.</span></div>
+          </form>
+        </section>
       </section>
-      <div id="account-photo" class="account-photo" hidden><img id="account-photo-image" alt="Privát profilkép"></div>
-      <div id="account-selected-avatar" class="account-avatar" aria-label="Választott profilkép" hidden></div>
-      <dl id="profile-details" class="profile-details"></dl>
-      <form id="phone-form" class="inline-form"><label class="field">Telefonszám módosítása<input name="phone" type="tel" required maxlength="40"></label><button class="button button-secondary" type="submit">Telefonszám mentése</button></form>
-      <div class="account-tools">
-        <section class="tool-block"><h3>Jelszó visszaállítása</h3><p>Visszaállító linket küldünk a fiók e-mail-címére.</p><form id="reset-request-form"><button class="button button-secondary" type="submit">Visszaállító levél kérése</button></form></section>
-        <section class="tool-block"><h3>E-mail-cím módosítása</h3><p>A jelenlegi jelszó megerősítése után az új címre küldünk megerősítő levelet.</p><form id="email-change-form" class="form-grid"><label class="field field-wide">Új e-mail-cím<input name="email" type="email" required maxlength="200" autocomplete="email"></label><label class="field field-wide">Jelenlegi jelszó<input name="password" type="password" required autocomplete="current-password" maxlength="200"></label><button class="button button-secondary field-wide" type="submit">Megerősítő levél kérése</button></form></section>
-      </div>
-      <section class="results-section"><div class="account-top"><div><p class="eyebrow">Saját mentett eredmények</p><h2>Gyakorlótesztek</h2></div></div><p class="results-note">Az online gyakorlóteszt nem minősül képesítésnek vagy hivatalos vizsgának.</p><div id="results-list" class="results-list"><div class="skeleton-row" aria-label="Eredmények betöltése"></div></div></section>
-      <nav class="next-steps" aria-label="További lehetőségek"><h3>Merre tovább?</h3><p class="results-note">A regisztráció nem vonja össze a korábbi, különböző szerepkörű fiókokat. Meglévő fiókjába a hozzá tartozó szerepkörnél léphet be.</p><a href="/mester-adatlap-feladas.php">Szakember-adatlap készítése <span>→</span></a><a href="/munkakereso-jelentkezes.php?mode=login">Munkakeresői jelentkezés <span>→</span></a><a href="/munka-feladas.php">Munka feladása <span>→</span></a><a href="/teszteredmenyek.php">Gyakorlótesztek megnyitása <span>→</span></a><?php if(in_array($huRole,['master','worker'],true)):?><a href="/advertiser-details.php?role=<?= $huEsc($huRole) ?>">Hirdetési elérhetőségek és nyelvtudás <span>→</span></a><?php endif;?></nav>
+      <section id="panel-ads" class="account-tab-panel" role="tabpanel" aria-labelledby="tab-ads" tabindex="0" hidden>
+        <section class="account-activity" aria-labelledby="account-activity-title">
+          <h2 id="account-activity-title">Saját hirdetések és megjelenések</h2>
+          <p class="results-note">Mindhárom hirdetéstípus ugyanahhoz a fiókhoz tartozik. Hirdetésszerkesztés után térjen vissza ide: a lista frissül.</p>
+          <button type="button" id="refresh-account-activity" class="button button-secondary">Hirdetések frissítése</button>
+          <div id="account-activity-groups">
+            <p id="activity-load-status" role="status" aria-live="polite">Saját hirdetéseinek betöltése…</p>
+            <nav id="activity-kind-tabs" class="activity-kind-tabs" role="tablist" aria-label="Hirdetéstípus"></nav>
+            <div id="activity-kind-panels"></div>
+          </div>
+        </section>
+      </section>
+      <section id="panel-b2b" class="account-tab-panel" role="tabpanel" aria-labelledby="tab-b2b" tabindex="0" hidden>
+        <div class="service-panel"><p class="eyebrow">Üzleti megjelenés</p><h3>Szakember hirdetések</h3><p>Saját szolgáltatása vagy vállalkozása bemutatásához nyissa meg a hirdetésfeladást vagy a szakember-adatlap kezelőjét.</p><p class="service-entitlement">A szolgáltatások a megfelelő aktív csomaghoz vagy adminisztrátori kvótához kötöttek. Ez a fiók nem ad automatikusan jogosultságot.</p><div class="service-links"><a class="service-link" href="/hirdetes-feladasa">Hirdetés feladása</a><a class="service-link secondary" href="/mester-adatlap-feladas.php">Szakember-adatlap kezelése</a><a class="service-link secondary" href="/master/dashboard.php">Szakember-vezérlőpult</a></div></div>
+      </section>
+      <section id="panel-shop" class="account-tab-panel" role="tabpanel" aria-labelledby="tab-shop" tabindex="0" hidden>
+        <div class="service-panel"><p class="eyebrow">Saját webshop</p><h3>Webshop</h3><p>Saját termékeit a meglévő Online piac és bérlés kezelőben adhatja fel és módosíthatja.</p><p class="service-entitlement">A termékfeladást a tényleges aktív jogosultság és a főadmin által beállított termékkeret engedélyezi. A fül megnyitása nem aktivál csomagot.</p><div class="service-links"><a class="service-link" href="/master/dashboard.php?section=products&amp;type=sale">Saját termékek kezelése / új termék</a><a class="service-link secondary" href="/premium-shop/index.php">Nyilvános webshop megtekintése</a></div></div>
+      </section>
+      <section id="panel-rental" class="account-tab-panel" role="tabpanel" aria-labelledby="tab-rental" tabindex="0" hidden>
+        <div class="service-panel"><p class="eyebrow">Saját bérbeadások</p><h3>Bérlés</h3><p>Saját gépei és eszközei bérbeadási hirdetéseit a meglévő kezelőben adhatja fel és módosíthatja.</p><p class="service-entitlement">A bérbeadáshoz külön, főadmin által engedélyezett keret szükséges. Ez a fiók nem ad automatikusan bérlési jogosultságot.</p><div class="service-links"><a class="service-link" href="/master/dashboard.php?section=products&amp;type=rental">Bérbeadások kezelése / új hirdetés</a><a class="service-link secondary" href="/premium-shop/index.php?type=rental">Nyilvános bérlési kínálat</a></div></div>
+      </section>
+      <section id="panel-tools" class="account-tab-panel" role="tabpanel" aria-labelledby="tab-tools" tabindex="0" hidden>
+        <section class="account-tools">
+          <section class="tool-block"><h3>Telefonszám</h3><p>A telefonszám a privát fiókadatok közé kerül.</p><form id="phone-form" class="inline-form"><label class="field">Telefonszám módosítása<input name="phone" type="tel" required maxlength="40"></label><button class="button button-secondary" type="submit">Telefonszám mentése</button></form></section>
+          <section class="tool-block"><h3>Jelszó módosítása</h3><p>Legalább 12 karakteres új jelszó szükséges. A többi munkamenet kijelentkezik.</p><form id="password-change-form" class="form-grid"><label class="field field-wide">Jelenlegi jelszó<input name="currentPassword" type="password" autocomplete="current-password" required maxlength="200"></label><label class="field field-wide">Új jelszó<input name="password" type="password" autocomplete="new-password" minlength="12" required maxlength="200"></label><label class="field field-wide">Új jelszó megerősítése<input name="confirm" type="password" autocomplete="new-password" minlength="12" required maxlength="200"></label><button class="button button-secondary field-wide" type="submit">Jelszó mentése</button></form></section>
+          <section class="tool-block"><h3>Jelszó visszaállítása</h3><p>Visszaállító linket küldünk a fiók e-mail-címére.</p><form id="reset-request-form"><button class="button button-secondary" type="submit">Visszaállító levél kérése</button></form></section>
+          <section class="tool-block"><h3>E-mail-cím módosítása</h3><p>A jelenlegi jelszó megerősítése után az új címre küldünk megerősítő levelet.</p><form id="email-change-form" class="form-grid"><label class="field field-wide">Új e-mail-cím<input name="email" type="email" required maxlength="200" autocomplete="email"></label><label class="field field-wide">Jelenlegi jelszó<input name="password" type="password" required autocomplete="current-password" maxlength="200"></label><button class="button button-secondary field-wide" type="submit">Megerősítő levél kérése</button></form></section>
+        </section>
+        <nav class="next-steps" aria-label="További fiókeszközök"><h3>További lehetőségek</h3><p class="results-note">A korábbi, különböző szerepkörű fiókok nem olvadnak össze.</p><a href="/munkakereso-jelentkezes.php?mode=login">Munkakeresői jelentkezés <span>→</span></a><a href="/munka-feladas.php">Munka feladása <span>→</span></a><a href="/teszteredmenyek.php">Gyakorlótesztek megnyitása <span>→</span></a><?php if(in_array($huRole,['master','worker'],true)):?><a href="/advertiser-details.php?role=<?= $huEsc($huRole) ?>">Hirdetési elérhetőségek és nyelvtudás <span>→</span></a><?php endif;?></nav>
+      </section>
+      <section id="panel-results" class="account-tab-panel results-section" role="tabpanel" aria-labelledby="tab-results" tabindex="0" hidden><div class="account-top"><div><p class="eyebrow">Saját mentett eredmények</p><h2>Gyakorlótesztek</h2></div></div><p class="results-note">Az online gyakorlóteszt nem minősül képesítésnek vagy hivatalos vizsgának.</p><div id="results-list" class="results-list"><div class="skeleton-row" aria-label="Eredmények betöltése"></div></div></section>
     </section>
 
     <section id="token-panel" class="panel token-panel" hidden>

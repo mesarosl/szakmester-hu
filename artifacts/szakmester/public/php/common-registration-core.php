@@ -90,6 +90,8 @@ function huBasicToken(mixed $value): ?string {
 
 function huBasicDispatch(array $context,string $role,string $action): void {
     if($context['country']!=='hu'||!in_array($role,['master','worker','megrendelo'],true))return;
+    require_once __DIR__.'/account-profile-settings.php';
+    huAccountSettingsDispatch($context,$role,$action);
     if(($_SERVER['REQUEST_METHOD']??'')==='GET') {
         if($action==='status') {
             $row=huBasicCurrentRow($context,$role);
@@ -195,6 +197,7 @@ function huBasicDispatch(array $context,string $role,string $action): void {
         } elseif($action==='profile') {
             $phone=workerAccountNormalizePhone($input['phone']??null);
             if($phone===null)return [['code'=>'INPUT'],true];
+            if(!huAccountPhoneAvailable($state,$context,$role,$row['id'],$phone))return [['code'=>'PHONE_IN_USE'],true];
             $row['phone']=$phone;
             if(is_array($row['registrationProfile']??null))$row['registrationProfile']['phone']=$phone;
         } elseif($action==='reset-request') {
