@@ -8,6 +8,8 @@ if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 function huPublicJobProjection(array $rows, int $now, bool $master, ?string $ownerId, bool $includeRestricted=false): array {
     require_once __DIR__.'/hu-owner-rules.php';
     require_once __DIR__.'/hu-job-board-core.php';
+    require_once __DIR__.'/hu-job-priority.php';
+    $priorityExtensions=huJobState(static fn(array &$state):array=>[$state['priorityExtensions']??[],false]);
     $lifecycle=huOwnerLifecycleSnapshot();
     $known=[];
     foreach($rows as $row)if(is_array($row)&&isset($row['id']))$known[(string)$row['id']]=true;
@@ -28,7 +30,7 @@ function huPublicJobProjection(array $rows, int $now, bool $master, ?string $own
         // Newly received local jobs are not made nationwide without the poster's
         // separate decision. Their local notification workflow remains separate.
         $priorityHours=huJobPriorityHours($row);
-        $priorityEnds=$approved+$priorityHours*3600;
+        $priorityEnds=huJobPriorityEnd($row,$priorityExtensions);
         $restricted=(!$master&&!$own)&&($now<$priorityEnds
             ||(isset($row['ownerAccountId'])&&($row['nationalVisibility']??false)!==true));
         if($restricted&&!$includeRestricted)continue;

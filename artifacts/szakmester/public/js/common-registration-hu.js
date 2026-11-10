@@ -569,6 +569,10 @@
     csrfToken = data.csrfToken || csrfToken;
     registrationEnabled = data.registrationEnabled !== false;
     const nextAccount = data.account || null;
+    if (nextAccount?.role === "megrendelo" && !demo && !Object.values(privateTokens).some(Boolean)) {
+      window.location.replace(new URL("registration.php?role=megrendelo", window.location.href));
+      return;
+    }
     if (account?.id !== nextAccount?.id) clearPrivateAccountUi();
     account = nextAccount; profile = data.profile || null;
     packageAccess = null; ++packageAccessEpoch; renderPackageAccess();

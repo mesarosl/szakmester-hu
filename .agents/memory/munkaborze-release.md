@@ -59,9 +59,9 @@ közvetítői szerepének megértését, és óvatossági tájékoztatást kért
 Ne ígérj garantált munkavégzést, és a közvetítői szerepet ne írd át
 korlátlan jogi felelősségkizárásként.
 
-## Választható 24/48 órás elsőbbség és önkéntes országos megjelenés
+## Választható 24/48/72 órás elsőbbség és önkéntes országos megjelenés
 
-A feladó válasszon 24 vagy 48 órás szakmesteri elsőbbséget. Az időszak a
+A feladó válasszon 24, 48 vagy 72 órás szakmesteri elsőbbséget. Az időszak a
 hirdetés jóváhagyásától indul. Ez felülírja a kizárólag 24 órás elsőbbségre
 vonatkozó korábbi meghatározást.
 
@@ -105,7 +105,7 @@ engedélyezett. A lezárt nyilvános vetületből a teljes leírás, képek és
 kapcsolatok is maradjanak ki; a közvetlen részletkérés se kerülhesse meg.
 A korábbi nyilvánossági hozzájárulást és moderációt továbbra is tartsd meg.
 
-A választott első 24 vagy 48 órában csak a nálunk hirdető mesterek
+A választott első 24, 48 vagy 72 órában csak a nálunk hirdető mesterek
 férnek hozzá a teljes hirdetéshez. Más látogatók a munka címét és
 ismertetését is láthatják, a feladó személye,
 a munkavégzési hely és az elérhetőségek nem jelennek meg ebben a jelzésben;
@@ -120,7 +120,7 @@ akkor továbbra is csak a mesterek férnek hozzá a teljes adatlaphoz,
 másoknak csak a korlátozott jelzés marad.
 
 **Why:** A tulajdonos az országos megjelenést saját döntéséhez kötötte;
-az újabb pontosításban a feladó 24 vagy 48 órás elsőbbséget választhat.
+az újabb pontosításban a feladó 24, 48 vagy 72 órás elsőbbséget választhat.
 Egyik időhatár sem jelent engedély nélküli automatikus nyilvánosságot.
 A tulajdonos az országos közönséget is kifejezetten megadta:
 „Minden látogató, a feladó által nyilvánosra választott hirdetési adatokkal”.

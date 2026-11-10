@@ -72,7 +72,7 @@ try {
         $page=filter_var($_GET['page']??'1',FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>1000000]]);
         if($page===false)throw new InvalidArgumentException('Érvénytelen oldalszám.');
         huJobReply(array_merge(huJobPage($filtered,$page),['map'=>huJobMap($filtered),'viewer'=>$viewer,'csrf'=>$csrf,'filters'=>$filters,
-            'privacyNote'=>'A feladó 24 vagy 48 órás szakmesteri elsőbbséget választhat. Ezalatt mások csak a munka ismertetését látják, kontaktadatokat nem. Később is a feladó engedélye szabja meg a nyilvános kapcsolatokat és az üzenetküldést. A térkép csak a hozzáférhető aktív munkákat számolja.']));
+            'privacyNote'=>'A feladó 24, 48 vagy 72 órás szakmesteri elsőbbséget választhat és hosszabbíthat. Ezalatt mások csak a munka ismertetését látják, kontaktadatokat nem. Később is a feladó engedélye szabja meg a nyilvános kapcsolatokat és az üzenetküldést. A térkép csak a hozzáférhető aktív munkákat számolja.']));
     }
     if($method!=='POST')huJobReply(['error'=>'Nem támogatott kérés.'],405);
     if(!$account)huJobReply(['error'=>'A jelentkezéshez lépjen be igazolt fiókjába.'],401);

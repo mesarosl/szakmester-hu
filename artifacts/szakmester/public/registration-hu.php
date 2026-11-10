@@ -13,6 +13,11 @@ $huRoleDescriptions = [
 ];
 $huRoleName = $huRoleNames[$huRole];
 $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start','password_reset','password_confirm','email_change']))) {
+    require_once __DIR__.'/php/hu-live-launch.php';
+    $employer=huLiveLaunchAccount(['megrendelo']);
+    if($employer) {require __DIR__.'/registration-employer-hu.php';return;}
+}
 ?><!doctype html>
 <html lang="hu">
 <head>
@@ -23,7 +28,7 @@ $huEsc = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_S
   <link rel="stylesheet" href="/css/common-registration-hu.css?v=package-access-20261110-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
-  <script defer src="/js/common-registration-hu.js?v=package-access-20261110-1"></script>
+  <script defer src="/js/common-registration-hu.js?v=employer-account-20261110-1"></script>
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">

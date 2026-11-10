@@ -10,7 +10,10 @@ header('X-Frame-Options: DENY');
 if (!huLiveLaunchEnabled()) { http_response_code(404); exit; }
 try { $account = huLiveLaunchAccount(['master', 'worker', 'megrendelo']); }
 catch (Throwable $e) { http_response_code(503); echo 'A biztonságos szerkesztő átmenetileg nem érhető el.'; exit; }
-if (!$account) { header('Location: /registration.php?mode=login', true, 302); exit; }
+if (!$account) {
+    $loginRole=($_GET['role']??'')==='megrendelo'?'megrendelo':'master';
+    header('Location: /registration.php?mode=login&role='.$loginRole, true, 302); exit;
+}
 $kind = isset($_GET['kind']) && is_string($_GET['kind']) ? $_GET['kind'] : '';
 $id = isset($_GET['id']) && is_string($_GET['id']) ? $_GET['id'] : '';
 $bucket = isset($_GET['bucket']) && is_string($_GET['bucket']) ? $_GET['bucket'] : '';
@@ -44,6 +47,9 @@ $home = '/';
     echo preg_replace('/\sstyle="[^"]*"/u', '', $header);
   ?></div>
   <main>
+    <?php if(($account['role']??'')==='megrendelo'): ?>
+      <p><a href="/registration.php?role=megrendelo#work">Vissza a munkáimhoz</a></p>
+    <?php endif; ?>
     <header class="ar-intro">
       <div><p class="ar-kicker">Saját hirdetés · biztonságos javítás</p><h1>Hirdetés javítása</h1>
         <p class="ar-lede">A módosítás először ellenőrzésre kerül. Csak jóváhagyás után válik nyilvánossá; addig a jelenleg látható hirdetés változatlan marad.</p>

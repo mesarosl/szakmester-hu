@@ -49,8 +49,8 @@ function huJobPlace(string $county,string $city): array {
 function huJobExtendedInput(array $input,array $data,array $account): array {
     $place=huJobPlace($data['county'],$data['city']);$data=array_merge($data,$place);
     $priority=$input['priorityHours']??null;
-    if(!in_array($priority,[24,48,'24','48'],true))
-        throw new InvalidArgumentException('Válasszon 24 vagy 48 órás szakmesteri elsőbbséget.');
+    if(!in_array($priority,[24,48,72,'24','48','72'],true))
+        throw new InvalidArgumentException('Válasszon 24, 48 vagy 72 órás szakmesteri elsőbbséget.');
     $data['priorityHours']=(int)$priority;
     $messages=$input['allowMessages']??false;
     if(!is_bool($messages))throw new InvalidArgumentException('Érvénytelen üzenetküldési választás.');
@@ -142,7 +142,7 @@ function huJobContactProjection(array $row): array {
 }
 function huJobPriorityHours(array $row): int {
     $hours=$row['priorityHours']??24;
-    if(!in_array($hours,[24,48,'24','48'],true))throw new RuntimeException('Érvénytelen szakmesteri elsőbbségi idő.');
+    if(!in_array($hours,[24,48,72,'24','48','72'],true))throw new RuntimeException('Érvénytelen szakmesteri elsőbbségi idő.');
     return (int)$hours;
 }
 function huJobMayMessage(array $job,?array $account,bool $own=false): bool {
