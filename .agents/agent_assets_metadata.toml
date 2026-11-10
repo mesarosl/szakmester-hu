@@ -3571,3 +3571,87 @@ mtime_ms = 1794309171921
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/6f9b7b42-abd4-45d0-987f-ef8f594cfc39/e781be23-25b8-416b-8970-42beb3d3f547"
 storage_version_token = "1794310239655536"
 content_type = "image/png"
+
+[[outputs]]
+id = "qotL-Cg-wNmrcuFuXJnZ4"
+uri = "file://generated-artifacts/registration-review/vallalkozoi-reklam-kert-adatok-es-kepek.png"
+type = "image"
+title = "A vállalkozó reklámja — minden kért adat és kép"
+description = "Egyetlen áttekintő kép a jelenlegi hirdetési űrlap alapján: nyilvános adatok, kapcsolatok, szakmák, szolgáltatások, logó, 8 referenciafotó, üzletfotó és videólink. Nem új terv."
+logical_id = "86a24729-d13f-4ec9-9d91-105a04175b84"
+content_hash = "sha256:cefd2bf153155b316ca313af5e0edc9d10065ecfaab61ae7c75fa7510cacdddd"
+size = 286982
+mtime_ms = 1794310470589
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/86a24729-d13f-4ec9-9d91-105a04175b84/b33e4ba6-b213-4a88-9132-b7d2cfc1728e"
+storage_version_token = "1794310495258693"
+content_type = "image/png"
+
+[[outputs]]
+id = "EXeULRjXDvipAQVbc13DS"
+uri = "file://generated-artifacts/registration-review/12-nyilvanos-adatok-es-kapcsolatok.png"
+type = "image"
+title = "Tényleges rekláműrlap — név és nyilvános cím"
+description = "Az előző ellenőrzésben készült valódi űrlapkép, kizárólag próbaadatokkal."
+logical_id = "e1e1b288-bc32-4d2f-be49-d40682710959"
+content_hash = "sha256:6ba1c6caf626bf3465fd74a817ec1d8740a75833df969e1b5023fb4d2c4addf6"
+size = 80086
+mtime_ms = 1794309461446
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e1e1b288-bc32-4d2f-be49-d40682710959/f5bdd107-7daa-4030-a44e-4e52c70fa716"
+storage_version_token = "1794310496186736"
+content_type = "image/png"
+
+[[outputs]]
+id = "bMoNcciEW6vkgzlrkgNWS"
+uri = "file://generated-artifacts/registration-review/17-media-feltoltes-nelkul.png"
+type = "image"
+title = "Tényleges képfeltöltés — logó és tájékoztató"
+description = "A jelenlegi feltöltési lépés korábbi ellenőrzési képe. A jelenlegi kódban a referenciafotó-keret minden csomagnál 8; a képen maradt régebbi 8/15 felirat nem az érvényes keret."
+logical_id = "960dd7a9-79b7-4a0b-b32e-c4afc7da8d50"
+content_hash = "sha256:3baa58725b79c72e07ab1b2538298d1bd9159b95ee611edae160866653104c53"
+size = 218291
+mtime_ms = 1794309613825
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/960dd7a9-79b7-4a0b-b32e-c4afc7da8d50/796e8fbf-d0bc-4c26-8cbc-52d96a07c526"
+storage_version_token = "1794310497011457"
+content_type = "image/png"
+
+[[outputs]]
+id = "gdRyEEwIdv4sHjtwulN64"
+uri = "file://generated-artifacts/registration-review/18-media-video-hozzajarulasok-es-hozzaszolasok.png"
+type = "image"
+title = "Tényleges űrlap — üzletfotó és médiaengedélyek"
+description = "Külön üzlet-/műhelyfotó, választható weboldalkép és a videóhoz, közösségi megosztáshoz kapcsolódó külön nyilatkozatok. Próbarendszerből készült kép."
+logical_id = "1db531dc-8aa8-4d14-8cf5-5ce2b35fe4a0"
+content_hash = "sha256:8a2c6ce14c2d7738e2524f4e7b9ad0146ce9f8cbf1ed5fc8a24fabb99773e353"
+size = 155966
+mtime_ms = 1794309613945
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/1db531dc-8aa8-4d14-8cf5-5ce2b35fe4a0/d5f70b24-1b14-49b4-b433-b9d3be2066ed"
+storage_version_token = "1794310498065797"
+content_type = "image/png"
+
+[[outputs]]
+id = "TeVz-UOnak28CzJKugr4u"
+uri = "file://generated-artifacts/registration-review/ceg-kulfoldi-hirdetesi-regisztracio-ausztria.png"
+type = "image"
+title = "Így készít külföldi hirdetést egy magyar cég — Ausztria példáján"
+description = "Hatlépéses képes szemléltetés a jelenlegi magyar űrlap alapján: meglévő fiók, megfelelő csomag, országválasztás, vállalkozási kapcsolat, másolás és helyi adatlap. Nem tényleges külföldi beküldés vagy éles országindítás."
+logical_id = "e91e0464-96de-4818-82e6-bbf9b139dde3"
+content_hash = "sha256:3c6792cb113455527f70cc1b9f41d2786aafe574fdbf0438d90f1feab663b1bb"
+size = 259537
+mtime_ms = 1794310601902
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/e91e0464-96de-4818-82e6-bbf9b139dde3/85312dfe-6e4b-421f-8261-a575a19130ca"
+storage_version_token = "1794310612703178"
+content_type = "image/png"
+
+[[outputs]]
+id = "zRHBsdICQwc3HACkqH8LE"
+uri = "file://generated-artifacts/registration-review/szaki-hirdetes-mit-lat-a-latogato.png"
+type = "image"
+title = "A szaki hirdetése — mit lát belőle a látogató?"
+description = "Képes áttekintés: kitöltés → piszkozat → beküldés → adminjóváhagyás → nyilvános hirdetés. Külön szerepel a kis kártya, a megnyitott adatlap és a privátként megőrzött adatok. Nem új megjelenési terv."
+logical_id = "961f940e-6579-41a4-bcb8-5f626188c1f9"
+content_hash = "sha256:99be2c490ca8033937d172113eadd25097069c1e7c850efca9684edcab9b786a"
+size = 278171
+mtime_ms = 1794310706953
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/961f940e-6579-41a4-bcb8-5f626188c1f9/8ee2b001-fe2e-4124-aabe-1ad609ccaa8a"
+storage_version_token = "1794310720763192"
+content_type = "image/png"

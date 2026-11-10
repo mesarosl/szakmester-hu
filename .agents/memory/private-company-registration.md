@@ -5,6 +5,12 @@ description: A szakember-regisztráció privát cégazonossága és kapcsolata a
 
 A szakember-regisztráció első oszlopa a hivatalos cégadatoké. Ezeket az oldal nem jelenítheti meg nyilvánosan; a regisztrációhoz és a cég azonosításához szükségesek. A csomagtól függő webshopot és ugyanennek a cégnek a más országos hirdetéseit is a megfelelő vállalkozáshoz kell kötni.
 
+A nyilvános részen kizárólag a hirdetési részben megjelenítendő adatok szerepelhetnek. Adószám és számlázási adat nem jelenhet meg a nyilvános hirdetésen.
+
+**Why:** A tulajdonos ismételten pontosította, hogy a hivatalos részhez tartozó adatok nem tartoznak a nyilvános részbe; külön megnevezte az adószámot és a számlázást.
+
+**How to apply:** A hirdetési adatokat a külön nyilvános adatlapból vedd, ne a hivatalos cégadatlapból. Az adószám és a számlázási adatok ne kerüljenek a nyilvános válaszba vagy megjelenítésbe.
+
 **Why:** A tulajdonos kifejezetten azzal indokolta a privát adatblokkot, hogy a rendszer webshop vagy más országos hirdetés esetén is tudja, kihez tartozik a cég.
 
 **How to apply:** A hivatalos adatokat ne másold automatikusan a nyilvános márkanév, hirdetési cím vagy ügyfélszolgálati elérhetőség helyére. Ez az adatkapcsolati igény nem utasítás webshop, rendelési folyamat vagy testvéroldal mostani elindítására.
