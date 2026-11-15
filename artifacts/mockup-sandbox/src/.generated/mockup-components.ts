@@ -5,6 +5,7 @@ export const modules: ModuleMap = {
   "./components/mockups/szakmester-account-layout/Current.tsx": () => import("../components/mockups/szakmester-account-layout/Current.tsx"),
   "./components/mockups/szakmester-master-public/Card.tsx": () => import("../components/mockups/szakmester-master-public/Card.tsx"),
   "./components/mockups/szakmester-master-public/Detail.tsx": () => import("../components/mockups/szakmester-master-public/Detail.tsx"),
+  "./components/mockups/szakmester-master-public/Details.tsx": () => import("../components/mockups/szakmester-master-public/Details.tsx"),
   "./components/mockups/szakmester-master-public/Modern.tsx": () => import("../components/mockups/szakmester-master-public/Modern.tsx"),
   "./components/mockups/szakmester-packages/Current.tsx": () => import("../components/mockups/szakmester-packages/Current.tsx"),
   "./components/mockups/szakmester-packages/Modern.tsx": () => import("../components/mockups/szakmester-packages/Modern.tsx"),
