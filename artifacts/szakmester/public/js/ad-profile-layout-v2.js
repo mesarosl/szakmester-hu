@@ -72,13 +72,16 @@
   function decorateCard(card, record = {}) {
     if (!card?.querySelector || !record) return card;
     const fingerprint = JSON.stringify([record.name,record.imageType,record.imageUrl,record.publicAddress,record.address,
-      record.street,record.zip,record.city,record.county,record.phones,record.phone,record.viber,record.whatsapp,record.email,record.website]);
+      record.street,record.zip,record.city,record.county,record.phones,record.phone,record.viber,record.whatsapp,record.email,record.website,
+      record.kind,record.category,record.categories,record.subcategories]);
     if (cardSnapshots.get(card) === fingerprint && card.querySelector("[data-hu-ad-profile-v2-card-details]")) return card;
     const reactOwned = card.getAttribute("data-ad-react-owned") === "true" ||
       card.closest?.('[data-ad-react-owned="true"],[data-reactroot]') ||
       Object.keys(card).some((key) => key.startsWith("__reactFiber$") || key.startsWith("__reactProps$"));
     if (reactOwned) return card;
     card.classList.add("hu-ad-profile-v2-card");
+    const professional = record.kind !== "worker";
+    card.classList.toggle("hu-ad-card-compact-details", professional);
     const header = card.querySelector(".sm-card-header, .hu-master-card__header");
     const identity = card.querySelector(".sm-card-identity, .hu-master-card__identity");
     const image = header?.querySelector("img.sm-card-avatar, img.hu-master-card__image");
@@ -112,6 +115,34 @@
       row.textContent = addressText;
       row.setAttribute("aria-label", `Cím: ${addressText}`);
       details.append(row);
+    }
+    if (professional) {
+      const labels = (items) => unique((Array.isArray(items) ? items : []).map((item) =>
+        typeof item === "string" ? text(item) : text(item?.name || item?.label)));
+      const categories = labels(record.categories);
+      if (!categories.length && text(record.category)) categories.push(text(record.category));
+      const subcategories = labels(record.subcategories);
+      const profession = identity?.querySelector(".sm-card-profession");
+      if (profession && categories.length) {
+        profession.textContent = categories.join(" · ");
+        profession.title = `Kategória: ${categories.join(" · ")}`;
+        profession.setAttribute("aria-label", profession.title);
+      }
+      const town = text(record.city);
+      const row = details.querySelector(".hu-ad-profile-v2-address");
+      if (row) {
+        row.replaceChildren();
+        if (town) row.append(node("span", "hu-ad-card-town", town));
+        const secondary = unique([text(record.zip), publicAddress || text(record.street), text(record.county)]);
+        if (secondary.length) row.append(node("span", "hu-ad-card-street", secondary.join(" · ")));
+      }
+      if (subcategories.length) {
+        const sub = node("p", "hu-ad-card-subcategories");
+        sub.append(node("span", "hu-ad-card-category-label", "Alkategória: "),
+          document.createTextNode(subcategories.join(" · ")));
+        sub.title = `Alkategóriák: ${subcategories.join(" · ")}`;
+        details.append(sub);
+      }
     }
 
     const contacts = header?.querySelector(":scope > .hu-ad-profile-v2-card-contacts") || node("div", "hu-ad-profile-v2-card-contacts");

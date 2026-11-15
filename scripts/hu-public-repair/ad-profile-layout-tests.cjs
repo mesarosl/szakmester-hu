@@ -59,4 +59,19 @@ layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true}
 assert.equal(dialog.querySelectorAll("svg").length,0);assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
 assert(dialog.textContent.includes("nincs engedélyezett nyilvános videó"));
 assert(dialog.textContent.includes("Nincs közzétett, elfogadott brigádpartner."));
-console.log("PASS native cards, section order, private form listeners, optional evidence, idempotence, no demo approval or disabled YouTube");
+const updated = {...record, category:"Vízszerelő",categories:[{name:"Vízszerelő"},{name:"Épületgépészet"}],
+  subcategories:[{name:"Csaptelep javítása"},"Karbantartás"]};
+layout.decorateCard(card,updated);
+assert(card.classList.contains("hu-ad-card-compact-details"));
+assert(card.querySelector(".hu-ad-card-subcategories").textContent.includes("Csaptelep javítása"));
+assert(card.querySelector(".hu-ad-card-subcategories").textContent.includes("Karbantartás"));
+assert.equal(card.querySelector(".hu-ad-card-town").textContent,record.city);
+assert(card.querySelector(".hu-ad-card-street").textContent.includes(record.zip));
+layout.decorateCard(card,{...updated,subcategories:[{name:"Új alkategória"}]});
+assert.equal(card.querySelectorAll(".hu-ad-card-subcategories").length,1);
+assert(card.querySelector(".hu-ad-card-subcategories").textContent.includes("Új alkategória"));
+layout.decorateCard(card,{...record,kind:"worker",phone:"",phones:[],publicAddress:"",address:"",zip:"",city:""});
+assert(!card.classList.contains("hu-ad-card-compact-details"));
+assert.equal(card.querySelectorAll(".hu-ad-profile-v2-contact-icon--phone").length,0);
+assert.equal(card.querySelectorAll(".hu-ad-card-subcategories").length,0);
+console.log("PASS native cards, live category updates, public location, no invented phone, worker isolation, section order, private form listeners, optional evidence, idempotence, no demo approval or disabled YouTube");
