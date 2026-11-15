@@ -97,6 +97,28 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await fs.writeFile(directory+"/"+name+"-cards-mobile.jpg",Buffer.from(shot.data,"base64"));
     report.push({name,cards,dimensions,desktopControls,mobileControls});continue;
    }
+   const cardActions=[];
+   for(const width of [1440,768,390,320]){
+    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+    const geometry=await evaluate(`(()=>{
+      const failures=[],cards=[...document.querySelectorAll(".hu-master-card")];
+      for(const card of cards){
+        const button=card.querySelector("button.hu-master-card__open"),r=card.getBoundingClientRect(),b=button?.getBoundingClientRect();
+        if(!b||b.width<=0||b.left<r.left+8||b.right>r.right-8||b.top<r.top+8||b.bottom>r.bottom-8)
+          failures.push({id:card.dataset.masterId,issue:"open action outside inner frame",card:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},button:b?{left:b.left,right:b.right,top:b.top,bottom:b.bottom}:null});
+      }
+      return {width:innerWidth,count:cards.length,failures};
+    })()`);
+    console.log(JSON.stringify({name,cardActions:geometry}));
+    if(geometry.failures.length)throw Error(name+" orange action escapes card at "+width);
+    cardActions.push(geometry);
+    if(width===390){
+      await evaluate('document.querySelector(".hu-master-card").scrollIntoView({block:"start"})');
+      const cardShot=await c("Page.captureScreenshot",{format:"jpeg",quality:85,captureBeyondViewport:false});
+      await fs.writeFile(directory+"/"+name+"-cards-mobile.jpg",Buffer.from(cardShot.data,"base64"));
+    }
+   }
+   await c("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
    await evaluate('(document.querySelector(".hu-master-card .hu-ad-profile-v2-contact-icon--phone")?.closest(".hu-master-card") || document.querySelector(".hu-master-card"))?.querySelector("button.hu-master-card__open")?.click()');
    let opened=false;
    for(let i=0;i<80;i++){if(await evaluate('Boolean(document.querySelector("dialog[open] .hu-ad-profile-v2-flow"))')){opened=true;break;}await sleep(250);}
@@ -122,8 +144,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
       const areas=Object.fromEntries([...flow.querySelectorAll("[data-profile-area]")].map(element=>{
         const r=element.getBoundingClientRect();return [element.dataset.profileArea,{x:r.x,y:r.y,width:r.width,bottom:r.bottom}];
       }));
+      const headingOverlaps=[...flow.querySelectorAll("section > h3")].filter(heading=>{
+        const r=heading.getBoundingClientRect(),next=heading.nextElementSibling?.getBoundingClientRect();
+        return next&&next.top<r.bottom-1;
+      }).map(heading=>heading.textContent);
+      const headingLines=[...flow.querySelectorAll("section > h3")].filter(heading=>
+        ["::before","::after"].some(pseudo=>!["none","normal",'""'].includes(getComputedStyle(heading,pseudo).content))
+      ).map(heading=>heading.textContent);
+      const galleryImage=flow.querySelector(".hu-ad-detail__gallery-main");
       return {width:innerWidth,mode:dialog.dataset.huAdProfileLayout,flowDisplay:getComputedStyle(flow).display,
-        areas,
+        areas,headingOverlaps,headingLines,galleryHeight:galleryImage?.getBoundingClientRect().height||0,
         horizontalOverflow:dialog.scrollWidth>dialog.clientWidth+2,outside,days:days.length,
         dayCellMaxHeight:Math.max(0,...days.map(day=>day.getBoundingClientRect().height)),
         sectionRadius:getComputedStyle(flow.querySelector("section")).borderRadius,
@@ -133,6 +163,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     console.log(JSON.stringify({name,documentLayout:layout}));
     if(!layout||layout.mode!=="document"||layout.flowDisplay!=="grid"||layout.horizontalOverflow||layout.outside.length||!layout.bottomReachable||layout.sectionRadius!=="0px"||layout.contentBackground!=="rgb(255, 255, 255)"||(width<=600&&layout.dayCellMaxHeight>100))
       throw Error(name+" full advertisement clipping at "+width+"px");
+    if(layout.headingOverlaps.length||layout.headingLines.length||layout.galleryHeight<(width>800?360:270))
+      throw Error(name+" overlapping headings or undersized gallery at "+width+"px");
     const a=layout.areas;
     if(width>800&&!(a.contacts.x<a.gallery.x&&a.hours.x<a.gallery.x&&a.map.x<a.description.x&&Math.abs(a.map.y-a.description.y)<2&&a.map.y>=a.hours.bottom-2))
       throw Error(name+" company/gallery/map/description placement incorrect");
@@ -154,7 +186,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await fs.writeFile(directory+"/"+name+"-modal-inquiry-mobile.jpg",Buffer.from(shot.data,"base64"));
    await c("Emulation.setDeviceMetricsOverride",{width:320,height:760,deviceScaleFactor:1,mobile:true});
    const narrow=await checkDocumentLayout(320);
-   report.push({name,cards,modal,desktop,mobile,narrow});console.log(JSON.stringify({name,cards,modal}));
+   report.push({name,cards,cardActions,modal,desktop,mobile,narrow});console.log(JSON.stringify({name,cards,modal}));
   }
   await fs.writeFile(directory+"/visual-check.json",JSON.stringify(report,null,2));
  }finally{socket?.close();chrome.kill("SIGTERM");}

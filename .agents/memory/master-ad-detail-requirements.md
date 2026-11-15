@@ -48,6 +48,17 @@ a napi kezdést és befejezést, valamint a jelenlegi nyitva/zárva állapotot.
 **How to apply:** A hiányzó nyitvatartást hiányként jelezd; ne állítsd,
 hogy az üzlet nyitva vagy zárva van, ha ehhez nincs megadott időrend.
 
+A tulajdonos ezután kifejezetten korszerűbb, érdekesebb nagyhirdetés-megjelenést,
+nagyobb képeket és jobb elrendezést kért, a szövegbe érő elválasztócsíkok
+és a kis kártyákból kilógó narancssárga gomb javításával együtt.
+
+**Why:** Ez felhatalmazás a hirdetés megjelenésének modernizálására, nem csak
+az előző elrendezés változatlan megőrzésére.
+
+**How to apply:** A bal oldali céges elérhetőségek és jobb oldali valódi képek
+kért rendjét, minden meglévő tartalmat és működést tartsd meg; a nagyobb képek
+ne járjanak szövegátfedéssel vagy a kis kártyák önkényes megnövelésével.
+
 ## Kedvencek, nyomtatás és ajánlások
 
 A tulajdonos a szívet valódi, bejelentkezett fiókhoz kötött mentésként kéri, nem böngészőben szimulált kedvencként. A belső profilban „Elmentett mesterek” menüpont, bélyegképes lista és megnyitható adatlapok kellenek. A felugró ablak alján nyilakkal kezelhető ajánlósáv, valamint működő adatlapnyomtatás szükséges.

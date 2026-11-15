@@ -625,12 +625,12 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
 }
 @media (min-width: 801px) {
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-flow[data-layout="company-gallery"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr) !important;
     grid-template-areas:
       "contacts gallery"
       "hours gallery"
       "map description" !important;
-    column-gap: 28px !important;
+    column-gap: 36px !important;
   }
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] { grid-area: contacts; }
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] { grid-area: hours; }
@@ -643,18 +643,21 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
 }
 
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-company-name {
-  margin: 8px 0 !important; color: #0f1f4a !important;
-  font: 800 25px/1.25 system-ui, sans-serif !important;
+  margin: 8px 0 10px !important;
+  color: #0f1f4a !important;
+  font: 800 clamp(25px, 2.35vw, 32px)/1.2 system-ui, sans-serif !important;
+  letter-spacing: -.025em;
 }
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-company-address {
-  margin: 0 0 14px !important; color: #263e56 !important;
-  font: 600 16px/1.5 system-ui, sans-serif !important;
+  margin: 0 0 16px !important;
+  color: #344e65 !important;
+  font: 600 16px/1.55 system-ui, sans-serif !important;
 }
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] .hu-ad-profile-v2-full-contact {
   padding: 6px 0 !important; font-size: 15px !important; line-height: 1.5 !important;
 }
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] a[href^="tel:"] {
-  font: 800 22px/1.4 system-ui, sans-serif !important;
+  font: 800 clamp(20px, 2vw, 24px)/1.4 system-ui, sans-serif !important;
   color: #0f1f4a !important;
 }
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-live-status {
@@ -687,4 +690,134 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week abbr,
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week .hu-ad-profile-v2-hour-short {
   display: none !important;
+}
+
+/* Native advertiser dialog: editorial company profile with a generous work gallery.
+   The separators sit at section edges, never through heading text. */
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section {
+  box-sizing: border-box !important;
+  padding: 20px 0 22px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e2e7eb !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > h3,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > .sm-box-title {
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 15px !important;
+  padding: 2px 0 2px 12px !important;
+  border: 0 !important;
+  border-left: 3px solid #d96824 !important;
+  background: transparent !important;
+  color: #173b5d !important;
+  font: 750 16px/1.4 system-ui, sans-serif !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > h3::before,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > h3::after,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > .sm-box-title::before,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section > .sm-box-title::after {
+  content: none !important;
+  display: none !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section::before,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section::after {
+  content: none !important;
+  display: none !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week :is(th,td) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week tr {
+  border: 0 !important;
+  border-bottom: 1px solid #e2e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week tr:nth-child(even) {
+  background: #f5f8fb !important;
+}
+
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="gallery"] {
+  padding-top: 20px !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__gallery {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__gallery-stage {
+  overflow: hidden !important;
+  border: 1px solid #d5dfe7 !important;
+  border-radius: 4px !important;
+  background: #edf1f3 !important;
+  box-shadow: 0 10px 28px rgba(23, 59, 93, .09);
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__gallery-main {
+  display: block !important;
+  width: 100% !important;
+  height: clamp(360px, 39vw, 500px) !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #edf1f3 !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__thumbnails {
+  gap: 9px !important;
+  margin-top: 12px !important;
+  padding: 2px 1px 6px !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__thumbnails img,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__thumbnails button {
+  transition: border-color .18s ease, transform .18s ease, opacity .18s ease;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__thumbnails :is(img,button):is(:hover,:focus-visible) {
+  transform: translateY(-2px);
+  border-color: #d96824 !important;
+}
+
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact a,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-social-link,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-share-options__links a {
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact a:hover,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-social-link:hover,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-share-options__links a:hover {
+  color: #a94515 !important;
+  border-color: #d96824 !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] :is(a,button):focus-visible {
+  outline: 3px solid #d96824 !important;
+  outline-offset: 3px !important;
+}
+
+@media (max-width: 600px) {
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-section {
+    padding: 16px 0 18px !important;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__gallery-main {
+    height: clamp(270px, 76vw, 380px) !important;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="gallery"] {
+    padding-top: 16px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__thumbnails :is(img,button),
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact a,
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-social-link,
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-share-options__links a {
+    transition: none !important;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__thumbnails :is(img,button):is(:hover,:focus-visible) {
+    transform: none;
+  }
 }

@@ -141,6 +141,29 @@ dialog[data-ad-type="worker"] .worker-live__public-photo {
   border-radius: 3px !important;
 }
 
+/* The open action must fit inside the existing inner card frame at every
+   width, including long labels and inherited content-box button rules. */
+html body article.hu-master-card[data-ad-content-frame="true"] .sm-card-footer {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding-inline: 0 !important;
+}
+html body article.hu-master-card[data-ad-content-frame="true"] button.hu-master-card__open.sm-card-btn {
+  box-sizing: border-box !important;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  flex: 0 1 auto !important;
+  justify-content: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 600px) {
   .hu-master-grid:has(> .hu-master-card[data-ad-content-frame="true"]) {
     grid-template-columns: minmax(0, 1fr) !important;
