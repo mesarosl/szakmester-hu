@@ -1646,18 +1646,12 @@
         if (!response.ok || data.ok !== true || !Array.isArray(data.records)) throw Error("Az ajánlások most nem tölthetők be.");
         if (signal.aborted) return;
         track.replaceChildren();
-        data.records.filter(item => item && String(item.id) !== String(record.id)).forEach(item => {
-          const card = node("button", "sm-recommendation-card"); card.type = "button"; card.dataset.masterId = item.id;
-          card.setAttribute("role", "listitem"); card.setAttribute("aria-haspopup", "dialog");
-          if (item.imageUrl) {
-            try { const url = new URL(item.imageUrl, location.origin);
-              if (["https:", "http:"].includes(url.protocol)) { const image = node("img"); image.src = url.href; image.alt = item.name || ""; image.loading = "lazy"; card.append(image); }
-            } catch (_) {}
-          }
-          card.append(node("strong", "", item.name), node("span", "", item.category || ""), node("span", "", item.city || ""),
-            node("small", "", item.kind === "platform" ? "Saját platformhirdetés" : "Jóváhagyott szakember"));
-          card.addEventListener("click", () => window.HuPublicRepair?.openMaster(item), { signal });
-          track.append(card);
+        // Use the very same public card renderer as the search results.
+        window.HuPublicRepair.renderCards(
+          data.records.filter(item => item && String(item.id) !== String(record.id)), track);
+        track.querySelectorAll(":scope > .hu-master-card").forEach(card => {
+          card.classList.add("sm-recommendation-item");
+          card.setAttribute("role", "listitem");
         });
         message.textContent = track.childElementCount ? `${track.childElementCount} elérhető hirdetés` : "Nincs más elérhető nyilvános hirdetés.";
         requestAnimationFrame(update);

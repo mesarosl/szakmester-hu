@@ -118,7 +118,12 @@ function huApprovedCopyDocument(string $html): string {
     $json=json_encode($config,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     $css='<link rel="stylesheet" data-hu-approved-copy-style href="/css/hu-approved-copy.css?v='.substr(hash_file('sha256',dirname(__DIR__).'/css/hu-approved-copy.css'),0,16).'">';
     // Cache-bust only the two older head owners and the existing HU finder renderer.
-    $html=preg_replace('~(src=["\'][^"\']*/(?:owner-requested-seo|international-seo-6f12ed2316e6|hu-public-repair(?:\.category-ebf93d095712)?)\.js)(?:\?[^"\']*)?(["\'])~i','$1?approved-copy=hu-copy-20261106$2',$html);
+    $html=preg_replace('~(src=["\'][^"\']*/(?:owner-requested-seo|international-seo-6f12ed2316e6)\.js)(?:\?[^"\']*)?(["\'])~i','$1?approved-copy=hu-copy-20261106$2',$html);
+    $html=preg_replace_callback('~(src=["\'][^"\']*/(hu-public-repair(?:\.category-[a-f0-9]+)?\.js))(?:\?[^"\']*)?(["\'])~i',
+        static function(array $match): string {
+            $asset=dirname(__DIR__).'/js/'.$match[2];
+            return is_file($asset) ? $match[1].'?v='.substr(hash_file('sha256',$asset),0,16).$match[3] : $match[0];
+        },$html);
     $html=preg_replace('~(src=["\'][^"\']*/online-market-identity\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-slider-copy-20261107$2',$html);
     $html=preg_replace('~(src=["\'][^"\']*/banner-studio-live\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-slider-placement-20261107$2',$html);
     $html=preg_replace('~(src=["\'][^"\']*/(?:master-b2b|platform-shell-v1|hu-function-repairs-v2|hu-content-completion|hu-approved-package-prices|hu-masters-admin|admin-network)\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-ads-name-20261107$2',$html);

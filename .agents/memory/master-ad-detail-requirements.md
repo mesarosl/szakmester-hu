@@ -63,6 +63,14 @@ ne járjanak szövegátfedéssel vagy a kis kártyák önkényes megnövelésév
 
 A tulajdonos a szívet valódi, bejelentkezett fiókhoz kötött mentésként kéri, nem böngészőben szimulált kedvencként. A belső profilban „Elmentett mesterek” menüpont, bélyegképes lista és megnyitható adatlapok kellenek. A felugró ablak alján nyilakkal kezelhető ajánlósáv, valamint működő adatlapnyomtatás szükséges.
 
+Az adatlap alján az ajánlott hirdetések ugyanúgy nézzenek ki, mint a megnyitás
+előtti kis hirdetések, ne külön egyszerűsített ajánlókártyaként.
+
+**Why:** A tulajdonos kifejezetten a meglévő kis hirdetés megjelenését kérte erre a részre is.
+
+**How to apply:** Az ajánlósávban is ugyanazt a nyilvános kártyamegjelenítést
+használd; a lapozás és a kiválasztott adatlap megnyitása maradjon működőképes.
+
 **Why:** Kifejezetten felülírta a korábbi helyi kedvencszimulációt; a megadott mintakód nem jogosít fel éles adatok helyett mintaprofilok használatára.
 
 **How to apply:** Fiókazonosságot a szerver ellenőrizzen; csak jelenleg nyilvános hirdetések jelenhetnek meg. Az új funkciókat a valódi éles kattintási folyamatban ellenőrizd.
