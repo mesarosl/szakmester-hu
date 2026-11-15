@@ -54,7 +54,11 @@ assert.equal(dialog.dataset.huAdProfileLayout,"document");
 assert(dialog.querySelector(".hu-ad-profile-v2-hours-bar table"));
 assert.equal(dialog.querySelector(".hu-ad-profile-v2-week abbr").getAttribute("title"),"Hétfő");
 assert(titles.indexOf("Bemutatkozás")<titles.indexOf("Szakmák és kategóriák"));
+assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Bemutatkozás"));
 assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Üzenet a mesternek"));
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-flow").dataset.layout,"company-gallery");
+for (const [area, title] of Object.entries({contacts:"Kapcsolat",hours:"Nyitvatartás",gallery:"Referenciamunkák",map:"Helyszín és Google-adatok",description:"Bemutatkozás"}))
+  assert.equal(dialog.querySelector(`[data-profile-area="${area}"] h3`).textContent,title);
 layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
 assert.equal([...dialog.querySelectorAll("svg")].filter(svg=>!svg.closest(".hu-ad-share-options")).length,0);
 assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);

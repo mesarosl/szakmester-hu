@@ -21,7 +21,23 @@ pótold mintaprofillal vagy más felhasználó privát piszkozatával.
 
 Az összes vállalt kategória jelenjen meg: a tulajdonos példája szerint ha húsz van, mind a húsz. Ez megjelenítési elvárás, önmagában nem új kategóriák vagy megemelt csomagkeretek jóváhagyása.
 
-A referenciamunkák képei egy nagy képből és több kicsiből álló galériában jelenjenek meg; a képek alatt legyen a mester leírása.
+A referenciamunkák képei egy nagy képből és több kicsiből álló galériában jelenjenek meg.
+
+## A nagy adatlap aktuálisan kért elrendezése
+
+A tulajdonos 2026-11-15-én kifejezetten ezt kérte: a hirdetés képei jobbra,
+a céges adatok, telefonok, Viber, WhatsApp, webes elérhetőségek és pontos
+nyilvános cím balra kerüljenek; alattuk balra a munkaidő. A következő
+sorban balra Google-térkép, jobbra a bemutatkozó szöveg legyen.
+
+**Why:** Ez az új, kifejezett utasítás felülírja az alábbi történeti
+oszlopelutasítást és a korábbi „leírás a képek alatt” elhelyezést.
+
+**How to apply:** Csak a nagy adatlap elrendezését módosítsd ennek megfelelően,
+a kis kártyákhoz ne nyúlj. Mobilon olvasható, egymás alatti sorrend legyen.
+A térkép hozzájárulási szabálya, a valódi nyilvános adatok és minden
+további meglévő tartalom maradjon meg. A további átalakítást a tulajdonos
+következő utasítására kell hagyni.
 
 ## Kedvencek, nyomtatás és ajánlások
 

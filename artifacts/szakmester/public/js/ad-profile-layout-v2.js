@@ -227,8 +227,7 @@
       const eyebrow = shell.querySelector(".hu-master-dialog__eyebrow");
       if (eyebrow) eyebrow.textContent = "Próbahirdetés — nem valódi szakember";
     }
-    // The legacy premium skin uses fixed column widths; the requested linear
-    // profile must own its width instead of inheriting those old columns.
+    // Own the responsive width instead of inheriting the legacy fixed columns.
     dialog.style.setProperty("width", "min(1120px, calc(100vw - 32px))", "important");
     dialog.style.setProperty("max-width", "none", "important");
     dialog.style.setProperty("max-height", "calc(100dvh - 16px)", "important");
@@ -559,8 +558,8 @@
     }
 
     const ordered = unique([
-      contacts, hours, gallery, description, categories, publicData, dates, socials,
-      partnerSection, screenshot, google,
+      publicData, contacts, hours, gallery, google, description, categories, dates, socials,
+      partnerSection, screenshot,
     ].filter(Boolean).map((section) => String(allSections.indexOf(section))));
     const preferred = ordered.map((index) => allSections[Number(index)]).filter(Boolean);
     const included = new Set(preferred);
@@ -573,6 +572,12 @@
       section.querySelector("h3")?.classList.add("sm-box-title");
       flow.append(section);
     });
+    flow.dataset.layout = "company-gallery";
+    for (const [area, section] of Object.entries({
+      business: publicData, contacts, hours, gallery, map: google, description,
+    })) {
+      if (section) section.dataset.profileArea = area;
+    }
     unsectioned.forEach((element) => flow.append(element));
     if (inquiry) {
       inquiry.classList.add("hu-ad-profile-v2-section", "hu-ad-profile-v2-inquiry");

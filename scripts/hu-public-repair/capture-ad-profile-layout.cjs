@@ -119,7 +119,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
       const lastBounds=last?.getBoundingClientRect();
       const bottomReachable=!!lastBounds&&lastBounds.bottom<=Math.min(innerHeight,bounds.bottom)+2&&lastBounds.bottom>=bounds.top;
       dialog.scrollTop=0;
+      const areas=Object.fromEntries([...flow.querySelectorAll("[data-profile-area]")].map(element=>{
+        const r=element.getBoundingClientRect();return [element.dataset.profileArea,{x:r.x,y:r.y,width:r.width,bottom:r.bottom}];
+      }));
       return {width:innerWidth,mode:dialog.dataset.huAdProfileLayout,flowDisplay:getComputedStyle(flow).display,
+        areas,
         horizontalOverflow:dialog.scrollWidth>dialog.clientWidth+2,outside,days:days.length,
         dayCellMaxHeight:Math.max(0,...days.map(day=>day.getBoundingClientRect().height)),
         sectionRadius:getComputedStyle(flow.querySelector("section")).borderRadius,
@@ -127,8 +131,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
         bottomReachable,formFields:fields.length,bodyOverflow:document.documentElement.scrollWidth>innerWidth};
     })()`);
     console.log(JSON.stringify({name,documentLayout:layout}));
-    if(!layout||layout.mode!=="document"||layout.flowDisplay!=="block"||layout.horizontalOverflow||layout.outside.length||!layout.bottomReachable||layout.sectionRadius!=="0px"||layout.contentBackground!=="rgb(255, 255, 255)"||(width<=600&&layout.dayCellMaxHeight>100))
+    if(!layout||layout.mode!=="document"||layout.flowDisplay!=="grid"||layout.horizontalOverflow||layout.outside.length||!layout.bottomReachable||layout.sectionRadius!=="0px"||layout.contentBackground!=="rgb(255, 255, 255)"||(width<=600&&layout.dayCellMaxHeight>100))
       throw Error(name+" full advertisement clipping at "+width+"px");
+    const a=layout.areas;
+    if(width>800&&!(a.contacts.x<a.gallery.x&&a.hours.x<a.gallery.x&&a.map.x<a.description.x&&Math.abs(a.map.y-a.description.y)<2&&a.map.y>=a.hours.bottom-2))
+      throw Error(name+" company/gallery/map/description placement incorrect");
     return layout;
    }
    const desktop=await checkDocumentLayout(1440);

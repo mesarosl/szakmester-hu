@@ -494,8 +494,7 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
   }
 }
 
-/* The full advertisement is one readable document, not fixed side columns or
-   a stack of oversized cards. Only the dialog owns vertical scrolling. */
+/* Only the dialog owns vertical scrolling; retain every public section. */
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail__content {
   padding: 16px 24px !important;
   background: #fff !important;
@@ -607,4 +606,42 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
     gap: 9px;
     padding: 11px;
   }
+}
+
+/* Company details on the left, actual advertiser images on the right.
+   Map and introduction share the next row; remaining content stays below. */
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-flow[data-layout="company-gallery"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+  align-items: start !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-flow[data-layout="company-gallery"] > * {
+  min-width: 0 !important;
+  overflow-wrap: anywhere;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-flow[data-layout="company-gallery"] > :not([data-profile-area]) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 801px) {
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-flow[data-layout="company-gallery"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas:
+      "business gallery"
+      "contacts gallery"
+      "hours gallery"
+      "map description" !important;
+    column-gap: 28px !important;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="business"] { grid-area: business; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] { grid-area: contacts; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] { grid-area: hours; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="gallery"] { grid-area: gallery; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="map"] { grid-area: map; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="description"] { grid-area: description; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-hours-bar > table {
+    flex-basis: 100%;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-day-full { display: none; }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] abbr { display: inline; text-decoration: none; }
 }

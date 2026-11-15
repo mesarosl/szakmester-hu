@@ -5,8 +5,9 @@ const {Readable}=require("node:stream"),{execFileSync}=require("node:child_proce
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
 const sharing=process.argv.includes("--share");
 const buttons=process.argv.includes("--buttons");
-const root="/szakmester.hu/public_html",out=buttons?"generated-artifacts/master-card-buttons":sharing?"generated-artifacts/master-card-sharing":"generated-artifacts/master-card-details";
-const version=buttons?"card-buttons-20261115":sharing?"card-share-20261115":"card-details-20261115";
+const detailLayout=process.argv.includes("--detail-layout");
+const root="/szakmester.hu/public_html",out=detailLayout?"generated-artifacts/master-detail-columns":buttons?"generated-artifacts/master-card-buttons":sharing?"generated-artifacts/master-card-sharing":"generated-artifacts/master-card-details";
+const version=detailLayout?"detail-columns-20261115":buttons?"card-buttons-20261115":sharing?"card-share-20261115":"card-details-20261115";
 async function save(name,data){const file=path.join(out,name);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,data);}
 (async()=>{
   execFileSync(process.execPath,["scripts/hu-public-repair/ad-profile-layout-tests.cjs"],{stdio:"inherit"});
@@ -28,6 +29,10 @@ async function save(name,data){const file=path.join(out,name);await fs.mkdir(pat
         '\n<link rel="stylesheet" href="/css/ad-profile-layout-v2.css?v='+version+'">'+
         '\n<script defer src="/js/ad-profile-layout-v2.js?v='+version+'"></script>')
         .replace("<article data-ad-type=","<article data-hu-listing-share data-ad-type="));
+      execFileSync("php",["-l"],{input:after});
+    }else if(name.endsWith(".php")&&detailLayout){
+      assert(before.toString().includes("ad-card-presentation.js?v=card-buttons-20261115"));
+      after=Buffer.from(before.toString().replaceAll("ad-card-presentation.js?v=card-buttons-20261115","ad-card-presentation.js?v="+version));
       execFileSync("php",["-l"],{input:after});
     }else if(name.endsWith(".php")&&buttons){
       assert(before.toString().includes("ad-card-presentation.js?v=card-share-20261115"));
