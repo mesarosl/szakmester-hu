@@ -1,5 +1,14 @@
 /* Native public advertiser layout: editorially precise, restrained Szakmester navy/gold. */
 /* HU_CARD_DETAILS_20261115: compact professional cards, public record fields only. */
+/* Recommendation images may be wide company wordmarks, not crop-safe photos. */
+html body dialog.hu-master-dialog.hu-master-dialog--premium .sm-recommendation-card > img {
+  box-sizing: border-box;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 6px;
+  background: #fff;
+}
 html body article.hu-master-card.hu-ad-card-compact-details {
   border: 1px solid #d3dce5;
   border-top: 4px solid #d96824;
