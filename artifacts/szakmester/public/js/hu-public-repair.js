@@ -1095,6 +1095,19 @@
     d.showModal(); close.focus();
   }
   window.HuPublicRepair.openMaster = openMaster;
+  window.HuPublicRepair.getMasterNavigation = id => {
+    // Keep the exact filtered search order, including results not yet expanded.
+    let rows = filterRecords(records, collectFilters());
+    let index = rows.findIndex(row => String(row.id) === String(id));
+    if (index < 0) {
+      rows = records;
+      index = rows.findIndex(row => String(row.id) === String(id));
+    }
+    return {
+      previous: index > 0 ? rows[index - 1] : null,
+      next: index >= 0 && index < rows.length - 1 ? rows[index + 1] : null,
+    };
+  };
 
   function sortedRows(rows) {
     return rows.slice().sort((a, b) => (Date.parse(b.approvedAt || "") || 0) - (Date.parse(a.approvedAt || "") || 0));

@@ -5,6 +5,14 @@ description: A tulajdonos által kért céges adatok, országos márkajelzés, r
 
 A megnyitott szakmesterhirdetés teljes bemutató-adatlap legyen, középre helyezve. Látszódjon a céges logó, cégnév, telefonszámok, weboldal, hirdetői e-mail, Viber, WhatsApp és — ha van — Messenger, valamint a munkaidő.
 
+A nagy adatlapon a kapcsolatoknak is legyen látható ikonjuk; a telefonra és az
+üzenetküldőkre kattintás rövid mozgással vagy kijelöléssel jelezzen vissza.
+
+**Why:** A tulajdonos külön kérte a nagy megjelenítésből hiányzó ikonokat és a kattintási visszajelzést.
+
+**How to apply:** A valódi kapcsolati linkeket tartsd meg; csökkentett mozgás
+beállítás mellett a kijelölés maradjon látható animáció nélkül is.
+
 ## Éles integráció, nem újabb demó
 
 A prémium felugró ablaknak az éles szakmester.hu hirdetéseire kattintva,
@@ -22,6 +30,18 @@ pótold mintaprofillal vagy más felhasználó privát piszkozatával.
 Az összes vállalt kategória jelenjen meg: a tulajdonos példája szerint ha húsz van, mind a húsz. Ez megjelenítési elvárás, önmagában nem új kategóriák vagy megemelt csomagkeretek jóváhagyása.
 
 A referenciamunkák képei egy nagy képből és több kicsiből álló galériában jelenjenek meg.
+
+A nagy galéria fölött ne legyen „Bemutató képek” vagy külön képcím; a teljes
+kép töltse ki a rendelkezésre álló szélességet, levágás nélkül.
+A Messenger és a többi nyilvános közösségi profil adatai kerüljenek a felső
+részre. Felül balra „Előző”, jobbra „Következő” gombbal lehessen közvetlenül
+a keresési sorban szomszédos nagy adatlapokra lépni.
+
+**Why:** A tulajdonos ezeket külön kérte a képtér jobb kihasználásához, a közösségi adatok láthatóságához és a kis kártyák nélküli lapozáshoz.
+
+**How to apply:** Őrizd meg az aktuális keresési szűrést és sorrendet;
+ne csak az alul megjelenő ajánlások között lapozz. Kizárólag a ténylegesen
+nyilvános profilokat és közösségi elérhetőségeket mutasd.
 
 ## A nagy adatlap aktuálisan kért elrendezése
 

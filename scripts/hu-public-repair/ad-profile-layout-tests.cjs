@@ -36,6 +36,8 @@ assert.equal(card.querySelector(".hu-ad-profile-v2-phone-number").textContent,"+
 assert(card.querySelector('a[href="mailto:fixture@example.test"]'));
 const dialog=document.createElement("dialog");
 dialog.innerHTML='<div class="hu-ad-detail"><div class="hu-ad-detail__content"><div class="hu-premium-left"><section><h3>Nyitvatartás</h3><p class="hu-premium-open-status">NYITVA</p><table class="hu-premium-hours"><tbody><tr><th>Hétfő</th><td>8–16</td></tr></tbody></table></section><section><h3>Kapcsolat</h3><a href="tel:+3612345678">Telefon</a></section><section><h3>Szakmák és kategóriák</h3><p>Kőműves</p></section></div><div class="hu-premium-right"><section><h3>Referenciamunkák</h3><button id="gallery-button">Kép</button></section><section><h3>Bemutatkozás</h3><p>Fixture description</p></section><section><h3>Helyszín és Google-adatok</h3><button id="map-button">Térkép betöltése</button></section><section><h3>Üzenet a mesternek</h3><form><input name="name"><button id="inquiry-button">Küldés</button></form></section></div></div></div>';
+let navigated=null;
+window.HuPublicRepair={getMasterNavigation:()=>({previous:null,next:{id:"master:next"}}),openMaster:row=>{navigated=row.id;}};
 let clicks=0;dialog.querySelector("#inquiry-button").addEventListener("click",()=>clicks++);
 layout.decorateDialog(dialog,record,new AbortController().signal);
 layout.decorateDialog(dialog,record,new AbortController().signal);
@@ -44,6 +46,19 @@ assert(dialog.querySelector("#map-button"));assert(dialog.querySelector("#galler
 for(const href of ["https://m.me/fixture","https://facebook.com/fixture","https://instagram.com/fixture","https://www.tiktok.com/@fixture","https://x.com/fixture","https://youtube.com/@fixture","tel:+3622345678"])
   assert(dialog.querySelector(`a[href="${href}"]`),"complete Profi public contact/profile: "+href);
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-full-contacts").length,1);
+for (const kind of ["phone","whatsapp","viber","messenger","email","website"]) {
+  const contact=dialog.querySelector(`.hu-ad-profile-v2-full-contacts .hu-ad-profile-v2-contact-icon--${kind}`);
+  assert(contact?.querySelector("svg path"),"Large contact icon missing: "+kind);
+  assert(contact.querySelector(".hu-ad-profile-v2-phone-number")?.textContent,"Public contact value missing: "+kind);
+}
+const fullPhone=dialog.querySelector(".hu-ad-profile-v2-full-contacts a[href^='tel:']");
+const fullWhatsApp=dialog.querySelector(".hu-ad-profile-v2-full-contacts .hu-ad-profile-v2-contact-icon--whatsapp");
+fullPhone.dispatchEvent(new window.Event("click"));
+assert(fullPhone.classList.contains("hu-contact-selected"));
+assert(fullPhone.classList.contains("hu-contact-tap"));
+fullWhatsApp.dispatchEvent(new window.Event("click"));
+assert(fullWhatsApp.classList.contains("hu-contact-selected"));
+assert(!fullPhone.classList.contains("hu-contact-selected"));
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-company-lead").length,1);
 assert.equal(dialog.querySelector(".hu-ad-profile-v2-company-name").textContent,record.name);
 assert.equal(dialog.querySelector(".hu-ad-profile-v2-company-address").textContent,record.publicAddress);
@@ -52,7 +67,13 @@ assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-shot").length,1)
 assert(dialog.textContent.includes("Accepted fixture"));assert(dialog.querySelector("svg"));
 assert(dialog.textContent.includes("2 mentés"));assert(dialog.querySelector('a[href^="https://www.youtube.com/"]'));
 const titles=[...dialog.querySelector(".hu-ad-profile-v2-flow").children].map(e=>e.querySelector("h3")?.textContent||"");
-assert(titles.indexOf("Nyitvatartás")<titles.indexOf("Referenciamunkák"));
+assert(!dialog.querySelector('[data-profile-area="gallery"] h3'));
+assert(dialog.querySelector('[data-profile-area="gallery"] #gallery-button'));
+assert(titles.indexOf("Közösségi oldalak és videók")<titles.indexOf("Nyitvatartás"));
+assert(dialog.querySelector(".hu-ad-profile-v2-navigation-previous").disabled);
+dialog.querySelector(".hu-ad-profile-v2-navigation-next").dispatchEvent(new window.Event("click"));
+assert.equal(navigated,"master:next");
+assert(dialog.querySelector('[data-profile-area="socials"]').textContent.includes("m.me/fixture"));
 assert.equal(titles[0],"Kapcsolat","public contacts must be visible at the beginning, not after the entire profile");
 assert.equal(dialog.dataset.huAdProfileLayout,"document");
 assert(dialog.querySelector(".hu-ad-profile-v2-hours-bar table"));
@@ -61,10 +82,10 @@ assert(titles.indexOf("Bemutatkozás")<titles.indexOf("Szakmák és kategóriák
 assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Bemutatkozás"));
 assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Üzenet a mesternek"));
 assert.equal(dialog.querySelector(".hu-ad-profile-v2-flow").dataset.layout,"company-gallery");
-for (const [area, title] of Object.entries({contacts:"Kapcsolat",hours:"Nyitvatartás",gallery:"Referenciamunkák",map:"Helyszín és Google-adatok",description:"Bemutatkozás"}))
+for (const [area, title] of Object.entries({contacts:"Kapcsolat",hours:"Nyitvatartás",map:"Helyszín és Google-adatok",description:"Bemutatkozás"}))
   assert.equal(dialog.querySelector(`[data-profile-area="${area}"] h3`).textContent,title);
 layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
-assert.equal([...dialog.querySelectorAll("svg")].filter(svg=>!svg.closest(".hu-ad-share-options")).length,0);
+assert.equal([...dialog.querySelectorAll("svg")].filter(svg=>!svg.closest(".hu-ad-share-options,.hu-ad-profile-v2-full-contacts")).length,0);
 assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
 assert.equal(dialog.querySelectorAll(".hu-ad-share-options").length,1);
 assert.equal(dialog.querySelectorAll(".hu-ad-share-options a svg").length,4);

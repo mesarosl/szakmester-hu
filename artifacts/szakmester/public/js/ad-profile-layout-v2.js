@@ -223,6 +223,22 @@
     const content = dialog.querySelector(".hu-ad-detail__content");
     if (!shell || !content) return dialog;
     dialog.dataset.huAdProfileLayout = "document";
+    shell.querySelector(".hu-ad-profile-v2-navigation")?.remove();
+    const navigation = node("nav", "hu-ad-profile-v2-navigation");
+    navigation.setAttribute("aria-label", "Lapozás a nagy hirdetések között");
+    const neighbours = window.HuPublicRepair?.getMasterNavigation?.(record.id) || {};
+    for (const [direction, label] of [["previous", "‹ Előző"], ["next", "Következő ›"]]) {
+      const button = node("button", `hu-ad-profile-v2-navigation-${direction}`, label);
+      button.type = "button";
+      button.disabled = !neighbours[direction];
+      button.setAttribute("aria-label", direction === "previous" ? "Előző hirdetés megnyitása" : "Következő hirdetés megnyitása");
+      button.addEventListener("click", () => {
+        const target = window.HuPublicRepair?.getMasterNavigation?.(record.id)?.[direction];
+        if (target) window.HuPublicRepair.openMaster(target);
+      }, signal ? {signal} : undefined);
+      navigation.append(button);
+    }
+    shell.prepend(navigation);
     if (record.isTest === true || record.isFictional === true) {
       const eyebrow = shell.querySelector(".hu-master-dialog__eyebrow");
       if (eyebrow) eyebrow.textContent = "Próbahirdetés — nem valódi szakember";
@@ -304,7 +320,7 @@
     const find = (pattern) => allSections.find((section) => pattern.test(sectionTitle(section)));
     const hours = find(/munkaidő|nyitvatartás/);
     const contacts = find(/^kapcsolat$/);
-    let gallery = find(/referenciamunkák|bemutató munkaképek/);
+    let gallery = allSections.find(section => section.dataset.profileArea === "gallery") || find(/referenciamunkák|bemutató munkaképek/);
     let description = find(/bemutatkozás/);
     let categories = find(/szakmák és kategóriák|kategóriák/);
     const publicData = find(/nyilvános adatai/);
@@ -342,19 +358,34 @@
         ["E-mail", [[record.publicEmailName ? `${record.publicEmailName}: ${record.email}` : record.email, emailHref(record.email)]]],
         ["Weboldal", [[record.website, safeUrl(record.website)]]],
       ];
+      const contactKinds = {Telefonszámok:"phone", Viber:"viber", WhatsApp:"whatsapp", Messenger:"messenger", "E-mail":"email", Weboldal:"website"};
+      const fullContact = (kind, label, href, value) => {
+        const anchor = compactContact(kind, label, href, value, true);
+        anchor.querySelector(".hu-ad-profile-v2-app-name")?.remove();
+        anchor.classList.add("hu-ad-profile-v2-full-contact-link");
+        anchor.addEventListener("click", () => {
+          contactList.querySelectorAll(".hu-contact-selected").forEach(other => other.classList.remove("hu-contact-selected"));
+          anchor.classList.add("hu-contact-selected");
+          // Restart the short feedback animation without changing the real link action.
+          anchor.classList.remove("hu-contact-tap");
+          void anchor.offsetWidth;
+          anchor.classList.add("hu-contact-tap");
+        });
+        return anchor;
+      };
       rows.forEach(([label, values]) => {
         const row = node("div", "hu-ad-profile-v2-full-contact");
         row.append(node("strong", "", `${label}: `));
         const links = values.filter(([, href]) => href);
         if (!links.length) row.append(node("span", "hu-ad-profile-v2-missing", "Nincs megadva nyilvánosan."));
-        links.forEach(([value, href]) => row.append(link(value, href)));
+        links.forEach(([value, href]) => row.append(fullContact(contactKinds[label], label, href, value)));
         contactList.append(row);
       });
       for (const person of Array.isArray(record.phoneContacts) ? record.phoneContacts : []) {
         if (!phoneHref(person.number)) continue;
         const row = node("div", "hu-ad-profile-v2-full-contact");
-        if (person.whatsapp) row.append(link(`${person.name || person.number} · WhatsApp`, `https://wa.me/${person.number.replace(/\D/g, "")}`));
-        if (person.viber) row.append(link(`${person.name || person.number} · Viber`, `viber://chat?number=${encodeURIComponent(person.number.replace(/[^\d+]/g, ""))}`));
+        if (person.whatsapp) row.append(fullContact("whatsapp", "WhatsApp", `https://wa.me/${person.number.replace(/\D/g, "")}`, `${person.name || person.number} · WhatsApp`));
+        if (person.viber) row.append(fullContact("viber", "Viber", `viber://chat?number=${encodeURIComponent(person.number.replace(/[^\d+]/g, ""))}`, `${person.name || person.number} · Viber`));
         if (row.childElementCount) contactList.append(row);
       }
       const previous = contacts.querySelector(".hu-ad-detail__contact-list, .hu-ad-profile-v2-full-contacts");
@@ -376,6 +407,8 @@
         missing(publicData, "Céges logó nincs megadva.");
     }
     if (!gallery) { gallery = extraSection("Referenciamunkák"); missing(gallery, "A hirdető még nem tett közzé referenciaképet."); }
+    gallery.setAttribute("aria-label", "A hirdető képei");
+    gallery.querySelector("h3")?.remove();
     if (!description) { description = extraSection("Bemutatkozás"); missing(description, text(record.description) || "A hirdető még nem adott meg bemutatkozást."); }
     for (const [key,label] of [["cardPayment","Bankkártyás fizetés"],["guarantee","Garancia"],["freeSurvey","Ingyenes felmérés"]]) {
       if (record.extras?.[key] === true && !description.querySelector(`[data-public-extra="${key}"]`)) {
@@ -414,6 +447,7 @@
       }
       socialLinks.replaceChildren();
       const items = [
+        ["Messenger", record.messenger || social.messenger],
         ["Facebook", social.facebook], ["Instagram", social.instagram],
         ["LinkedIn", social.linkedin], ["TikTok", social.tiktok],
         ["X", social.x || social.twitter],
@@ -423,8 +457,11 @@
       const appendSocialLink = (label, value) => {
         const href = safeUrl(value);
         if (href && !knownHrefs.has(href)) {
-          socialLinks.append(link(label, href, "hu-ad-profile-v2-social-link"));
+          socialLinks.append(link(`${label} · ${href.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/$/, "")}`, href, "hu-ad-profile-v2-social-link"));
           knownHrefs.add(href);
+        } else if (href) {
+          const existing = nativeAnchors.find(anchor => safeUrl(anchor.href) === href);
+          if (existing) existing.textContent = `${label} · ${href.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/$/, "")}`;
         }
       };
       items.forEach(([label, value]) => appendSocialLink(label, value));
@@ -448,6 +485,7 @@
       }
       const profileRows = node("div", "hu-ad-profile-v2-social-status");
       for (const [label, value] of [
+        ["Messenger", record.messenger || social.messenger], ["LinkedIn", social.linkedin],
         ["Facebook", social.facebook], ["Instagram", social.instagram],
         ["TikTok", social.tiktok], ["X / Twitter", social.x || social.twitter],
         ["YouTube", videosEnabled ? social.youtube || videoUrls[0] : ""],
@@ -563,7 +601,7 @@
     }
 
     const ordered = unique([
-      contacts, hours, gallery, google, description, publicData, categories, dates, socials,
+      contacts, socials, hours, gallery, google, description, publicData, categories, dates,
       partnerSection, screenshot,
     ].filter(Boolean).map((section) => String(allSections.indexOf(section))));
     const preferred = ordered.map((index) => allSections[Number(index)]).filter(Boolean);
@@ -579,7 +617,7 @@
     });
     flow.dataset.layout = "company-gallery";
     for (const [area, section] of Object.entries({
-      contacts, hours, gallery, map: google, description,
+      contacts, socials, hours, gallery, map: google, description,
     })) {
       if (section) section.dataset.profileArea = area;
     }

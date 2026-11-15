@@ -15,14 +15,15 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const {targetId}=await call("Target.createTarget",{url:"about:blank"});
   const {sessionId}=await call("Target.attachToTarget",{targetId,flatten:true});
   const c=(m,p)=>call(m,p,sessionId);
-  const evaluate=async expression=>{const r=await c("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
+  const evaluate=async expression=>{const r=await c("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
   await c("Page.enable");await c("Runtime.enable");
   await c("Network.enable");await c("Network.setCacheDisabled",{cacheDisabled:true});
   await c("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await c("Page.navigate",{url:process.argv.includes("--preview")?"http://127.0.0.1:80/szakmester/#/szakmesterek":"https://www.szakmester.hu/#/szakmesterek"});
   for(let i=0;i<100;i++){try{if(await evaluate('!!document.querySelector(".hu-master-card button.hu-master-card__open")'))break;}catch(e){if(!/navigat|context|closed/i.test(e.message))throw e;}await sleep(300);}
   await evaluate('document.querySelector(".hu-master-card button.hu-master-card__open").click()');
-  for(let i=0;i<100;i++){if(await evaluate('!!document.querySelector("dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]")'))break;await sleep(300);}
+  const readySelector=process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
+  for(let i=0;i<100;i++){if(await evaluate(`!!document.querySelector(${JSON.stringify(readySelector)})`))break;await sleep(300);}
   console.log("SOURCES",JSON.stringify(await evaluate('({url:location.href,scripts:[...document.scripts].map(s=>s.src).filter(s=>/hu-public-repair|ad-card-presentation/.test(s))})')));
   const directory="generated-artifacts/recommendations";
   await fs.mkdir(directory,{recursive:true});
@@ -31,8 +32,63 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await evaluate(`(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
   }
   const results=[];
+  if(process.argv.includes("--navigation-only")){
+   const waitFor=async id=>{
+    for(let i=0;i<100;i++){
+     if(await evaluate(`document.querySelector("dialog[open]")?.dataset.masterId===${JSON.stringify(id)}&&!!document.querySelector("dialog[open] .hu-ad-profile-v2-navigation")`))return;
+     await sleep(150);
+    }
+    throw Error("Neighbouring advertisement did not load: "+id);
+   };
+   for(const width of [1440,390,320]){
+    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+    const before=await evaluate(`(()=>{
+     const d=document.querySelector("dialog[open]"),id=d.dataset.masterId,n=window.HuPublicRepair.getMasterNavigation(id);
+     d.scrollTop=0;
+     const area=name=>d.querySelector('[data-profile-area="'+name+'"]');
+     const nav=d.querySelector(".hu-ad-profile-v2-navigation"),r=nav.getBoundingClientRect();
+     return {id,next:n.next?.id,previous:n.previous?.id,
+      galleryHeading:!!area("gallery").querySelector("h3"),
+      socialBeforeHours:!!(area("socials").compareDocumentPosition(area("hours"))&Node.DOCUMENT_POSITION_FOLLOWING),
+      navOverflow:[...nav.querySelectorAll("button")].some(b=>{const q=b.getBoundingClientRect();return q.left<r.left||q.right>r.right}),
+      publicSocialLinks:area("socials").querySelectorAll("a[href]").length};
+    })()`);
+    if(!before.next||before.galleryHeading||!before.socialBeforeHours||before.navOverflow)throw Error("Gallery, upper social information or top navigation layout failed");
+    await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-navigation-next").click()');
+    await waitFor(before.next);
+    await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-navigation-previous").click()');
+    await waitFor(before.id);
+    const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
+    await fs.writeFile(directory+"/navigation-"+width+".jpg",Buffer.from(shot.data,"base64"));
+    console.log("NAVIGATION",JSON.stringify({width,...before,nextAndPrevious:true}));
+   }
+   console.log("PASS full-size previous/next, upper social data and title-free gallery");
+   return;
+  }
   for(const width of [1440,390,320]){
    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+   if(process.argv.includes("--contacts-only")){
+    await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-full-contacts").scrollIntoView({block:"center"})');
+    const contacts=await evaluate(`(()=>{
+      const group=document.querySelector("dialog[open] .hu-ad-profile-v2-full-contacts");
+      group.addEventListener("click",e=>e.preventDefault(),{capture:true});
+      const anchors=[...group.querySelectorAll("a")];
+      const checks=anchors.map(a=>{const r=a.getBoundingClientRect(),svg=a.querySelector("svg"),s=svg?.getBoundingClientRect();
+        return {href:a.getAttribute("href"),icon:!!s&&s.width>=24&&s.height>=24,overflow:a.scrollWidth>a.clientWidth+2};
+      });
+      const phone=group.querySelector('a[href^="tel:"]'),app=group.querySelector(".hu-ad-profile-v2-contact-icon--whatsapp");
+      phone?.click();
+      const phoneSelected=phone?.classList.contains("hu-contact-selected"),animation=phone?getComputedStyle(phone.querySelector("svg")).animationName:"";
+      app?.click();
+      return {width:innerWidth,checks,phoneSelected,animation,appSelected:app?.classList.contains("hu-contact-selected"),
+        singleSelected:group.querySelectorAll(".hu-contact-selected").length===1};
+    })()`);
+    console.log("CONTACTS",JSON.stringify(contacts));
+    if(contacts.checks.some(a=>!a.icon||a.overflow)||!contacts.phoneSelected||!contacts.appSelected||!contacts.singleSelected||contacts.animation!=="hu-contact-tap")throw Error("Large contact icon or click feedback failed");
+    const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
+    await fs.writeFile(directory+"/contacts-"+width+".jpg",Buffer.from(shot.data,"base64"));
+    continue;
+   }
    await evaluate('document.querySelector("dialog[open] .sm-recommendation-section").scrollIntoView({block:"end"})');
    await sleep(400);
    const result=await evaluate(`(()=>{
@@ -53,6 +109,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    if(failures.length)throw Error("Shared recommendation card incomplete or clipped: "+failures.join(","));
    const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:80});
    await fs.writeFile(directory+"/"+(process.argv.includes("--fix-preview")?"fixed":"live")+"-"+width+".jpg",Buffer.from(shot.data,"base64"));
+  }
+  if(process.argv.includes("--contacts-only")){
+   await c("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+   const animation=await evaluate('getComputedStyle(document.querySelector("dialog[open] .hu-contact-tap svg")).animationName');
+   if(animation!=="none")throw Error("Reduced motion preference ignored");
+   console.log("PASS contact icons, click selection, motion and reduced-motion preference");
+   return;
   }
   await evaluate('document.querySelector("dialog[open] .sm-carousel-arrow:last-child").click()');
   await sleep(700);
