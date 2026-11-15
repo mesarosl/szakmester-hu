@@ -20,7 +20,7 @@
   const link = (label, href, className = "") => {
     if (!href) return null;
     const anchor = node("a", className, label);
-    anchor.href = href;
+    anchor.setAttribute("href", href);
     anchor.rel = "noopener noreferrer";
     if (/^https?:/i.test(href)) anchor.target = "_blank";
     return anchor;
@@ -44,6 +44,7 @@
     viber: ["M20 11a8 8 0 0 1-8 8H7l-4 3v-7A8 8 0 1 1 20 11Z", "M8 7c0 4 2 6 6 7l1-2-2-1-1 1-2-2 1-1-1-2Z", "M13 5a5 5 0 0 1 5 5"],
     whatsapp: ["M21 11.5a9 9 0 0 1-13.4 7.9L3 21l1.6-4.6A9 9 0 1 1 21 11.5Z", "M8 7c0 4 2 6 6 7l1-2-2-1-1 1-2-2 1-1-1-2Z"],
     email: ["M3 5h18v14H3Z", "m3 6 9 7 9-7"],
+    messenger: ["M21 11.5a9 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 22v-5a8 8 0 0 1-1-4A9.5 9.5 0 0 1 12 3a9 8.5 0 0 1 9 8.5Z", "m6 14 5-5 3 3 4-3-5 6-3-3Z"],
     website: ["M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z", "M3 12h18", "M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"],
   };
   function compactContact(kind, label, href, value, showNumber = false) {
@@ -67,6 +68,31 @@
     if (showNumber) anchor.append(node("span", "hu-ad-profile-v2-phone-number", value));
     if (kind === "viber" || kind === "whatsapp") anchor.append(node("span", "hu-ad-profile-v2-app-name", label));
     return anchor;
+  }
+
+  function shareLinks(url, title) {
+    const canonical = safeUrl(url);
+    if (!canonical) return null;
+    const group = node("section", "hu-ad-share-options");
+    group.setAttribute("aria-label", "A hirdetés megosztása");
+    group.append(node("h3", "", "Hirdetés megosztása"));
+    const links = node("div", "hu-ad-share-options__links");
+    const message = `${title || "Szakmester.hu hirdetés"}\n${canonical}`;
+    for (const [kind, label, href] of [
+      ["whatsapp", "WhatsApp", `https://wa.me/?text=${encodeURIComponent(message)}`],
+      ["viber", "Viber", `viber://forward?text=${encodeURIComponent(message)}`],
+      ["email", "E-mail", `mailto:?subject=${encodeURIComponent(title || "Szakmester.hu hirdetés")}&body=${encodeURIComponent(message)}`],
+      ["messenger", "Messenger", `fb-messenger://share/?link=${encodeURIComponent(canonical)}`],
+    ]) {
+      const anchor = compactContact(kind, label, href, canonical);
+      anchor.setAttribute("aria-label", `Hirdetés megosztása: ${label}`);
+      if (kind !== "whatsapp" && kind !== "viber") anchor.append(node("span", "", label));
+      anchor.title = `Megosztás: ${label}${kind === "messenger" || kind === "viber" ? " – telepített alkalmazás szükséges" : ""}`;
+      links.append(anchor);
+    }
+    group.append(links, node("p", "hu-ad-share-options__note",
+      "A Viber és a Messenger megnyitásához telepített alkalmazás szükséges. A megosztást Ön véglegesíti."));
+    return group;
   }
 
   function decorateCard(card, record = {}) {
@@ -133,7 +159,10 @@
       if (row) {
         row.replaceChildren();
         if (town) row.append(node("span", "hu-ad-card-town", town));
-        const secondary = unique([text(record.zip), publicAddress || text(record.street), text(record.county)]);
+        // Only the already-public location is used, never the account's registration address.
+        const address = publicAddress || text(record.street);
+        const secondary = unique([text(record.zip), address]).filter((part, index, all) =>
+          !all.some((other, otherIndex) => otherIndex !== index && other.length > part.length && other.includes(part)));
         if (secondary.length) row.append(node("span", "hu-ad-card-street", secondary.join(" · ")));
       }
       if (subcategories.length) {
@@ -582,10 +611,24 @@
       bar.append(table);
     }
     status?.classList.add("hu-ad-profile-v2-live-status");
+    if (!dialog.querySelector(".hu-ad-share-options")) {
+      const canonical = safeUrl(record.publicUrl) || (record.id
+        ? `https://www.szakmester.hu/hirdetes.php?type=${record.kind === "worker" ? "worker" : "master"}&id=${encodeURIComponent(record.id)}`
+        : "");
+      const sharing = shareLinks(canonical, text(record.name));
+      if (sharing) (dialog.querySelector(".hu-master-dialog__actions") || dialog).append(sharing);
+    }
     return dialog;
   }
 
   window.HuAdvertiserProfile = window.HuAdvertiserProfile || {};
   window.HuAdvertiserProfile.decorateCard = decorateCard;
   window.HuAdvertiserProfile.decorateDialog = decorateDialog;
+  window.HuAdvertiserProfile.shareLinks = shareLinks;
+  const listing = document.querySelector("[data-hu-listing-share]");
+  if (listing && !listing.querySelector(".hu-ad-share-options")) {
+    const sharing = shareLinks(document.querySelector('link[rel="canonical"]')?.href || location.href,
+      text(listing.querySelector("h1")?.textContent));
+    if (sharing) listing.append(sharing);
+  }
 })();

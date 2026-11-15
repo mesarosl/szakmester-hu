@@ -56,7 +56,18 @@ assert.equal(dialog.querySelector(".hu-ad-profile-v2-week abbr").getAttribute("t
 assert(titles.indexOf("Bemutatkozás")<titles.indexOf("Szakmák és kategóriák"));
 assert(titles.indexOf("Helyszín és Google-adatok")<titles.indexOf("Üzenet a mesternek"));
 layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
-assert.equal(dialog.querySelectorAll("svg").length,0);assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
+assert.equal([...dialog.querySelectorAll("svg")].filter(svg=>!svg.closest(".hu-ad-share-options")).length,0);
+assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
+assert.equal(dialog.querySelectorAll(".hu-ad-share-options").length,1);
+assert.equal(dialog.querySelectorAll(".hu-ad-share-options a svg").length,4);
+const sharing=layout.shareLinks("https://www.szakmester.hu/hirdetes.php?type=master&id=a%26b","Árvíztűrő & mester");
+assert.equal(sharing.querySelectorAll("a").length,4);
+for(const prefix of ["https://wa.me/","viber://forward?","mailto:?","fb-messenger://share/"])
+  assert([...sharing.querySelectorAll("a")].some(a=>a.getAttribute("href").startsWith(prefix)));
+const message=new URL(sharing.querySelector('a[href^="https://wa.me/"]').getAttribute("href")).searchParams.get("text");
+assert(message.includes("Árvíztűrő & mester"));
+assert(message.includes("id=a%26b"));
+assert.equal(layout.shareLinks("javascript:alert(1)","bad"),null);
 assert(dialog.textContent.includes("nincs engedélyezett nyilvános videó"));
 assert(dialog.textContent.includes("Nincs közzétett, elfogadott brigádpartner."));
 const updated = {...record, category:"Vízszerelő",categories:[{name:"Vízszerelő"},{name:"Épületgépészet"}],

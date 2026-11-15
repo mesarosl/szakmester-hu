@@ -33,10 +33,12 @@ $base='';$suiteBasePath='';
 <link rel="stylesheet" href="/css/master-suite.css">
 <link rel="stylesheet" href="/css/market-site-shell.css">
 <link rel="stylesheet" href="/css/platform-shell-v1.css">
+<link rel="stylesheet" href="/css/ad-profile-layout-v2.css?v=card-share-20261115">
+<script defer src="/js/ad-profile-layout-v2.js?v=card-share-20261115"></script>
 <style>.listing-document{max-width:1100px;margin:24px auto;padding:24px;background:#fff;color:#172c45}.listing-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.listing-gallery img{max-width:100%;height:auto}.listing-copy{white-space:pre-wrap;overflow-wrap:anywhere}.listing-document h1{font-size:clamp(24px,4vw,40px)}</style>
 </head><body class="market-site-body"><div class="market-site-page">
 <?php marketSiteRenderHeader(); ?>
-<main class="listing-document market-site-main"><article data-ad-type="<?= $e($type) ?>" data-ad-origin-country="<?= $e($type==='job'?'':($record['originCountryName']??$record['originCountry']??'')) ?>">
+<main class="listing-document market-site-main"><article data-hu-listing-share data-ad-type="<?= $e($type) ?>" data-ad-origin-country="<?= $e($type==='job'?'':($record['originCountryName']??$record['originCountry']??'')) ?>">
 <p><a href="/">Főoldal</a> / Hirdetés</p>
 <?php if($meta['demo']||($record['kind']??'')==='platform'): ?><p>A Szakmester saját bemutatóhirdetése.</p><?php endif ?>
 <h1><?= $e($meta['name']) ?></h1>

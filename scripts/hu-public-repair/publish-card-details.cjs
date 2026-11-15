@@ -3,19 +3,40 @@
 const fs=require("node:fs/promises"),path=require("node:path"),assert=require("node:assert/strict");
 const {Readable}=require("node:stream"),{execFileSync}=require("node:child_process");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
-const root="/szakmester.hu/public_html",out="generated-artifacts/master-card-details";
-const version="card-details-20261115";
+const sharing=process.argv.includes("--share");
+const buttons=process.argv.includes("--buttons");
+const root="/szakmester.hu/public_html",out=buttons?"generated-artifacts/master-card-buttons":sharing?"generated-artifacts/master-card-sharing":"generated-artifacts/master-card-details";
+const version=buttons?"card-buttons-20261115":sharing?"card-share-20261115":"card-details-20261115";
 async function save(name,data){const file=path.join(out,name);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,data);}
 (async()=>{
   execFileSync(process.execPath,["scripts/hu-public-repair/ad-profile-layout-tests.cjs"],{stdio:"inherit"});
   const files=[];
-  for(const name of ["js/ad-profile-layout-v2.js","css/ad-profile-layout-v2.css","index.html","php/live-catalog-bootstrap.php"]){
+  const names=buttons?["css/ad-profile-layout-v2.css","index.html","php/live-catalog-bootstrap.php"]:
+    ["js/ad-profile-layout-v2.js","css/ad-profile-layout-v2.css","index.html","php/live-catalog-bootstrap.php"];
+  if(sharing)names.push("hirdetes.php");
+  for(const name of names){
     const before=await fs.readFile(path.join(out,"before",name));
     let after;
     if(name==="index.html"){
       const source=before.toString();
       assert(source.includes("ad-card-presentation.js?v="));
       after=Buffer.from(source.replace(/ad-card-presentation\.js(?:\?[^"'<> \t\r\n]*)?/g,"ad-card-presentation.js?v="+version));
+    }else if(name==="hirdetes.php"){
+      const source=before.toString(),anchor='<link rel="stylesheet" href="/css/platform-shell-v1.css">';
+      assert(source.includes(anchor)&&source.includes("<article data-ad-type="),"Unknown listing template");
+      after=Buffer.from(source.replace(anchor,anchor+
+        '\n<link rel="stylesheet" href="/css/ad-profile-layout-v2.css?v='+version+'">'+
+        '\n<script defer src="/js/ad-profile-layout-v2.js?v='+version+'"></script>')
+        .replace("<article data-ad-type=","<article data-hu-listing-share data-ad-type="));
+      execFileSync("php",["-l"],{input:after});
+    }else if(name.endsWith(".php")&&buttons){
+      assert(before.toString().includes("ad-card-presentation.js?v=card-share-20261115"));
+      after=Buffer.from(before.toString().replaceAll("ad-card-presentation.js?v=card-share-20261115","ad-card-presentation.js?v="+version));
+      execFileSync("php",["-l"],{input:after});
+    }else if(name.endsWith(".php")&&sharing){
+      assert(before.toString().includes("ad-card-presentation.js?v=card-details-20261115"));
+      after=Buffer.from(before.toString().replaceAll("ad-card-presentation.js?v=card-details-20261115","ad-card-presentation.js?v="+version));
+      execFileSync("php",["-l"],{input:after});
     }else if(name.endsWith(".php")){
       const source=before.toString(),anchor="    $end=stripos($html,'</head>');";
       assert(source.includes(anchor)&&!source.includes("/* HU_CARD_DETAILS_CACHE */"));
