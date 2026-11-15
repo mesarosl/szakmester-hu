@@ -74,6 +74,10 @@ assert(dialog.querySelector(".hu-ad-profile-v2-navigation-previous").disabled);
 dialog.querySelector(".hu-ad-profile-v2-navigation-next").dispatchEvent(new window.Event("click"));
 assert.equal(navigated,"master:next");
 assert(dialog.querySelector('[data-profile-area="socials"]').textContent.includes("m.me/fixture"));
+for (const anchor of dialog.querySelectorAll('[data-profile-area="socials"] a[href]')) {
+  assert.equal(anchor.getAttribute("target"),"_blank","Social links must preserve the original page");
+  assert(anchor.getAttribute("rel").includes("noopener"));
+}
 const preview=dialog.querySelector('[data-profile-area="socialPreview"]');
 assert(preview,"Social preview must be placed next to the social links");
 assert.equal(preview.querySelectorAll("select option").length,5,"Facebook, Instagram, TikTok, X and the allowed YouTube video are selectable");
@@ -83,6 +87,7 @@ preview.querySelector('[data-social-preview="TikTok"]').dispatchEvent(new window
 assert.equal(preview.querySelector("iframe").getAttribute("src"),"https://www.tiktok.com/embed/@fixture");
 assert(!preview.querySelector("iframe").getAttribute("sandbox").includes("allow-top-navigation"));
 assert(preview.querySelector('a[href="https://www.tiktok.com/@fixture"]'),"Keep direct opening if provider refuses embedding");
+assert.equal(preview.querySelector('a[href="https://www.tiktok.com/@fixture"]').getAttribute("target"),"_blank");
 preview.querySelector('[data-social-preview="Facebook"]').dispatchEvent(new window.Event("click"));
 assert.equal(preview.querySelectorAll("iframe").length,1,"Switching replaces the previous social page");
 assert(preview.querySelector("iframe").getAttribute("src").startsWith("https://www.facebook.com/plugins/page.php?"));

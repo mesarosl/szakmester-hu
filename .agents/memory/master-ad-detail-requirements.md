@@ -61,8 +61,17 @@ a regisztráció alapfunkciója legyen.
 
 **How to apply:** A választás ne legyen fizetős extra. A korábban jóváhagyott
 csomagonkénti profilszám külön kérdés; azt ez az utasítás nem emelte meg.
-A hirdető beállítása csak felajánlott oldal, nem automatikus hozzájárulás
-a látogató helyett külső tartalom betöltéséhez.
+A mester válassza ki hirdetésfeladáskor az egyetlen megjelenő közösségi
+oldalt, ne a látogatói oldalon legyen ehhez külön választó. A többi közösségi
+hivatkozás kattintásra, külön böngészőlapon vagy ablakban nyíljon meg.
+A hirdető beállítása nem automatikus hozzájárulás a látogató helyett
+külső tartalom betöltéséhez.
+
+**Why:** A tulajdonos pontosította, hogy a választást a mester végzi;
+a közösségi linkek ne vigyék el az ügyfeleket a szakmester.hu oldaláról.
+
+**How to apply:** A hivatkozás megnyitása után az eredeti hirdetés és
+annak állapota maradjon meg, az új lap ne kapjon hozzáférést a nyitó laphoz.
 
 A platform saját TikTok-fiókjának neve a tulajdonos pontosítása szerint
 `szakmester`, nem `szakmesterhu`.

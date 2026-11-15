@@ -17,12 +17,23 @@
     if (value != null) element.textContent = String(value);
     return element;
   };
+  const externalLinks = new WeakSet();
+  function keepOriginalPage(anchor) {
+    if (!/^https?:/i.test(anchor.getAttribute("href") || "")) return;
+    anchor.setAttribute("target", "_blank");
+    anchor.setAttribute("rel", "noopener noreferrer");
+    if (!externalLinks.has(anchor)) {
+      // Keep parent card / SPA click handlers from taking over this navigation.
+      anchor.addEventListener("click", event => event.stopPropagation());
+      externalLinks.add(anchor);
+    }
+  }
   const link = (label, href, className = "") => {
     if (!href) return null;
     const anchor = node("a", className, label);
     anchor.setAttribute("href", href);
     anchor.rel = "noopener noreferrer";
-    if (/^https?:/i.test(href)) anchor.target = "_blank";
+    keepOriginalPage(anchor);
     return anchor;
   };
   const phoneHref = (value) => {
@@ -554,6 +565,7 @@
         }
       };
       items.forEach(([label, value]) => appendSocialLink(label, value));
+      socials.querySelectorAll("a[href]").forEach(keepOriginalPage);
       if (videosEnabled) appendSocialLink("YouTube", social.youtube);
       if (videosEnabled) {
         videoUrls.forEach((url, index) => {

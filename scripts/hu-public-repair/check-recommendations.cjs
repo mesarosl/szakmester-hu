@@ -15,14 +15,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const {targetId}=await call("Target.createTarget",{url:"about:blank"});
   const {sessionId}=await call("Target.attachToTarget",{targetId,flatten:true});
   const c=(m,p)=>call(m,p,sessionId);
-  const evaluate=async expression=>{const r=await c("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+   const evaluate=async expression=>{const r=await c("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
   await c("Page.enable");await c("Runtime.enable");
   await c("Network.enable");await c("Network.setCacheDisabled",{cacheDisabled:true});
   await c("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await c("Page.navigate",{url:process.argv.includes("--preview")?"http://127.0.0.1:80/szakmester/#/szakmesterek":"https://www.szakmester.hu/#/szakmesterek"});
   for(let i=0;i<100;i++){try{if(await evaluate('!!document.querySelector(".hu-master-card button.hu-master-card__open")'))break;}catch(e){if(!/navigat|context|closed/i.test(e.message))throw e;}await sleep(300);}
   await evaluate('document.querySelector(".hu-master-card button.hu-master-card__open").click()');
-  const readySelector=process.argv.includes("--social-preview-only")?'dialog[open] [data-profile-area="socialPreview"]':process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
+   const readySelector=process.argv.includes("--social-preview-only")||process.argv.includes("--social-newtab-only")?'dialog[open] [data-profile-area="socialPreview"]':process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
   for(let i=0;i<100;i++){if(await evaluate(`!!document.querySelector(${JSON.stringify(readySelector)})`))break;await sleep(300);}
   console.log("SOURCES",JSON.stringify(await evaluate('({url:location.href,scripts:[...document.scripts].map(s=>s.src).filter(s=>/hu-public-repair|ad-card-presentation/.test(s))})')));
   const directory="generated-artifacts/recommendations";
@@ -32,6 +32,26 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await evaluate(`(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
   }
   const results=[];
+   if(process.argv.includes("--social-newtab-only")){
+    const before=await evaluate('({url:location.href,id:document.querySelector("dialog[open]").dataset.masterId})');
+    const initial=(await call("Target.getTargets")).targetInfos.map(t=>t.targetId);
+    const expected=await evaluate(`(()=>{
+     const a=document.querySelector('dialog[open] [data-profile-area="socials"] a[href*="tiktok.com/@"]');
+     if(!a||a.target!=="_blank"||!a.rel.includes("noopener"))throw Error("Unsafe social target");
+     const href=a.href;a.click();return href;
+    })()`);
+    let opened;
+    for(let i=0;i<50;i++){
+     opened=(await call("Target.getTargets")).targetInfos.find(t=>!initial.includes(t.targetId)&&t.type==="page"&&t.url.startsWith("https://www.tiktok.com/"));
+     if(opened)break;await sleep(100);
+    }
+    const after=await evaluate('({url:location.href,id:document.querySelector("dialog[open]")?.dataset.masterId})');
+    console.log("SOCIAL_TAB",JSON.stringify({before,after,expected,opened,pages:(await call("Target.getTargets")).targetInfos.filter(t=>t.type==="page").map(t=>({id:t.targetId,url:t.url}))}));
+    if(!opened||before.url!==after.url||before.id!==after.id)throw Error("Social link replaced the original advertisement");
+    console.log("PASS separate social tab; original advertisement and URL retained",JSON.stringify({expected,opened:opened.url,original:after}));
+    await call("Target.closeTarget",{targetId:opened.targetId});
+    return;
+   }
   if(process.argv.includes("--social-preview-only")){
    const initial=await evaluate('({id:document.querySelector("dialog[open]")?.dataset.masterId,section:!!document.querySelector("dialog[open] [data-profile-area=socialPreview]"),profileScript:document.querySelector("script[data-hu-ad-profile-v2]")?.src,dialogText:document.querySelector("dialog[open]")?.textContent?.slice(0,180),frames:document.querySelectorAll("dialog[open] .hu-ad-profile-v2-social-frame").length,buttons:[...document.querySelectorAll("dialog[open] [data-social-preview]")].map(b=>b.textContent)})');
    console.log("SOCIAL_INITIAL",JSON.stringify(initial));
