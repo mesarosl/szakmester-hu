@@ -64,6 +64,16 @@ csomagonkénti profilszám külön kérdés; azt ez az utasítás nem emelte meg
 A hirdető beállítása csak felajánlott oldal, nem automatikus hozzájárulás
 a látogató helyett külső tartalom betöltéséhez.
 
+A platform saját TikTok-fiókjának neve a tulajdonos pontosítása szerint
+`szakmester`, nem `szakmesterhu`.
+
+**Why:** A tulajdonos jelezte, hogy a domainből képzett korábbi név rossz
+profilt választott.
+
+**How to apply:** A tulajdonos által megadott fiókazonosság az irányadó,
+ne következtesd ki a közösségi azonosítót a domainből. Ez kizárólag a
+platform saját megjelenésére vonatkozik, nem más hirdetők profiljára.
+
 ## A nagy adatlap aktuálisan kért elrendezése
 
 A tulajdonos 2026-11-15-én kifejezetten ezt kérte: a hirdetés képei jobbra,

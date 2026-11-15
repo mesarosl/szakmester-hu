@@ -113,7 +113,7 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         $safe['messenger']='https://m.me/SzakMesterOnline';
         // Existing public Szakmester channels; never apply these to member listings.
         $safe['socials']['facebook']='https://www.facebook.com/SzakMesterOnline';
-        $safe['socials']['tiktok']='https://www.tiktok.com/@szakmesterhu';
+        $safe['socials']['tiktok']='https://www.tiktok.com/@szakmester';
         $safe['workingHours']['weekday']='A munkaidőről a megadott telefonszámon érdeklődhet.';
         foreach(['badogos'=>'Bádogos munkajelenet','burkolo'=>'Burkoló munkajelenet','festo'=>'Festő munkajelenet'] as $slug=>$caption)
             $safe['gallery'][]=['url'=>'https://www.szakmester.hu/images/category-scenes/szakmester-magyarorszag-'.$slug.'-640.webp','alt'=>$caption.' – a platform bemutatóképe','isDemo'=>true];
