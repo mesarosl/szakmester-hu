@@ -3,18 +3,30 @@ const fs=require("node:fs/promises"),path=require("node:path"),assert=require("n
 const {Readable}=require("node:stream"),{execFileSync}=require("node:child_process");
 const {connect,read,sha}=require("../daily-tips/remote.cjs");
 const wrap=process.argv.includes("--wrap");
-const root="/szakmester.hu/public_html",out=wrap?"generated-artifacts/contact-icons-wrap":"generated-artifacts/contact-icons-release";
-const previous=wrap?"detail-contact-icons-20261116":"detail-shared-cards-20261115";
-const version=wrap?"detail-contact-icons-wrap-20261116":"detail-contact-icons-20261116";
+const socialPreview=process.argv.includes("--social-preview");
+const socialReady=process.argv.includes("--social-ready");
+const root="/szakmester.hu/public_html",out=socialReady?"generated-artifacts/social-preview-ready":socialPreview?"generated-artifacts/social-preview-release":wrap?"generated-artifacts/contact-icons-wrap":"generated-artifacts/contact-icons-release";
+const previous=socialReady?"detail-social-preview-20261116":socialPreview?"detail-browse-social-20261116":wrap?"detail-contact-icons-20261116":"detail-shared-cards-20261115";
+const version=socialReady?"detail-social-ready-20261116":socialPreview?"detail-social-preview-20261116":wrap?"detail-contact-icons-wrap-20261116":"detail-contact-icons-20261116";
 async function save(name,data){const target=path.join(out,name);await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,data);}
 (async()=>{
  const c=await connect(),files=[];
  try{
-  for(const name of [...(wrap?[]:["js/ad-profile-layout-v2.js"]),"css/ad-profile-layout-v2.css","index.html","php/live-catalog-bootstrap.php"]){
+  for(const name of [...(socialReady?["js/hu-public-repair.js"]:[]),...(wrap?[]:["js/ad-profile-layout-v2.js"]),"css/ad-profile-layout-v2.css","index.html","php/live-catalog-bootstrap.php"]){
    const before=await read(c,root+"/"+name);assert(before);
    let after;
-   if(/\.(js|css)$/.test(name)){
-    const baseline=wrap?await fs.readFile("generated-artifacts/contact-icons-release/after/"+name):execFileSync("git",["show","HEAD:artifacts/szakmester/public/"+name]);
+   if(name==="js/hu-public-repair.js"&&socialReady){
+    const baseline=await fs.readFile("generated-artifacts/detail-navigation-release/after/"+name);
+    assert(before.equals(baseline),"Unreviewed public renderer change");
+    const source=before.toString();
+    const anchor="        mountedCleanup = baseMount(dialog, result.record, options);";
+    const cleanup="    const cleanup = () => { lifecycle.abort(); mountedCleanup?.(); };";
+    assert(source.includes(anchor)&&source.includes(cleanup));
+    after=Buffer.from(source.replace(anchor,anchor+"\n        dialog.__huPublicProfileView = {record:result.record, signal};")
+      .replace(cleanup,"    const cleanup = () => { lifecycle.abort(); delete dialog.__huPublicProfileView; mountedCleanup?.(); };"));
+    execFileSync(process.execPath,["--check"],{input:after});
+   }else if(/\.(js|css)$/.test(name)){
+    const baseline=socialReady?await fs.readFile("generated-artifacts/social-preview-release/after/"+name):socialPreview?await fs.readFile("generated-artifacts/detail-navigation-release/after/"+name):wrap?await fs.readFile("generated-artifacts/contact-icons-release/after/"+name):execFileSync("git",["show","HEAD:artifacts/szakmester/public/"+name]);
     assert(before.equals(baseline),"Live asset differs from reviewed baseline: "+name);
     after=await fs.readFile("artifacts/szakmester/public/"+name);
     if(name.endsWith(".js"))execFileSync(process.execPath,["--check"],{input:after});

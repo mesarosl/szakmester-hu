@@ -1796,6 +1796,7 @@
         }
         if (signal.aborted || !dialog.isConnected) return;
         mountedCleanup = baseMount(dialog, result.record, options);
+        dialog.__huPublicProfileView = {record:result.record, signal};
         decorate(dialog, result.record, signal);
         window.HuAdvertiserProfile?.decorateDialog(dialog, result.record, signal);
     dialog.querySelector(".hu-master-dialog__close")?.focus();
@@ -1809,7 +1810,7 @@
       }
     };
     load();
-    const cleanup = () => { lifecycle.abort(); mountedCleanup?.(); };
+    const cleanup = () => { lifecycle.abort(); delete dialog.__huPublicProfileView; mountedCleanup?.(); };
     dialog.addEventListener("close", cleanup, { once: true, signal });
     return cleanup;
   }

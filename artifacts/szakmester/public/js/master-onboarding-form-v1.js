@@ -158,7 +158,7 @@
   let advertiserDetailsScriptPromise;
   const blankListing = (country = "HU") => ({
     country, displayName: "", street: "", houseNumber: "", district: "", zip: "", city: "", address: "",
-    phones: [""], phoneContacts: [{ number: "", name: "", viber: false, whatsapp: false }], whatsapp: "", viber: "", website: "", socials: { facebook: "", instagram: "", tiktok: "", twitter: "", youtube: "" },
+    phones: [""], phoneContacts: [{ number: "", name: "", viber: false, whatsapp: false }], whatsapp: "", viber: "", website: "", socialPreviewPlatform: "", socials: { facebook: "", instagram: "", tiktok: "", twitter: "", youtube: "" },
     workingHours: "", messageEmail: "", messenger: "", googleConsent: false, googlePlaceUrl: "", publicAddress: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
     regionMode: "all", regions: [], province: "", mediaIds: [], websiteScreenshotMediaId: "",
     businessRelationship: "domestic", foreignCompany: { companyName: "", taxNumber: "", address: "", phone: "" },
@@ -634,7 +634,6 @@
       const cap = PLANS[nextPlan].categories;
       const countryCap = PLANS[nextPlan].countries;
       return this.state.draft.listings.some((row) => row.categorySlugs.length > cap ||
-        (nextPlan === "minimalista" && asText(row.socials.twitter).trim()) ||
         Object.values(row.socials).filter((value) => asText(value).trim()).length > PLANS[nextPlan].socials ||
         (nextPlan === "minimalista" && asText(row.whatsapp).trim() && asText(row.viber).trim())) ||
         selectedListingCount(this.state.draft) > countryCap ||
@@ -725,7 +724,6 @@
             let keptSocial = 0;
             for (const platform of ["facebook", "tiktok", "instagram", "twitter", "youtube"]) {
               if (!asText(row.socials[platform]).trim()) continue;
-              if (next === "minimalista" && platform === "twitter") { row.socials[platform] = ""; continue; }
               if (keptSocial >= PLANS[next].socials) row.socials[platform] = "";
               else keptSocial += 1;
             }
@@ -1156,6 +1154,9 @@
           this.state.activeCountry = listing.country;
           return `${countryByCode(listing.country).name}: a Minimalista csomag egy WhatsApp- vagy Viber-csatornát enged.`;
         }
+        if (listing.socialPreviewPlatform && !asText(listing.socials[listing.socialPreviewPlatform]).trim()) {
+          return `${countryByCode(listing.country).name}: adja meg az elsőként választott közösségi oldal nyilvános hivatkozását.`;
+        }
         if (Object.values(listing.socials).filter((value) => asText(value).trim()).length > plan.socials) {
           this.state.activeCountry = listing.country;
           return `${countryByCode(listing.country).name}: a ${plan.name} csomagban legfeljebb ${plan.socials} közösségi hivatkozás adható meg.`;
@@ -1268,6 +1269,7 @@
           website: listing.website,
           socialContent: { ...listing.socials },
           socials: { ...listing.socials },
+          socialPreviewPlatform: listing.socialPreviewPlatform || "",
           workingHours: listing.workingHours,
           messageEmail: listing.messageEmail,
           publicEmail: listing.publicEmail,
@@ -1910,10 +1912,15 @@
     socialFields(listing) {
       const limit = PLANS[this.state.draft.plan].socials;
       const used = Object.values(listing.socials).filter((value) => asText(value).trim()).length;
-      return `<p class="sm-help">${limit === 1 ? "Egy közösségi oldalt választhat. Másik választásához először ürítse a kitöltött hivatkozást." : "Valamennyi megadott közösségi oldal használható."}</p><div class="sm-grid">${["facebook", "tiktok", "instagram", "twitter", "youtube"].map((name) =>
-        this.field(name[0].toUpperCase() + name.slice(1), `listings.${listing.country}.socials.${name}`, listing.socials[name], {
+      return `<p class="sm-help">A közösségi oldal kiválasztása és előnézete minden csomag alapfunkciója, külön díj nélkül. ${limit === 1 ? "Egy közösségi oldalt választhat. Másik választásához először ürítse a kitöltött hivatkozást." : "Valamennyi megadott közösségi oldal használható."}</p>
+        <label class="sm-field">Elsőként felajánlott közösségi oldal<select data-model="listings.${attr(listing.country)}.socialPreviewPlatform">
+          <option value="">Automatikus választás a megadott linkekből</option>
+          ${[["facebook","Facebook"],["instagram","Instagram"],["tiktok","TikTok"],["twitter","X / Twitter"]].map(([key,label])=>`<option value="${key}"${listing.socialPreviewPlatform===key?" selected":""}>${label}</option>`).join("")}
+        </select><small>Adja meg lent a kiválasztott oldal nyilvános hivatkozását is. A látogató válthat a közzétett oldalak között; a külső szolgáltató korlátozhatja a beágyazást.</small></label>
+        <div class="sm-grid">${["facebook", "tiktok", "instagram", "twitter", "youtube"].map((name) =>
+        this.field(name==="twitter"?"X / Twitter":name[0].toUpperCase() + name.slice(1), `listings.${listing.country}.socials.${name}`, listing.socials[name], {
           type: "url", placeholder: "https://…", help: "A nyilvános adatlap hivatkozása.",
-          packageGroup: "social", disabled: (this.state.draft.plan === "minimalista" && name === "twitter") || (!asText(listing.socials[name]).trim() && used >= limit),
+          packageGroup: "social", disabled: !asText(listing.socials[name]).trim() && used >= limit,
         })).join("")}</div><p class="sm-help">A profiloldal megnyitásával másolja ki a pontos hivatkozást: Megosztás → Hivatkozás másolása. A YouTube-csatorna is közösségi oldal; a konkrét videó hivatkozása a videómezőben adható meg.</p>`;
     }
 
@@ -1925,8 +1932,7 @@
         const social = input.dataset.packageGroup === "social";
         const values = social ? Object.values(listing.socials) : [listing.whatsapp, listing.viber];
         const limit = social ? PLANS[this.state.draft.plan].socials : this.state.draft.plan === "minimalista" ? 1 : 2;
-        input.disabled = (social && this.state.draft.plan === "minimalista" && input.dataset.model.endsWith(".twitter"))
-          || (!input.value.trim() && values.filter((value) => asText(value).trim()).length >= limit);
+        input.disabled = !input.value.trim() && values.filter((value) => asText(value).trim()).length >= limit;
       }
     }
 

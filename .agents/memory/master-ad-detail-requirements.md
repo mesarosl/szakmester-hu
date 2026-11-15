@@ -43,6 +43,27 @@ a keresési sorban szomszédos nagy adatlapokra lépni.
 ne csak az alul megjelenő ajánlások között lapozz. Kizárólag a ténylegesen
 nyilvános profilokat és közösségi elérhetőségeket mutasd.
 
+A közösségi adatok mellett ténylegesen beágyazott oldalelőnézet jelenjen meg,
+például a mester TikTok-profilja, ne csak egy újabb hivatkozás vagy mintakép.
+
+**Why:** A tulajdonos jóváhagyta a közösségi blokk helyét, és mellé kérte az oldal megjelenítését.
+
+**How to apply:** Csak hivatalos beágyazási végpontot használj, előzetes
+látogatói betöltéssel és megmaradó közvetlen linkkel. A keret létrejötte nem
+bizonyítja a profil elérhetőségét: a szolgáltató „Profile not available” vagy
+belépési képernyőjét jelzésként kezeld, ne sikeres profilmegjelenítésként.
+
+A Facebook, Instagram, TikTok és X közül választható közösségi előnézet
+a regisztráció alapfunkciója legyen.
+
+**Why:** A tulajdonos kifejezetten a négy szolgáltató közötti választást
+és annak alapfunkcióként való regisztrációs beépítését kérte.
+
+**How to apply:** A választás ne legyen fizetős extra. A korábban jóváhagyott
+csomagonkénti profilszám külön kérdés; azt ez az utasítás nem emelte meg.
+A hirdető beállítása csak felajánlott oldal, nem automatikus hozzájárulás
+a látogató helyett külső tartalom betöltéséhez.
+
 ## A nagy adatlap aktuálisan kért elrendezése
 
 A tulajdonos 2026-11-15-én kifejezetten ezt kérte: a hirdetés képei jobbra,

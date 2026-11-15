@@ -61,7 +61,7 @@ function pmp_registered_masters(string $country): array {
                     $item['registrationNumber']=$row['registrationNumber']??'';
                 }
                 foreach (['openingHours','sos','videos','socials','map','foundedYear','primaryColor','secondaryColor','colors',
-                    'phoneContacts','publicEmailName','extras','embeddedVideoUrl'] as $key)
+                    'phoneContacts','publicEmailName','extras','embeddedVideoUrl','socialPreviewPlatform'] as $key)
                     if (isset($listing[$key])) $item[$key]=$listing[$key];
                 // Both names belong to the approved public listing, never the current draft.
                 $item['socials']=array_replace(

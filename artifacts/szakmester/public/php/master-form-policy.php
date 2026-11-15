@@ -62,6 +62,8 @@ function masterFormValidate(array $draft,bool $complete=false): void {
     $policy=masterFormPolicy($draft['plan']);
     foreach ($draft['listings']??[] as $listing) {
         if (!is_array($listing)) throw new InvalidArgumentException('Hibás hirdetési adatlap.');
+        if (isset($listing['socialPreviewPlatform']) && !in_array($listing['socialPreviewPlatform'],['','facebook','instagram','tiktok','twitter'],true))
+            throw new InvalidArgumentException('Érvénytelen közösségi előnézet-választás.');
         $screenshot=$listing['websiteScreenshotMediaId']??'';
         if(!is_string($screenshot)||($screenshot!==''&&(!preg_match('/^[a-f0-9]{16,64}$/D',$screenshot)
             ||!in_array($screenshot,$listing['mediaIds']??[],true))))
@@ -72,14 +74,17 @@ function masterFormValidate(array $draft,bool $complete=false): void {
             foreach ($listing[$alias]??[] as $name=>$value) {
                 if (!is_string($value)) throw new InvalidArgumentException('Hibás közösségi hivatkozás.');
                 if (trim($value)==='') continue;
-                if ($draft['plan']==='minimalista'&&!in_array($name,['facebook','instagram','tiktok','youtube'],true))
-                    throw new InvalidArgumentException('Minimalista csomagban Facebook, Instagram, TikTok vagy YouTube választható.');
+                if ($draft['plan']==='minimalista'&&!in_array($name,['facebook','instagram','tiktok','twitter','youtube'],true))
+                    throw new InvalidArgumentException('Minimalista csomagban Facebook, Instagram, TikTok, X vagy YouTube választható.');
                 if (!masterFormWeb($value)) throw new InvalidArgumentException('Érvényes közösségi hivatkozás szükséges.');
                 if (isset($profiles[$name])&&$profiles[$name]!==$value) throw new InvalidArgumentException('Eltérő közösségi hivatkozások ugyanahhoz a felülethez.');
                 $profiles[$name]=$value;
             }
         }
         if (count($profiles)>$policy['socials']) throw new InvalidArgumentException('A csomag közösségiprofil-kerete túllépve.');
+        $preferred=$listing['socialPreviewPlatform']??'';
+        if ($complete && $preferred!=='' && trim((string)($profiles[$preferred]??''))==='')
+            throw new InvalidArgumentException('Adja meg az elsőként választott közösségi oldal nyilvános hivatkozását.');
         if ($draft['plan']==='minimalista'&&trim((string)($listing['whatsapp']??''))!==''&&trim((string)($listing['viber']??''))!=='')
             throw new InvalidArgumentException('A Minimalista csomagban egy választott WhatsApp- vagy Viber-szám adható meg.');
         foreach (['shortBio','shortDescription','shortIntroduction'] as $key)

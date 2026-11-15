@@ -50,6 +50,8 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     foreach (['openingHours','sos','videos','socials','map','foundedYear','registrationNumber'] as $key)
         if (isset($row[$key])) $safe[$key]=$row[$key];
     $safe['socials']=[];
+    $safe['socialPreviewPlatform']=in_array($row['socialPreviewPlatform']??'',['facebook','instagram','tiktok','twitter'],true)
+        ? $row['socialPreviewPlatform'] : '';
     foreach (['socialContent','social','socials'] as $alias) {
         foreach (is_array($row[$alias]??null)?$row[$alias]:[] as $key=>$value) {
             if (!in_array($key,['facebook','instagram','tiktok','twitter','x','youtube','linkedin','messenger'],true)) continue;

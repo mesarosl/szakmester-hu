@@ -22,7 +22,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await c("Page.navigate",{url:process.argv.includes("--preview")?"http://127.0.0.1:80/szakmester/#/szakmesterek":"https://www.szakmester.hu/#/szakmesterek"});
   for(let i=0;i<100;i++){try{if(await evaluate('!!document.querySelector(".hu-master-card button.hu-master-card__open")'))break;}catch(e){if(!/navigat|context|closed/i.test(e.message))throw e;}await sleep(300);}
   await evaluate('document.querySelector(".hu-master-card button.hu-master-card__open").click()');
-  const readySelector=process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
+  const readySelector=process.argv.includes("--social-preview-only")?'dialog[open] [data-profile-area="socialPreview"]':process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
   for(let i=0;i<100;i++){if(await evaluate(`!!document.querySelector(${JSON.stringify(readySelector)})`))break;await sleep(300);}
   console.log("SOURCES",JSON.stringify(await evaluate('({url:location.href,scripts:[...document.scripts].map(s=>s.src).filter(s=>/hu-public-repair|ad-card-presentation/.test(s))})')));
   const directory="generated-artifacts/recommendations";
@@ -32,6 +32,30 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await evaluate(`(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
   }
   const results=[];
+  if(process.argv.includes("--social-preview-only")){
+   const initial=await evaluate('({id:document.querySelector("dialog[open]")?.dataset.masterId,section:!!document.querySelector("dialog[open] [data-profile-area=socialPreview]"),profileScript:document.querySelector("script[data-hu-ad-profile-v2]")?.src,dialogText:document.querySelector("dialog[open]")?.textContent?.slice(0,180),frames:document.querySelectorAll("dialog[open] .hu-ad-profile-v2-social-frame").length,buttons:[...document.querySelectorAll("dialog[open] [data-social-preview]")].map(b=>b.textContent)})');
+   console.log("SOCIAL_INITIAL",JSON.stringify(initial));
+   if(initial.frames!==0||!initial.buttons.length)throw Error("Social preview missing or loaded without consent");
+   await evaluate('document.querySelector("dialog[open] [data-social-preview]").click()');
+   await sleep(3500);
+   for(const width of [1440,390,320]){
+    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+    await evaluate('document.querySelector("dialog[open] [data-profile-area=socialPreview]").scrollIntoView({block:"center"})');
+    const result=await evaluate(`(()=>{
+     const d=document.querySelector("dialog[open]"),preview=d.querySelector("[data-profile-area=socialPreview]"),
+       socials=d.querySelector("[data-profile-area=socials]"),frame=preview.querySelector("iframe"),r=preview.getBoundingClientRect(),f=frame.getBoundingClientRect(),s=socials.getBoundingClientRect();
+     return {width:innerWidth,src:frame.getAttribute("src"),frameCount:preview.querySelectorAll("iframe").length,
+       directLink:!!preview.querySelector(".hu-ad-profile-v2-preview-stage a[target=_blank]"),
+       frameInside:f.left>=r.left-1&&f.right<=r.right+1,besideSocials:r.left>s.left&&Math.abs(r.top-s.top)<2,dialogOverflow:d.scrollWidth>d.clientWidth+2};
+    })()`);
+    console.log("SOCIAL_PREVIEW",JSON.stringify({initial,...result}));
+    if(result.frameCount!==1||!result.directLink||!result.frameInside||result.dialogOverflow||(width===1440&&!result.besideSocials))throw Error("Social preview layout or direct fallback failed");
+    const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
+    await fs.writeFile(directory+"/social-preview-"+width+".jpg",Buffer.from(shot.data,"base64"));
+   }
+   console.log("PASS consent-gated adjacent social preview, public source and direct fallback");
+   return;
+  }
   if(process.argv.includes("--navigation-only")){
    const waitFor=async id=>{
     for(let i=0;i<100;i++){
@@ -54,6 +78,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
       publicSocialLinks:area("socials").querySelectorAll("a[href]").length};
     })()`);
     if(!before.next||before.galleryHeading||!before.socialBeforeHours||before.navOverflow)throw Error("Gallery, upper social information or top navigation layout failed");
+    const clarity=await evaluate(`(()=>{
+     const d=document.querySelector("dialog[open]");
+     return {buttons:[...d.querySelectorAll(".hu-ad-profile-v2-navigation button")].map(b=>({opacity:getComputedStyle(b).opacity,filter:getComputedStyle(b).filter,color:getComputedStyle(b).color})),
+      choices:[...d.querySelectorAll(".hu-ad-profile-v2-preview-select option")].map(o=>o.value)};
+    })()`);
+    if(clarity.buttons.some(b=>b.opacity!=="1"||b.filter!=="none")||["facebook","instagram","tiktok","twitter"].some(key=>!clarity.choices.includes(key)))throw Error("Navigation is faded or a social platform choice is missing");
+    console.log("CLARITY",JSON.stringify({width,...clarity}));
     await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-navigation-next").click()');
     await waitFor(before.next);
     await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-navigation-previous").click()');
