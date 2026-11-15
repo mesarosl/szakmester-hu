@@ -44,6 +44,10 @@ assert(dialog.querySelector("#map-button"));assert(dialog.querySelector("#galler
 for(const href of ["https://m.me/fixture","https://facebook.com/fixture","https://instagram.com/fixture","https://www.tiktok.com/@fixture","https://x.com/fixture","https://youtube.com/@fixture","tel:+3622345678"])
   assert(dialog.querySelector(`a[href="${href}"]`),"complete Profi public contact/profile: "+href);
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-full-contacts").length,1);
+assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-company-lead").length,1);
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-company-name").textContent,record.name);
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-company-address").textContent,record.publicAddress);
+assert.equal(dialog.querySelector(".hu-premium-open-status").getAttribute("role"),"status");
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-shot").length,1);
 assert(dialog.textContent.includes("Accepted fixture"));assert(dialog.querySelector("svg"));
 assert(dialog.textContent.includes("2 mentés"));assert(dialog.querySelector('a[href^="https://www.youtube.com/"]'));

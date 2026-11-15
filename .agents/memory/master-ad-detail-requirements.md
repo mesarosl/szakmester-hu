@@ -39,6 +39,15 @@ A térkép hozzájárulási szabálya, a valódi nyilvános adatok és minden
 további meglévő tartalom maradjon meg. A további átalakítást a tulajdonos
 következő utasítására kell hagyni.
 
+A kép mellett a cégnév, a nyilvános cím és a telefonok legyenek jól láthatók,
+ne kerüljenek egy hosszú adatfelsorolás alá. A munkaidő mutassa olvashatóan
+a napi kezdést és befejezést, valamint a jelenlegi nyitva/zárva állapotot.
+
+**Why:** A tulajdonos külön kérte ezek erősebb kiemelését a nagy adatlapon.
+
+**How to apply:** A hiányzó nyitvatartást hiányként jelezd; ne állítsd,
+hogy az üzlet nyitva vagy zárva van, ha ehhez nincs megadott időrend.
+
 ## Kedvencek, nyomtatás és ajánlások
 
 A tulajdonos a szívet valódi, bejelentkezett fiókhoz kötött mentésként kéri, nem böngészőben szimulált kedvencként. A belső profilban „Elmentett mesterek” menüpont, bélyegképes lista és megnyitható adatlapok kellenek. A felugró ablak alján nyilakkal kezelhető ajánlósáv, valamint működő adatlapnyomtatás szükséges.

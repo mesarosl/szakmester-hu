@@ -627,13 +627,11 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-flow[data-layout="company-gallery"] {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-template-areas:
-      "business gallery"
       "contacts gallery"
       "hours gallery"
       "map description" !important;
     column-gap: 28px !important;
   }
-  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="business"] { grid-area: business; }
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] { grid-area: contacts; }
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] { grid-area: hours; }
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="gallery"] { grid-area: gallery; }
@@ -642,6 +640,51 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-hours-bar > table {
     flex-basis: 100%;
   }
-  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-day-full { display: none; }
-  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] abbr { display: inline; text-decoration: none; }
+}
+
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-company-name {
+  margin: 8px 0 !important; color: #0f1f4a !important;
+  font: 800 25px/1.25 system-ui, sans-serif !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-company-address {
+  margin: 0 0 14px !important; color: #263e56 !important;
+  font: 600 16px/1.5 system-ui, sans-serif !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] .hu-ad-profile-v2-full-contact {
+  padding: 6px 0 !important; font-size: 15px !important; line-height: 1.5 !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="contacts"] a[href^="tel:"] {
+  font: 800 22px/1.4 system-ui, sans-serif !important;
+  color: #0f1f4a !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-live-status {
+  display: block !important; width: 100% !important; box-sizing: border-box !important;
+  padding: 12px 14px !important; border-radius: 6px !important; margin: 0 !important;
+  font: 800 17px/1.4 system-ui, sans-serif !important;
+  color: #6b4c15 !important; background: #fff6e5 !important; border: 2px solid #f97316 !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-live-status[data-open="true"] {
+  color: #166534 !important; background: #ecfdf3 !important; border-color: #15803d !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-hours-bar {
+  display: grid !important; gap: 12px !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week tbody {
+  display: block !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week tr {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important; padding: 7px 10px !important; border-bottom: 1px solid #e2e8f0 !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week th,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week td {
+  font: 600 14px/1.5 system-ui, sans-serif !important; text-align: left !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week .hu-ad-profile-v2-day-full,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week .hu-ad-profile-v2-hour-full {
+  display: inline !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week abbr,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-week .hu-ad-profile-v2-hour-short {
+  display: none !important;
 }

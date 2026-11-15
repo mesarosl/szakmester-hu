@@ -323,6 +323,11 @@
       return section;
     };
     if (contacts) {
+      contacts.querySelector(".hu-ad-profile-v2-company-lead")?.remove();
+      const companyLead = node("div", "hu-ad-profile-v2-company-lead");
+      companyLead.append(node("p", "hu-ad-profile-v2-company-name", text(record.name)));
+      companyLead.append(node("p", "hu-ad-profile-v2-company-address", address || "Pontos nyilvános cím nincs megadva."));
+      contacts.querySelector("h3")?.after(companyLead);
       const contactList = node("div", "hu-ad-profile-v2-full-contacts");
       const phones = unique([...(Array.isArray(record.phones) ? record.phones : []), record.phone]);
       const messenger = safeUrl(record.messenger || social.messenger);
@@ -558,7 +563,7 @@
     }
 
     const ordered = unique([
-      publicData, contacts, hours, gallery, google, description, categories, dates, socials,
+      contacts, hours, gallery, google, description, publicData, categories, dates, socials,
       partnerSection, screenshot,
     ].filter(Boolean).map((section) => String(allSections.indexOf(section))));
     const preferred = ordered.map((index) => allSections[Number(index)]).filter(Boolean);
@@ -574,7 +579,7 @@
     });
     flow.dataset.layout = "company-gallery";
     for (const [area, section] of Object.entries({
-      business: publicData, contacts, hours, gallery, map: google, description,
+      contacts, hours, gallery, map: google, description,
     })) {
       if (section) section.dataset.profileArea = area;
     }
@@ -591,6 +596,8 @@
 
     const table = hours?.querySelector("table");
     const status = hours?.querySelector(".hu-premium-open-status");
+    status?.setAttribute("role", "status");
+    status?.setAttribute("aria-live", "polite");
     if (table) {
       table.classList.add("hu-ad-profile-v2-week");
       const shortDays = ["H", "K", "Sze", "Cs", "P", "Szo", "V"];
