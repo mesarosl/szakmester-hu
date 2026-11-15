@@ -4,7 +4,7 @@
   var base = ownScript ? new URL("../", ownScript.src).pathname : "/";
   var copy = {
     hu: {
-      title:"Reklám felület", empty:"Szabad hirdetési hely", soon:"Hamarosan indul az Önök várva várt weboldala.",
+      title:"Reklámfelület", empty:"Szabad hirdetési hely", soon:"Hamarosan indul az Önök várva várt weboldala.",
       destinations:["Helyi szakemberek Hollandiában","Szakmai közösség, amely összeköti a mestereket és az ügyfeleket","Szlovénia és Horvátország","Bosznia-Hercegovina és Szerbia","Montenegró és Észak-Macedónia","Szakmai közösség a régióban","Románia"],
       community:"Hely a megbízható szakembereknek és az őket keresőknek."
     },

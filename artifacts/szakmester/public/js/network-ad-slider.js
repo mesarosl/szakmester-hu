@@ -67,7 +67,7 @@
     shell.className = "managed-banner-slot";
     shell.dataset.slotNumber = "2";
     shell.dataset.networkSurface = "true";
-    var labels = {hu:"Reklám felület",de:"Werbefläche",at:"Werbefläche",si:"Oglaševalski prostor",hr:"Reklamni prostor",ba:"Reklamni prostor",me:"Reklamni prostor",rs:"Reklamni prostor","rs-cyr":"Рекламни простор",mk:"Рекламен простор",nl:"Advertentieruimte",ro:"Spațiu publicitar",pl:"Powierzchnia reklamowa",it:"Spazio pubblicitario"};
+    var labels = {hu:"Reklámfelület",de:"Werbefläche",at:"Werbefläche",si:"Oglaševalski prostor",hr:"Reklamni prostor",ba:"Reklamni prostor",me:"Reklamni prostor",rs:"Reklamni prostor","rs-cyr":"Рекламни простор",mk:"Рекламен простор",nl:"Advertentieruimte",ro:"Spațiu publicitar",pl:"Powierzchnia reklamowa",it:"Spazio pubblicitario"};
     shell.setAttribute("aria-label", labels[activeMarket]);
     var banner = document.createElement("div");
     banner.className = "managed-banner managed-banner--editorial";

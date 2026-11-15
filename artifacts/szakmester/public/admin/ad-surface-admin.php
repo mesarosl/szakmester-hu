@@ -46,7 +46,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') 
 }
 $surfaceEscape = static fn($text) => htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
 $surfaceLocales = [
-  'hu'=>['Reklám felület – 2-es hely','A főoldal térképes szekciója utáni, teljes szélességű reklám. Itt módosíthatja vagy lecserélheti; a felső háromdiás hirdetés nem változik.','Cím','Szöveg','Kép URL','Kép leírása','Hivatkozás','Gomb felirata','Új reklámkép feltöltése','Reklám felület mentése'],
+  'hu'=>['Reklámfelület – 2-es hely','A főoldal térképes szekciója utáni, teljes szélességű reklám. Itt módosíthatja vagy lecserélheti; a felső háromdiás hirdetés nem változik.','Cím','Szöveg','Kép URL','Kép leírása','Hivatkozás','Gomb felirata','Új reklámkép feltöltése','Reklámfelület mentése'],
   'de'=>['Werbefläche – Position 2','Die Anzeige in voller Breite nach der Karte auf der Startseite. Hier bearbeiten oder ersetzen; die obere Anzeige mit drei Folien bleibt unverändert.','Titel','Text','Bild-URL','Bildbeschreibung','Link','Schaltflächentext','Neues Werbebild hochladen','Werbefläche speichern'],
   'sl'=>['Oglaševalski prostor – mesto 2','Oglas po celotni širini za zemljevidom na domači strani. Tukaj ga uredite ali zamenjajte; zgornji oglas s tremi diapozitivi ostane nespremenjen.','Naslov','Besedilo','URL slike','Opis slike','Povezava','Besedilo gumba','Naloži novo oglasno sliko','Shrani oglas'],
   'hr'=>['Reklamni prostor – mjesto 2','Oglas pune širine nakon karte na naslovnici. Ovdje ga uredite ili zamijenite; gornji oglas s tri slajda ostaje nepromijenjen.','Naslov','Tekst','URL slike','Opis slike','Poveznica','Tekst gumba','Učitaj novu reklamnu sliku','Spremi reklamu'],

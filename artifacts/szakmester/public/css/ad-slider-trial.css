@@ -720,7 +720,7 @@ body:has(#hirdetes-1[data-hu-promo-page="home"]) #root div:has(> [data-finder-sl
 }
 
 /* slot-two-layout: full-width, compact advertising surface */
-:root { --slot-two-label: "Reklám felület"; }
+:root { --slot-two-label: "Reklámfelület"; }
 :root:lang(de) { --slot-two-label: "Werbefläche"; }
 :root:lang(nl) { --slot-two-label: "Advertentieruimte"; }
 :root:lang(ro) { --slot-two-label: "Spațiu publicitar"; }
