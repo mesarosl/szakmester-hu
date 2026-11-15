@@ -1,0 +1,93 @@
+/* Isolated proposal: the extracted renderer, content and dialog are unchanged. */
+.modern-master-proposal .master-display-preview {
+  background: #edf1f4;
+  color: #172d46;
+  font-family: Inter, system-ui, sans-serif;
+}
+.modern-master-proposal .preview-notice {
+  border: 1px solid #d4dde5;
+  border-left: 3px solid #d96824;
+  background: #f9fbfc;
+  color: #42566b;
+}
+.modern-master-proposal .preview-card-container { margin: 28px auto; }
+.modern-master-proposal .hu-master-card {
+  border: 1px solid #d3dce5;
+  border-top: 4px solid #d96824;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 24px #172d460b;
+}
+.modern-master-proposal .hu-master-card:hover {
+  transform: translateY(-3px);
+  border-color: #bdcbd8;
+  border-top-color: #d96824;
+  box-shadow: 0 14px 30px #172d4617;
+}
+.modern-master-proposal .hu-master-card__open {
+  padding: 24px;
+  gap: 20px;
+  min-height: 340px;
+}
+.modern-master-proposal .hu-master-card__copy { gap: 13px; width: 100%; }
+.modern-master-proposal .hu-master-card__name {
+  color: #172d46;
+  font: 750 25px/1.22 Inter, system-ui, sans-serif;
+  letter-spacing: -.6px;
+}
+.modern-master-proposal .hu-master-card__badge {
+  background: #edf3f8;
+  color: #2e526f;
+  border: 1px solid #d9e4ee;
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 6px 9px;
+}
+.modern-master-proposal .hu-master-card__meta {
+  color: #596c7e;
+  font-size: 13px;
+}
+.modern-master-proposal .hu-master-card__summary {
+  color: #42566b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.modern-master-proposal .hu-master-card__public-preview {
+  padding: 13px 0;
+  border-top: 1px solid #e5eaf0;
+  color: #53687c;
+  gap: 7px;
+  font-size: 12px;
+}
+.modern-master-proposal .hu-master-card__monogram {
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  background: #172d46;
+  color: #fff;
+  border-radius: 4px;
+  font: 700 28px/1 Inter, system-ui, sans-serif;
+}
+.modern-master-proposal .hu-master-card__link {
+  align-self: stretch;
+  margin-top: 7px;
+  padding: 13px 16px;
+  background: #172d46;
+  color: #fff;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+.modern-master-proposal .hu-master-card__open:focus-visible {
+  outline: 3px solid #d96824;
+  outline-offset: -4px;
+}
+@media (max-width: 420px) {
+  .modern-master-proposal .hu-master-card__open { padding: 18px; }
+  .modern-master-proposal .hu-master-card__name { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modern-master-proposal .hu-master-card { transition: none; }
+  .modern-master-proposal .hu-master-card:hover { transform: none; }
+}
