@@ -160,7 +160,7 @@
     country, displayName: "", street: "", houseNumber: "", district: "", zip: "", city: "", address: "",
     phones: [""], phoneContacts: [{ number: "", name: "", viber: false, whatsapp: false }], whatsapp: "", viber: "", website: "", socialPreviewPlatform: "", socials: { facebook: "", instagram: "", tiktok: "", twitter: "", youtube: "" },
     workingHours: "", messageEmail: "", messenger: "", googleConsent: false, googlePlaceUrl: "", publicAddress: "", shortBio: "", longBio: "", categorySlugs: [], subcategories: [],
-    regionMode: "all", regions: [], province: "", mediaIds: [], websiteScreenshotMediaId: "",
+    regionMode: "all", regions: [], province: "", mediaIds: [], websiteScreenshotMediaId: "", socialPreviewMediaId: "",
     businessRelationship: "domestic", foreignCompany: { companyName: "", taxNumber: "", address: "", phone: "" },
     publicEmail: "", publicEmailName: "", visibility: { phone: false, email: false, whatsapp: false, viber: false, googleReviews: false },
     foundedYear: "", openingHours: Array.from({ length: 7 }, (_, day) => ({ day, closed: true, from: "", to: "" })),
@@ -575,6 +575,7 @@
       draft.listings.forEach((listing) => {
         listing.mediaIds = Array.isArray(listing.mediaIds) ? listing.mediaIds : [];
         listing.websiteScreenshotMediaId = asText(listing.websiteScreenshotMediaId);
+        listing.socialPreviewMediaId = asText(listing.socialPreviewMediaId);
         listing.storefrontMediaId = asText(listing.storefrontMediaId);
         listing.phoneContacts = Array.isArray(listing.phoneContacts) ? listing.phoneContacts.slice(0, 3) : [];
         listing.phones = listing.phoneContacts.map((contact) => asText(contact.number));
@@ -706,6 +707,7 @@
               this.state.draft.listings.forEach((row) => {
                 row.mediaIds = row.mediaIds.filter((id) => String(id) !== String(item.id));
                 if (row.websiteScreenshotMediaId === item.id) row.websiteScreenshotMediaId = "";
+                if (row.socialPreviewMediaId === item.id) row.socialPreviewMediaId = "";
               });
             } catch (error) {
               this.state.busy = false;
@@ -1157,6 +1159,9 @@
         if (listing.socialPreviewPlatform && !asText(listing.socials[listing.socialPreviewPlatform]).trim()) {
           return `${countryByCode(listing.country).name}: adja meg az elsőként választott közösségi oldal nyilvános hivatkozását.`;
         }
+        if (listing.socialPreviewMediaId && !listing.socialPreviewPlatform) {
+          return `${countryByCode(listing.country).name}: válassza ki, melyik közösségi oldalhoz tartozik az állókép.`;
+        }
         if (Object.values(listing.socials).filter((value) => asText(value).trim()).length > plan.socials) {
           this.state.activeCountry = listing.country;
           return `${countryByCode(listing.country).name}: a ${plan.name} csomagban legfeljebb ${plan.socials} közösségi hivatkozás adható meg.`;
@@ -1296,6 +1301,7 @@
           regionMode: listing.regionMode,
           regions: [...listing.regions],
           websiteScreenshotMediaId: this.state.media.some((item) => item.kind === "photo" && item.id === listing.websiteScreenshotMediaId) ? listing.websiteScreenshotMediaId : "",
+          socialPreviewMediaId: this.state.media.some((item) => item.kind === "photo" && item.id === listing.socialPreviewMediaId) ? listing.socialPreviewMediaId : "",
           mediaIds: [...new Set([
             ...listing.mediaIds.filter((id) => this.state.media.some((item) => item.id === id && item.kind === "photo")),
             ...this.state.media.filter((item) => item.kind === "photo").map((item) => item.id),
@@ -1912,11 +1918,15 @@
     socialFields(listing) {
       const limit = PLANS[this.state.draft.plan].socials;
       const used = Object.values(listing.socials).filter((value) => asText(value).trim()).length;
-      return `<p class="sm-help">A közösségi oldal kiválasztása és előnézete minden csomag alapfunkciója, külön díj nélkül. ${limit === 1 ? "Egy közösségi oldalt választhat. Másik választásához először ürítse a kitöltött hivatkozást." : "Valamennyi megadott közösségi oldal használható."}</p>
-        <label class="sm-field">Elsőként felajánlott közösségi oldal<select data-model="listings.${attr(listing.country)}.socialPreviewPlatform">
-          <option value="">Automatikus választás a megadott linkekből</option>
+      return `<p class="sm-help">Egyetlen közösségi oldal állóképe jelenhet meg, ezt Ön választja ki. Ez minden csomag alapfunkciója, külön díj nélkül. ${limit === 1 ? "Egy közösségi oldalt választhat. Másik választásához először ürítse a kitöltött hivatkozást." : "A többi megadott közösségi oldal külön lapon megnyitható link marad."}</p>
+        <label class="sm-field">Képként megjelenő közösségi oldal<select data-model="listings.${attr(listing.country)}.socialPreviewPlatform">
+          <option value="">Nem jelenítek meg közösségi képet</option>
           ${[["facebook","Facebook"],["instagram","Instagram"],["tiktok","TikTok"],["twitter","X / Twitter"]].map(([key,label])=>`<option value="${key}"${listing.socialPreviewPlatform===key?" selected":""}>${label}</option>`).join("")}
-        </select><small>Adja meg lent a kiválasztott oldal nyilvános hivatkozását is. A látogató válthat a közzétett oldalak között; a külső szolgáltató korlátozhatja a beágyazást.</small></label>
+        </select><small>Adja meg lent a kiválasztott oldal nyilvános hivatkozását is. A képre és a többi közösségi linkre kattintva új lap nyílik meg; a látogató nem választ másik képet.</small></label>
+        <label class="sm-field">A közösségi oldal állóképe<select data-model="listings.${attr(listing.country)}.socialPreviewMediaId">
+          <option value="">Nincs kiválasztott állókép</option>
+          ${this.state.media.filter(item=>item.kind==="photo").map((item,index)=>`<option value="${attr(item.id)}"${listing.socialPreviewMediaId===item.id?" selected":""}>${escapeHtml(item.name||`Feltöltött kép ${index+1}`)}</option>`).join("")}
+        </select><small>A Képek lépésnél feltöltött saját képernyőképből választhat. A kiválasztott kép nem referenciamunkaként jelenik meg. Kép nélkül nincs közösségi képes blokk.</small></label>
         <div class="sm-grid">${["facebook", "tiktok", "instagram", "twitter", "youtube"].map((name) =>
         this.field(name==="twitter"?"X / Twitter":name[0].toUpperCase() + name.slice(1), `listings.${listing.country}.socials.${name}`, listing.socials[name], {
           type: "url", placeholder: "https://…", help: "A nyilvános adatlap hivatkozása.",
@@ -2402,6 +2412,7 @@
         ${this.state.draft.listings.map((listing) => `<label class="sm-field">${escapeHtml(countryByCode(listing.country).name)} — weboldal képernyőképe<select data-model="listings.${attr(listing.country)}.websiteScreenshotMediaId"><option value="">Nem jelenítek meg képernyőképet</option>${this.state.media.filter((item) => item.kind === "photo").map((item,index) => `<option value="${attr(item.id)}"${listing.websiteScreenshotMediaId === item.id ? " selected" : ""}>${escapeHtml(item.name || `Feltöltött kép ${index+1}`)}</option>`).join("")}</select></label>`).join("")}</section>
         ${photos.length ? `<div class="sm-media-grid">${photos.map((item) => `<figure class="sm-media"><img src="${attr(item.url)}" alt="${item.kind === "logo" || item.kind === "monogram" ? "Vállalkozás logója" : item.kind === "storefront" ? "Üzletfotó" : "Munkáról készült kép"}" loading="lazy"><figcaption>${item.kind === "logo" ? "Logó" : item.kind === "monogram" ? "Beküldéskor generált monogram" : item.kind === "storefront" ? "Üzletfotó" : item.name ? `Csak helyi előnézet · ${escapeHtml(item.name)}` : "Fénykép"}</figcaption>
           ${item.kind !== "monogram" ? `<button type="button" data-action="remove-media" data-id="${attr(item.id)}" data-kind="${item.kind}" aria-label="Kép eltávolítása">×</button>` : ""}</figure>`).join("")}</div>` : `<div class="sm-loading" style="margin-top:12px">Még nincs feltöltött kép. Üres logó esetén a szerver csak a beküldéskor készít monogramot.</div>`}
+        ${this.state.draft.listings.map(listing=>`<label class="sm-field">${escapeHtml(countryByCode(listing.country).name)} — közösségi oldal állóképe<select data-model="listings.${attr(listing.country)}.socialPreviewMediaId"><option value="">Nincs kiválasztott állókép</option>${this.state.media.filter(item=>item.kind==="photo").map((item,index)=>`<option value="${attr(item.id)}"${listing.socialPreviewMediaId===item.id?" selected":""}>${escapeHtml(item.name||`Feltöltött kép ${index+1}`)}</option>`).join("")}</select><small>A Kapcsolatok lépésnél választott közösségi oldalhoz tartozik; egyetlen kattintható állóképként jelenik meg.</small></label>`).join("")}
         ${this.state.localMedia.length ? `<p class="sm-notice sm-notice--error">A helyi előnézeti képek nem kerülnek a piszkozatba, és bezáráskor törlődnek.</p>` : ""}
         ${this.renderVideoConsent("media")}
         <h3 class="sm-section-title">Későbbi tartalmak</h3><p class="sm-help">A közösségi képek importját vagy beágyazását nem ígérjük; tetszőleges platformtartalmat nem töltünk le. Ebben a regisztrációban nincs videógenerálás vagy promóciós publikálás.</p>`;

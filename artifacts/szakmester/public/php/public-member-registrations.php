@@ -117,6 +117,10 @@ function pmp_registered_masters(string $country): array {
                     }
                     elseif($kind==='storefront'&&($listing['storefrontMediaId']??'')===$media['id'])
                         array_unshift($item['gallery'],['url'=>$url,'alt'=>'A hirdető jóváhagyott üzletfotója']);
+                    elseif($kind==='photo'&&($listing['socialPreviewMediaId']??'')===$media['id']&&in_array($media['id'],$selected,true)){
+                        $item['socialPreviewImageUrl']=$url;
+                        if(($listing['websiteScreenshotMediaId']??'')===$media['id'])$item['websiteScreenshotUrl']=$url;
+                    }
                     elseif($kind==='photo'&&($listing['websiteScreenshotMediaId']??'')===$media['id']&&in_array($media['id'],$selected,true))$item['websiteScreenshotUrl']=$url;
                     elseif(in_array($media['id'],$selected,true))$item['gallery'][]=['url'=>$url,'alt'=>'A hirdető jóváhagyott referenciamunkája'];
                 }

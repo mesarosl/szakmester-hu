@@ -88,6 +88,7 @@ function masterSheetPreview(array $row): array {
         $safe['gallery']=[];
         foreach (registrationAdminMedia($row) as $media) {
             if ($media['kind']==='logo'&&(($draft['formVersion']??0)!==2||($draft['business']['logoPublicConsent']??false)===true)) $safe['imageUrl']=$media['url'];
+            elseif ($media['kind']==='photo'&&($listing['socialPreviewMediaId']??'')===$media['id']&&in_array($media['id'],$listing['mediaIds']??[],true)) $safe['socialPreviewImageUrl']=$media['url'];
             elseif (in_array($media['id'],$listing['mediaIds']??[],true)) $safe['gallery'][]=['url'=>$media['url'],'alt'=>'Beküldött referenciakép'];
         }
         $records[]=$safe;

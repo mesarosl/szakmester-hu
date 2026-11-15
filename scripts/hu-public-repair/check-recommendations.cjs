@@ -22,7 +22,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await c("Page.navigate",{url:process.argv.includes("--preview")?"http://127.0.0.1:80/szakmester/#/szakmesterek":"https://www.szakmester.hu/#/szakmesterek"});
   for(let i=0;i<100;i++){try{if(await evaluate('!!document.querySelector(".hu-master-card button.hu-master-card__open")'))break;}catch(e){if(!/navigat|context|closed/i.test(e.message))throw e;}await sleep(300);}
   await evaluate('document.querySelector(".hu-master-card button.hu-master-card__open").click()');
-   const readySelector=process.argv.includes("--social-preview-only")||process.argv.includes("--social-newtab-only")?'dialog[open] [data-profile-area="socialPreview"]':process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
+   const readySelector=process.argv.includes("--social-still-only")||process.argv.includes("--social-newtab-only")?'dialog[open] [data-profile-area="socialPreview"]':process.argv.includes("--navigation-only")?"dialog[open] .hu-ad-profile-v2-navigation":process.argv.includes("--contacts-only")?"dialog[open] .hu-ad-profile-v2-full-contact-link":"dialog[open] .sm-recommendation-item [data-hu-ad-profile-v2-card-details]";
   for(let i=0;i<100;i++){if(await evaluate(`!!document.querySelector(${JSON.stringify(readySelector)})`))break;await sleep(300);}
   console.log("SOURCES",JSON.stringify(await evaluate('({url:location.href,scripts:[...document.scripts].map(s=>s.src).filter(s=>/hu-public-repair|ad-card-presentation/.test(s))})')));
   const directory="generated-artifacts/recommendations";
@@ -32,11 +32,30 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await evaluate(`(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
   }
   const results=[];
-   if(process.argv.includes("--social-newtab-only")){
+   if(process.argv.includes("--social-still-only")){
+    for(const width of [1440,390,320]){
+     await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+     await evaluate('document.querySelector("dialog[open] [data-profile-area=socialPreview]").scrollIntoView({block:"center"})');
+     for(let i=0;i<50;i++){if(await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-social-still")?.naturalWidth>0'))break;await sleep(100);}
+     const result=await evaluate(`(()=>{
+      const d=document.querySelector("dialog[open]"),p=d.querySelector("[data-profile-area=socialPreview]"),
+       i=p.querySelector("img"),a=p.querySelector("a"),r=p.getBoundingClientRect(),q=i.getBoundingClientRect(),
+       s=d.querySelector("[data-profile-area=socials]").getBoundingClientRect();
+      return {width:innerWidth,images:p.querySelectorAll("img").length,natural:i.naturalWidth,frames:p.querySelectorAll("iframe").length,
+       controls:p.querySelectorAll("button,select").length,text:p.textContent.trim(),href:a.href,target:a.target,
+       inside:q.left>=r.left-1&&q.right<=r.right+1,beside:r.left>s.left&&Math.abs(r.top-s.top)<2,overflow:d.scrollWidth>d.clientWidth+2};
+     })()`);
+     if(result.images!==1||!result.natural||result.frames||result.controls||result.text||result.target!=="_blank"||!result.inside||result.overflow||(width===1440&&!result.beside))throw Error("Owner-selected still or responsive layout failed: "+JSON.stringify(result));
+     console.log("SOCIAL_STILL",JSON.stringify(result));
+     const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
+     await fs.writeFile(directory+"/social-still-"+width+".jpg",Buffer.from(shot.data,"base64"));
+    }
+   }
+   if(process.argv.includes("--social-newtab-only")||process.argv.includes("--social-still-only")){
     const before=await evaluate('({url:location.href,id:document.querySelector("dialog[open]").dataset.masterId})');
     const initial=(await call("Target.getTargets")).targetInfos.map(t=>t.targetId);
     const expected=await evaluate(`(()=>{
-     const a=document.querySelector('dialog[open] [data-profile-area="socials"] a[href*="tiktok.com/@"]');
+     const a=document.querySelector('dialog[open] [data-profile-area="socialPreview"] a');
      if(!a||a.target!=="_blank"||!a.rel.includes("noopener"))throw Error("Unsafe social target");
      const href=a.href;a.click();return href;
     })()`);
@@ -52,30 +71,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await call("Target.closeTarget",{targetId:opened.targetId});
     return;
    }
-  if(process.argv.includes("--social-preview-only")){
-   const initial=await evaluate('({id:document.querySelector("dialog[open]")?.dataset.masterId,section:!!document.querySelector("dialog[open] [data-profile-area=socialPreview]"),profileScript:document.querySelector("script[data-hu-ad-profile-v2]")?.src,dialogText:document.querySelector("dialog[open]")?.textContent?.slice(0,180),frames:document.querySelectorAll("dialog[open] .hu-ad-profile-v2-social-frame").length,buttons:[...document.querySelectorAll("dialog[open] [data-social-preview]")].map(b=>b.textContent)})');
-   console.log("SOCIAL_INITIAL",JSON.stringify(initial));
-   if(initial.frames!==0||!initial.buttons.length)throw Error("Social preview missing or loaded without consent");
-   await evaluate('document.querySelector("dialog[open] [data-social-preview]").click()');
-   await sleep(3500);
-   for(const width of [1440,390,320]){
-    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
-    await evaluate('document.querySelector("dialog[open] [data-profile-area=socialPreview]").scrollIntoView({block:"center"})');
-    const result=await evaluate(`(()=>{
-     const d=document.querySelector("dialog[open]"),preview=d.querySelector("[data-profile-area=socialPreview]"),
-       socials=d.querySelector("[data-profile-area=socials]"),frame=preview.querySelector("iframe"),r=preview.getBoundingClientRect(),f=frame.getBoundingClientRect(),s=socials.getBoundingClientRect();
-     return {width:innerWidth,src:frame.getAttribute("src"),frameCount:preview.querySelectorAll("iframe").length,
-       directLink:!!preview.querySelector(".hu-ad-profile-v2-preview-stage a[target=_blank]"),
-       frameInside:f.left>=r.left-1&&f.right<=r.right+1,besideSocials:r.left>s.left&&Math.abs(r.top-s.top)<2,dialogOverflow:d.scrollWidth>d.clientWidth+2};
-    })()`);
-    console.log("SOCIAL_PREVIEW",JSON.stringify({initial,...result}));
-    if(result.frameCount!==1||!result.directLink||!result.frameInside||result.dialogOverflow||(width===1440&&!result.besideSocials))throw Error("Social preview layout or direct fallback failed");
-    const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
-    await fs.writeFile(directory+"/social-preview-"+width+".jpg",Buffer.from(shot.data,"base64"));
-   }
-   console.log("PASS consent-gated adjacent social preview, public source and direct fallback");
-   return;
-  }
   if(process.argv.includes("--navigation-only")){
    const waitFor=async id=>{
     for(let i=0;i<100;i++){
@@ -101,9 +96,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const clarity=await evaluate(`(()=>{
      const d=document.querySelector("dialog[open]");
      return {buttons:[...d.querySelectorAll(".hu-ad-profile-v2-navigation button")].map(b=>({opacity:getComputedStyle(b).opacity,filter:getComputedStyle(b).filter,color:getComputedStyle(b).color})),
-      choices:[...d.querySelectorAll(".hu-ad-profile-v2-preview-select option")].map(o=>o.value)};
+       onlyStill:!!d.querySelector(".hu-ad-profile-v2-social-still")&&!d.querySelector(".hu-ad-profile-v2-social-preview iframe,.hu-ad-profile-v2-social-preview select")};
     })()`);
-    if(clarity.buttons.some(b=>b.opacity!=="1"||b.filter!=="none")||["facebook","instagram","tiktok","twitter"].some(key=>!clarity.choices.includes(key)))throw Error("Navigation is faded or a social platform choice is missing");
+     if(clarity.buttons.some(b=>b.opacity!=="1"||b.filter!=="none")||!clarity.onlyStill)throw Error("Navigation is faded or the selected social still is missing");
     console.log("CLARITY",JSON.stringify({width,...clarity}));
     await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-navigation-next").click()');
     await waitFor(before.next);

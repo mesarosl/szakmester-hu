@@ -63,6 +63,7 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     $safe['publicAddress']=huAdText($row['publicAddress']??'',300);
     $safe['address']=$safe['publicAddress'];
     $safe['websiteScreenshotUrl']=huAdWeb($row['websiteScreenshotUrl']??'');
+    $safe['socialPreviewImageUrl']=huAdWeb($row['socialPreviewImageUrl']??'');
     $safe['verification']=['approved'=>$safe['kind']==='master' && ($row['approved']??false)===true
         && ($row['isTest']??false)!==true && ($row['isFictional']??false)!==true];
     if (($safe['videos']['enabled']??false)!==true && is_array($safe['socials']??null)) unset($safe['socials']['youtube']);
@@ -114,6 +115,8 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         // Existing public Szakmester channels; never apply these to member listings.
         $safe['socials']['facebook']='https://www.facebook.com/SzakMesterOnline';
         $safe['socials']['tiktok']='https://www.tiktok.com/@szakmester';
+        $safe['socialPreviewPlatform']='tiktok';
+        $safe['socialPreviewImageUrl']='https://www.szakmester.hu/images/social/szakmester-tiktok-profil-allokep-20261116.webp';
         $safe['workingHours']['weekday']='A munkaidőről a megadott telefonszámon érdeklődhet.';
         foreach(['badogos'=>'Bádogos munkajelenet','burkolo'=>'Burkoló munkajelenet','festo'=>'Festő munkajelenet'] as $slug=>$caption)
             $safe['gallery'][]=['url'=>'https://www.szakmester.hu/images/category-scenes/szakmester-magyarorszag-'.$slug.'-640.webp','alt'=>$caption.' – a platform bemutatóképe','isDemo'=>true];

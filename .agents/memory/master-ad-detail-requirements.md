@@ -43,15 +43,16 @@ a keresési sorban szomszédos nagy adatlapokra lépni.
 ne csak az alul megjelenő ajánlások között lapozz. Kizárólag a ténylegesen
 nyilvános profilokat és közösségi elérhetőségeket mutasd.
 
-A közösségi adatok mellett ténylegesen beágyazott oldalelőnézet jelenjen meg,
-például a mester TikTok-profilja, ne csak egy újabb hivatkozás vagy mintakép.
+A közösségi adatok mellett egyetlen valódi állókép jelenjen meg az oldalról,
+nem élő beágyazás. Ne legyen látogatói választó, betöltőgomb vagy képcím.
 
-**Why:** A tulajdonos jóváhagyta a közösségi blokk helyét, és mellé kérte az oldal megjelenítését.
+**Why:** A tulajdonos a pontosító kérdésre kifejezetten az „Igen, csak
+állóképet” választ adta. Ez felülírja a korábbi élő beágyazásos megoldást.
 
-**How to apply:** Csak hivatalos beágyazási végpontot használj, előzetes
-látogatói betöltéssel és megmaradó közvetlen linkkel. A keret létrejötte nem
-bizonyítja a profil elérhetőségét: a szolgáltató „Profile not available” vagy
-belépési képernyőjét jelzésként kezeld, ne sikeres profilmegjelenítésként.
+**How to apply:** A mester saját feltöltött képernyőképet választhat a
+megjelölt közösségi oldalhoz. Hiányzó állóképet ne pótolj mintaprofillal,
+hibaképernyővel vagy kitalált tartalommal. A kép kattintásra új lapon nyissa
+meg a hozzá rendelt profilt, az eredeti hirdetést változatlanul hagyva.
 
 A Facebook, Instagram, TikTok és X közül választható közösségi előnézet
 a regisztráció alapfunkciója legyen.
@@ -64,14 +65,25 @@ csomagonkénti profilszám külön kérdés; azt ez az utasítás nem emelte meg
 A mester válassza ki hirdetésfeladáskor az egyetlen megjelenő közösségi
 oldalt, ne a látogatói oldalon legyen ehhez külön választó. A többi közösségi
 hivatkozás kattintásra, külön böngészőlapon vagy ablakban nyíljon meg.
-A hirdető beállítása nem automatikus hozzájárulás a látogató helyett
-külső tartalom betöltéséhez.
+Az állókép önmagában ne indítson élő közösségi beágyazást vagy külső
+közösségi szkriptet.
 
 **Why:** A tulajdonos pontosította, hogy a választást a mester végzi;
 a közösségi linkek ne vigyék el az ügyfeleket a szakmester.hu oldaláról.
 
 **How to apply:** A hivatkozás megnyitása után az eredeti hirdetés és
 annak állapota maradjon meg, az új lap ne kapjon hozzáférést a nyitó laphoz.
+
+A külső képernyőmentő 400-as hibája önmagában nem bizonyítja, hogy a
+TikTok-profil nem elérhető.
+
+**Why:** A közvetlen oldal és a hivatalos beágyazás URL-jének külső
+mentése is hibát adott, miközben az éles hirdetés hivatalos beágyazása
+a valódi profilt és videókat mutatta.
+
+**How to apply:** Az ilyen hibát különítsd el a szolgáltató tartalmától.
+Állóképhez a ténylegesen renderelt nyilvános felület kivágása is használható,
+de a képet mindig nézd meg: hibaképernyőt ne publikálj profilképként.
 
 A platform saját TikTok-fiókjának neve a tulajdonos pontosítása szerint
 `szakmester`, nem `szakmesterhu`.

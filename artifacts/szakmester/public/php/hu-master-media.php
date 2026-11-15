@@ -13,7 +13,7 @@ try{
     define('HU_PUBLIC_MASTERS_LIBRARY_ONLY',true);require_once __DIR__.'/hu-public-masters.php';
     $url='https://www.szakmester.hu/php/hu-master-media.php?adId='.rawurlencode($adId).'&mediaId='.$mediaId;
     $allowed=false;
-    foreach(huPublicPublishedRecords()as$row)if($row['id']===$adId){$allowed=$row['imageUrl']===$url||in_array($url,array_column($row['gallery'],'url'),true);break;}
+    foreach(huPublicPublishedRecords()as$row)if($row['id']===$adId){$allowed=$row['imageUrl']===$url||in_array($url,array_column($row['gallery'],'url'),true)||($row['socialPreviewImageUrl']??'')===$url;break;}
     if(!$allowed)throw new RuntimeException('NOT_FOUND');
     $file=registrationWithStore(static function(array &$state)use($match,$mediaId):array{
         $row=registrationFindPublic($state['applications'],$match[1]);

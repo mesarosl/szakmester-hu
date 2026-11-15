@@ -68,6 +68,12 @@ function masterFormValidate(array $draft,bool $complete=false): void {
         if(!is_string($screenshot)||($screenshot!==''&&(!preg_match('/^[a-f0-9]{16,64}$/D',$screenshot)
             ||!in_array($screenshot,$listing['mediaIds']??[],true))))
             throw new InvalidArgumentException('A weboldal képernyőképét a saját feltöltött képek közül válassza ki.');
+        $socialImage=$listing['socialPreviewMediaId']??'';
+        if (!is_string($socialImage)||($socialImage!==''&&(!preg_match('/^[a-f0-9]{16,64}$/D',$socialImage)
+            ||!in_array($socialImage,$listing['mediaIds']??[],true))))
+            throw new InvalidArgumentException('A közösségi állóképet a saját feltöltött képek közül válassza ki.');
+        if ($complete && $socialImage!=='' && empty($listing['socialPreviewPlatform']))
+            throw new InvalidArgumentException('Válassza ki, melyik közösségi oldalhoz tartozik az állókép.');
         $profiles=[];
         foreach (['socialContent','socials'] as $alias) {
             if (isset($listing[$alias])&&!is_array($listing[$alias])) throw new InvalidArgumentException('Hibás közösségi hivatkozások.');

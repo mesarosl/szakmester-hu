@@ -106,92 +106,23 @@
     return group;
   }
 
-  // Only official embed endpoints, never an arbitrary user-supplied iframe URL.
-  function socialEmbedUrl(value) {
-    const href = safeUrl(value);
-    if (!href) return "";
-    const url = new URL(href), host = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host === "tiktok.com") {
-      const creator = url.pathname.match(/^\/@([a-zA-Z0-9._]+)\/?$/);
-      if (creator) return `https://www.tiktok.com/embed/@${encodeURIComponent(creator[1])}`;
-      const video = url.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/);
-      if (video) return `https://www.tiktok.com/embed/v2/${video[1]}`;
-    }
-    if (host === "facebook.com" && url.pathname !== "/" &&
-        !/^\/(?:profile\.php|messages|share|sharer|login|dialog)(?:\/|$)/i.test(url.pathname)) {
-      return "https://www.facebook.com/plugins/page.php?href=" + encodeURIComponent(href) +
-        "&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false";
-    }
-    if (host === "instagram.com" && /^\/(?:p|reel)\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname))
-      return `https://www.instagram.com${url.pathname.replace(/\/$/, "")}/embed/`;
-    if (host === "instagram.com" && /^\/[a-zA-Z0-9._]+\/?$/.test(url.pathname) &&
-        !/^\/(?:accounts|direct|explore|stories|reels)\/?$/i.test(url.pathname))
-      return `https://www.instagram.com${url.pathname.replace(/\/$/, "")}/embed/`;
-    if (["x.com", "twitter.com"].includes(host) && /^\/[a-zA-Z0-9_]{1,15}\/?$/.test(url.pathname)) {
-      return `https://syndication.twitter.com/srv/timeline-profile/screen-name/${url.pathname.split("/")[1]}?dnt=true`;
-    }
-    if (["youtube.com", "m.youtube.com", "youtu.be"].includes(host)) {
-      const id = host === "youtu.be" ? url.pathname.slice(1) :
-        url.searchParams.get("v") || url.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1];
-      if (/^[a-zA-Z0-9_-]{11}$/.test(id || "")) return `https://www.youtube-nocookie.com/embed/${id}?autoplay=0`;
-    }
-    return "";
-  }
-
-  function makeSocialPreview(items, signal, preferred = "") {
+  function makeSocialPreview(items, preferred = "", imageValue = "") {
+    const selected = items.find(([, value, key]) => key === preferred && safeUrl(value));
+    const imageUrl = safeImage(imageValue);
+    if (!selected || !imageUrl) return null;
+    const [label, value] = selected;
     const section = node("section", "hu-ad-profile-v2-extra hu-ad-profile-v2-social-preview");
-    section.append(node("h3", "sm-box-title", "Közösségi oldal előnézete"));
-    const all = items.map(([label, value, key]) => ({label, key:key || label.toLowerCase(), href:safeUrl(value), embed:socialEmbedUrl(value)}));
-    const options = all.filter(item => item.href && item.embed);
-    section.append(node("p", "hu-ad-profile-v2-preview-notice",
-      "A betöltéssel közvetlen kapcsolat jön létre a kiválasztott szolgáltatóval, amely sütiket használhat és bejelentkezést kérhet. A profil itt, az adatlap mellett nyílik meg."));
-    const controls = node("div", "hu-ad-profile-v2-preview-controls");
-    const choiceLabel = node("label", "hu-ad-profile-v2-preview-select", "Melyik közösségi oldal nyíljon meg?");
-    const choice = node("select");
-    choice.setAttribute("aria-label", "Megnyitandó közösségi oldal");
-    all.forEach(item => {
-      const option = node("option", "", item.label + (!item.href ? " – nincs megadva" : ""));
-      option.value = item.key;
-      option.disabled = !item.href || !item.embed;
-      choice.append(option);
-    });
-    const selectChoice = key => Array.from(choice.children).forEach(option => { option.selected = option.value === key; });
-    selectChoice(options.find(item => item.key === preferred)?.key || options[0]?.key || "");
-    choice.disabled = !options.length;
-    choiceLabel.append(choice);
-    section.append(choiceLabel);
-    const stage = node("div", "hu-ad-profile-v2-preview-stage");
-    stage.setAttribute("aria-live", "polite");
-    stage.append(node("p", "", options.length ? "Válassza ki, melyik nyilvános oldalt szeretné itt látni." :
-      "Ehhez a hirdetéshez nincs közvetlenül beágyazható nyilvános oldal. A mellette lévő közösségi hivatkozások új lapon megnyithatók."));
-    options.forEach(item => {
-      const button = node("button", "", `${item.label} betöltése`);
-      button.type = "button";
-      button.dataset.socialPreview = item.label;
-      button.setAttribute("aria-pressed", "false");
-      button.addEventListener("click", () => {
-        selectChoice(item.key);
-        controls.querySelectorAll("button").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
-        const frame = node("iframe", "hu-ad-profile-v2-social-frame");
-        frame.title = `${item.label} – a hirdető nyilvános oldala`;
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.setAttribute("allow", "encrypted-media; fullscreen; picture-in-picture");
-        frame.setAttribute("allowfullscreen", "");
-        frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation");
-        frame.src = item.embed;
-        const direct = link(`${item.label} megnyitása külön lapon`, item.href, "hu-ad-profile-v2-social-link");
-        const help = node("p", "hu-ad-profile-v2-preview-notice",
-          "Ha a szolgáltató nem jeleníti meg a profilt, vagy bejelentkezést kér, használja a közvetlen megnyitást.");
-        frame.addEventListener("error", () => { help.textContent = "Az előnézet nem tölthető be. A nyilvános oldal a közvetlen hivatkozással nyitható meg."; }, {once:true});
-        stage.replaceChildren(frame, direct, help);
-      }, signal ? {signal} : undefined);
-      controls.append(button);
-    });
-    choice.addEventListener("change", () => {
-      const item = options.find(option => option.key === choice.value);
-      if (item) Array.from(controls.querySelectorAll("button")).find(button => button.dataset.socialPreview === item.label)?.click();
-    }, signal ? {signal} : undefined);
-    section.append(controls, stage);
+    section.setAttribute("aria-label", `${label} – a hirdető által választott állókép`);
+    const anchor = link("", safeUrl(value), "hu-ad-profile-v2-social-still-link");
+    anchor.setAttribute("aria-label", `${label} megnyitása külön lapon`);
+    const image = node("img", "hu-ad-profile-v2-social-still");
+    image.src = imageUrl;
+    image.alt = `${label} – a hirdető közösségi oldalának állóképe`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => section.remove(), {once:true});
+    anchor.append(image);
+    section.append(anchor);
     return section;
   }
 
@@ -601,9 +532,8 @@
     const socialPreview = makeSocialPreview([
       ["Facebook", social.facebook, "facebook"], ["Instagram", social.instagram, "instagram"],
       ["TikTok", social.tiktok, "tiktok"], ["X", social.x || social.twitter, "twitter"],
-      ...(videosEnabled ? videoUrls.map((url, index) => [`YouTube ${index + 1}`, url]) : []),
-    ], signal, record.socialPreviewPlatform);
-    allSections.push(socialPreview);
+    ], record.socialPreviewPlatform, record.socialPreviewImageUrl);
+    if (socialPreview) allSections.push(socialPreview);
 
     // Only explicitly accepted AND public partnerships are eligible for display.
     const partners = (Array.isArray(record.teamPartners) ? record.teamPartners : [])

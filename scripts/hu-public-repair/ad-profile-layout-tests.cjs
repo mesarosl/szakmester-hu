@@ -5,7 +5,7 @@ const {window}=parseHTML('<html><head><base href="https://www.szakmester.hu/"></
 const document=window.document;
 vm.runInNewContext(fs.readFileSync("artifacts/szakmester/public/js/ad-profile-layout-v2.js","utf8"),{window,document,URL,console});
 const layout=window.HuAdvertiserProfile;
-const record={id:"master:fixture",kind:"master",name:"Fixture business",imageType:"logo",imageUrl:"https://example.test/logo.webp",
+const record={id:"master:fixture",kind:"master",name:"Fixture business",socialPreviewPlatform:"tiktok",socialPreviewImageUrl:"https://example.test/tiktok-still.webp",imageType:"logo",imageUrl:"https://example.test/logo.webp",
     publicAddress:"1234 Példaváros, Minta utca 2.",zip:"1234",city:"Példaváros",phone:"+3612345678",viber:"+3612345678",whatsapp:"+3612345678",email:"fixture@example.test",website:"https://example.test",
     firstPublishedAt:"2026-10-01T12:00:00Z",approvedAt:"2026-10-01T12:00:00Z",verification:{approved:true},favoriteCount:2,
     messenger:"https://m.me/fixture",phones:["+3612345678","+3622345678"],
@@ -80,21 +80,11 @@ for (const anchor of dialog.querySelectorAll('[data-profile-area="socials"] a[hr
 }
 const preview=dialog.querySelector('[data-profile-area="socialPreview"]');
 assert(preview,"Social preview must be placed next to the social links");
-assert.equal(preview.querySelectorAll("select option").length,5,"Facebook, Instagram, TikTok, X and the allowed YouTube video are selectable");
-assert(preview.querySelector('select option[value="twitter"]'));
-assert.equal(preview.querySelectorAll("iframe").length,0,"No third-party request before a visitor's choice");
-preview.querySelector('[data-social-preview="TikTok"]').dispatchEvent(new window.Event("click"));
-assert.equal(preview.querySelector("iframe").getAttribute("src"),"https://www.tiktok.com/embed/@fixture");
-assert(!preview.querySelector("iframe").getAttribute("sandbox").includes("allow-top-navigation"));
-assert(preview.querySelector('a[href="https://www.tiktok.com/@fixture"]'),"Keep direct opening if provider refuses embedding");
-assert.equal(preview.querySelector('a[href="https://www.tiktok.com/@fixture"]').getAttribute("target"),"_blank");
-preview.querySelector('[data-social-preview="Facebook"]').dispatchEvent(new window.Event("click"));
-assert.equal(preview.querySelectorAll("iframe").length,1,"Switching replaces the previous social page");
-assert(preview.querySelector("iframe").getAttribute("src").startsWith("https://www.facebook.com/plugins/page.php?"));
-preview.querySelector('[data-social-preview="Instagram"]').dispatchEvent(new window.Event("click"));
-assert.equal(preview.querySelector("iframe").getAttribute("src"),"https://www.instagram.com/fixture/embed/");
-preview.querySelector('[data-social-preview="X"]').dispatchEvent(new window.Event("click"));
-assert(preview.querySelector("iframe").getAttribute("src").startsWith("https://syndication.twitter.com/srv/timeline-profile/screen-name/fixture"));
+assert.equal(preview.querySelectorAll("img").length,1,"Exactly one owner-selected still");
+assert.equal(preview.querySelectorAll("select,button,iframe,h3,p").length,0,"Picture only: no viewer picker, loading buttons, embed or headings");
+assert.equal(preview.querySelector("img").getAttribute("src"),record.socialPreviewImageUrl);
+assert.equal(preview.querySelector("a").getAttribute("href"),"https://www.tiktok.com/@fixture");
+assert.equal(preview.querySelector("a").getAttribute("target"),"_blank");
 assert.equal(titles[0],"Kapcsolat","public contacts must be visible at the beginning, not after the entire profile");
 assert.equal(dialog.dataset.huAdProfileLayout,"document");
 assert(dialog.querySelector(".hu-ad-profile-v2-hours-bar table"));
@@ -120,6 +110,11 @@ assert(message.includes("id=a%26b"));
 assert.equal(layout.shareLinks("javascript:alert(1)","bad"),null);
 assert(dialog.textContent.includes("nincs engedélyezett nyilvános videó"));
 assert(dialog.textContent.includes("Nincs közzétett, elfogadott brigádpartner."));
+layout.decorateDialog(dialog,{...record,socialPreviewPlatform:"facebook"},new AbortController().signal);
+assert.equal(dialog.querySelector('[data-profile-area="socialPreview"] a').getAttribute("href"),record.socials.facebook);
+assert.equal(dialog.querySelectorAll('[data-profile-area="socialPreview"] img').length,1);
+layout.decorateDialog(dialog,{...record,socialPreviewImageUrl:""},new AbortController().signal);
+assert.equal(dialog.querySelector('[data-profile-area="socialPreview"]'),null,"No invented screenshot when none was approved");
 const updated = {...record, category:"Vízszerelő",categories:[{name:"Vízszerelő"},{name:"Épületgépészet"}],
   subcategories:[{name:"Csaptelep javítása"},"Karbantartás"]};
 layout.decorateCard(card,updated);
