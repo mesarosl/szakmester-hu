@@ -122,6 +122,7 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         $safe['socials']['tiktok']='https://www.tiktok.com/@szakmester';
         $safe['socialPreviewPlatform']='tiktok';
         $safe['socialPreviewImageUrl']='https://www.szakmester.hu/images/social/szakmester-tiktok-profil-allokep-20261116.webp';
+        $safe['websiteScreenshotUrl']='https://www.szakmester.hu/images/social/szakmester-magyarorszag-weboldal-fooldal-20261117.webp';
         $safe['workingHours']['weekday']='A munkaidőről a megadott telefonszámon érdeklődhet.';
         foreach(['badogos'=>'Bádogos munkajelenet','burkolo'=>'Burkoló munkajelenet','festo'=>'Festő munkajelenet'] as $slug=>$caption)
             $safe['gallery'][]=['url'=>'https://www.szakmester.hu/images/category-scenes/szakmester-magyarorszag-'.$slug.'-640.webp','alt'=>$caption.' – a platform bemutatóképe','isDemo'=>true];

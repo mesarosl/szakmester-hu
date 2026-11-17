@@ -531,13 +531,17 @@ table.hu-premium-hours td {
 }
 .hu-ad-profile-v2-website-shot img {
   display: block;
+  width: 100%;
+  height: auto;
   max-width: 100%;
-  max-height: 460px;
+  max-height: none;
   border: 1px solid #ded8ca;
   border-radius: 5px;
   object-fit: contain;
   object-position: top left;
 }
+.hu-ad-profile-v2-website-still-link { display: block; }
+.hu-ad-profile-v2-website-still-link:focus-visible { outline: 3px solid #f17928; outline-offset: 3px; }
 .hu-ad-profile-v2-trust {
   display: flex;
   flex-wrap: wrap;

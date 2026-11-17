@@ -19,3 +19,9 @@ foreach($cases as [$kind,$row,$expected]){
     if($result['verification']['approved']!==$expected)throw new RuntimeException('Incorrect approval state');
 }
 echo "PASS server-owned approval, unpublished/missing approval and fictional/demo exclusions\n";
+$own=huAdEnrich(array_replace($base,['kind'=>'platform']),[]);
+if(!str_ends_with($own['websiteScreenshotUrl'],'szakmester-magyarorszag-weboldal-fooldal-20261117.webp'))
+    throw new RuntimeException('Own website visual missing');
+$member=huAdEnrich($base,[]);
+if($member['websiteScreenshotUrl']!=='')throw new RuntimeException('Own website image leaked into member ad');
+echo "PASS own homepage preview and member isolation\n";

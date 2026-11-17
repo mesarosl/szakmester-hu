@@ -262,6 +262,15 @@ sötétkék legyen; mellette valódi Google-értékelés, szerveren számolt
 kedvencek és a hirdetési csatlakozás dátuma. A közvetlen e-mailes
 érdeklődés maradjon működő.
 
+A weboldalrész ne csak URL legyen: a főoldal valódi kinézetét is mutassa,
+ugyanúgy képként, mint a TikTok-profil.
+
+**Why:** A tulajdonos a puszta link javítása után külön pontosította:
+„megmutatja a weboldal kinézetét úgy, mint ahogy megmutatja a TikTok profilt”.
+
+**How to apply:** Az adott hirdető saját főoldalképét mutasd, ne másik
+hirdetőét vagy mintaoldalt; kattintásra az eredeti oldal külön lapon nyíljon.
+
 A tulajdonos ismételten kérte: az „Ellenőrzött hirdetés” jelvényt a hirdető
 akkor kapja meg, ha a hirdetését mi elfogadtuk. A narancs–sötétkék jelvény
 legyen jól látható a nagy hirdetésen.

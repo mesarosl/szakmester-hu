@@ -570,8 +570,13 @@
       image.alt = `A(z) ${text(record.name) || "hirdető"} által feltöltött weboldal-képernyőkép`;
       image.loading = "lazy";
       image.decoding = "async";
+      image.addEventListener("error", () => {
+        const preview = image.closest(".hu-ad-profile-v2-website-still-link");
+        (preview || image).remove();
+      }, {once:true});
       if (websiteUrl) {
-        const anchor = link("", websiteUrl);
+        const anchor = link("", websiteUrl, "hu-ad-profile-v2-website-still-link");
+        anchor.setAttribute("aria-label", "A hirdető weboldalának megnyitása külön lapon");
         anchor.append(image);
         screenshot.append(anchor);
       } else screenshot.append(image);

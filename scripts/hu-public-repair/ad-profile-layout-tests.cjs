@@ -67,6 +67,10 @@ assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-shot").length,1)
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-seal").length,1);
 assert(dialog.querySelector(".hu-ad-profile-v2-seal").textContent.includes("ELLENŐRZÖTT HIRDETÉS"));
 assert(dialog.querySelector(".hu-ad-profile-v2-website-shot a").getAttribute("target")==="_blank");
+assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-still-link img").length,1);
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-website-still-link").getAttribute("target"),"_blank");
+assert(dialog.querySelector(".hu-ad-profile-v2-website-still-link").getAttribute("rel").includes("noopener"));
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-website-shot iframe"),null);
 layout.decorateDialog(dialog,{...record,websiteScreenshotUrl:""},new AbortController().signal);
 assert(dialog.querySelector(".hu-ad-profile-v2-website-shot a[href='https://example.test/']") ||
   dialog.querySelector(".hu-ad-profile-v2-website-shot a[href='https://example.test']"));

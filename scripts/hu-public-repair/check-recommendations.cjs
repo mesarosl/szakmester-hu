@@ -32,7 +32,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await evaluate(`(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
   }
   const results=[];
-  if(process.argv.includes("--detail-audit")){
+  if(process.argv.includes("--detail-audit")||process.argv.includes("--website-preview")){
    for(const width of [1440,390,320]){
     await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
     const detail=await evaluate(`(()=>{
@@ -56,6 +56,21 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
       !detail.approved||!detail.sealBeforeContent||detail.overflow||
       detail.bodyBackground!=="rgb(255, 255, 255)"||detail.innerFrame!=="none"||detail.sectionBorders.some(b=>b!=="0px"))
      throw Error("Advertisement website/approval/separators verification failed");
+    if(process.argv.includes("--website-preview")){
+     await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-website-shot").scrollIntoView({block:"center"})');
+     for(let i=0;i<60;i++){
+      if(await evaluate('document.querySelector("dialog[open] .hu-ad-profile-v2-website-still-link img")?.naturalWidth>0'))break;
+      await sleep(150);
+     }
+     const image=await evaluate(`(()=>{
+      const s=document.querySelector("dialog[open] .hu-ad-profile-v2-website-shot"),a=s.querySelector(".hu-ad-profile-v2-website-still-link"),i=a?.querySelector("img"),r=i?.getBoundingClientRect(),p=s.getBoundingClientRect();
+      return {width:innerWidth,images:s.querySelectorAll("img").length,loaded:i?.naturalWidth,src:i?.src,href:a?.href,target:a?.target,rel:a?.rel,
+       frames:s.querySelectorAll("iframe").length,inside:r?.left>=p.left-1&&r?.right<=p.right+1};
+     })()`);
+     if(image.images!==1||!image.loaded||image.href!=="https://www.szakmester.hu/"||image.target!=="_blank"||!image.rel.includes("noopener")||image.frames||!image.inside)
+      throw Error("Website homepage picture failed: "+JSON.stringify(image));
+     console.log("WEBSITE_IMAGE",JSON.stringify(image));
+    }
     for(const [name,selector] of [["top",".hu-ad-profile-v2-trust"],["website",".hu-ad-profile-v2-website-shot"],["bottom",".hu-master-dialog__actions"]]){
      await evaluate(`document.querySelector("dialog[open] ${selector}")?.scrollIntoView({block:"center"})`);
      const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
