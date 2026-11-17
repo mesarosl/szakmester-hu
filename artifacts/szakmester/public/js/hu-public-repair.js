@@ -736,6 +736,7 @@
   const script = document.currentScript;
   if (host !== "szakmester.hu" && host !== "www.szakmester.hu" && script?.dataset.preview !== "hu") return;
   window.__huPublicRepairInstalled = true;
+  const sharedMasterPage = !!document.querySelector("[data-hu-shared-master]");
 
   const endpoint = script?.dataset.endpoint || new URL("../../php/hu-public-masters.php", script?.src || location.href).href;
   const categoriesEndpoint = script?.dataset.categories || new URL("../data/categories.json", script?.src || location.href).href;
@@ -851,7 +852,10 @@
     menu.querySelector("button")?.focus();
   }
   async function share(payload, trigger) {
-    const shareData = { title: payload.title || "Szakmester.hu", text: payload.text || "", url: payload.url || location.href };
+    const record = dialog?.__huPublicProfileView?.record;
+    const shareData = record && window.HuAdvertiserProfile?.sharePayload
+      ? window.HuAdvertiserProfile.sharePayload(record, canonicalUrl(record))
+      : { title: payload.title || "Szakmester.hu", text: payload.text || "", url: payload.url || location.href };
     if (typeof navigator.share === "function") {
       try { await navigator.share(shareData); return true; }
       catch (error) { if (error?.name === "AbortError") return true; }
@@ -1422,6 +1426,7 @@
   }
   function sync() {
     pendingFrame = false;
+    if (sharedMasterPage) return;
     if (!isHome() && !isSearch()) { closeDialog(); return; }
     if (dialog && route().params.get("master") && String(route().params.get("master")) !== dialog.dataset.masterId) closeDialog();
     paintHome(); paintSearch();
@@ -1568,7 +1573,7 @@
   styles.dataset.huPublicRepairCss = "1";
   if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>link.href===styles.href)) document.head.append(styles);
   lastContext = contextSignature();
-  load();
+  if (!sharedMasterPage) load();
 })();
 
 /* Live premium master dialog. Selected-ad public projection only; no onboarding or draft reads. */

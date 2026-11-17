@@ -149,6 +149,18 @@ ne járjanak szövegátfedéssel vagy a kis kártyák önkényes megnövelésév
 
 ## Kedvencek, nyomtatás és ajánlások
 
+A megosztás címzettje ugyanazt a teljes nagy hirdetést kapja meg, működő
+nyilvános telefonnal és megnyitási lehetőséggel. A link olvashatóan az adott
+hirdetésre utaljon, ne kódolt belső azonosítókat vagy keresőszavakból álló
+gyűjtőoldalcímet mutasson.
+
+**Why:** A tulajdonos a megosztott, elérhetőségeket és használható megnyitást
+nélkülöző egyszerűsített adatlapot hibásnak találta.
+
+**How to apply:** A küldő és a bejelentkezés nélküli címzett útját is ellenőrizd.
+A közösségi előnézet nem helyettesíti a teljes hirdetést; továbbra is csak
+jóváhagyott, jelenleg nyilvános adatok használhatók.
+
 A tulajdonos a szívet valódi, bejelentkezett fiókhoz kötött mentésként kéri, nem böngészőben szimulált kedvencként. A belső profilban „Elmentett mesterek” menüpont, bélyegképes lista és megnyitható adatlapok kellenek. A felugró ablak alján nyilakkal kezelhető ajánlósáv, valamint működő adatlapnyomtatás szükséges.
 
 Az adatlap alján az ajánlott hirdetések ugyanúgy nézzenek ki, mint a megnyitás

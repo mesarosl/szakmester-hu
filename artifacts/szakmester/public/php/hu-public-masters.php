@@ -4,6 +4,7 @@ declare(strict_types=1);
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/hu-ad-profile-core.php';
+require_once __DIR__.'/hu-ad-share-url.php';
 
 /** Only already-public projections enter this mapper. No account/private-field export. */
 function huPublicMasterRows(array $masters, array $promotions): array {
@@ -46,6 +47,7 @@ function huPublicMasterRows(array $masters, array $promotions): array {
             ];
             if ($safe['city'] === 'Budapest' && $safe['county'] === '') $safe['county'] = 'Budapest';
             $safe = huAdEnrich($safe,$row,$categoryNames);
+            $safe['publicUrl']=huAdShareUrl($safe);
             if (($row['isTest']??false)===true) {
                 $safe['isTest']=true; $safe['isFictional']=true; $safe['isRealMember']=false;
                 $safe['countInRealStatistics']=false; $safe['inquiryAvailable']=false;

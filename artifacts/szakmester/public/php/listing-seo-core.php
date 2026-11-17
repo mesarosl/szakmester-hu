@@ -4,6 +4,7 @@ declare(strict_types=1);
 /* HU PHP HEADER PRIVACY */
 if (!\headers_sent()) { \header_remove('X-Powered-By'); }
 require_once __DIR__.'/../services/HuSearchIntent.php';
+require_once __DIR__.'/hu-ad-share-url.php';
 
 /** Metadata is built from existing, consent-filtered public projections only. */
 function huListingText(mixed $value, int $limit=180): string {
@@ -11,7 +12,8 @@ function huListingText(mixed $value, int $limit=180): string {
     $text=html_entity_decode(strip_tags($value),ENT_QUOTES|ENT_HTML5,'UTF-8');
     return mb_substr(trim((string)preg_replace('/\s+/u',' ',$text)),0,$limit,'UTF-8');
 }
-function huListingUrl(string $type, string $id): string {
+function huListingUrl(string $type, string $id, ?array $record=null): string {
+    if($type==='master' && $record!==null)return huAdShareUrl($record);
     if(in_array($type,['sale','rental'],true))return 'https://www.szakmester.hu/premium-shop/product.php?id='.rawurlencode($id);
     return 'https://www.szakmester.hu/hirdetes.php?type='.rawurlencode($type).'&id='.rawurlencode($id);
 }
@@ -30,7 +32,7 @@ function huListingMetadata(string $type, array $row): array {
     $labels=['master'=>'Szakember','worker'=>'Munkát keresek','job'=>'Munkafeladat','sale'=>'Eladó termék','rental'=>'Bérelhető gép, eszköz'];
     if (!isset($labels[$type])||!isset($row['id'])) throw new InvalidArgumentException('Hibás hirdetés.');
     $name='';
-    foreach(['title','name','displayName'] as $key)if(($name=huListingText($row[$key]??'',100))!=='')break;
+    foreach($type==='master'?['name','title','displayName']:['title','name','displayName'] as $key)if(($name=huListingText($row[$key]??'',100))!=='')break;
     if ($name==='') throw new InvalidArgumentException('Hiányzó nyilvános hirdetésnév.');
     $category=huListingText($row['categoryName']??$row['categoryLabel']??$row['category']??'',70);
     $city=huListingText($row['city']??'',60);
@@ -38,8 +40,12 @@ function huListingMetadata(string $type, array $row): array {
     if ($description==='') $description=implode(' – ',array_filter([$name,$labels[$type],$category,$city,'szakmester.hu']));
     $intent=HuSearchIntent::listing($type,$row);
     $description=HuSearchIntent::description($type,$row,$description);
+    if($type==='master'){
+        $phone=huListingText($row['phone']??'',60);
+        $description=implode(' · ',array_filter([$name,$category,$city,$phone!==''?'Telefon: '.$phone:'','A teljes hirdetés megnyitható a szakmester.hu oldalon.']));
+    }
     $title=implode(' – ',array_unique(array_filter([$name,$intent['label'],$category,$city]))).' | szakmester.hu';
-    $url=huListingUrl($type,(string)$row['id']);$images=huListingImages($row);
+    $url=huListingUrl($type,(string)$row['id'],$row);$images=huListingImages($row);
     $demo=!empty($row['isTest'])||!empty($row['isFictional']);
     $entity=['@type'=>match($type){'master'=>'Service','worker'=>'Person','job'=>'Demand',default=>'Product'},
         'name'=>$name,'description'=>$description,'url'=>$url];

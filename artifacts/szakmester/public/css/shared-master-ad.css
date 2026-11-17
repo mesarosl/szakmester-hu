@@ -1,0 +1,13 @@
+.hu-shared-master-open {
+  display: inline-block; cursor: pointer; margin: 12px 0; padding: 14px 20px;
+  border: 2px solid #102b4c; border-radius: 6px; background: #f17928;
+  color: #102b4c; font: 800 17px/1.4 system-ui,sans-serif;
+}
+.hu-shared-master-open:focus-visible { outline: 3px solid #f17928; outline-offset: 3px; }
+.hu-shared-master-contacts { display: grid; gap: 12px; margin: 16px 0 24px; }
+.hu-shared-master-contacts a {
+  display: block; width: fit-content; max-width: 100%; padding: 10px 14px;
+  box-sizing: border-box; border: 1px solid #d4dee7; border-radius: 5px;
+  background: #f5f8fb; color: #102b4c; font: 650 16px/1.5 system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}

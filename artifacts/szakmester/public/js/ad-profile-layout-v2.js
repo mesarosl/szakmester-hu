@@ -81,14 +81,25 @@
     return anchor;
   }
 
-  function shareLinks(url, title) {
+  function sharePayload(record = {}, url = "") {
+    const phones = unique([...(Array.isArray(record.phones) ? record.phones : []),record.phone]).filter(phoneHref);
+    return {
+      title: text(record.name) || "Szakmester.hu hirdetés",
+      text: [text(record.name), unique([record.category, record.city]).join(" · "),
+        phones.length ? `Telefon: ${phones.join(", ")}` : "",
+        "A teljes hirdetés megnyitása:"].filter(Boolean).join("\n"),
+      url: safeUrl(url || record.publicUrl),
+    };
+  }
+  function shareLinks(url, title, record = {}) {
     const canonical = safeUrl(url);
     if (!canonical) return null;
     const group = node("section", "hu-ad-share-options");
     group.setAttribute("aria-label", "A hirdetés megosztása");
     group.append(node("h3", "", "Hirdetés megosztása"));
     const links = node("div", "hu-ad-share-options__links");
-    const message = `${title || "Szakmester.hu hirdetés"}\n${canonical}`;
+    const payload = sharePayload({...record,name:record.name || title},canonical);
+    const message = `${payload.text}\n${canonical}`;
     for (const [kind, label, href] of [
       ["whatsapp", "WhatsApp", `https://wa.me/?text=${encodeURIComponent(message)}`],
       ["viber", "Viber", `viber://forward?text=${encodeURIComponent(message)}`],
@@ -750,7 +761,7 @@
       const canonical = safeUrl(record.publicUrl) || (record.id
         ? `https://www.szakmester.hu/hirdetes.php?type=${record.kind === "worker" ? "worker" : "master"}&id=${encodeURIComponent(record.id)}`
         : "");
-      const sharing = shareLinks(canonical, text(record.name));
+      const sharing = shareLinks(canonical, text(record.name), record);
       if (sharing) (dialog.querySelector(".hu-master-dialog__actions") || dialog).append(sharing);
     }
     return dialog;
@@ -765,10 +776,13 @@
     if (view && !view.signal?.aborted) decorateDialog(dialog, view.record, view.signal);
   });
   window.HuAdvertiserProfile.shareLinks = shareLinks;
+  window.HuAdvertiserProfile.sharePayload = sharePayload;
   const listing = document.querySelector("[data-hu-listing-share]");
   if (listing && !listing.querySelector(".hu-ad-share-options")) {
+    let record = {};
+    try { record = JSON.parse(document.getElementById("hu-shared-master-record")?.textContent || "{}"); } catch (_) {}
     const sharing = shareLinks(document.querySelector('link[rel="canonical"]')?.href || location.href,
-      text(listing.querySelector("h1")?.textContent));
+      text(listing.querySelector("h1")?.textContent), record);
     if (sharing) listing.append(sharing);
   }
 })();

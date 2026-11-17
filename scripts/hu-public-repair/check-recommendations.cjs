@@ -19,6 +19,40 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await c("Page.enable");await c("Runtime.enable");
   await c("Network.enable");await c("Network.setCacheDisabled",{cacheDisabled:true});
   await c("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+  if(process.argv.includes("--shared-link")){
+   const {url}=JSON.parse(await fs.readFile("generated-artifacts/shared-ad-release/receipt.json","utf8"));
+   await c("Page.navigate",{url});
+   for(let i=0;i<150;i++){try{if(await evaluate('!!document.querySelector("dialog[open] .hu-ad-profile-v2-full-contacts")'))break;}catch{}await sleep(200);}
+   const directory="generated-artifacts/shared-ad-release";await fs.mkdir(directory,{recursive:true});
+   for(const width of [1440,390,320]){
+    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+    const result=await evaluate(`(()=>{
+     const d=document.querySelector("dialog[open]"),r=d?.__huPublicProfileView?.record;
+     const share=d?.querySelector('.hu-ad-share-options a[href^="https://wa.me/"]');
+     const message=share?new URL(share.href).searchParams.get("text"):"";
+     d?.querySelector('[data-profile-area="contacts"]')?.scrollIntoView({block:"start"});
+     return {width:innerWidth,id:d?.dataset.masterId,full:!!d?.querySelector(".hu-ad-detail"),phone:d?.querySelector('a[href="tel:+436677855141"]')?.getAttribute("href"),
+       sections:d?.querySelectorAll(".hu-ad-profile-v2-section").length,website:!!d?.querySelector(".hu-ad-profile-v2-website-still-link img"),
+       social:!!d?.querySelector(".hu-ad-profile-v2-social-still"),message,canonical:document.querySelector('link[rel="canonical"]')?.href,
+       current:location.href,overflow:d?d.scrollWidth>d.clientWidth+2:true,publicUrl:r?.publicUrl};
+    })()`);
+    console.log("SHARED",JSON.stringify(result));
+    if(!result.full||result.id!=="platform:PADS-HU-C-116"||!result.phone||result.sections<10||!result.website||!result.social||
+     !result.message.includes("+436677855141")||!result.message.includes(url)||result.current!==url||result.canonical!==url||result.publicUrl!==url||result.overflow)
+     throw Error("Recipient did not receive the complete advertisement");
+    const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
+    await fs.writeFile(directory+"/recipient-"+width+".jpg",Buffer.from(shot.data,"base64"));
+   }
+   const fallback=await evaluate(`(()=>{
+    document.querySelector("dialog[open] .hu-master-dialog__close").click();
+    const contacts=!!document.querySelector('[data-hu-shared-master] a[href^="tel:"]');
+    document.querySelector(".hu-shared-master-open").click();
+    return {contacts,reopened:!!document.querySelector("dialog[open]")};
+   })()`);
+   if(!fallback.contacts||!fallback.reopened)throw Error("Shared page fallback or reopen button failed");
+   console.log("PASS fresh anonymous recipient, exact advertisement, public contact, readable share payload and reopen fallback");
+   return;
+  }
   await c("Page.navigate",{url:process.argv.includes("--preview")?"http://127.0.0.1:80/szakmester/#/szakmesterek":"https://www.szakmester.hu/#/szakmesterek"});
   for(let i=0;i<100;i++){try{if(await evaluate('!!document.querySelector(".hu-master-card button.hu-master-card__open")'))break;}catch(e){if(!/navigat|context|closed/i.test(e.message))throw e;}await sleep(300);}
   await evaluate('document.querySelector(".hu-master-card button.hu-master-card__open").click()');

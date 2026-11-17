@@ -21,8 +21,8 @@ check(!str_contains(json_encode($rows),'private'), 'private fields and invoice c
 $publicUrl=parse_url($rows[0]['publicUrl']);
 parse_str($publicUrl['query']??'',$publicQuery);
 check(($publicUrl['scheme']??'')==='https'&&($publicUrl['host']??'')==='www.szakmester.hu'
-    &&($publicUrl['path']??'')==='/hirdetes.php'&&($publicQuery['type']??'')==='master'
-    &&($publicQuery['id']??'')===$rows[0]['id'], 'canonical native profile sharing URL preserves exact identity');
+    &&($publicUrl['path']??'')==='/hirdetes/'.huAdShareSlug($rows[0]).'/'
+    &&empty($publicQuery), 'readable canonical profile sharing URL preserves exact identity without a query');
 $now=strtotime('2026-10-15T12:00:00Z');
 check(platformAdPeriodActive(['paymentStatus'=>'pending'],$now), 'pending payment does not block approved publication');
 check(!platformAdPeriodActive(['advertisingStartAt'=>'2026-11-01T00:00:00Z'],$now), 'future advertisements not public');
