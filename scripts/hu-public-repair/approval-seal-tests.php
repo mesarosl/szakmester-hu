@@ -34,3 +34,11 @@ $private=masterPublicProfileContacts(['phoneContacts'=>[['number'=>'+3612345678'
     'visibility'=>['phone'=>false,'whatsapp'=>false,'viber'=>false]]);
 if($private!==[])throw new RuntimeException('Private contact name leaked');
 echo "PASS public contact names and visibility boundaries\n";
+foreach (['','   ','Public company'] as $name) {
+    $listing=['phoneContacts'=>[['number'=>'+3612345678','name'=>$name]],'visibility'=>['phone'=>true]];
+    masterPublicProfileNormalize($listing);
+    $roundtrip=json_decode(json_encode($listing),true);
+    $projected=masterPublicProfileContacts($roundtrip);
+    if(($projected[0]['name']??null)!==trim($name))throw new RuntimeException('Optional name changed during normalization or publication');
+}
+echo "PASS blank, whitespace-only and named optional contacts survive normalization and publication\n";

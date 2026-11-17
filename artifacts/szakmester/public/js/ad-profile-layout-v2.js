@@ -388,7 +388,8 @@
       const rows = [
         ["Telefonszámok", phones.map((value) => {
            const person = contactPerson(value);
-           return [person?.name ? `${person.name}: ${value}` : value, phoneHref(value), person?.name];
+           const name = text(person?.name);
+           return [name ? `${name}: ${value}` : value, phoneHref(value), name];
         })],
         ["Viber", [[record.viber, phoneHref(record.viber) ? `viber://chat?number=${encodeURIComponent(text(record.viber).replace(/[^\d+]/g, ""))}` : ""]]],
         ["WhatsApp", [[record.whatsapp, phoneHref(record.whatsapp) ? `https://wa.me/${text(record.whatsapp).replace(/\D/g, "")}` : ""]]],
@@ -399,7 +400,9 @@
       const contactKinds = {Telefonszámok:"phone", Viber:"viber", WhatsApp:"whatsapp", Messenger:"messenger", "E-mail":"email", Weboldal:"website"};
       const fullContact = (kind, label, href, value, recipientName = "") => {
         const anchor = compactContact(kind, label, href, value, true);
-        const recipient = text(recipientName) || text(contactPerson(value)?.name) || text(record.name);
+        const recipient = ["phone", "viber", "whatsapp"].includes(kind)
+          ? text(recipientName) || text(contactPerson(value)?.name)
+          : "";
         if (recipient) {
           anchor.title = `${label} · Kit keres? ${recipient}`;
           anchor.setAttribute("aria-label", `${label}: ${value}. Kit keres? ${recipient}`);
@@ -410,6 +413,8 @@
         anchor.addEventListener("click", () => {
           contactList.querySelectorAll(".hu-contact-selected").forEach(other => other.classList.remove("hu-contact-selected"));
           anchor.classList.add("hu-contact-selected");
+          selectedContact.hidden = true;
+          selectedContact.textContent = "";
           if (recipient) {
             selectedContact.textContent = `Kit keres? ${recipient}`;
             selectedContact.hidden = false;
@@ -441,7 +446,7 @@
           if (!person[kind] || phoneHref(record[kind]) === phoneHref(person.number)) continue;
           const row = node("div", "hu-ad-profile-v2-full-contact");
           const values = node("div", "hu-ad-profile-v2-contact-values");
-          values.append(fullContact(kind, label, href, `${person.name || person.number} · ${label}`, person.name));
+          values.append(fullContact(kind, label, href, `${text(person.name) || person.number} · ${label}`, person.name));
           row.append(node("strong", "", `${label}: `), values);
           contactList.append(row);
         }

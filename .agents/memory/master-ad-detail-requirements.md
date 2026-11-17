@@ -22,6 +22,12 @@ a kattintáskor megjelenő címzettnevet.
 
 **How to apply:** Csak a hirdetéshez nyilvánosan megadott kapcsolattartó neve
 használható; privát cégkapcsolat nem. A valódi hívás és üzenetküldés maradjon.
+Ez opcionális mező a regisztrációban és a hirdetésfeladásnál is: ha nincs
+kitöltve, sem név, sem „Kit keres?” felirat ne jelenjen meg; ne legyen
+automatikus cégnév-pótlás. Weboldalhoz egyáltalán nem tartozik ilyen felirat.
+
+**Why:** A tulajdonos külön kijavította az automatikus névpótlást és a
+weboldalra is rákerülő feliratot: „a weboldal nem keres senkit”.
 
 ## Éles integráció, nem újabb demó
 

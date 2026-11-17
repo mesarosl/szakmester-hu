@@ -174,14 +174,20 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
       const phoneSelected=phone?.classList.contains("hu-contact-selected"),animation=phone?getComputedStyle(phone.querySelector("svg")).animationName:"";
       const recipient=group.querySelector(".hu-ad-profile-v2-contact-recipient")?.textContent;
       app?.click();
+      const website=group.querySelector(".hu-ad-profile-v2-contact-icon--website");
+      website?.click();
+      const websiteHasNoRecipient=!!website&&!website.title.includes("Kit keres?")&&
+        group.querySelector(".hu-ad-profile-v2-contact-recipient")?.hidden===true&&
+        group.querySelector(".hu-ad-profile-v2-contact-recipient")?.textContent==="";
+      app?.click();
       const starts=[...group.querySelectorAll(".hu-ad-profile-v2-contact-values")].map(e=>Math.round(e.getBoundingClientRect().left));
       return {width:innerWidth,checks,phoneSelected,animation,appSelected:app?.classList.contains("hu-contact-selected"),
-        recipient,aligned:Math.max(...starts)-Math.min(...starts)<=1,
+        recipient,websiteHasNoRecipient,aligned:Math.max(...starts)-Math.min(...starts)<=1,
         singleSelected:group.querySelectorAll(".hu-contact-selected").length===1};
     })()`);
     console.log("CONTACTS",JSON.stringify(contacts));
     if(contacts.checks.some(a=>!a.icon||a.overflow)||!contacts.phoneSelected||!contacts.appSelected||!contacts.singleSelected||contacts.animation!=="hu-contact-tap"||
-      !contacts.aligned||contacts.recipient!=="Kit keres? Szakmester")throw Error("Large contact alignment, recipient name or click feedback failed");
+      !contacts.aligned||!contacts.websiteHasNoRecipient||contacts.recipient!=="Kit keres? Szakmester")throw Error("Large contact alignment, optional recipient or click feedback failed");
     const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
     await fs.writeFile(directory+"/contacts-"+width+".jpg",Buffer.from(shot.data,"base64"));
     continue;

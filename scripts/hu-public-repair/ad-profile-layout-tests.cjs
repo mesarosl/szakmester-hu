@@ -66,6 +66,13 @@ for (const row of dialog.querySelectorAll(".hu-ad-profile-v2-full-contact")) {
   assert(row.querySelector(":scope > strong"),"Each contact has an aligned label");
   assert(row.querySelector(":scope > .hu-ad-profile-v2-contact-values"),"Each contact has an aligned values column");
 }
+const websiteContact = dialog.querySelector(".hu-ad-profile-v2-full-contact-link.hu-ad-profile-v2-contact-icon--website");
+assert(!websiteContact.title.includes("Kit keres?"),"A website has no contact recipient");
+assert(!websiteContact.getAttribute("aria-label").includes("Kit keres?"));
+websiteContact.dispatchEvent(new window.Event("click"));
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").hidden,true,"Website click clears an earlier recipient");
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").textContent,"");
+fullWhatsApp.dispatchEvent(new window.Event("click"));
 assert(fullWhatsApp.classList.contains("hu-contact-selected"));
 assert(!fullPhone.classList.contains("hu-contact-selected"));
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-company-lead").length,1);
@@ -138,6 +145,17 @@ assert.equal(dialog.querySelector('[data-profile-area="socialPreview"] a').getAt
 assert.equal(dialog.querySelectorAll('[data-profile-area="socialPreview"] img').length,1);
 layout.decorateDialog(dialog,{...record,socialPreviewImageUrl:""},new AbortController().signal);
 assert.equal(dialog.querySelector('[data-profile-area="socialPreview"]'),null,"No invented screenshot when none was approved");
+layout.decorateDialog(dialog,{...record,phoneContacts:record.phoneContacts.map(person=>({...person,name:"  "}))},new AbortController().signal);
+assert.equal(dialog.querySelector('.hu-ad-profile-v2-full-contact-link[href="tel:+3612345678"] .hu-ad-profile-v2-phone-number').textContent,record.phone);
+for (const anchor of dialog.querySelectorAll(".hu-ad-profile-v2-full-contact-link")) {
+  assert(!anchor.title.includes("Kit keres?"),"No company-name fallback when optional recipient is blank");
+  anchor.dispatchEvent(new window.Event("click"));
+  assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").hidden,true);
+  assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").textContent,"");
+}
+const formSource=fs.readFileSync("artifacts/szakmester/public/js/master-onboarding-form-v1.js","utf8");
+assert(formSource.includes('Kit keressenek? Név vagy cégnév (opcionális)'));
+assert(formSource.includes('Ha üresen hagyja, nem jelenik meg név vagy felirat.'));
 const updated = {...record, category:"Vízszerelő",categories:[{name:"Vízszerelő"},{name:"Épületgépészet"}],
   subcategories:[{name:"Csaptelep javítása"},"Karbantartás"]};
 layout.decorateCard(card,updated);
