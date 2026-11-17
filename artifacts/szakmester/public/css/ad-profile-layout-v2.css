@@ -613,12 +613,36 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
   font: 500 14px/1.6 system-ui, sans-serif !important;
 }
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: baseline;
-  gap: 4px 14px;
+  display: grid !important;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: start;
+  gap: 6px 12px;
   padding: 5px 0 !important;
   min-width: 0;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact > strong {
+  padding-top: 11px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.hu-ad-profile-v2-contact-values { display: grid; justify-items: start; gap: 6px; min-width: 0; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-contact-values a {
+  margin: 0 !important;
+  text-align: left !important;
+}
+.hu-ad-profile-v2-contact-recipient {
+  margin: 12px 0 0; padding: 12px; border-left: 3px solid #f17928;
+  background: #fff5e9; color: #102b4c; font-weight: 750; overflow-wrap: anywhere;
+}
+.hu-ad-profile-v2-contact-recipient[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact > strong {
+    padding-top: 0;
+  }
 }
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contact a {
   color: #173b5d !important;

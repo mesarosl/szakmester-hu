@@ -376,12 +376,19 @@
       companyLead.append(node("p", "hu-ad-profile-v2-company-address", address || "Pontos nyilvános cím nincs megadva."));
       contacts.querySelector("h3")?.after(companyLead);
       const contactList = node("div", "hu-ad-profile-v2-full-contacts");
+      const selectedContact = node("p", "hu-ad-profile-v2-contact-recipient");
+      selectedContact.setAttribute("role", "status");
+      selectedContact.setAttribute("aria-live", "polite");
+      selectedContact.hidden = true;
+      const contactPeople = Array.isArray(record.phoneContacts) ? record.phoneContacts : [];
+      const contactPerson = value => contactPeople.find(person =>
+        phoneHref(person.number) && phoneHref(person.number) === phoneHref(value));
       const phones = unique([...(Array.isArray(record.phones) ? record.phones : []), record.phone]);
       const messenger = safeUrl(record.messenger || social.messenger);
       const rows = [
         ["Telefonszámok", phones.map((value) => {
-          const person = (record.phoneContacts || []).find((row) => row.number === value);
-          return [person?.name ? `${person.name}: ${value}` : value, phoneHref(value)];
+           const person = contactPerson(value);
+           return [person?.name ? `${person.name}: ${value}` : value, phoneHref(value), person?.name];
         })],
         ["Viber", [[record.viber, phoneHref(record.viber) ? `viber://chat?number=${encodeURIComponent(text(record.viber).replace(/[^\d+]/g, ""))}` : ""]]],
         ["WhatsApp", [[record.whatsapp, phoneHref(record.whatsapp) ? `https://wa.me/${text(record.whatsapp).replace(/\D/g, "")}` : ""]]],
@@ -390,13 +397,24 @@
         ["Weboldal", [[record.website, safeUrl(record.website)]]],
       ];
       const contactKinds = {Telefonszámok:"phone", Viber:"viber", WhatsApp:"whatsapp", Messenger:"messenger", "E-mail":"email", Weboldal:"website"};
-      const fullContact = (kind, label, href, value) => {
+      const fullContact = (kind, label, href, value, recipientName = "") => {
         const anchor = compactContact(kind, label, href, value, true);
+        const recipient = text(recipientName) || text(contactPerson(value)?.name) || text(record.name);
+        if (recipient) {
+          anchor.title = `${label} · Kit keres? ${recipient}`;
+          anchor.setAttribute("aria-label", `${label}: ${value}. Kit keres? ${recipient}`);
+          anchor.dataset.contactRecipient = recipient;
+        }
         anchor.querySelector(".hu-ad-profile-v2-app-name")?.remove();
         anchor.classList.add("hu-ad-profile-v2-full-contact-link");
         anchor.addEventListener("click", () => {
           contactList.querySelectorAll(".hu-contact-selected").forEach(other => other.classList.remove("hu-contact-selected"));
           anchor.classList.add("hu-contact-selected");
+          if (recipient) {
+            selectedContact.textContent = `Kit keres? ${recipient}`;
+            selectedContact.hidden = false;
+            anchor.after(selectedContact);
+          }
           // Restart the short feedback animation without changing the real link action.
           anchor.classList.remove("hu-contact-tap");
           void anchor.offsetWidth;
@@ -407,18 +425,28 @@
       rows.forEach(([label, values]) => {
         const row = node("div", "hu-ad-profile-v2-full-contact");
         row.append(node("strong", "", `${label}: `));
+        const valueGroup = node("div", "hu-ad-profile-v2-contact-values");
         const links = values.filter(([, href]) => href);
-        if (!links.length) row.append(node("span", "hu-ad-profile-v2-missing", "Nincs megadva nyilvánosan."));
-        links.forEach(([value, href]) => row.append(fullContact(contactKinds[label], label, href, value)));
+        if (!links.length) valueGroup.append(node("span", "hu-ad-profile-v2-missing", "Nincs megadva nyilvánosan."));
+        links.forEach(([value, href, recipient]) => valueGroup.append(fullContact(contactKinds[label], label, href, value, recipient)));
+        row.append(valueGroup);
         contactList.append(row);
       });
       for (const person of Array.isArray(record.phoneContacts) ? record.phoneContacts : []) {
         if (!phoneHref(person.number)) continue;
-        const row = node("div", "hu-ad-profile-v2-full-contact");
-        if (person.whatsapp) row.append(fullContact("whatsapp", "WhatsApp", `https://wa.me/${person.number.replace(/\D/g, "")}`, `${person.name || person.number} · WhatsApp`));
-        if (person.viber) row.append(fullContact("viber", "Viber", `viber://chat?number=${encodeURIComponent(person.number.replace(/[^\d+]/g, ""))}`, `${person.name || person.number} · Viber`));
-        if (row.childElementCount) contactList.append(row);
+        for (const [kind, label, href] of [
+          ["whatsapp", "WhatsApp", `https://wa.me/${person.number.replace(/\D/g, "")}`],
+          ["viber", "Viber", `viber://chat?number=${encodeURIComponent(person.number.replace(/[^\d+]/g, ""))}`],
+        ]) {
+          if (!person[kind] || phoneHref(record[kind]) === phoneHref(person.number)) continue;
+          const row = node("div", "hu-ad-profile-v2-full-contact");
+          const values = node("div", "hu-ad-profile-v2-contact-values");
+          values.append(fullContact(kind, label, href, `${person.name || person.number} · ${label}`, person.name));
+          row.append(node("strong", "", `${label}: `), values);
+          contactList.append(row);
+        }
       }
+      contactList.append(selectedContact);
       const previous = contacts.querySelector(".hu-ad-detail__contact-list, .hu-ad-profile-v2-full-contacts");
       if (previous) previous.replaceWith(contactList);
       else contacts.append(contactList);

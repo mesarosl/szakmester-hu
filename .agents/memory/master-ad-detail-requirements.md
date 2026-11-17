@@ -13,6 +13,16 @@ A nagy adatlapon a kapcsolatoknak is legyen látható ikonjuk; a telefonra és a
 **How to apply:** A valódi kapcsolati linkeket tartsd meg; csökkentett mozgás
 beállítás mellett a kijelölés maradjon látható animáció nélkül is.
 
+A nagy hirdetés kapcsolati sorai egy vonalból induljanak. Telefonszámhoz
+személynév vagy cégnév legyen megadható; kattintáskor látszódjon, kit keresnek.
+A saját hirdetésnél a tulajdonos a „Szakmester” nevet kérte.
+
+**Why:** A tulajdonos külön kifogásolta a szétszórt telefonszámokat és kérte
+a kattintáskor megjelenő címzettnevet.
+
+**How to apply:** Csak a hirdetéshez nyilvánosan megadott kapcsolattartó neve
+használható; privát cégkapcsolat nem. A valódi hívás és üzenetküldés maradjon.
+
 ## Éles integráció, nem újabb demó
 
 A prémium felugró ablaknak az éles szakmester.hu hirdetéseire kattintva,

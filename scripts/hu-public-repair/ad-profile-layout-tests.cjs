@@ -9,6 +9,7 @@ const record={id:"master:fixture",kind:"master",name:"Fixture business",socialPr
     publicAddress:"1234 Példaváros, Minta utca 2.",zip:"1234",city:"Példaváros",phone:"+3612345678",viber:"+3612345678",whatsapp:"+3612345678",email:"fixture@example.test",website:"https://example.test",
     firstPublishedAt:"2026-10-01T12:00:00Z",approvedAt:"2026-10-01T12:00:00Z",verification:{approved:true},favoriteCount:2,
     messenger:"https://m.me/fixture",phones:["+3612345678","+3622345678"],
+    phoneContacts:[{number:"+3612345678",name:"Fixture contact",whatsapp:true,viber:true},{number:"+3622345678",name:"Other contact",whatsapp:true,viber:false}],
     websiteScreenshotUrl:"https://example.test/screenshot.webp",socials:{linkedin:"https://linkedin.com/company/example",
       facebook:"https://facebook.com/fixture",instagram:"https://instagram.com/fixture",
       tiktok:"https://www.tiktok.com/@fixture",twitter:"https://x.com/fixture",youtube:"https://youtube.com/@fixture"},
@@ -54,9 +55,17 @@ for (const kind of ["phone","whatsapp","viber","messenger","email","website"]) {
 const fullPhone=dialog.querySelector(".hu-ad-profile-v2-full-contacts a[href^='tel:']");
 const fullWhatsApp=dialog.querySelector(".hu-ad-profile-v2-full-contacts .hu-ad-profile-v2-contact-icon--whatsapp");
 fullPhone.dispatchEvent(new window.Event("click"));
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").textContent,"Kit keres? Fixture contact");
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").hidden,false);
+assert.equal(fullPhone.getAttribute("href"),"tel:+3612345678","Real call must be retained");
 assert(fullPhone.classList.contains("hu-contact-selected"));
 assert(fullPhone.classList.contains("hu-contact-tap"));
 fullWhatsApp.dispatchEvent(new window.Event("click"));
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-contact-recipient").textContent,"Kit keres? Fixture contact");
+for (const row of dialog.querySelectorAll(".hu-ad-profile-v2-full-contact")) {
+  assert(row.querySelector(":scope > strong"),"Each contact has an aligned label");
+  assert(row.querySelector(":scope > .hu-ad-profile-v2-contact-values"),"Each contact has an aligned values column");
+}
 assert(fullWhatsApp.classList.contains("hu-contact-selected"));
 assert(!fullPhone.classList.contains("hu-contact-selected"));
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-company-lead").length,1);

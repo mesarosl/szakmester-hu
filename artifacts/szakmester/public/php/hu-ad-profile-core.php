@@ -116,6 +116,7 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     if($safe['kind']==='platform'){
         $safe['phone']='+436677855141';$safe['phones']=[$safe['phone']];
         $safe['whatsapp']=$safe['phone'];$safe['viber']=$safe['phone'];
+        $safe['phoneContacts']=[['number'=>$safe['phone'],'name'=>'Szakmester','whatsapp'=>true,'viber'=>true]];
         $safe['messenger']='https://m.me/SzakMesterOnline';
         // Existing public Szakmester channels; never apply these to member listings.
         $safe['socials']['facebook']='https://www.facebook.com/SzakMesterOnline';

@@ -1907,7 +1907,7 @@
           return `<div class="sm-phone-contact"><div class="sm-repeat-row"><label class="sm-field"><span class="sr-only">Telefonszám ${index + 1}</span>
             <input class="sm-control" type="tel" data-model="${phoneModel}" value="${attr(contact ? contact.number : phone)}" autocomplete="tel" aria-label="Nyilvános telefonszám ${index + 1}">
           </label>${(type === "business" ? obj.phones : obj.phoneContacts).length > 1 ? `<button class="sm-btn sm-btn--quiet sm-btn--danger" type="button" data-action="remove-phone" data-type="${type}" data-country="${country}" data-index="${index}" aria-label="Telefonszám eltávolítása">Eltávolítás</button>` : ""}</div>
-          ${type === "listing" ? `<div class="sm-grid">${this.field("Kapcsolattartó neve (opcionális)", `listings.${country}.phoneContacts.${index}.name`, contact.name)}
+          ${type === "listing" ? `<div class="sm-grid">${this.field("Kit keressenek? Név vagy cégnév (opcionális)", `listings.${country}.phoneContacts.${index}.name`, contact.name)}
             <label class="sm-check"><input type="checkbox" data-model="listings.${country}.phoneContacts.${index}.whatsapp"${contact.whatsapp ? " checked" : ""}>WhatsApp ezen a számon</label>
             <label class="sm-check"><input type="checkbox" data-model="listings.${country}.phoneContacts.${index}.viber"${contact.viber ? " checked" : ""}>Viber ezen a számon</label></div>` : ""}</div>`;
         }).join("")}

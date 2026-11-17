@@ -25,3 +25,12 @@ if(!str_ends_with($own['websiteScreenshotUrl'],'szakmester-magyarorszag-weboldal
 $member=huAdEnrich($base,[]);
 if($member['websiteScreenshotUrl']!=='')throw new RuntimeException('Own website image leaked into member ad');
 echo "PASS own homepage preview and member isolation\n";
+if(($own['phoneContacts'][0]['name']??'')!=='Szakmester')throw new RuntimeException('Own contact name missing');
+require_once __DIR__.'/../../artifacts/szakmester/public/php/master-public-profile-fields.php';
+$public=masterPublicProfileContacts(['phoneContacts'=>[['number'=>'+3612345678','name'=>'Public company','whatsapp'=>true]],
+    'visibility'=>['phone'=>true,'whatsapp'=>true]]);
+if(($public[0]['name']??'')!=='Public company')throw new RuntimeException('Public contact name lost');
+$private=masterPublicProfileContacts(['phoneContacts'=>[['number'=>'+3612345678','name'=>'PRIVATE']],
+    'visibility'=>['phone'=>false,'whatsapp'=>false,'viber'=>false]]);
+if($private!==[])throw new RuntimeException('Private contact name leaked');
+echo "PASS public contact names and visibility boundaries\n";
