@@ -1,0 +1,21 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../../artifacts/szakmester/public/php/hu-ad-profile-core.php';
+$base=['kind'=>'master','category'=>'','categorySlug'=>'','aliases'=>[],'subcategories'=>[],'description'=>''];
+$cases=[
+    ['master',['approved'=>true],true],
+    ['master',['approved'=>false,'approvedAt'=>'2026-10-01'],false],
+    ['master',[],false],
+    ['master',['approved'=>true,'isTest'=>true],false],
+    ['master',['approved'=>true,'isFictional'=>true],false],
+    ['master',['approved'=>true,'isDemo'=>true],false],
+    ['platform',['publicStatus'=>'published','approvedAt'=>'2026-10-01'],true],
+    ['platform',['publicStatus'=>'draft','approvedAt'=>'2026-10-01'],false],
+    ['platform',['publicStatus'=>'published'],false],
+    ['platform',['publicStatus'=>'published','approvedAt'=>'2026-10-01','isDemo'=>true],false],
+];
+foreach($cases as [$kind,$row,$expected]){
+    $result=huAdEnrich(array_replace($base,['kind'=>$kind]),$row);
+    if($result['verification']['approved']!==$expected)throw new RuntimeException('Incorrect approval state');
+}
+echo "PASS server-owned approval, unpublished/missing approval and fictional/demo exclusions\n";

@@ -64,8 +64,13 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
     $safe['address']=$safe['publicAddress'];
     $safe['websiteScreenshotUrl']=huAdWeb($row['websiteScreenshotUrl']??'');
     $safe['socialPreviewImageUrl']=huAdWeb($row['socialPreviewImageUrl']??'');
-    $safe['verification']=['approved'=>$safe['kind']==='master' && ($row['approved']??false)===true
-        && ($row['isTest']??false)!==true && ($row['isFictional']??false)!==true];
+    // Advertisement approval, not a professional qualification. Own company ads
+    // have a separate server-owned publication status, never a registered-master identity.
+    $adApproved=($safe['kind']==='master' && ($row['approved']??false)===true)
+        || ($safe['kind']==='platform' && ($row['publicStatus']??'')==='published' && !empty($row['approvedAt']));
+    $safe['verification']=['approved'=>$adApproved
+        && ($row['isTest']??false)!==true && ($row['isFictional']??false)!==true
+        && ($row['isDemo']??false)!==true && ($row['demo']??false)!==true];
     if (($safe['videos']['enabled']??false)!==true && is_array($safe['socials']??null)) unset($safe['socials']['youtube']);
     $safe['workingHours']=['weekday'=>huAdText($row['workingHoursWeekday']??$row['workingHours']??'',300),'weekend'=>huAdText($row['workingHoursWeekend']??'',300)];
     $safe['categories']=[];

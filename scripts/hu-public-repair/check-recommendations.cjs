@@ -32,6 +32,38 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    await evaluate(`(()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
   }
   const results=[];
+  if(process.argv.includes("--detail-audit")){
+   for(const width of [1440,390,320]){
+    await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});
+    const detail=await evaluate(`(()=>{
+     const d=document.querySelector("dialog[open]");
+     const section=d.querySelector(".hu-ad-profile-v2-website-shot"),a=section?.querySelector("a"),
+      seal=d.querySelector(".hu-ad-profile-v2-seal"),trust=d.querySelector(".hu-ad-profile-v2-trust"),
+      content=d.querySelector(".hu-ad-detail__content");
+     return {width:innerWidth,id:d.dataset.masterId,
+      website:a?.href,websiteTarget:a?.target,websiteText:section?.textContent,
+      seal:seal?.textContent,approved:d.__huPublicProfileView?.record?.verification?.approved,
+      sealBeforeContent:!!(trust.compareDocumentPosition(content)&Node.DOCUMENT_POSITION_FOLLOWING),
+      bodyBackground:getComputedStyle(d.querySelector(".hu-ad-detail")).backgroundColor,
+      innerFrame:getComputedStyle(d,"::after").content,
+      sectionBorders:[...d.querySelectorAll(".hu-ad-profile-v2-section")].map(s=>getComputedStyle(s).borderBottomWidth),
+      titles:[...d.querySelectorAll("h3")].map(h=>({text:h.textContent,position:getComputedStyle(h).position,top:getComputedStyle(h).top,transform:getComputedStyle(h).transform})),
+      overflow:d.scrollWidth>d.clientWidth+2};
+    })()`);
+    console.log("DETAIL",JSON.stringify(detail));
+    if(detail.website!=="https://www.szakmester.hu/"||detail.websiteTarget!=="_blank"||
+      detail.websiteText.includes("nem tett közzé")||!detail.seal?.includes("ELLENŐRZÖTT HIRDETÉS")||
+      !detail.approved||!detail.sealBeforeContent||detail.overflow||
+      detail.bodyBackground!=="rgb(255, 255, 255)"||detail.innerFrame!=="none"||detail.sectionBorders.some(b=>b!=="0px"))
+     throw Error("Advertisement website/approval/separators verification failed");
+    for(const [name,selector] of [["top",".hu-ad-profile-v2-trust"],["website",".hu-ad-profile-v2-website-shot"],["bottom",".hu-master-dialog__actions"]]){
+     await evaluate(`document.querySelector("dialog[open] ${selector}")?.scrollIntoView({block:"center"})`);
+     const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
+     await fs.writeFile(directory+"/detail-"+name+"-"+width+".jpg",Buffer.from(shot.data,"base64"));
+    }
+   }
+   return;
+  }
    if(process.argv.includes("--social-still-only")){
     for(const width of [1440,390,320]){
      await c("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width<800});

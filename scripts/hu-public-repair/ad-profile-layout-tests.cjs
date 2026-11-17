@@ -64,6 +64,16 @@ assert.equal(dialog.querySelector(".hu-ad-profile-v2-company-name").textContent,
 assert.equal(dialog.querySelector(".hu-ad-profile-v2-company-address").textContent,record.publicAddress);
 assert.equal(dialog.querySelector(".hu-premium-open-status").getAttribute("role"),"status");
 assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-website-shot").length,1);
+assert.equal(dialog.querySelectorAll(".hu-ad-profile-v2-seal").length,1);
+assert(dialog.querySelector(".hu-ad-profile-v2-seal").textContent.includes("ELLENŐRZÖTT HIRDETÉS"));
+assert(dialog.querySelector(".hu-ad-profile-v2-website-shot a").getAttribute("target")==="_blank");
+layout.decorateDialog(dialog,{...record,websiteScreenshotUrl:""},new AbortController().signal);
+assert(dialog.querySelector(".hu-ad-profile-v2-website-shot a[href='https://example.test/']") ||
+  dialog.querySelector(".hu-ad-profile-v2-website-shot a[href='https://example.test']"));
+assert(!dialog.querySelector(".hu-ad-profile-v2-website-shot").textContent.includes("nem tett közzé"));
+layout.decorateDialog(dialog,{...record,verification:{approved:false}},new AbortController().signal);
+assert.equal(dialog.querySelector(".hu-ad-profile-v2-seal"),null);
+layout.decorateDialog(dialog,record,new AbortController().signal);
 assert(dialog.textContent.includes("Accepted fixture"));assert(dialog.querySelector("svg"));
 assert(dialog.textContent.includes("2 mentés"));assert(dialog.querySelector('a[href^="https://www.youtube.com/"]'));
 const titles=[...dialog.querySelector(".hu-ad-profile-v2-flow").children].map(e=>e.querySelector("h3")?.textContent||"");

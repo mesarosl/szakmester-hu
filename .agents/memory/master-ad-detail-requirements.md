@@ -262,6 +262,18 @@ sötétkék legyen; mellette valódi Google-értékelés, szerveren számolt
 kedvencek és a hirdetési csatlakozás dátuma. A közvetlen e-mailes
 érdeklődés maradjon működő.
 
+A tulajdonos ismételten kérte: az „Ellenőrzött hirdetés” jelvényt a hirdető
+akkor kapja meg, ha a hirdetését mi elfogadtuk. A narancs–sötétkék jelvény
+legyen jól látható a nagy hirdetésen.
+
+**Why:** A jelvény az oldal hirdetés-jóváhagyását jelenti, nem szakmai
+minősítést, Google-hitelesítést vagy kitalált mesterregisztrációt.
+
+**How to apply:** A szerver által igazolt elfogadás döntsön; a saját céges,
+elfogadott platformhirdetésnél is hirdetésről, ne igazolt mestertagságról
+szóljon. Próba- és fiktív hirdetés ne kapjon jelvényt. A megadott weboldalt
+ne jelezze hiányzónak pusztán a hozzá tartozó képernyőkép hiánya miatt.
+
 A tulajdonos a teljes adatmegjelenítést kéri a Profi csomag valamennyi
 közzétehető adatával és profiljával, külön megnevezve a Messengert és a
 TikTokot, valamint az üzenetküldési lehetőséget.

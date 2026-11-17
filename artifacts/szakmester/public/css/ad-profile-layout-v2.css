@@ -568,6 +568,41 @@ table.hu-premium-hours td {
   font-size: 13px;
 }
 
+/* Keep the navy hero separate from the advertisement's readable white body. */
+/* A viewport-sized decorative inner frame scrolled across the actual text.
+   Keep the dialog's real outer border and all origin/logo labels instead. */
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"][data-ad-content-frame="true"]::after,
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] > [data-ad-content-frame="true"]::after {
+  content: none !important;
+  display: none !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-detail {
+  background: #fff !important;
+  color: #173b5d !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-trust {
+  position: static !important;
+  margin: 0 !important;
+  padding: 16px 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff8f0 !important;
+  color: #173b5d !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-seal {
+  display: inline-flex !important;
+  gap: 10px !important;
+  padding: 8px 12px !important;
+  border: 2px solid #f17928 !important;
+  border-radius: 8px !important;
+  background: #102b4c !important;
+  color: #fff !important;
+}
+.hu-ad-profile-v2-seal strong, .hu-ad-profile-v2-seal small { display: block; line-height: 1.5; }
+.hu-ad-profile-v2-seal strong { color: #ffad70; font-size: 13px; }
+.hu-ad-profile-v2-seal small { color: #fff; font-size: 11px; }
+.hu-ad-profile-v2-website-link { display: block; margin-bottom: 12px; overflow-wrap: anywhere; }
+
 /* Full opened advertisement only; approved compact cards are not restyled. */
 html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-full-contacts {
   display: block !important;
@@ -846,7 +881,7 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
   box-sizing: border-box !important;
   padding: 20px 0 22px !important;
   border: 0 !important;
-  border-bottom: 1px solid #e2e7eb !important;
+  border-bottom: 0 !important;
   border-radius: 0 !important;
   background: #fff !important;
 }

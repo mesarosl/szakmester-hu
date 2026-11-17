@@ -561,20 +561,26 @@
 
     const screenshotUrl = safeImage(record.websiteScreenshotUrl);
     const screenshot = node("section", "hu-ad-profile-v2-extra hu-ad-profile-v2-website-shot");
-    screenshot.append(node("h3", "sm-box-title", "Weboldal"));
+    screenshot.append(node("h3", "sm-box-title", "A hirdető weboldala"));
+    const websiteUrl = safeUrl(record.website);
+    if (websiteUrl) screenshot.append(link(websiteUrl, websiteUrl, "hu-ad-profile-v2-website-link"));
     if (screenshotUrl) {
       const image = node("img", "", "");
       image.src = screenshotUrl;
       image.alt = `A(z) ${text(record.name) || "hirdető"} által feltöltött weboldal-képernyőkép`;
       image.loading = "lazy";
       image.decoding = "async";
-      screenshot.append(image);
+      if (websiteUrl) {
+        const anchor = link("", websiteUrl);
+        anchor.append(image);
+        screenshot.append(anchor);
+      } else screenshot.append(image);
     }
-    if (!screenshotUrl) missing(screenshot, "A hirdető nem tett közzé saját weboldal-képernyőképet.");
+    if (!screenshotUrl && !websiteUrl) missing(screenshot, "Saját weboldal nincs megadva nyilvánosan.");
     allSections.push(screenshot);
 
     const approvalOkay = record.verification?.approved === true &&
-      record.kind !== "platform" && record.isTest !== true && record.isDemo !== true && record.demo !== true;
+      record.isTest !== true && record.isFictional !== true && record.isDemo !== true && record.demo !== true;
     const ratingValue = Number(record.google?.rating);
     const hasRating = record.google?.consent === true && Number.isFinite(ratingValue) && ratingValue >= 1 && ratingValue <= 5;
     const hasFavoriteCount = Number.isInteger(record.favoriteCount) && record.favoriteCount >= 0;
@@ -584,7 +590,8 @@
       if (approvalOkay) {
         const seal = node("div", "hu-ad-profile-v2-seal");
         seal.setAttribute("role", "img");
-        seal.setAttribute("aria-label", "Szakmester által jóváhagyott hirdető");
+        seal.setAttribute("aria-label", "Ellenőrzött hirdetés – a Szakmester.hu által elfogadva");
+        seal.title = "A hirdetést a Szakmester.hu elfogadta. Nem szakmai garancia vagy Google-minősítés.";
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("viewBox", "0 0 100 100");
         svg.setAttribute("aria-hidden", "true");
@@ -596,7 +603,9 @@
         check.setAttribute("stroke", "#fffaf2"); check.setAttribute("stroke-width", "8");
         check.setAttribute("stroke-linecap", "round"); check.setAttribute("stroke-linejoin", "round");
         svg.append(circle, check);
-        seal.append(svg, node("span", "", "Jóváhagyott hirdető"));
+        const caption = node("span");
+        caption.append(node("strong", "", "ELLENŐRZÖTT HIRDETÉS"), node("small", "", "Szakmester.hu · jóváhagyva"));
+        seal.append(svg, caption);
         trust.append(seal);
       }
       const previousTrust = shell.querySelector(":scope > .hu-ad-profile-v2-trust");
@@ -633,7 +642,7 @@
       if (!hasFavoriteCount) missing(trust, "A kedvencek száma jelenleg nem érhető el.");
       if (!text(record.firstPublishedAt)) missing(trust, "Csatlakozás dátuma: nincs megadva.");
       if (trust.childElementCount) {
-        if (!previousTrust) shell.append(trust);
+        if (!previousTrust) (hero || navigation).after(trust);
         else previousTrust.replaceWith(trust);
       }
     }
