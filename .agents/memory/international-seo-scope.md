@@ -21,6 +21,17 @@ Minden nyilvános szakmester-, munkakereső-, webtermék-, bérlési és munkafe
 
 **How to apply:** Egyedi, szerveroldalon olvasható cím, leírás, kanonikus URL, megosztási metaadatok és a valós hirdetéstípusnak megfelelő strukturált adat kell. Csak az aktuálisan anonim módon is nyilvános, jóváhagyott vetület kerülhet a keresőnek szánt adatlapra és képtérképbe. A nyilvános tulajdonosi bemutatóhirdetéseket ne zárd ki: ezek is indexelhetők és kerüljenek a képtérképbe; kiadójuk a szakmester.hu, nem igazolt, valódi szakember.
 
+A normál Google-találat nagy előnézetén a tulajdonos az aktuális weboldalt
+kéri látni, nem a favicont. A kis találati ikon ettől külön funkció, megmarad.
+
+**Why:** A tulajdonos külön a normál Google-találat képét pontosította,
+és a korábban megjelenő weboldalkép helyreállítását kérte.
+
+**How to apply:** Az oldal előnézeti képe, a szervezet valódi logója és a
+favicon ne legyen összekeverve. A kereső képválasztása automatikus;
+a beállítás javítása nem bizonyítja a Google már indexelt találatának
+azonnali megváltozását.
+
 A magyar piacra keresési szándékokat és rokon kifejezéseket kezelő, bővíthető csomag kell: a tulajdonos példái között munkakereső, álláskereső, munkalehetőség, asztalos, mester, autójavítás, autószerviz és autóvillamosság szerepel. A cél Google- és AI-kereshetőség.
 
 **Why:** A tulajdonos közös magyar keresési motort kért, nem csak egyedi metaadatok kézi javítását.

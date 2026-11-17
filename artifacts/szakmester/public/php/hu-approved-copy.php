@@ -1,6 +1,38 @@
 <?php
 declare(strict_types=1);
 
+/** Keep the site's favicon separate from the homepage's preferred result image. */
+function huApprovedCopyHomeSearchImage(string $head,array $config): string {
+    $image=$config['homeSearchImage'];$url=$config['origin'].$image['path'];
+    $object=['@type'=>'ImageObject','@id'=>$config['origin'].'/#primaryimage','url'=>$url,'contentUrl'=>$url,
+        'width'=>$image['width'],'height'=>$image['height'],'caption'=>$image['alt'],'inLanguage'=>'hu-HU'];
+    $found=false;
+    $visit=static function(array &$data)use(&$visit,&$found,$object,$config):void{
+        $types=(array)($data['@type']??[]);
+        if(in_array('WebPage',$types,true)&&($data['url']??strtok($data['@id']??'','#'))===$config['origin'].'/'){
+            $data['primaryImageOfPage']=$object;$found=true;
+        }
+        if(in_array('Organization',$types,true)&&($data['logo']??null)===$config['origin'].'/favicon.svg')
+            $data['logo']=$config['origin'].'/images/category-scenes/szakmester-magyarorszag-logo.webp';
+        foreach($data as $key=>&$child)if(is_array($child)&&$key!=='primaryImageOfPage')$visit($child);
+        unset($child);
+    };
+    $flags=JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR;
+    $head=preg_replace_callback('~(<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>)([\s\S]*?)(</script>)~i',
+        static function($m)use($visit,$flags){
+            $data=json_decode($m[2],true);if(!is_array($data))return $m[0];
+            $before=$data;$visit($data);
+            return $data===$before?$m[0]:$m[1].json_encode($data,$flags).$m[3];
+        },$head);
+    if(!$found)$head.='<script type="application/ld+json">'.json_encode(['@context'=>'https://schema.org','@type'=>'WebPage',
+        '@id'=>$config['origin'].'/#webpage','url'=>$config['origin'].'/','name'=>$config['pages']['home']['title'],
+        'primaryImageOfPage'=>$object],$flags).'</script>';
+    $head=preg_replace('~<meta\b(?=[^>]*\bproperty=["\']og:image:(?:width|height|type|alt|secure_url)["\'])[^>]*>~i','',$head);
+    foreach(['width'=>$image['width'],'height'=>$image['height'],'type'=>'image/webp','alt'=>$image['alt']] as $key=>$value)
+        $head.='<meta property="og:image:'.$key.'" content="'.htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'">';
+    return $head;
+}
+
 function huApprovedCopySelect(array $config, string $uri): ?array {
     $uri=str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',$uri);
     $uri=str_replace('/mesterek-hirdetesei','/szakember-hirdetesek',$uri);
@@ -47,6 +79,8 @@ function huApprovedCopyDocument(string $html): string {
         ['/mesterek-hirdetesei','Mesterek hirdetései','Mesterhirdetések','Mester hirdetések','Szakemberek hirdetései'],
         ['/szakember-hirdetesek','Szakember hirdetések','Szakember hirdetések','Szakember hirdetések','Szakember hirdetések'],$html);
     $config=json_decode((string)file_get_contents(dirname(__DIR__).'/data/approved-site-copy.json'),true,64,JSON_THROW_ON_ERROR);
+    $config['homeSearchImage']=['path'=>'/images/szakmester-hu-fooldal-keresesi-elonezet.webp','width'=>1440,'height'=>900,
+        'alt'=>'A Szakmester.hu főoldala – szakemberkereső és szakmai hirdetések'];
     $slider=json_decode((string)file_get_contents(dirname(__DIR__).'/data/home-hero-defaults.json'),true,64,JSON_THROW_ON_ERROR);
     // Preserve subsequent edits made through the existing slider admin.
     $storedFile=dirname(__DIR__).'/admin-data/site-config.json';
@@ -106,12 +140,14 @@ function huApprovedCopyDocument(string $html): string {
         }
         unset($part);$head=implode('',$parts);
         $canonical=$config['origin'].$page['path'];
+        $preview=$config['origin'].($selected['key']==='home'?$config['homeSearchImage']['path']:$config['image']);
         $head.='<title>'.$h($page['title']).'</title><link rel="canonical" href="'.$h($canonical).'">';
         foreach ([['name','description',$page['description']],['property','og:title',$page['title']],['property','og:description',$page['description']],
-            ['property','og:url',$canonical],['property','og:image',$config['origin'].$config['image']],
-            ['name','twitter:title',$page['title']],['name','twitter:description',$page['description']],['name','twitter:image',$config['origin'].$config['image']]] as [$attr,$name,$value]) {
+            ['property','og:url',$canonical],['property','og:image',$preview],
+            ['name','twitter:title',$page['title']],['name','twitter:description',$page['description']],['name','twitter:image',$preview]] as [$attr,$name,$value]) {
             $head.='<meta '.$attr.'="'.$name.'" content="'.$h($value).'">';
         }
+        if($selected['key']==='home')$head=huApprovedCopyHomeSearchImage($head,$config);
         $html=$head.$tail;
     }
     $config=json_decode(str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',json_encode($config,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)),true,64,JSON_THROW_ON_ERROR);
@@ -133,7 +169,7 @@ function huApprovedCopyDocument(string $html): string {
     $html=str_replace('/munkat-keresok','/allasborze-allashirdetesek-allas-kereses',$html);
     $html=preg_replace_callback('~(src=["\\\'][^"\\\']+/js/[^"\\\']+\\.js)(?:\\?[^"\\\']*)?(["\\\'])~i',static fn($m)=>$m[1].'?employment-url=20261107'.$m[2],$html);
     $html=preg_replace('~(src=["\'][^"\']*/js/(?:job-seeker-toolkit-v1|job-seeker-tests-ui-v1|job-seeker-layout-v1)\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=employment-resources-20261107$2',$html);
-    $html=preg_replace('~(src=["\'][^"\']*/js/hu-approved-copy\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-mobile-slider-20261107$2',$html);
+    $html=preg_replace('~(src=["\'][^"\']*/js/hu-approved-copy\.js)(?:\?[^"\']*)?(["\'])~i','$1?v=hu-home-search-image-20261117$2',$html);
     foreach (['ad-slider-trial','banner-studio-live','master-finder-slider'] as $module) {
         $asset=dirname(__DIR__).'/js/'.$module.'.js';
         $version=substr(hash_file('sha256',$asset),0,16);

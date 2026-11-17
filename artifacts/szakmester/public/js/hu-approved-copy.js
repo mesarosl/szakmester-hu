@@ -198,9 +198,10 @@
       || existingHeading?.closest("section")?.parentElement || existingHeading?.parentElement;
     if(document.title!==page.title)document.title=page.title;
     meta("name","description",page.description);
-    for(const [name,value] of [["og:title",page.title],["og:description",page.description],["og:url",config.origin+page.path],["og:image",config.origin+config.image]])
+    const preview=config.origin+(key==="home"&&config.homeSearchImage?config.homeSearchImage.path:config.image);
+    for(const [name,value] of [["og:title",page.title],["og:description",page.description],["og:url",config.origin+page.path],["og:image",preview]])
       meta("property",name,value);
-    for(const [name,value] of [["twitter:title",page.title],["twitter:description",page.description],["twitter:image",config.origin+config.image]])
+    for(const [name,value] of [["twitter:title",page.title],["twitter:description",page.description],["twitter:image",preview]])
       meta("name",name,value);
     let canonical=document.head.querySelector('link[rel="canonical"]');
     if(!canonical){canonical=element("link");canonical.rel="canonical";document.head.append(canonical);}
