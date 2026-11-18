@@ -326,20 +326,25 @@
         const time=value=>/^\d{2}:\d{2}$/.test(value||"")?Number(value.slice(0,2))*60+Number(value.slice(3)):null;
         const current=week.find(row=>row.day===day);
         const previous=week.find(row=>row.day===(day+6)%7);
-        let open=false;
-        if(current&&!current.closed){
-          const start=time(current.from),end=time(current.to);
-          if(start!==null&&end!==null)open=start<end?minutes>=start&&minutes<end:minutes>=start;
-        }
-        if(previous&&!previous.closed&&time(previous.from)>time(previous.to)&&minutes<time(previous.to))open=true;
+        const slots=entry=>entry&&!entry.closed
+          ?(Array.isArray(entry.sessions)?entry.sessions:[entry])
+            .map(slot=>({from:time(slot?.from),to:time(slot?.to)}))
+            .filter(slot=>slot.from!==null&&slot.to!==null&&slot.from!==slot.to).sort((a,b)=>a.from-b.from):[];
+        const currentSlots=slots(current);
+        const open=currentSlots.some(slot=>slot.from<slot.to?minutes>=slot.from&&minutes<slot.to:minutes>=slot.from)
+          ||slots(previous).some(slot=>slot.from>slot.to&&minutes<slot.to);
+        const later=currentSlots.find(slot=>slot.from>minutes);
+        const pause=later&&currentSlots.some(slot=>slot.from<slot.to&&slot.to<=minutes);
+        const clock=value=>`${String(Math.floor(value/60)).padStart(2,"0")}:${String(value%60).padStart(2,"0")}`;
         let next="";
         if(!open)for(let offset=0;offset<8;offset++){
           const candidate=week.find(row=>row.day===(day+offset)%7);
-          if(candidate&&!candidate.closed&&time(candidate.from)!==null&&(offset>0||time(candidate.from)>minutes)){
-            next=` · Következő nyitás: ${offset===0?"ma":offset===1?"holnap":days[candidate.day]} ${candidate.from}`;break;
+          const start=slots(candidate).find(slot=>offset>0||slot.from>minutes);
+          if(start){
+            next=` · Következő nyitás: ${offset===0?"ma":offset===1?"holnap":days[candidate.day]} ${clock(start.from)}`;break;
           }
         }
-        board.textContent=open?"NYITVA":`JELENLEG ZÁRVA${next}`;
+        board.textContent=open?"NYITVA":pause?`SZÜNET – nyitás ${clock(later.from)}`:!current?"A mai nyitvatartás nincs megadva":`JELENLEG ZÁRVA${next}`;
         board.style.cssText=`display:inline-block;padding:12px 18px;border:3px double currentColor;font-weight:800;background:${open?"#e4f4e9":"#fff0ed"};color:${open?"#17663c":"#a32222"}`;
       };
       refresh();const timer=setInterval(refresh,60000);signal.addEventListener("abort",()=>clearInterval(timer),{once:true});

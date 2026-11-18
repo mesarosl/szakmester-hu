@@ -257,9 +257,10 @@
   const registerCardStatus = (badge, record) => {
     cardStatuses.set(badge, record);
     const status = openingStatus(schedule(record));
-    badge.textContent = status === "NYITVA" ? "JELENLEG NYITVA" : status === "JELENLEG ZÁRVA" ? status : "Nincs megadva";
+    const closed = status === "JELENLEG ZÁRVA" || status.startsWith("SZÜNET");
+    badge.textContent = status === "NYITVA" ? "JELENLEG NYITVA" : closed ? status : "Nincs megadva";
     badge.title = status;
-    badge.dataset.state = status === "NYITVA" ? "open" : status === "JELENLEG ZÁRVA" ? "closed" : "unknown";
+    badge.dataset.state = status === "NYITVA" ? "open" : closed ? "closed" : "unknown";
     badge.classList.toggle("closed", badge.dataset.state === "closed");
   };
   setInterval(() => {

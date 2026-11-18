@@ -33,6 +33,15 @@ mintahelyszínt is engedélyezett; valódi központi címet nem adott meg.
 Ez nem igazolt székhely, ügyfélfogadási cím vagy Google-cégadatlap,
 és nem jogosít értékelések vagy céges címadatok kitalálására.
 
+A saját magyar hirdetés mintatérképe a hirdetés megnyitásakor automatikusan
+jelenjen meg, külön „Térkép betöltése” gomb nélkül.
+
+**Why:** A tulajdonos az automatikus megjelenést választotta, miután jeleztem,
+hogy ez kattintás nélkül is kapcsolódik a Google-höz.
+
+**How to apply:** Ez a saját bemutató helyszínre vonatkozik; más hirdetők
+térkép-hozzájárulását és korábbi betöltési működését ne változtasd meg vele.
+
 A hirdetések logói teljes egészükben, vágás és torzítás nélkül jelenjenek meg, olvasható háttéren.
 
 A megnyitott hirdetés az oldal közepén legyen, ne a bal felén.

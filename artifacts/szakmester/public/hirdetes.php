@@ -55,7 +55,7 @@ $base='';$suiteBasePath='';
 <?php if($type==='master'): ?>
 <link rel="stylesheet" href="/css/hu-public-repair.css?v=shared-ad-20261117">
 <link rel="stylesheet" href="/css/shared-master-ad.css?v=shared-ad-20261117">
-<script defer src="/js/hu-public-repair.js?v=office-hours-20261118" data-endpoint="/php/hu-public-masters.php"></script>
+<script defer src="/js/hu-public-repair.js?v=hours-status-20261118" data-endpoint="/php/hu-public-masters.php"></script>
 <script defer data-hu-ad-card-presentation src="/js/ad-card-presentation.js?v=social-full-20261118"></script>
 <script defer src="/js/shared-master-ad.js?v=shared-ad-20261117"></script>
 <?php endif ?>

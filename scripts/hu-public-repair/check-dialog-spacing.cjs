@@ -1,9 +1,11 @@
 "use strict";
 const {spawn}=require("node:child_process"),fs=require("node:fs/promises"),assert=require("node:assert/strict");
 const office=process.argv.includes("--office-hours");
-const sampleMap=process.argv.includes("--sample-map");
+const hoursStatus=process.argv.includes("--hours-status");
+const automaticMap=process.argv.includes("--auto-map");
+const sampleMap=automaticMap||process.argv.includes("--sample-map");
 const fullSocial=process.argv.includes("--full-social");
-const out=fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-artifacts/ad-sample-map":office?"generated-artifacts/ad-office-hours":process.argv.includes("--social-icons")?"generated-artifacts/ad-social-icons":"generated-artifacts/ad-dialog-spacing",sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const out=hoursStatus?"generated-artifacts/ad-hours-status":automaticMap?"generated-artifacts/ad-auto-map":fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-artifacts/ad-sample-map":office?"generated-artifacts/ad-office-hours":process.argv.includes("--social-icons")?"generated-artifacts/ad-social-icons":"generated-artifacts/ad-dialog-spacing",sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  const chrome=spawn("/repl/tools/bin/chromium",["--headless","--no-sandbox","--disable-dev-shm-usage","--remote-debugging-port=19356","--user-data-dir=/tmp/hu-dialog-spacing","about:blank"],{stdio:"ignore"});
  let socket;
@@ -19,15 +21,21 @@ const out=fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-a
   const c=(m,p)=>call(m,p,sessionId);
   const evaluate=async expression=>{const r=await c("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
   await c("Page.enable");await c("Runtime.enable");
+  if(automaticMap)await c("Network.enable");
   await c("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   await c("Page.navigate",{url:"https://www.szakmester.hu/hirdetes/szakmester-hu-autobonto-budapest-3146635280/"});
   let ready=false;for(let i=0;i<120;i++){try{ready=await evaluate('!!document.querySelector("dialog[open] [data-profile-area=hours]")');}catch{}if(ready)break;await sleep(250);}
   assert(ready,"Public detail did not open");await fs.mkdir(out,{recursive:true});
   if(sampleMap){
    await c("Network.enable");
-   assert(await evaluate('!document.querySelector("dialog[open] .hu-ad-detail__map-frame")'),"No third-party map before click");
    assert(await evaluate('!!document.querySelector("dialog[open] .hu-ad-sample-location")'),"Sample address is visibly labeled");
-   await evaluate('document.querySelector("dialog[open] .hu-ad-detail__load-map").click();document.querySelector("dialog[open] .hu-ad-detail__map-frame").scrollIntoView({block:"center"})');
+   if(automaticMap){
+    assert(await evaluate('!!document.querySelector("dialog[open] .hu-ad-detail__map-frame")&&!document.querySelector("dialog[open] .hu-ad-detail__load-map")'),"Map exists before any click; no obsolete load button");
+   }else{
+    assert(await evaluate('!document.querySelector("dialog[open] .hu-ad-detail__map-frame")'),"No third-party map before click");
+    await evaluate('document.querySelector("dialog[open] .hu-ad-detail__load-map").click()');
+   }
+   await evaluate('document.querySelector("dialog[open] .hu-ad-detail__map-frame").scrollIntoView({block:"center"})');
    for(let i=0;i<60&&!mapResponses.some(r=>r.status===200);i++)await sleep(200);
    assert(mapResponses.some(r=>r.status===200),"Google Maps embed document returned HTTP 200");
    await sleep(2000);
@@ -64,6 +72,9 @@ const out=fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-a
       office:!!hours.querySelector(".hu-ad-office-contact"),officeText:hours.querySelector(".hu-ad-office-contact")?.textContent,
       officeActions:[...hours.querySelectorAll(".hu-ad-office-contact a")].map(a=>a.getAttribute("href")),
       sampleText:d.querySelector(".hu-ad-sample-location")?.textContent,
+      status:hours.querySelector(".hu-premium-open-status")?.textContent,
+      expectedStatus:window.SMMasterModalComponent?.openingStatus(window.SMMasterModalComponent.schedule(d.__huPublicProfileView?.record||{})),
+      budapestTime:new Intl.DateTimeFormat("hu-HU",{timeZone:"Europe/Budapest",dateStyle:"short",timeStyle:"short"}).format(new Date()),
       mapFrames:[...d.querySelectorAll(".hu-ad-detail__map-frame")].map(f=>({src:f.src,width:f.getBoundingClientRect().width,height:f.getBoundingClientRect().height})),
       daySlots:[...table.querySelectorAll("tbody tr")].map(row=>[...row.querySelectorAll(".hu-ad-office-hours__slot,.hu-ad-office-hours__closed")].map(s=>s.textContent))};
    })()`);
@@ -103,6 +114,7 @@ const out=fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-a
      assert(result.daySlots.slice(0,5).every(slots=>JSON.stringify(slots)===JSON.stringify(["09:00–12:00","14:00–18:00"])));
      assert.deepEqual(result.daySlots[5],["09:00–11:00"]);assert.deepEqual(result.daySlots[6],["Zárva"]);
     }
+    if(hoursStatus)assert.equal(result.status,result.expectedStatus,"Visible live status follows this exact profile's schedule in Budapest time");
     if(sampleMap){
      assert(result.sampleText.includes("1051 Budapest, Széchenyi István tér"));
      assert(result.sampleText.includes("nem a Szakmester valódi központja"));
@@ -112,7 +124,7 @@ const out=fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-a
     }
    }
    if(width!==320){
-    await evaluate(`document.querySelector("[data-profile-area=${fullSocial?"socialPreview":sampleMap?"map":office?"hours":"socials"}]").scrollIntoView({block:"start"})`);
+    await evaluate(`document.querySelector("[data-profile-area=${hoursStatus?"hours":sampleMap?"map":fullSocial?"socialPreview":office?"hours":"socials"}]").scrollIntoView({block:"start"})`);
     const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
     await fs.writeFile(`${out}/${process.argv.includes("--baseline")?"before":"after"}-${width}.jpg`,Buffer.from(shot.data,"base64"));
    }

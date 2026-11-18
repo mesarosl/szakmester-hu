@@ -35,9 +35,10 @@ async function main() {
   assert.equal(component.openingStatus(week, new Date("2026-10-20T00:00:00Z")), "JELENLEG ZÁRVA");
   assert.equal(component.schedule({ openingHours: [{ day: 0, from: "28:00", to: "29:00" }] })[0], null);
   assert.equal(component.schedule({ openingHours: [{ day: 0, from: "00:00", to: "00:00" }] })[0], null);
-  const office=component.schedule({openingHours:Array.from({length:7},(_,day)=>day===6?{day,closed:true}:{
+  const officeRecord={openingHours:Array.from({length:7},(_,day)=>day===6?{day,closed:true}:{
     day,sessions:day===5?[{from:"09:00",to:"11:00"}]:[{from:"09:00",to:"12:00"},{from:"14:00",to:"18:00"}]
-  })});
+  })};
+  const office=component.schedule(officeRecord);
   assert.equal(office[2].sessions.length,2);
   assert(office[2].label.includes("14:00"));
   for(const [date,status] of [
@@ -47,7 +48,26 @@ async function main() {
     ["2026-11-18T16:59:00Z","NYITVA"],["2026-11-18T17:00:00Z","JELENLEG ZÁRVA"],
     ["2026-11-21T08:00:00Z","NYITVA"],["2026-11-21T10:00:00Z","JELENLEG ZÁRVA"],
     ["2026-11-22T09:00:00Z","JELENLEG ZÁRVA"],
-  ])assert.equal(component.openingStatus(office,new Date(date)),status,date);
+  ]){
+    assert.equal(component.openingStatus(office,new Date(date)),status,date);
+    context.Date=class extends Date{constructor(...args){super(...(args.length?args:[date]));}};
+    const badge=document.createElement("span");document.body.append(badge);
+    component.registerCardStatus(badge,officeRecord);
+    assert.equal(badge.textContent,status==="NYITVA"?"JELENLEG NYITVA":status,"Card "+date);
+    assert.equal(badge.dataset.state,status==="NYITVA"?"open":"closed","Card color "+date);
+    badge.remove();
+    for(const file of ["scripts/hu-public-repair/ad-detail.js","artifacts/szakmester/public/js/hu-public-repair.js","artifacts/szakmester/public/js/hu-public-repair.category-ebf93d095712.js"]){
+      const source=fs.readFileSync(file,"utf8"),start=source.indexOf("      const refresh=()=>{"),end=source.indexOf("      refresh();const timer=",start);
+      assert(start>=0&&end>start);
+      const board={style:{}};
+      vm.runInNewContext(source.slice(start,end)+"refresh();",{Date:context.Date,Intl,board,
+        week:officeRecord.openingHours,days:["Hétfő","Kedd","Szerda","Csütörtök","Péntek","Szombat","Vasárnap"]});
+      if(status==="JELENLEG ZÁRVA")assert(board.textContent.startsWith(status),file+" "+date);
+      else assert.equal(board.textContent,status,file+" "+date);
+    }
+  }
+  context.Date=Date;
+  console.log("PASS native and premium status plus card wording/color at every work, lunch and weekend boundary");
   console.log("PASS split weekday sessions, lunch break, Saturday and Sunday boundaries in Budapest time");
   const dialog = document.createElement("dialog"); document.body.append(dialog);
   const cleanup = component.init(dialog, { id: "master:real-A", kind: "master" });

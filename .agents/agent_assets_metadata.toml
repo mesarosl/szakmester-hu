@@ -3697,3 +3697,17 @@ mtime_ms = 1795009882681
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d2da0f74-064b-43e2-b1af-69d56cb1637b/b9a454ae-cc9b-4602-ae40-eb336d49b723"
 storage_version_token = "1795009948228228"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "rbJ6qmjAr1BpLpal3MyR6"
+uri = "file://generated-artifacts/ad-auto-map/after-390.jpg"
+type = "image"
+title = "Automatikusan megjelenő térkép"
+description = "Az éles saját hirdetés térképe gombnyomás nélkül betöltődik. A mintacím jelölése megmaradt."
+logical_id = "c200bf42-0c42-444f-bfa9-f17f8d3439db"
+content_hash = "sha256:01ff4350eea468bec03b6e661dea5649a2bafb88ebfe4a615a404cfd7fa37b4a"
+size = 106984
+mtime_ms = 1795010121517
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/c200bf42-0c42-444f-bfa9-f17f8d3439db/ace3d5ac-7264-4fff-b848-950462616fc2"
+storage_version_token = "1795010169418071"
+content_type = "image/jpeg"
