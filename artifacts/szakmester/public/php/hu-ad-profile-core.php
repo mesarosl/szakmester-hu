@@ -120,6 +120,7 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         $safe['messenger']='https://m.me/SzakMesterOnline';
         // Existing public Szakmester channels; never apply these to member listings.
         $safe['socials']['facebook']='https://www.facebook.com/SzakMesterOnline';
+        $safe['socials']['instagram']='https://www.instagram.com/szakmester/';
         $safe['socials']['tiktok']='https://www.tiktok.com/@szakmester';
         $safe['socialPreviewPlatform']='tiktok';
         $safe['socialPreviewImageUrl']='https://www.szakmester.hu/images/social/szakmester-tiktok-profil-allokep-20261116.webp';
@@ -132,6 +133,11 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         }
         $safe['workingHours']=['weekday'=>'Hétfő–péntek: 09:00–12:00 és 14:00–18:00.','weekend'=>'Szombat: 09:00–11:00. Vasárnap: zárva.'];
         $safe['customerService']=['channels'=>['phone','email'],'note'=>'Ügyfélfogadás kizárólag telefonon és e-mailben.','timeZone'=>'Europe/Budapest'];
+        // Owner-authorized public-square example, never a claimed company address.
+        $safe['sampleLocation']=['address'=>'1051 Budapest, Széchenyi István tér',
+            'note'=>'Mintahelyszín a térkép bemutatásához – nem a Szakmester valódi központja vagy ügyfélfogadási címe.'];
+        $safe['google']=['consent'=>true,'placeUrl'=>'','mapQuery'=>$safe['sampleLocation']['address'],
+            'rating'=>null,'ratingCount'=>null,'isSample'=>true];
         foreach(['badogos'=>'Bádogos munkajelenet','burkolo'=>'Burkoló munkajelenet','festo'=>'Festő munkajelenet'] as $slug=>$caption)
             $safe['gallery'][]=['url'=>'https://www.szakmester.hu/images/category-scenes/szakmester-magyarorszag-'.$slug.'-640.webp','alt'=>$caption.' – a platform bemutatóképe','isDemo'=>true];
     }

@@ -217,3 +217,14 @@ assert(dialog.querySelector('.hu-ad-office-contact a[href^="mailto:"]'));
 assert.equal(dialog.querySelectorAll(".hu-ad-office-hours__slot").length,2,"Both weekday time intervals remain separate");
 assert(dialog.querySelector(".hu-ad-office-contact").textContent.includes(officeRecord.customerService.note));
 console.log("PASS own-ad opening hours, separate slots, telephone/email notice and idempotence");
+const mapRecord={...officeRecord,google:{consent:true,isSample:true,mapQuery:"1051 Budapest, Széchenyi István tér"},
+ sampleLocation:{address:"1051 Budapest, Széchenyi István tér",note:"Mintahelyszín – nem valódi központ."}};
+layout.decorateDialog(dialog,mapRecord,new AbortController().signal);
+layout.decorateDialog(dialog,mapRecord,new AbortController().signal);
+assert.equal(dialog.querySelectorAll(".hu-ad-sample-location").length,1);
+assert(dialog.querySelector(".hu-ad-sample-location").textContent.includes("nem valódi központ"));
+const mapsLink=dialog.querySelector('.hu-ad-sample-location a');
+assert.equal(new URL(mapsLink.getAttribute("href")).searchParams.get("query"),mapRecord.sampleLocation.address);
+assert.equal(mapsLink.getAttribute("target"),"_blank");
+assert(dialog.querySelector("#map-button"),"Existing click-to-load map control is preserved");
+console.log("PASS clearly labeled sample address, genuine Maps link, and preserved map control");

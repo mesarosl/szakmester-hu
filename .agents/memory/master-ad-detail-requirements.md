@@ -311,11 +311,12 @@ elfogadott platformhirdetésnél is hirdetésről, ne igazolt mestertagságról
 szóljon. Próba- és fiktív hirdetés ne kapjon jelvényt. A megadott weboldalt
 ne jelezze hiányzónak pusztán a hozzá tartozó képernyőkép hiánya miatt.
 
-A nagy hirdetésben a TikTok-előnézet és a munkaidő mérete legyen határok
-közé rendezve, ne hozzanak létre zavaró üres helyeket.
+A nagy hirdetésben a kiválasztott közösségi profil előnézeti képe töltse
+ki a jobb oldali oszlop teljes szélességét, vágás és torzítás nélkül.
+A munkaidő külön sorban maradjon, zavaró fenntartott üres területek nélkül.
 
-**Why:** A tulajdonos a két blokk körül kialakult üres részeket kifogásolta;
-elrendezési javítást kért, nem tartalomtörlést vagy újratervezést.
+**Why:** A korábbi üres helyek javítása után a tulajdonos a teljes szélességű
+képet választotta; nem kért ikonokkal vezérelt előnézetváltást.
 
 **How to apply:** A teljes előnézeti kép és mind a hét nap maradjon olvasható.
 A listából megnyitott ablak és a közvetlen megosztási oldal külön
@@ -330,6 +331,13 @@ nyilvános profil megadva, az ikon halvány és nem kattintható legyen.
 **How to apply:** A megadott nyilvános profil azonosítója használható; ne
 találj ki profilnevet és ne állítsd egy linkről, hogy külsőleg ellenőrzött.
 A hiányzó profil státuszát ne helyettesítsd aktív linkkel.
+
+A saját magyar hirdetés Instagram-profilja: https://www.instagram.com/szakmester/.
+
+**Why:** A tulajdonos külön megadta, és kérte, hogy ez is aktív profilként jelenjen meg.
+
+**How to apply:** A saját platformhirdetésen használd; más hirdetők hiányzó
+Instagram-adatát ne töltsd ki vele.
 
 A tulajdonos a teljes adatmegjelenítést kéri a Profi csomag valamennyi
 közzétehető adatával és profiljával, külön megnevezve a Messengert és a

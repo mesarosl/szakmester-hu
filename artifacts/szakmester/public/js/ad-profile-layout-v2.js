@@ -407,6 +407,18 @@
     const publicData = find(/nyilvános adatai/);
     let socials = find(/közösségi oldalak/);
     const google = find(/google|helyszín/);
+    if (google && record.kind === "platform" && record.google?.isSample === true && text(record.sampleLocation?.address)) {
+      google.querySelector(".hu-ad-sample-location")?.remove();
+      google.querySelector("h3").textContent = "Google Maps · mintahelyszín";
+      const place = node("div", "hu-ad-sample-location");
+      place.append(node("strong", "", text(record.sampleLocation.address)),
+        node("p", "", text(record.sampleLocation.note)));
+      const mapsUrl = new URL("https://www.google.com/maps/search/");
+      mapsUrl.searchParams.set("api", "1");
+      mapsUrl.searchParams.set("query", text(record.sampleLocation.address));
+      place.append(link("Megnyitás a Google Mapsben", mapsUrl.href));
+      google.querySelector("h3").after(place);
+    }
 
     // Complete public detail only. The compact card renderer above is unchanged.
     const social = record.socials && typeof record.socials === "object" ? record.socials :

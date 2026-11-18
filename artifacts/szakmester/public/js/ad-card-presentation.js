@@ -28,7 +28,7 @@
     document.head?.append(profileScript);
     const profileStyle = document.createElement("link");
     profileStyle.rel = "stylesheet";
-    profileStyle.href = new URL(`css/ad-profile-layout-v2.css?v=${encodeURIComponent(version || "profile")}-office-hours-20261118`, base).href;
+    profileStyle.href = new URL(`css/ad-profile-layout-v2.css?v=${encodeURIComponent(version || "profile")}-social-full-20261118`, base).href;
     document.head?.append(profileStyle);
   }
   const countries = {

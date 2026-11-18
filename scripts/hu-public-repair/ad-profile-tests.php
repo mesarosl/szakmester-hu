@@ -33,12 +33,18 @@ $demo=huPublicMasterRows([],[['id'=>'EXAMPLE','country'=>'hu','publicStatus'=>'p
 check($demo['whatsapp']===$demo['phone']&&$demo['viber']===$demo['phone'],'owner-authorized shared telephone/Viber/WhatsApp');
 check(count($demo['gallery'])===3&&!in_array(false,array_column($demo['gallery'],'isDemo'),true),'gallery pictures explicitly marked demo, not real references');
 check($demo['google']['rating']===null,'no invented company Google rating');
+check($demo['socials']['instagram']==='https://www.instagram.com/szakmester/','own Instagram profile is public and active');
+check(!isset($safe['socials']['instagram']),'own Instagram never fills an unrelated member profile');
 check(count($demo['openingHours'])===7,'own ads publish all seven opening days');
 foreach(array_slice($demo['openingHours'],0,5) as $day)
     check($day['sessions']===[['from'=>'09:00','to'=>'12:00'],['from'=>'14:00','to'=>'18:00']],'own weekday split schedule '.$day['day']);
 check($demo['openingHours'][5]['sessions']===[['from'=>'09:00','to'=>'11:00']]&&$demo['openingHours'][6]['closed']===true,'Saturday morning and Sunday closed');
 check($demo['customerService']['channels']===['phone','email'],'own customer service only telephone and email');
 check(!isset($safe['customerService'])&&!isset($safe['openingHours']),'own schedule never fills missing member hours');
+check($demo['sampleLocation']['address']==='1051 Budapest, Széchenyi István tér','owner-authorized Budapest sample location');
+check($demo['google']['isSample']===true&&$demo['google']['consent']===true&&$demo['google']['mapQuery']===$demo['sampleLocation']['address'],'sample location permits the map only');
+check($demo['google']['rating']===null&&$demo['google']['placeUrl']==='','sample map never claims a Google business or review');
+check($demo['publicAddress']!==$demo['sampleLocation']['address']&&!isset($safe['sampleLocation']),'sample address is not a registered company address or a member default');
 require_once __DIR__.'/../../artifacts/szakmester/public/php/master-onboarding-core.php';
 $draft=['version'=>1,'plan'=>'minimalista','business'=>[],'listings'=>[['country'=>'HU','categorySlugs'=>['szakma'],'googleConsent'=>true,'googlePlaceUrl'=>'https://www.google.com/maps?query=Budapest','publicAddress'=>'Publikus hely']],'video'=>[],'terms'=>[]];
 $validated=masterOnboardingValidateDraft($draft);

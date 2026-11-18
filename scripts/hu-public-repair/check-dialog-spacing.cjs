@@ -1,15 +1,18 @@
 "use strict";
 const {spawn}=require("node:child_process"),fs=require("node:fs/promises"),assert=require("node:assert/strict");
 const office=process.argv.includes("--office-hours");
-const out=office?"generated-artifacts/ad-office-hours":process.argv.includes("--social-icons")?"generated-artifacts/ad-social-icons":"generated-artifacts/ad-dialog-spacing",sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sampleMap=process.argv.includes("--sample-map");
+const fullSocial=process.argv.includes("--full-social");
+const out=fullSocial?"generated-artifacts/ad-social-full":sampleMap?"generated-artifacts/ad-sample-map":office?"generated-artifacts/ad-office-hours":process.argv.includes("--social-icons")?"generated-artifacts/ad-social-icons":"generated-artifacts/ad-dialog-spacing",sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  const chrome=spawn("/repl/tools/bin/chromium",["--headless","--no-sandbox","--disable-dev-shm-usage","--remote-debugging-port=19356","--user-data-dir=/tmp/hu-dialog-spacing","about:blank"],{stdio:"ignore"});
  let socket;
  try{
   let browser;for(let i=0;i<80;i++){try{browser=await(await fetch("http://127.0.0.1:19356/json/version")).json();break;}catch{await sleep(150);}}
   socket=new WebSocket(browser.webSocketDebuggerUrl);await new Promise(r=>socket.addEventListener("open",r,{once:true}));
-  let id=0;const pending=new Map();
-  socket.addEventListener("message",e=>{const v=JSON.parse(e.data),p=pending.get(v.id);if(p){pending.delete(v.id);v.error?p.reject(Error(v.error.message)):p.resolve(v.result);}});
+  let id=0;const pending=new Map(),mapResponses=[];
+  socket.addEventListener("message",e=>{const v=JSON.parse(e.data),p=pending.get(v.id);if(p){pending.delete(v.id);v.error?p.reject(Error(v.error.message)):p.resolve(v.result);}
+   if(v.method==="Network.responseReceived"&&v.params.type==="Document"&&v.params.response.url.includes("google.com/maps"))mapResponses.push({url:v.params.response.url,status:v.params.response.status});});
   const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params,...(sessionId?{sessionId}:{})}));});
   const {targetId}=await call("Target.createTarget",{url:"about:blank"});
   const {sessionId}=await call("Target.attachToTarget",{targetId,flatten:true});
@@ -20,6 +23,15 @@ const out=office?"generated-artifacts/ad-office-hours":process.argv.includes("--
   await c("Page.navigate",{url:"https://www.szakmester.hu/hirdetes/szakmester-hu-autobonto-budapest-3146635280/"});
   let ready=false;for(let i=0;i<120;i++){try{ready=await evaluate('!!document.querySelector("dialog[open] [data-profile-area=hours]")');}catch{}if(ready)break;await sleep(250);}
   assert(ready,"Public detail did not open");await fs.mkdir(out,{recursive:true});
+  if(sampleMap){
+   await c("Network.enable");
+   assert(await evaluate('!document.querySelector("dialog[open] .hu-ad-detail__map-frame")'),"No third-party map before click");
+   assert(await evaluate('!!document.querySelector("dialog[open] .hu-ad-sample-location")'),"Sample address is visibly labeled");
+   await evaluate('document.querySelector("dialog[open] .hu-ad-detail__load-map").click();document.querySelector("dialog[open] .hu-ad-detail__map-frame").scrollIntoView({block:"center"})');
+   for(let i=0;i<60&&!mapResponses.some(r=>r.status===200);i++)await sleep(200);
+   assert(mapResponses.some(r=>r.status===200),"Google Maps embed document returned HTTP 200");
+   await sleep(2000);
+  }
   if(process.argv.includes("--local-css")){
    const css=await fs.readFile("artifacts/szakmester/public/css/ad-profile-layout-v2.css","utf8");
    await evaluate(`(()=>{const s=document.createElement("style");s.nonce=document.querySelector("script[nonce]")?.nonce||"";s.textContent=${JSON.stringify(css)};document.head.append(s)})()`);
@@ -36,6 +48,7 @@ const out=office?"generated-artifacts/ad-office-hours":process.argv.includes("--
     const preview=rect("socialPreview"),socials=rect("socials"),h=rect("hours"),map=rect("map");
     return {width:innerWidth,preview,socials,hours:h,map,
       imageHeight:image?.getBoundingClientRect().height||0,imageFit:image?getComputedStyle(image).objectFit:null,
+      imageWidth:image?.getBoundingClientRect().width||0,naturalWidth:image?.naturalWidth||0,naturalHeight:image?.naturalHeight||0,
       days:table.querySelectorAll("tbody tr").length,tableDisplay:getComputedStyle(table.querySelector("tbody")).display,
       overflow:d.scrollWidth>d.clientWidth+2,
       content:flow.textContent.replace(/\\s+/g," ").trim(),formCount:d.querySelectorAll("form").length,
@@ -50,11 +63,19 @@ const out=office?"generated-artifacts/ad-office-hours":process.argv.includes("--
       })),
       office:!!hours.querySelector(".hu-ad-office-contact"),officeText:hours.querySelector(".hu-ad-office-contact")?.textContent,
       officeActions:[...hours.querySelectorAll(".hu-ad-office-contact a")].map(a=>a.getAttribute("href")),
+      sampleText:d.querySelector(".hu-ad-sample-location")?.textContent,
+      mapFrames:[...d.querySelectorAll(".hu-ad-detail__map-frame")].map(f=>({src:f.src,width:f.getBoundingClientRect().width,height:f.getBoundingClientRect().height})),
       daySlots:[...table.querySelectorAll("tbody tr")].map(row=>[...row.querySelectorAll(".hu-ad-office-hours__slot,.hu-ad-office-hours__closed")].map(s=>s.textContent))};
    })()`);
    if(!process.argv.includes("--baseline")){
     assert(!result.overflow,"No horizontal clipping");
-    assert(result.imageHeight<=281,"Social still is bounded");
+    if(fullSocial){
+     assert(result.naturalWidth>0,"Selected preview actually loaded");
+     assert(Math.abs(result.imageWidth-result.preview.width)<3,"Preview spans full right-column width");
+     assert(Math.abs(result.imageHeight-result.imageWidth*result.naturalHeight/result.naturalWidth)<2,"Full image retains its natural ratio without letterboxing or crop");
+     const insta=result.socialRows.find(r=>r.platform==="Instagram");
+     assert.equal(insta.href,"https://www.instagram.com/szakmester/");assert.equal(insta.name,"szakmester");
+    }else assert(result.imageHeight<=281,"Social still is bounded");
     assert.equal(result.imageFit,"contain","Whole social still remains visible");
     assert.equal(result.days,7,"Every weekday remains visible");
     assert(result.formCount>0,"Inquiry form remains available");
@@ -82,9 +103,16 @@ const out=office?"generated-artifacts/ad-office-hours":process.argv.includes("--
      assert(result.daySlots.slice(0,5).every(slots=>JSON.stringify(slots)===JSON.stringify(["09:00–12:00","14:00–18:00"])));
      assert.deepEqual(result.daySlots[5],["09:00–11:00"]);assert.deepEqual(result.daySlots[6],["Zárva"]);
     }
+    if(sampleMap){
+     assert(result.sampleText.includes("1051 Budapest, Széchenyi István tér"));
+     assert(result.sampleText.includes("nem a Szakmester valódi központja"));
+     assert.equal(result.mapFrames.length,1);
+     assert.equal(new URL(result.mapFrames[0].src).searchParams.get("q"),"1051 Budapest, Széchenyi István tér");
+     assert(result.mapFrames[0].height>=200&&result.mapFrames[0].width>=230);
+    }
    }
    if(width!==320){
-    await evaluate(`document.querySelector("[data-profile-area=${office?"hours":"socials"}]").scrollIntoView({block:"start"})`);
+    await evaluate(`document.querySelector("[data-profile-area=${fullSocial?"socialPreview":sampleMap?"map":office?"hours":"socials"}]").scrollIntoView({block:"start"})`);
     const shot=await c("Page.captureScreenshot",{format:"jpeg",quality:85});
     await fs.writeFile(`${out}/${process.argv.includes("--baseline")?"before":"after"}-${width}.jpg`,Buffer.from(shot.data,"base64"));
    }

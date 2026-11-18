@@ -3669,3 +3669,31 @@ mtime_ms = 1795009008621
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7f9a8243-5b7b-4370-a728-80f6880ba458/7685fe8a-8a04-4c55-b13a-0e3e1737771b"
 storage_version_token = "1795009101131324"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "GQtItf04Qgs-bozC5qHnj"
+uri = "file://generated-artifacts/ad-sample-map/after-390.jpg"
+type = "image"
+title = "Budapesti mintahelyszín Google Maps-térképpel"
+description = "Az éles saját hirdetés telefonos nézete: Széchenyi István tér, egyértelmű mintahelyszín-jelöléssel és betöltött Google Maps-térképpel."
+logical_id = "2e2f295b-a4ff-4f8d-95e0-0c88974ba273"
+content_hash = "sha256:42a409cd1e753d1315c75a3124197142aebfcd82d750b1391fc83bdcdf4cd1dd"
+size = 102685
+mtime_ms = 1795009573009
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/2e2f295b-a4ff-4f8d-95e0-0c88974ba273/9f2f0d80-c363-458c-b44b-3f516a71299c"
+storage_version_token = "1795009649153778"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "XN_x_Pg5CMs_yuqs9tYC2"
+uri = "file://generated-artifacts/ad-social-full/after-1440.jpg"
+type = "image"
+title = "Aktív Instagram és teljes szélességű profilkép"
+description = "Éles saját hirdetés: az Instagram-profil aktív, a kiválasztott TikTok-előnézet a jobb oldali oszlop teljes szélességét kitölti, vágás nélkül."
+logical_id = "d2da0f74-064b-43e2-b1af-69d56cb1637b"
+content_hash = "sha256:681b80f3b385a25aff4ee019d49f6fb9d7b28bda92732b59c450e721ebbe0b80"
+size = 148332
+mtime_ms = 1795009882681
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/d2da0f74-064b-43e2-b1af-69d56cb1637b/b9a454ae-cc9b-4602-ae40-eb336d49b723"
+storage_version_token = "1795009948228228"
+content_type = "image/jpeg"

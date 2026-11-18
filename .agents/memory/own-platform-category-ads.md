@@ -24,6 +24,15 @@ munkaidővel és a közvetlen ügyfélfogadási lehetőségekkel.
 időrend, nem más hirdetők hiányzó adatainak alapértéke. A déli szünet
 nem nyitvatartás; a két napi idősáv és a budapesti időzóna is számít.
 
+A tulajdonos a térkép látványának kipróbálásához egy központi budapesti
+mintahelyszínt is engedélyezett; valódi központi címet nem adott meg.
+
+**Why:** „csak azert hogy latszodjon egy cim” – a megjelenést szeretné látni.
+
+**How to apply:** A térképnél egyértelmű mintahelyszín-felirat legyen.
+Ez nem igazolt székhely, ügyfélfogadási cím vagy Google-cégadatlap,
+és nem jogosít értékelések vagy céges címadatok kitalálására.
+
 A hirdetések logói teljes egészükben, vágás és torzítás nélkül jelenjenek meg, olvasható háttéren.
 
 A megnyitott hirdetés az oldal közepén legyen, ne a bal felén.
