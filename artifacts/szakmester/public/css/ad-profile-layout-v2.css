@@ -501,6 +501,77 @@ table.hu-premium-hours td {
   border-color: #c6a94d;
   background: #fff8e7;
 }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-profile-v2-social-links {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 4px !important;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-social-profile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0;
+  min-height: 40px;
+  padding: 3px 8px;
+  box-sizing: border-box;
+  color: #173b5d;
+  text-decoration: none;
+  border-radius: 4px;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-social-profile svg {
+  display: block !important;
+  width: 26px !important;
+  height: 26px !important;
+  flex: 0 0 26px;
+}
+.hu-ad-social-profile__name { min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
+.hu-ad-office-contact {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid #d9e4ef;
+  border-left: 3px solid #f97316;
+  background: #f7fafc;
+  color: #173b5d;
+}
+.hu-ad-office-contact__channels { display: flex; flex-wrap: wrap; gap: 8px; }
+.hu-ad-office-contact small { color: #52647a; font-size: 12px; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-office-contact .hu-ad-profile-v2-contact-icon {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  width: auto !important;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #c6d5e4;
+  background: #fff;
+  color: #173b5d;
+}
+.hu-ad-office-hours__slot { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hu-ad-office-hours__slot + .hu-ad-office-hours__slot { margin-top: 5px; }
+.hu-ad-office-hours__closed { display: inline-block; color: #64748b; font-weight: 700; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-office-hours .hu-ad-office-hours__today {
+  background: #fff5e9 !important;
+  box-shadow: inset 0 3px #f97316;
+}
+.hu-ad-social-profile[data-social-platform="Facebook"] svg { color: #1877f2; }
+.hu-ad-social-profile[data-social-platform="Instagram"] svg { color: #c13584; }
+.hu-ad-social-profile[data-social-platform="LinkedIn"] svg { color: #0a66c2; }
+.hu-ad-social-profile[data-social-platform="TikTok"] svg,
+.hu-ad-social-profile[data-social-platform="X"] svg { color: #101820; }
+.hu-ad-social-profile[data-social-platform="YouTube"] svg { color: #e60000; }
+.hu-ad-social-profile[data-social-platform="Messenger"] svg { color: #087bff; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-social-profile--inactive svg {
+  color: #64748b !important;
+  opacity: .35;
+}
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu-ad-social-profile--inactive { color: #64748b; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] a.hu-ad-social-profile:hover { background: #f1f5f9; }
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] a.hu-ad-social-profile:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
 .hu-ad-profile-v2-partners {
   display: flex;
   flex-wrap: wrap;
@@ -837,7 +908,7 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
     grid-template-areas:
       "contacts gallery"
       "socials socialPreview"
-      "hours socialPreview"
+      "hours hours"
       "map description" !important;
     column-gap: 36px !important;
   }
@@ -850,6 +921,29 @@ html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] .hu
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="description"] { grid-area: description; }
   html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-hours-bar > table {
     flex-basis: 100%;
+  }
+}
+
+/* Keep a portrait social preview from stretching the opening-hours row.
+   Show the entire still; the original remains available through its link. */
+html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="socialPreview"] img.hu-ad-profile-v2-social-still {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 280px !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+}
+@media (min-width: 801px) {
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-week tbody {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  html:root body dialog.hu-master-dialog[data-hu-ad-profile-layout="document"] [data-profile-area="hours"] .hu-ad-profile-v2-week tr {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start !important;
+    gap: 4px !important;
+    padding: 8px 6px !important;
   }
 }
 

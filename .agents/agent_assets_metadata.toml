@@ -3655,3 +3655,17 @@ mtime_ms = 1794310706953
 storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/961f940e-6579-41a4-bcb8-5f626188c1f9/8ee2b001-fe2e-4124-aabe-1ad609ccaa8a"
 storage_version_token = "1794310720763192"
 content_type = "image/png"
+
+[[outputs]]
+id = "hxyh9P18mUDIKNohI_zz6"
+uri = "file://generated-artifacts/ad-office-hours/after-390.jpg"
+type = "image"
+title = "Munkaidő és ügyfélfogadás – telefonos nézet"
+description = "Az éles Szakmester-hirdetés új munkaidőblokkja a két hétköznapi idősávval, szombati nyitvatartással és telefonos/e-mailes ügyfélfogadással."
+logical_id = "7f9a8243-5b7b-4370-a728-80f6880ba458"
+content_hash = "sha256:cd8465e2cb8919252e75ac6ae69dfaf57603f73d84bcfdd9552a2a9fe83bfec1"
+size = 61461
+mtime_ms = 1795009008621
+storage_uri = "gcs://replit-rams-assets-kirk/rams/assets/repl:73006825-d544-4a8e-aea3-289a901b3e8d/7f9a8243-5b7b-4370-a728-80f6880ba458/7685fe8a-8a04-4c55-b13a-0e3e1737771b"
+storage_version_token = "1795009101131324"
+content_type = "image/jpeg"

@@ -311,6 +311,26 @@ elfogadott platformhirdetésnél is hirdetésről, ne igazolt mestertagságról
 szóljon. Próba- és fiktív hirdetés ne kapjon jelvényt. A megadott weboldalt
 ne jelezze hiányzónak pusztán a hozzá tartozó képernyőkép hiánya miatt.
 
+A nagy hirdetésben a TikTok-előnézet és a munkaidő mérete legyen határok
+közé rendezve, ne hozzanak létre zavaró üres helyeket.
+
+**Why:** A tulajdonos a két blokk körül kialakult üres részeket kifogásolta;
+elrendezési javítást kért, nem tartalomtörlést vagy újratervezést.
+
+**How to apply:** A teljes előnézeti kép és mind a hét nap maradjon olvasható.
+A listából megnyitott ablak és a közvetlen megosztási oldal külön
+betöltési út: mindkettőn ellenőrizd a friss stílus tényleges betöltését.
+
+A közösségi média résznél a platform saját ikonja jelenjen meg a profil
+neve mellett, ne teljes URL-es szöveges felsorolás. Ha nincs aktív,
+nyilvános profil megadva, az ikon halvány és nem kattintható legyen.
+
+**Why:** A tulajdonos ezt kérte ugyanazon felugró hirdetési ablakban.
+
+**How to apply:** A megadott nyilvános profil azonosítója használható; ne
+találj ki profilnevet és ne állítsd egy linkről, hogy külsőleg ellenőrzött.
+A hiányzó profil státuszát ne helyettesítsd aktív linkkel.
+
 A tulajdonos a teljes adatmegjelenítést kéri a Profi csomag valamennyi
 közzétehető adatával és profiljával, külön megnevezve a Messengert és a
 TikTokot, valamint az üzenetküldési lehetőséget.

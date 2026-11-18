@@ -33,7 +33,7 @@ ob_start(static function(string $html): string {
     }
     /* END_HU_MASTER_SEARCH_ASSET_VERSION */
     /* HU_CARD_DETAILS_CACHE */
-    $html=preg_replace('~ad-card-presentation\.js(?:\?[^"\'<>\s]*)?~','ad-card-presentation.js?v=shared-ad-20261117',$html);
+    $html=preg_replace('~ad-card-presentation\.js(?:\?[^"\'<>\s]*)?~','ad-card-presentation.js?v=office-hours-20261118',$html);
     /* END_HU_CARD_DETAILS_CACHE */
     $end=stripos($html,'</head>');
     if($end===false)return $html;

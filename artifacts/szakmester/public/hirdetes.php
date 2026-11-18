@@ -8,7 +8,7 @@ require_once __DIR__.'/php/hu-document-contract.php';
 /* Retain the origin/logo framing on every existing listing type. */
 ob_start(static function(string $html):string {
  if(stripos($html,'</body>')===false||str_contains($html,'data-hu-ad-card-presentation'))return $html;
- return str_ireplace('</body>',"<script defer data-hu-ad-card-presentation src=\"/js/ad-card-presentation.js?v=shared-ad-20261117\"></script></body>",$html);
+ return str_ireplace('</body>',"<script defer data-hu-ad-card-presentation src=\"/js/ad-card-presentation.js?v=office-hours-20261118\"></script></body>",$html);
 });
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -50,13 +50,13 @@ $base='';$suiteBasePath='';
 <link rel="stylesheet" href="/css/master-suite.css">
 <link rel="stylesheet" href="/css/market-site-shell.css">
 <link rel="stylesheet" href="/css/platform-shell-v1.css">
-<link rel="stylesheet" href="/css/ad-profile-layout-v2.css?v=shared-ad-20261117">
-<script defer data-hu-ad-profile-v2 src="/js/ad-profile-layout-v2.js?v=shared-ad-20261117"></script>
+<link rel="stylesheet" href="/css/ad-profile-layout-v2.css?v=office-hours-20261118">
+<script defer data-hu-ad-profile-v2 src="/js/ad-profile-layout-v2.js?v=office-hours-20261118"></script>
 <?php if($type==='master'): ?>
 <link rel="stylesheet" href="/css/hu-public-repair.css?v=shared-ad-20261117">
 <link rel="stylesheet" href="/css/shared-master-ad.css?v=shared-ad-20261117">
-<script defer src="/js/hu-public-repair.js?v=shared-ad-20261117" data-endpoint="/php/hu-public-masters.php"></script>
-<script defer data-hu-ad-card-presentation src="/js/ad-card-presentation.js?v=shared-ad-20261117"></script>
+<script defer src="/js/hu-public-repair.js?v=office-hours-20261118" data-endpoint="/php/hu-public-masters.php"></script>
+<script defer data-hu-ad-card-presentation src="/js/ad-card-presentation.js?v=office-hours-20261118"></script>
 <script defer src="/js/shared-master-ad.js?v=shared-ad-20261117"></script>
 <?php endif ?>
 <style>.listing-document{max-width:1100px;margin:24px auto;padding:24px;background:#fff;color:#172c45}.listing-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.listing-gallery img{max-width:100%;height:auto}.listing-copy{white-space:pre-wrap;overflow-wrap:anywhere}.listing-document h1{font-size:clamp(24px,4vw,40px)}</style>

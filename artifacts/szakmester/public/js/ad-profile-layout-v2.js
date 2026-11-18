@@ -137,6 +137,45 @@
     return section;
   }
 
+  // Local SVG marks: no social-network embed or third-party image request.
+  const socialMarks = {
+    Facebook: "M24 12a12 12 0 1 0-13.9 11.9v-8.4H7v-3.5h3.1V9.3c0-3.1 1.8-4.8 4.6-4.8 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z",
+    Instagram: "M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7Zm0 2a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5Zm5 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm6.5-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z",
+    LinkedIn: "M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46ZM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.1 20.45H3.54V9H7.1ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z",
+    TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+    X: "M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.25 6.94ZM17.61 20.64h2.04L6.49 3.24H4.3Z",
+    YouTube: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.5 15.6V8.4L15.8 12Z",
+    Messenger: "M12 0C5.24 0 0 4.95 0 11.64c0 3.5 1.43 6.52 3.77 8.61l.39 2.82a.96.96 0 0 0 1.35.85l2.38-1.05A13 13 0 0 0 12 23.28c6.76 0 12-4.95 12-11.64S18.76 0 12 0Zm6.81 7.44c.52-.03.97.57.63 1.09l-4.18 6.46a.71.71 0 0 1-.98.21l-3.87-2.5a.44.44 0 0 0-.49.01l-4.36 3.01c-.64.44-1.42-.32-1-.97l4.18-6.46a.71.71 0 0 1 .98-.21l3.87 2.51c.15.1.34.09.49-.01l4.36-3.01Z",
+  };
+  function socialProfileName(href, platform) {
+    const url = new URL(href), parts = url.pathname.split("/").filter(Boolean);
+    let name = parts.at(-1) || "";
+    if (platform === "Facebook" && /^(people|pages)$/.test(parts[0] || "") && parts[1]) name = parts[1];
+    if (name === "profile.php") name = url.searchParams.get("id") || "";
+    if (platform === "YouTube" && /^(watch|shorts|embed)$/.test(parts[0] || "")) return "YouTube-videó";
+    try { name = decodeURIComponent(name); } catch (_) {}
+    return name || url.hostname.replace(/^www\./, "");
+  }
+  function socialProfileRow(platform, value, caption = "") {
+    const href = safeUrl(value);
+    const row = href ? link("", href, "hu-ad-social-profile") : node("span", "hu-ad-social-profile hu-ad-social-profile--inactive");
+    row.dataset.socialPlatform = platform;
+    const name = href ? caption || socialProfileName(href, platform) : platform;
+    row.title = href ? `${platform}: ${name}` : `${platform}: nincs megadva aktív nyilvános profil`;
+    row.setAttribute("aria-label", row.title);
+    if (!href) row.setAttribute("aria-disabled", "true");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("fill", "currentColor");
+    if (platform === "Instagram") svg.setAttribute("fill-rule", "evenodd");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", socialMarks[platform]);
+    svg.append(path);
+    row.append(svg, node("span", "hu-ad-social-profile__name", name));
+    return row;
+  }
+
   function decorateCard(card, record = {}) {
     if (!card?.querySelector || !record) return card;
     const fingerprint = JSON.stringify([record.name,record.imageType,record.imageUrl,record.publicAddress,record.address,
@@ -515,6 +554,17 @@
       allSections.push(socials);
     }
     if (socials) {
+      // Replace the old platform-name / full-URL rows, not other public content.
+      socials.querySelectorAll('a[href]').forEach(anchor => {
+        const href = safeUrl(anchor.getAttribute("href"));
+        let host = "";
+        try { host = new URL(href).hostname.replace(/^www\./, ""); } catch (_) {}
+        if (!/(^|\.)(facebook\.com|fb\.com|instagram\.com|linkedin\.com|tiktok\.com|x\.com|twitter\.com|youtube\.com|youtu\.be|m\.me|messenger\.com)$/.test(host)) return;
+        const paragraph = anchor.closest(".hu-ad-detail__contact-row,p");
+        if (paragraph && socials.contains(paragraph)) paragraph.remove();
+        else anchor.remove();
+      });
+      socials.querySelector(".hu-ad-profile-v2-social-status")?.remove();
       let socialLinks = socials.querySelector(":scope > .hu-ad-profile-v2-social-links");
       if (!socialLinks) {
         socialLinks = node("div", "hu-ad-profile-v2-social-links");
@@ -526,51 +576,15 @@
         ["Facebook", social.facebook], ["Instagram", social.instagram],
         ["LinkedIn", social.linkedin], ["TikTok", social.tiktok],
         ["X", social.x || social.twitter],
-      ];
-      const nativeAnchors = Array.from(socials.querySelectorAll('a[href]'));
-      const knownHrefs = new Set(nativeAnchors.map((anchor) => safeUrl(anchor.href)).filter(Boolean));
-      const appendSocialLink = (label, value) => {
-        const href = safeUrl(value);
-        if (href && !knownHrefs.has(href)) {
-          socialLinks.append(link(`${label} · ${href.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/$/, "")}`, href, "hu-ad-profile-v2-social-link"));
-          knownHrefs.add(href);
-        } else if (href) {
-          const existing = nativeAnchors.find(anchor => safeUrl(anchor.href) === href);
-          if (existing) existing.textContent = `${label} · ${href.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/$/, "")}`;
-        }
-      };
-      items.forEach(([label, value]) => appendSocialLink(label, value));
-      socials.querySelectorAll("a[href]").forEach(keepOriginalPage);
-      if (videosEnabled) appendSocialLink("YouTube", social.youtube);
-      if (videosEnabled) {
-        videoUrls.forEach((url, index) => {
-          appendSocialLink(`YouTube-videó ${index + 1}`, url);
-        });
-      } else {
-        Array.from(socials.querySelectorAll('a[href]')).forEach((anchor) => {
-          const href = safeUrl(anchor.href);
-          let host = "";
-          try { host = new URL(href).hostname.toLowerCase(); } catch (_) {}
-          if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be" ||
-              /youtube|saját videó/i.test(anchor.textContent || "")) {
-            const row = anchor.closest("p");
-            if (row && row.querySelectorAll("a").length === 1) row.remove();
-            else anchor.remove();
-          }
-        });
-      }
-      const profileRows = node("div", "hu-ad-profile-v2-social-status");
-      for (const [label, value] of [
-        ["Messenger", record.messenger || social.messenger], ["LinkedIn", social.linkedin],
-        ["Facebook", social.facebook], ["Instagram", social.instagram],
-        ["TikTok", social.tiktok], ["X / Twitter", social.x || social.twitter],
         ["YouTube", videosEnabled ? social.youtube || videoUrls[0] : ""],
-      ]) {
-        if (safeUrl(value)) continue;
-        profileRows.append(node("p", "hu-ad-profile-v2-missing", `${label}: ${label === "YouTube" && !videosEnabled ? "nincs engedélyezett nyilvános videó." : "nincs megadva nyilvános profil."}`));
+      ];
+      items.forEach(([platform, value]) => socialLinks.append(socialProfileRow(platform, value)));
+      if (videosEnabled) {
+        unique(videoUrls).forEach((url, index) => {
+          if (!safeUrl(url) || safeUrl(url) === safeUrl(social.youtube || videoUrls[0])) return;
+          socialLinks.append(socialProfileRow("YouTube", url, `YouTube-videó ${index + 1}`));
+        });
       }
-      socials.querySelector(".hu-ad-profile-v2-social-status")?.remove();
-      socials.append(profileRows);
     }
 
     const socialPreview = makeSocialPreview([
@@ -755,6 +769,37 @@
       if (!bar) { bar = node("div", "hu-ad-profile-v2-hours-bar"); hours.querySelector("h3")?.after(bar); }
       if (status) bar.append(status);
       bar.append(table);
+    }
+    if (hours && table && record.kind === "platform" && record.customerService?.note) {
+      hours.classList.add("hu-ad-office-hours");
+      hours.querySelector("h3").textContent = "Munkaidő és ügyfélfogadás";
+      hours.querySelector(".hu-ad-office-contact")?.remove();
+      hours.querySelectorAll(".hu-ad-detail__hours-note").forEach(note => note.remove());
+      const contact = node("div", "hu-ad-office-contact");
+      contact.append(node("strong", "", text(record.customerService.note)));
+      const channels = node("div", "hu-ad-office-contact__channels");
+      for (const [kind, label, value, href] of [
+        ["phone", "Telefon", record.phone, phoneHref(record.phone)],
+        ["email", "E-mail", record.email, emailHref(record.email)],
+      ]) {
+        const anchor = compactContact(kind, label, href, value);
+        if (anchor) { anchor.append(node("span", "", label)); channels.append(anchor); }
+      }
+      contact.append(channels, node("small", "", "Magyarországi helyi idő · Europe/Budapest"));
+      hours.querySelector("h3").after(contact);
+      const today = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(
+        new Intl.DateTimeFormat("en-GB", {weekday:"short",timeZone:"Europe/Budapest"}).format(new Date()));
+      table.querySelectorAll("tbody tr").forEach((row, index) => {
+        const entry = record.openingHours?.find(day => day.day === index), cell = row.querySelector("td");
+        if (!entry || !cell) return;
+        row.classList.toggle("hu-ad-office-hours__today", index === today);
+        cell.replaceChildren();
+        if (entry.closed === true) cell.append(node("span", "hu-ad-office-hours__closed", "Zárva"));
+        else (entry.sessions || [entry]).forEach(slot => {
+          const time = node("span", "hu-ad-office-hours__slot", `${slot.from}–${slot.to}`);
+          cell.append(time);
+        });
+      });
     }
     status?.classList.add("hu-ad-profile-v2-live-status");
     if (!dialog.querySelector(".hu-ad-share-options")) {

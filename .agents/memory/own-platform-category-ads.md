@@ -13,6 +13,17 @@ A szakmester.hu kategórialeíró lapjainak tartalmába ne illessz be külön sa
 
 A szakmester.hu saját bemutatóhirdetése mutassa meg a hirdetés felépítését és az elérhető nyilvános adatokat. Megnyitáskor a teljes leírás és minden megadott nyilvános adat legyen hozzáférhető; hiányzó adat helyett ne találj ki értéket.
 
+A tulajdonos a saját magyar Szakmester-hirdetésekhez ezt a munkaidőt kérte:
+hétfő–péntek 09:00–12:00 és 14:00–18:00, szombat 09:00–11:00,
+vasárnap zárva. Ügyfélfogadás kizárólag telefonon és e-mailben.
+
+**Why:** Meg szeretné nézni a saját hirdetés megjelenését kitöltött
+munkaidővel és a közvetlen ügyfélfogadási lehetőségekkel.
+
+**How to apply:** Ez a saját magyar céges megjelenésekhez engedélyezett
+időrend, nem más hirdetők hiányzó adatainak alapértéke. A déli szünet
+nem nyitvatartás; a két napi idősáv és a budapesti időzóna is számít.
+
 A hirdetések logói teljes egészükben, vágás és torzítás nélkül jelenjenek meg, olvasható háttéren.
 
 A megnyitott hirdetés az oldal közepén legyen, ne a bal felén.

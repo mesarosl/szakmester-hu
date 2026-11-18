@@ -35,6 +35,20 @@ async function main() {
   assert.equal(component.openingStatus(week, new Date("2026-10-20T00:00:00Z")), "JELENLEG ZÁRVA");
   assert.equal(component.schedule({ openingHours: [{ day: 0, from: "28:00", to: "29:00" }] })[0], null);
   assert.equal(component.schedule({ openingHours: [{ day: 0, from: "00:00", to: "00:00" }] })[0], null);
+  const office=component.schedule({openingHours:Array.from({length:7},(_,day)=>day===6?{day,closed:true}:{
+    day,sessions:day===5?[{from:"09:00",to:"11:00"}]:[{from:"09:00",to:"12:00"},{from:"14:00",to:"18:00"}]
+  })});
+  assert.equal(office[2].sessions.length,2);
+  assert(office[2].label.includes("14:00"));
+  for(const [date,status] of [
+    ["2026-11-18T07:59:00Z","JELENLEG ZÁRVA"],["2026-11-18T08:00:00Z","NYITVA"],
+    ["2026-11-18T10:59:00Z","NYITVA"],["2026-11-18T11:00:00Z","SZÜNET – nyitás 14:00"],
+    ["2026-11-18T12:59:00Z","SZÜNET – nyitás 14:00"],["2026-11-18T13:00:00Z","NYITVA"],
+    ["2026-11-18T16:59:00Z","NYITVA"],["2026-11-18T17:00:00Z","JELENLEG ZÁRVA"],
+    ["2026-11-21T08:00:00Z","NYITVA"],["2026-11-21T10:00:00Z","JELENLEG ZÁRVA"],
+    ["2026-11-22T09:00:00Z","JELENLEG ZÁRVA"],
+  ])assert.equal(component.openingStatus(office,new Date(date)),status,date);
+  console.log("PASS split weekday sessions, lunch break, Saturday and Sunday boundaries in Budapest time");
   const dialog = document.createElement("dialog"); document.body.append(dialog);
   const cleanup = component.init(dialog, { id: "master:real-A", kind: "master" });
   assert.equal(new URL(calls[0].url).searchParams.get("id"), "master:real-A");

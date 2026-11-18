@@ -1583,8 +1583,11 @@
       const value = source.find(item => item && item.day === day);
       if (!value) return null;
       if (value.closed === true) return { day, closed: true };
-      const from = minutes(value.from), to = minutes(value.to);
-      return from !== null && to !== null && from !== to ? { day, from, to, label: `${value.from} – ${value.to}`, closed: false } : null;
+      const sessions = (Array.isArray(value.sessions) ? value.sessions : [value]).map(slot => {
+        const from = minutes(slot?.from), to = minutes(slot?.to);
+        return from !== null && to !== null && from !== to ? {from, to, label: `${slot.from} – ${slot.to}`} : null;
+      }).filter(Boolean).sort((a,b)=>a.from-b.from);
+      return sessions.length ? {day, ...sessions[0], sessions, label:sessions.map(slot=>slot.label).join(" · "), closed:false} : null;
     });
   }
   function openingStatus(week, date = new Date()) {
@@ -1593,9 +1596,15 @@
     const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(part("weekday"));
     const time = Number(part("hour")) * 60 + Number(part("minute"));
     const current = week[day], previous = week[(day + 6) % 7];
-    const overnight = previous && !previous.closed && previous.from > previous.to && time < previous.to;
-    if (overnight || (current && !current.closed && (current.from < current.to ? time >= current.from && time < current.to : time >= current.from))) return "NYITVA";
+    const slots = entry => entry && !entry.closed ? entry.sessions || [entry] : [];
+    const overnight = slots(previous).some(slot=>slot.from>slot.to && time<slot.to);
+    if (overnight || slots(current).some(slot=>slot.from<slot.to ? time>=slot.from && time<slot.to : time>=slot.from)) return "NYITVA";
     if (!current) return "A mai nyitvatartás nincs megadva";
+    const next = slots(current).find(slot=>slot.from>time);
+    if (next && slots(current).some(slot=>slot.to<=time && slot.from<slot.to)) {
+      const clock = `${String(Math.floor(next.from/60)).padStart(2,"0")}:${String(next.from%60).padStart(2,"0")}`;
+      return `SZÜNET – nyitás ${clock}`;
+    }
     return "JELENLEG ZÁRVA";
   }
   function printProfile(dialog, signal) {

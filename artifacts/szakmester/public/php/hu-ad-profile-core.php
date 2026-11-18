@@ -124,7 +124,14 @@ function huAdEnrich(array $safe,array $row,array $categoryNames=[]): array {
         $safe['socialPreviewPlatform']='tiktok';
         $safe['socialPreviewImageUrl']='https://www.szakmester.hu/images/social/szakmester-tiktok-profil-allokep-20261116.webp';
         $safe['websiteScreenshotUrl']='https://www.szakmester.hu/images/social/szakmester-magyarorszag-weboldal-fooldal-20261117.webp';
-        $safe['workingHours']['weekday']='A munkaidőről a megadott telefonszámon érdeklődhet.';
+        $safe['openingHours']=[];
+        for($day=0;$day<7;$day++){
+            if($day===6){$safe['openingHours'][]=['day'=>$day,'closed'=>true];continue;}
+            $sessions=$day===5?[['from'=>'09:00','to'=>'11:00']]:[['from'=>'09:00','to'=>'12:00'],['from'=>'14:00','to'=>'18:00']];
+            $safe['openingHours'][]=['day'=>$day,'closed'=>false,'from'=>$sessions[0]['from'],'to'=>$sessions[0]['to'],'sessions'=>$sessions];
+        }
+        $safe['workingHours']=['weekday'=>'Hétfő–péntek: 09:00–12:00 és 14:00–18:00.','weekend'=>'Szombat: 09:00–11:00. Vasárnap: zárva.'];
+        $safe['customerService']=['channels'=>['phone','email'],'note'=>'Ügyfélfogadás kizárólag telefonon és e-mailben.','timeZone'=>'Europe/Budapest'];
         foreach(['badogos'=>'Bádogos munkajelenet','burkolo'=>'Burkoló munkajelenet','festo'=>'Festő munkajelenet'] as $slug=>$caption)
             $safe['gallery'][]=['url'=>'https://www.szakmester.hu/images/category-scenes/szakmester-magyarorszag-'.$slug.'-640.webp','alt'=>$caption.' – a platform bemutatóképe','isDemo'=>true];
     }

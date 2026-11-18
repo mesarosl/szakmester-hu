@@ -103,7 +103,20 @@ assert(titles.indexOf("Közösségi oldalak és videók")<titles.indexOf("Nyitva
 assert(dialog.querySelector(".hu-ad-profile-v2-navigation-previous").disabled);
 dialog.querySelector(".hu-ad-profile-v2-navigation-next").dispatchEvent(new window.Event("click"));
 assert.equal(navigated,"master:next");
-assert(dialog.querySelector('[data-profile-area="socials"]').textContent.includes("m.me/fixture"));
+assert.equal(dialog.querySelector('[data-profile-area="socials"] [data-social-platform="Messenger"] .hu-ad-social-profile__name').textContent,"fixture");
+for (const platform of ["Messenger","Facebook","Instagram","LinkedIn","TikTok","X","YouTube"]) {
+  const row=dialog.querySelector(`[data-profile-area="socials"] [data-social-platform="${platform}"]`);
+  assert(row?.querySelector("svg path"),"A recognizable SVG icon is present: "+platform);
+  assert.equal(row.tagName,"A","Available public profiles are clickable: "+platform);
+}
+assert.equal(dialog.querySelector('[data-social-platform="TikTok"] .hu-ad-social-profile__name').textContent,"@fixture");
+assert(!dialog.querySelector('[data-profile-area="socials"]').textContent.includes("tiktok.com"),"Show the profile name, not a full URL");
+const socialSection=dialog.querySelector('[data-profile-area="socials"]');
+const oldRow=document.createElement("div");oldRow.className="hu-ad-detail__contact-row";
+oldRow.innerHTML='<span class="hu-ad-detail__contact-label">Facebook</span><div><a href="https://facebook.com/fixture">Facebook</a></div>';
+socialSection.append(oldRow);
+layout.decorateDialog(dialog,record,new AbortController().signal);
+assert.equal(dialog.querySelectorAll('[data-profile-area="socials"] .hu-ad-detail__contact-row').length,0,"No orphan legacy platform labels");
 for (const anchor of dialog.querySelectorAll('[data-profile-area="socials"] a[href]')) {
   assert.equal(anchor.getAttribute("target"),"_blank","Social links must preserve the original page");
   assert(anchor.getAttribute("rel").includes("noopener"));
@@ -126,7 +139,7 @@ assert.equal(dialog.querySelector(".hu-ad-profile-v2-flow").dataset.layout,"comp
 for (const [area, title] of Object.entries({contacts:"Kapcsolat",hours:"Nyitvatartás",map:"Helyszín és Google-adatok",description:"Bemutatkozás"}))
   assert.equal(dialog.querySelector(`[data-profile-area="${area}"] h3`).textContent,title);
 layout.decorateDialog(dialog,{...record,isTest:true,verification:{approved:true},videos:{enabled:false,urls:[]},teamPartners:[]},new AbortController().signal);
-assert.equal([...dialog.querySelectorAll("svg")].filter(svg=>!svg.closest(".hu-ad-share-options,.hu-ad-profile-v2-full-contacts")).length,0);
+assert.equal([...dialog.querySelectorAll("svg")].filter(svg=>!svg.closest(".hu-ad-share-options,.hu-ad-profile-v2-full-contacts,.hu-ad-social-profile")).length,0);
 assert.equal(dialog.querySelectorAll('a[href*="youtube.com"]').length,0);
 assert.equal(dialog.querySelectorAll(".hu-ad-share-options").length,1);
 assert.equal(dialog.querySelectorAll(".hu-ad-share-options a svg").length,4);
@@ -138,7 +151,10 @@ const message=new URL(sharing.querySelector('a[href^="https://wa.me/"]').getAttr
 assert(message.includes("Árvíztűrő & mester"));
 assert(message.includes("id=a%26b"));
 assert.equal(layout.shareLinks("javascript:alert(1)","bad"),null);
-assert(dialog.textContent.includes("nincs engedélyezett nyilvános videó"));
+const disabledYouTube=dialog.querySelector('[data-social-platform="YouTube"]');
+assert.equal(disabledYouTube.tagName,"SPAN");
+assert.equal(disabledYouTube.getAttribute("aria-disabled"),"true");
+assert(!disabledYouTube.hasAttribute("href"),"Disabled video profiles never expose a link");
 assert(dialog.textContent.includes("Nincs közzétett, elfogadott brigádpartner."));
 layout.decorateDialog(dialog,{...record,socialPreviewPlatform:"facebook"},new AbortController().signal);
 assert.equal(dialog.querySelector('[data-profile-area="socialPreview"] a').getAttribute("href"),record.socials.facebook);
@@ -180,3 +196,24 @@ assert.equal(shared.url,"https://www.szakmester.hu/hirdetes/fixture-business-pel
 const wa=layout.shareLinks(shared.url,record.name,record).querySelector('a[href^="https://wa.me/"]');
 const sharedMessage=new URL(wa.getAttribute("href")).searchParams.get("text");
 assert(sharedMessage.includes(record.phone)&&sharedMessage.includes(shared.url));
+layout.decorateDialog(dialog,{...record,messenger:"",socials:{facebook:"javascript:alert(1)"},videos:{enabled:false,urls:[]}},new AbortController().signal);
+const inactiveRows=dialog.querySelectorAll('[data-profile-area="socials"] .hu-ad-social-profile--inactive');
+assert.equal(inactiveRows.length,7,"Every missing/invalid profile keeps a muted non-clickable brand icon");
+assert.equal(dialog.querySelectorAll('[data-profile-area="socials"] a').length,0);
+for(const row of inactiveRows){
+ assert(row.querySelector("svg path"));
+ assert.equal(row.getAttribute("aria-disabled"),"true");
+ assert(!row.hasAttribute("href"));
+}
+console.log("PASS social icons, readable handles, unavailable states, safe links, and repeated rendering");
+const officeRecord={...record,kind:"platform",customerService:{note:"Ügyfélfogadás kizárólag telefonon és e-mailben."},
+ openingHours:Array.from({length:7},(_,day)=>day===6?{day,closed:true}:{day,sessions:day===5?[{from:"09:00",to:"11:00"}]:[{from:"09:00",to:"12:00"},{from:"14:00",to:"18:00"}]})};
+layout.decorateDialog(dialog,officeRecord,new AbortController().signal);
+layout.decorateDialog(dialog,officeRecord,new AbortController().signal);
+assert.equal(dialog.querySelectorAll(".hu-ad-office-contact").length,1);
+assert.equal(dialog.querySelectorAll(".hu-ad-office-contact a").length,2);
+assert(dialog.querySelector('.hu-ad-office-contact a[href^="tel:"]'));
+assert(dialog.querySelector('.hu-ad-office-contact a[href^="mailto:"]'));
+assert.equal(dialog.querySelectorAll(".hu-ad-office-hours__slot").length,2,"Both weekday time intervals remain separate");
+assert(dialog.querySelector(".hu-ad-office-contact").textContent.includes(officeRecord.customerService.note));
+console.log("PASS own-ad opening hours, separate slots, telephone/email notice and idempotence");
