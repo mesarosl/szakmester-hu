@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, type NewsletterSubscriber, type AdvertisingRequest, type Moderator } from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import { downloadCsv } from "@/lib/csv";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Store, Image, BookOpen, LogOut, Mail, Megaphone } from "lucide-react";
@@ -18,7 +19,18 @@ function NewsletterTab() {
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-6">Hírlevél feliratkozók</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="text-xl font-bold">Hírlevél feliratkozók</h2>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={isLoading || !!error || !subscribers?.length}
+          onClick={() => downloadCsv("palacsinta-newsletter", ["email", "date"],
+            (subscribers ?? []).map(sub => [sub.email, sub.subscribedAt]))}
+        >
+          Export CSV
+        </Button>
+      </div>
       {isLoading ? (
         <div className="flex items-center justify-center py-16">
           <div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />
@@ -81,7 +93,22 @@ function AdvertisingTab() {
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-6">Hirdetési ajánlatkérések</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="text-xl font-bold">Hirdetési ajánlatkérések</h2>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={isLoading || !!error || !requests?.length}
+          onClick={() => downloadCsv("palacsinta-advertising-requests",
+            ["email", "companyName", "contactName", "phone", "adType", "budget", "message", "date"],
+            (requests ?? []).map(req => [
+              req.email, req.companyName, req.contactName, req.phone,
+              req.adType, req.budget, req.message, req.receivedAt,
+            ]))}
+        >
+          Export CSV
+        </Button>
+      </div>
       {isLoading ? (
         <div className="flex items-center justify-center py-16">
           <div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />

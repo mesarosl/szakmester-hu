@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { api, type NewsletterSubscriber, type Moderator } from "../lib/api";
+import { downloadCsv } from "../lib/csv";
 import type { UserInfo } from "../App";
 import StoresTab from "./StoresTab";
 import BannersTab from "./BannersTab";
@@ -164,7 +165,18 @@ function NewsletterTab() {
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-6">Hírlevél feliratkozók</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="text-xl font-bold">Hírlevél feliratkozók</h2>
+        <button
+          type="button"
+          disabled={loading || !!error || !subscribers?.length}
+          onClick={() => downloadCsv("fagyi-newsletter", ["email", "name", "date"],
+            (subscribers ?? []).map(sub => [sub.email, sub.name, sub.subscribedAt]))}
+          className="px-4 py-2 rounded-lg text-sm font-semibold border border-primary/20 bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Export CSV
+        </button>
+      </div>
       {loading ? (
         <div className="flex items-center justify-center py-16">
           <div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />
