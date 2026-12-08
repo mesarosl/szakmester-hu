@@ -1,0 +1,331 @@
+/* Szakmester.hu — Regisztrációs Profil Felugró Ablak, Kategóriakorlát és Muse Segítség (CSP-safe) */
+.hu-reg-slogan {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  color: #102047;
+}
+.hu-reg-muse-card {
+  border: 2px solid #f97316;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0;
+  background: #fffdf9;
+  box-shadow: 0 4px 14px rgba(16, 32, 71, 0.06);
+}
+.hu-reg-muse-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #ea580c;
+}
+.hu-reg-muse-card p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+.hu-reg-muse-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hu-reg-muse-btn {
+  background: #f97316;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hu-reg-muse-btn--secondary {
+  background: #102047;
+}
+.hu-reg-muse-panel {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff7ed;
+  border-left: 4px solid #f97316;
+  font-size: 14px;
+  color: #102047;
+}
+.hu-reg-muse-panel ul {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+.hu-reg-muse-panel li {
+  margin-bottom: 4px;
+}
+.hu-reg-profile-launcher {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+.hu-reg-profile-launcher h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #102047;
+}
+.hu-reg-profile-launcher p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.55;
+}
+.hu-reg-note {
+  background: #fff1e6;
+  border-left: 4px solid #f97316;
+  padding: 10px 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #102047;
+}
+.hu-reg-small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.45;
+}
+.hu-reg-start-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* Modal dialog */
+dialog.hu-reg-profile-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: min(90vh, 920px);
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #f7f6f2;
+  color: #102047;
+  box-shadow: 0 24px 70px rgba(16, 32, 71, 0.35);
+  overflow: auto;
+}
+dialog.hu-reg-profile-dialog::backdrop {
+  background: rgba(16, 32, 71, 0.65);
+}
+.hu-reg-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #102047;
+  color: #ffffff;
+}
+.hu-reg-dialog-head h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #ffffff;
+}
+.hu-reg-dialog-close {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hu-reg-dialog-body {
+  padding: 18px 22px 26px;
+}
+.hu-reg-section-title {
+  font-size: 18px;
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #f97316;
+  color: #102047;
+}
+.hu-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.hu-reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #102047;
+}
+.hu-reg-field--wide {
+  grid-column: 1 / -1;
+}
+.hu-reg-field input,
+.hu-reg-field select,
+.hu-reg-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #102047;
+  box-sizing: border-box;
+}
+.hu-reg-counter {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  text-align: right;
+}
+.hu-reg-cat-bar {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin: 10px 0;
+}
+.hu-reg-cat-bar input {
+  flex: 1;
+}
+.hu-reg-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.hu-reg-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #102047;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hu-reg-cat-chip button {
+  background: transparent;
+  border: 0;
+  color: #fbbf24;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.hu-reg-cat-alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.hu-reg-cat-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.hu-reg-phone-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  font-size: 13px;
+  color: #102047;
+  position: relative;
+}
+.hu-reg-phone-preview[data-contact-name]:hover::after {
+  content: "Kit keres? " attr(data-contact-name);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  background: #102047;
+  color: #ffffff;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.hu-reg-hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.hu-reg-hours-table th,
+.hu-reg-hours-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+.hu-reg-hours-table th {
+  background: #f1f5f9;
+  color: #102047;
+  font-weight: 700;
+}
+.hu-reg-hours-table input[type="time"] {
+  width: auto;
+  padding: 5px 7px;
+  font-size: 13px;
+}
+.hu-reg-badge-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.hu-reg-error {
+  color: #b91c1c;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.hu-reg-success {
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.hu-reg-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #cbd5e1;
+}
+@media (max-width: 680px) {
+  .hu-reg-grid {
+    grid-template-columns: 1fr;
+  }
+  .hu-reg-cat-bar {
+    flex-direction: column;
+  }
+}

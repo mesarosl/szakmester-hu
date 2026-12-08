@@ -32,6 +32,8 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 
 <link rel="stylesheet" href="/css/muse-form-helper.css?v=20261208-1">
+  <link rel="stylesheet" href="/css/hu-registration-profile-wizard.css?v=20261208-1">
+  <script defer src="/js/hu-registration-profile-wizard.js?v=20261208-1"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
   <div class="registration-site-header"><?php
@@ -49,7 +51,8 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
   <main class="page-shell">
     <section class="intro">
       <p class="eyebrow">Közös alapregisztráció</p>
-      <h1>Regisztráció</h1>
+      <h1>Regisztráció — Szakmester.hu</h1>
+      <p class="hu-reg-slogan"><strong>Dolgozzunk együtt!</strong> Egy regisztráció minden platformra érvényes.</p>
       <p class="intro-copy">Ugyanazokkal az alapadatokkal csatlakozhat szakemberként, munkakeresőként vagy munkát kínálóként. Az itt megadott személyes adatok privát fiókadatok.</p>
       <nav class="role-nav registration-role-nav" aria-label="Regisztráció típusa">
         <?php foreach($huRoleNames as $choice=>$title):
@@ -76,9 +79,10 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
       <div class="section-heading"><span class="step-number">01</span><div><p class="eyebrow">Első lépés</p><h2>Hol érjük el?</h2></div></div>
       <form id="start-form" class="form-grid" novalidate>
         <label class="field field-wide">E-mail-cím<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-        <label class="consent-row field-wide"><input type="checkbox" name="consent" required><span>Elfogadom az <a href="/adatvedelem" target="_blank" rel="noopener noreferrer">adatvédelmi tájékoztatót</a>, és kérem a regisztrációs levél elküldését.</span></label>
+        <label class="consent-row field-wide"><input type="checkbox" name="consent" required><span>Elfogadom az <a href="/adatvedelem" target="_blank" rel="noopener noreferrer">Adatvédelmi tájékoztatót</a> és az <a href="/aszf" target="_blank" rel="noopener noreferrer">ÁSZF</a>-et, és kérem a regisztrációs levél elküldését.</span></label>
         <p id="start-form-error" class="field-error field-wide" role="alert" aria-live="polite"></p>
         <button class="button button-primary field-wide" type="submit">Regisztrációs levél kérése</button>
+        <p class="hu-reg-start-note field-wide">A regisztrációs levéllel kapott linken tudod folytatni. A regisztráció önmagában még nem nyilvános megjelenés és nem fizetés.</p>
       </form>
       <div class="divider"><span>már van fiókja?</span></div>
       <a id="show-login" class="text-button" href="?<?= $huEsc(http_build_query(['country'=>$context['country'],'role'=>$huRole,'mode'=>'login'])) ?>">Belépés</a>
@@ -242,6 +246,215 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
       <p id="reset-confirm-copy" hidden></p><button id="reset-confirm-button" class="button button-primary" type="button" hidden>Jelszó-visszaállítás megerősítése</button>
       <form id="token-form" class="form-grid"><label class="field field-wide">Új jelszó<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required><small>Legalább 12 karakter.</small></label><label class="field field-wide">Jelszó megerősítése<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label><button class="button button-primary field-wide" type="submit">Mentés</button></form>
     </section>
+
+    <section class="hu-reg-muse-card" aria-labelledby="hu-muse-main-title">
+      <h3 id="hu-muse-main-title">Muse segítség · Regisztráció és fiók</h3>
+      <p>A Muse segít a bemutatkozás megírásában, a kategória kiválasztásában és a csomagkeretek értelmezésében. A Muse javaslatot csak a kattintásodra illeszti be, semmit nem küld be helyetted jóváhagyás nélkül.</p>
+      <div class="hu-reg-muse-actions">
+        <button type="button" class="hu-reg-muse-btn" data-muse-toggle="hu-muse-main-panel" aria-expanded="false" aria-controls="hu-muse-main-panel">Muse segítség megnyitása</button>
+        <button type="button" class="hu-reg-muse-btn hu-reg-muse-btn--secondary" data-muse-insert-bio>Bemutatkozás-minta beillesztése</button>
+      </div>
+      <div id="hu-muse-main-panel" class="hu-reg-muse-panel" hidden>
+        <ul>
+          <li><strong>1. Szerepválasztás és e-mail:</strong> válassz a 3 érvényes szerep közül (Szakember / Cég, Megbízás / Feladat feladása, Álláskeresői profil), majd kérj regisztrációs levelet.</li>
+          <li><strong>2. Csomagkeretek:</strong> Minimalista max. 3 kategória (1 100 Ft/hó), Profi max. 6 kategória + 3 aktív mesterhirdetés (1 700 Ft/hó), Maximalista max. 12 kategória + 15 aktív mesterhirdetés + Webshop (3 200 Ft/hó).</li>
+          <li><strong>3. Aktiválás:</strong> az első 600 jóváhagyott magyar mester 6 hónap, meghívott mester 1 év ingyenes Profi csomagot kap, automatikus fizetős hosszabbítás nélkül.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="hu-reg-profile-launcher" aria-labelledby="hu-profile-step-title">
+      <h2 id="hu-profile-step-title">3. lépés — Profil és nyilvános hirdetés (e-mailes megerősítés után)</h2>
+      <p class="hu-reg-note">A profil felugró ablakban nyílik meg. Minden adat látható, de nem minden mező kötelező. Ha valamit nem tudsz kitölteni, a profil kiírja a korlátot (pl. csak 1 közösségi profil, csak 3 kategória a Minimalista csomagban).</p>
+      <div class="hu-reg-muse-actions">
+        <button type="button" class="hu-reg-muse-btn" data-open-profile-modal>Profil és hirdetés felugró ablak megnyitása</button>
+      </div>
+    </section>
+
+    <dialog id="hu-reg-profile-dialog" class="hu-reg-profile-dialog" aria-labelledby="hu-reg-dialog-title">
+      <div class="hu-reg-dialog-head">
+        <h2 id="hu-reg-dialog-title">Profil és hirdetés — Szakmester.hu</h2>
+        <button type="button" id="hu-reg-profile-close" class="hu-reg-dialog-close" aria-label="Ablak bezárása">Bezárás ×</button>
+      </div>
+      <div class="hu-reg-dialog-body">
+        <div class="hu-reg-muse-card">
+          <h3>Muse segítség · Profil kitöltése</h3>
+          <p>Segítünk a bemutatkozásban, a kategóriákban és a csomagkeretekben. Semmi nem kerül beküldésre a jóváhagyásod nélkül.</p>
+          <div class="hu-reg-muse-actions">
+            <button type="button" class="hu-reg-muse-btn" data-muse-toggle="hu-muse-dialog-panel" aria-expanded="false" aria-controls="hu-muse-dialog-panel">Kategória- és csomag-segítség</button>
+            <button type="button" class="hu-reg-muse-btn hu-reg-muse-btn--secondary" data-muse-insert-bio>Bemutatkozás-minta beillesztése</button>
+          </div>
+          <div id="hu-muse-dialog-panel" class="hu-reg-muse-panel" hidden>
+            <p>Válaszd ki a legfontosabb fő szakmádat először. Ha a csomagod kereténél több kategóriát adnál meg, a rendszer felajánlja a csomagváltást, vagy maradhatsz a jelenlegi csomagnál.</p>
+          </div>
+          <p id="hu-reg-muse-insert-status" class="hu-reg-success" hidden></p>
+        </div>
+
+        <form id="hu-reg-profile-form" novalidate>
+          <h3 class="hu-reg-section-title">Cég / számlázási adatok — privát, nem nyilvános</h3>
+          <div class="hu-reg-grid">
+            <label class="hu-reg-field">Cég / műhely neve *<input name="company_name" required maxlength="140" placeholder="pl. Joker Ltd / Dream Cars"></label>
+            <label class="hu-reg-field">Kapcsolattartó neve *<input name="contact_name" required maxlength="120" placeholder="pl. Kovács János"></label>
+            <label class="hu-reg-field">Fiók típusa
+              <select name="account_type">
+                <option value="ceg">Cég</option>
+                <option value="maganszemely">Magánszemély</option>
+              </select>
+            </label>
+            <label class="hu-reg-field">Számlázási ország<input name="billing_country" value="Magyarország" maxlength="80"></label>
+            <label class="hu-reg-field">Számla feltöltése (PDF, max. 1 MB)<input id="hu-reg-invoice-pdf" type="file" name="invoice_pdf" accept="application/pdf"></label>
+            <label class="hu-reg-field">Fizetési mód
+              <select name="payment_method">
+                <option value="atutalas">Banki átutalás</option>
+                <option value="bankkartya">Bankkártya</option>
+                <option value="egyeb">Egyéb egyeztetett mód</option>
+              </select>
+            </label>
+          </div>
+          <p id="hu-reg-invoice-error" class="hu-reg-error" role="alert"></p>
+          <small class="hu-reg-small">A cégnév és a műhelynév eltérhet (pl. cég: Joker Ltd, műhely: Dream Cars). A hivatalos cég-, bankszámla- és számlázási adatok csak a regisztrációhoz kellenek, a hirdetésben nem jelennek meg.</small>
+
+          <h3 class="hu-reg-section-title">Nyilvános hirdetés</h3>
+          <div class="hu-reg-grid">
+            <label class="hu-reg-field hu-reg-field--wide">Hirdetés címe *<input name="ad_title" required maxlength="140" placeholder="pl. Megbízható villanyszerelő Budapesten és környékén"></label>
+            <label class="hu-reg-field hu-reg-field--wide">Rövid bemutatkozás (max. 500 karakter)
+              <textarea id="hu-reg-bio-short" name="bio_short" rows="3" maxlength="500"></textarea>
+              <span id="hu-reg-bio-short-count" class="hu-reg-counter">0 / 500 karakter</span>
+            </label>
+            <label class="hu-reg-field hu-reg-field--wide">Hosszú bemutatkozás (max. 3000 karakter)
+              <textarea id="hu-reg-bio-long" name="bio_long" rows="5" maxlength="3000"></textarea>
+              <span id="hu-reg-bio-long-count" class="hu-reg-counter">0 / 3000 karakter</span>
+            </label>
+            <label class="hu-reg-field hu-reg-field--wide">Szakmai tapasztalat<textarea name="experience" rows="2" maxlength="1000" placeholder="pl. 12 év gyakorlat lakossági és ipari kivitelezésben"></textarea></label>
+            <label class="hu-reg-field">Város *<input name="city" required maxlength="100" placeholder="pl. Budapest"></label>
+            <label class="hu-reg-field">Megjelenési ország(ok)<input name="countries" value="Magyarország" maxlength="200"></label>
+            <label class="hu-reg-field hu-reg-field--wide">Megjelenítési stílus
+              <select name="display_style">
+                <option value="tobb-kep-lent">Több kép lent, adatok lent</option>
+                <option value="logoszinek">Logószínek keretként / színtémaként</option>
+                <option value="szakmester-szinek">Szakmester-színek</option>
+              </select>
+            </label>
+          </div>
+
+          <h3 class="hu-reg-section-title">Kategóriák — csomagfüggő korlát</h3>
+          <label class="hu-reg-field">Csomag
+            <select id="hu-reg-package" name="package">
+              <option value="minimalista">Minimalista — 1 100 Ft/hó, max. 3 kategória</option>
+              <option value="profi">Profi — 1 700 Ft/hó, max. 6 kategória, 3 aktív mesterhirdetés</option>
+              <option value="maximalista">Maximalista — 3 200 Ft/hó, max. 12 kategória, 15 aktív mesterhirdetés, webshop</option>
+            </select>
+          </label>
+          <p id="hu-reg-cat-limit" class="hu-reg-note"></p>
+          <div class="hu-reg-cat-bar">
+            <input id="hu-reg-cat-input" type="text" list="hu-reg-cats-list" placeholder="Válassz vagy írj be egy kategóriát (pl. Villanyszerelő)">
+            <button type="button" id="hu-reg-cat-add" class="hu-reg-muse-btn">Kategória hozzáadása</button>
+          </div>
+          <datalist id="hu-reg-cats-list">
+            <option value="Villanyszerelő"></option>
+            <option value="Vízvezeték-szerelő"></option>
+            <option value="Kőműves"></option>
+            <option value="Ács"></option>
+            <option value="Burkoló"></option>
+            <option value="Festő"></option>
+            <option value="Hegesztő"></option>
+            <option value="Asztalos"></option>
+            <option value="Gépjárműszerelő"></option>
+            <option value="Gépkezelő"></option>
+            <option value="CNC gépkezelő"></option>
+            <option value="Épületgépész"></option>
+            <option value="Tetőfedő"></option>
+            <option value="Gipszkartonszerelő"></option>
+            <option value="Klímaszerelő"></option>
+            <option value="Kertépítő"></option>
+          </datalist>
+          <p id="hu-reg-cat-error" class="hu-reg-error" role="alert"></p>
+          <div id="hu-reg-cat-chips" class="hu-reg-cat-chips" aria-live="polite"></div>
+          <div id="hu-reg-cat-alert" class="hu-reg-cat-alert" role="alert" hidden>
+            <strong id="hu-reg-cat-alert-msg">Ez másik csomagot igényel.</strong>
+            <div class="hu-reg-cat-alert-actions">
+              <button type="button" id="hu-reg-cat-upgrade" class="hu-reg-muse-btn">Csomagváltás</button>
+              <button type="button" id="hu-reg-cat-stay" class="hu-reg-muse-btn hu-reg-muse-btn--secondary">Maradok enélkül</button>
+            </div>
+          </div>
+          <small id="hu-reg-webshop-note" class="hu-reg-small">Webshop csak Maximalista csomagból érhető el. Bérlés, munkaerő-keresés és céges hirdetés mindenkinek nyitott, de csak regisztrált és ellenőrzött fiókkal.</small>
+
+          <h3 class="hu-reg-section-title">Kapcsolat / közösségi média</h3>
+          <div class="hu-reg-grid">
+            <label class="hu-reg-field">Telefonszám *<input id="hu-reg-phone1" name="phone1" type="tel" required maxlength="40" placeholder="+36 30 123 4567"></label>
+            <label class="hu-reg-field">Kit keres? (név ehhez a számhoz)<input id="hu-reg-phone1-name" name="phone1_name" maxlength="80" placeholder="pl. János"></label>
+            <div class="hu-reg-field hu-reg-field--wide">
+              <span id="hu-reg-phone1-preview" class="hu-reg-phone-preview">Asztali előnézet: +36 30 000 0000</span>
+              <small class="hu-reg-small">Asztali gépen a telefonszám fölé húzva megjelenik, kivel fogsz beszélni. Ha nincs név kitöltve, nem jelenik meg név.</small>
+            </div>
+            <label class="hu-reg-field">További telefonszám<input name="phone2" type="tel" maxlength="40"></label>
+            <label class="hu-reg-field">Kit keres? (2. telefonszám)<input name="phone2_name" maxlength="80"></label>
+            <label class="hu-reg-field">Messenger típusa (1 választható)
+              <select name="messenger_type">
+                <option value="">Nincs megadva</option>
+                <option value="viber">Viber</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </label>
+            <label class="hu-reg-field">Messenger elérhetőség<input name="messenger" maxlength="120" placeholder="+36 30 ..."></label>
+            <label class="hu-reg-field">Közösségi profil (1 jelenik meg)
+              <select name="social_platform">
+                <option value="">Nincs megadva</option>
+                <option value="facebook">Facebook</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="x">X</option>
+              </select>
+            </label>
+            <label class="hu-reg-field">Közösségi profil linkje<input name="social1" type="url" maxlength="240" placeholder="https://..."></label>
+            <label class="hu-reg-field">Követők száma<input name="followers" type="number" min="0" step="1" placeholder="pl. 1200"></label>
+            <label class="hu-reg-field">Webhely címe<input name="website" type="url" maxlength="240" placeholder="https://..."></label>
+          </div>
+
+          <h3 class="hu-reg-section-title">Képek</h3>
+          <div class="hu-reg-grid">
+            <label class="hu-reg-field">Profilkép / logó (1 db, opcionális)<input type="file" name="logo_image" accept="image/jpeg,image/png,image/webp"></label>
+            <label class="hu-reg-field">Referenciafotók (max. 8 db)<input id="hu-reg-ref-photos" type="file" name="ref_photos[]" accept="image/jpeg,image/png,image/webp" multiple></label>
+          </div>
+          <p id="hu-reg-photos-error" class="hu-reg-error" role="alert"></p>
+          <label class="consent-row"><input type="checkbox" name="own_images_consent" required><span>Kijelentem, hogy csak saját képeket használok, más tartalom feltöltése tilos, és minden feltöltött tartalomért én felelek.</span></label>
+
+          <h3 class="hu-reg-section-title">Nyitvatartás, térkép, megosztás és kapcsolatfelvétel</h3>
+          <table class="hu-reg-hours-table" aria-label="Heti nyitvatartás">
+            <thead><tr><th>Nap</th><th>Nyitás</th><th>Zárás</th><th>Zárva</th></tr></thead>
+            <tbody>
+              <tr><td>Hétfő</td><td><input type="time" name="hours_mon_open"></td><td><input type="time" name="hours_mon_close"></td><td><input type="checkbox" name="hours_mon_closed"></td></tr>
+              <tr><td>Kedd</td><td><input type="time" name="hours_tue_open"></td><td><input type="time" name="hours_tue_close"></td><td><input type="checkbox" name="hours_tue_closed"></td></tr>
+              <tr><td>Szerda</td><td><input type="time" name="hours_wed_open"></td><td><input type="time" name="hours_wed_close"></td><td><input type="checkbox" name="hours_wed_closed"></td></tr>
+              <tr><td>Csütörtök</td><td><input type="time" name="hours_thu_open"></td><td><input type="time" name="hours_thu_close"></td><td><input type="checkbox" name="hours_thu_closed"></td></tr>
+              <tr><td>Péntek</td><td><input type="time" name="hours_fri_open"></td><td><input type="time" name="hours_fri_close"></td><td><input type="checkbox" name="hours_fri_closed"></td></tr>
+              <tr><td>Szombat</td><td><input type="time" name="hours_sat_open"></td><td><input type="time" name="hours_sat_close"></td><td><input type="checkbox" name="hours_sat_closed"></td></tr>
+              <tr><td>Vasárnap</td><td><input type="time" name="hours_sun_open"></td><td><input type="time" name="hours_sun_close"></td><td><input type="checkbox" name="hours_sun_closed"></td></tr>
+            </tbody>
+          </table>
+          <div class="hu-reg-grid">
+            <label class="hu-reg-field"><input type="checkbox" name="show_map" checked> Térkép megjelenítése a város/cím alapján</label>
+            <label class="hu-reg-field"><input type="checkbox" name="allow_share" checked> Megosztás gombok engedélyezése a hirdetésen</label>
+          </div>
+          <p class="hu-reg-small">A nyilvános adatlapon a kapcsolatfelvételi űrlap (név, telefon, üzenet és adatvédelmi hozzájárulás kötelező) aktiválás után automatikusan működik.</p>
+
+          <h3 class="hu-reg-section-title">Aktiválás és jóváhagyás</h3>
+          <div class="hu-reg-badge-preview">✓ ELLENŐRZÖTT HIRDETÉS – Szakmester.hu · jóváhagyva</div>
+          <p class="hu-reg-note">A hirdetés felkerül, de aktiválás előtt kontakt nélkül, „aktiválásra vár” állapotban jelenik meg. László átnézi és aktiválja, ekkor megjelenik az „ELLENŐRZÖTT HIRDETÉS – Szakmester.hu · jóváhagyva” pecsét, a csatlakozás dátumával. Az első 600 jóváhagyott magyar mester 6 hónapig ingyenes Profi csomagot kap, meghívott mesternek 1 év ingyenes Profi jár, automatikus fizetős hosszabbítás nélkül. Lejárat előtt 14 nappal értesítést kapsz.</p>
+
+          <p id="hu-reg-profile-error" class="hu-reg-error" role="alert"></p>
+          <p id="hu-reg-profile-success" class="hu-reg-success" role="status" hidden></p>
+
+          <div class="hu-reg-dialog-footer">
+            <button type="submit" class="hu-reg-muse-btn">Profilpiszkozat mentése</button>
+            <a class="hu-reg-muse-btn hu-reg-muse-btn--secondary" href="/mester-adatlap-feladas.php">Tovább a hivatalos adatlap-beküldéshez →</a>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
   </main>
   <footer class="site-footer"><a class="footer-brand" href="<?= $huEsc($huHome) ?>"><?= $huEsc($huBrand) ?></a><a href="/adatvedelem">Adatvédelem</a><a href="/aszf">ÁSZF</a><span>Az alapregisztráció mindhárom szerepkörben azonos.</span></footer>
 
