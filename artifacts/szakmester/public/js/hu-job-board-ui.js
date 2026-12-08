@@ -195,10 +195,7 @@
         <button type="button" class="hu-job-board__details" data-hj-open="${esc(job.id)}">Hirdetés részletei</button>
       `;
       card.querySelector("[data-hj-open]").addEventListener("click", () => openDetail(job.id));
-      window.HuAdCardPresentation?.decorate(card, {
-        publicName: job.posterName || "",
-        avatarUrl: job.posterAvatarUrl || job.posterPhotoUrl || "",
-      }, "job");
+      window.HuAdCardPresentation?.decorate(card, {publicName:job.posterName || "",avatarUrl:job.posterAvatarUrl || job.posterPhotoUrl || ""}, "job");
       results.append(card);
     });
   }
@@ -486,7 +483,7 @@
       const info=notice.querySelector("div > p:last-child");
       if(info){
         let first=true;
-        for(const node of info.childNodes)if(node.nodeType===3){node.nodeValue=first?"A keresés a ":" munkáit mutatja. A feladó 24 vagy 48 órás szakmesteri elsőbbséget választhat; a későbbi nyilvánosságról is ő dönt.";first=false;}
+        for(const node of info.childNodes)if(node.nodeType===3){node.nodeValue=first?"A keresés a ":" munkáit mutatja. A feladó 24, 48 vagy 72 órás szakmesteri elsőbbséget választhat; a későbbi nyilvánosságról is ő dönt.";first=false;}
         if(info.querySelector("strong")?.firstChild)info.querySelector("strong").firstChild.nodeValue="jogosultság szerint hozzáférhető";
       }
     }

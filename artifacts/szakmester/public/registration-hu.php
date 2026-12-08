@@ -28,8 +28,10 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
   <link rel="stylesheet" href="/css/common-registration-hu.css?v=package-access-20261110-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
-  <script defer src="/js/common-registration-hu.js?v=audit-fix-20261208-1"></script>
+  <script defer src="/js/common-registration-hu.js?v=audit-fix-20261208-2"></script>
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
+
+<link rel="stylesheet" href="/css/muse-form-helper.css?v=20261208-1">
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
   <div class="registration-site-header"><?php
@@ -91,7 +93,14 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
         <button class="button button-primary field-wide" type="submit">Belépés</button>
       </form>
       <a id="show-start" class="text-button" href="?<?= $huEsc(http_build_query(['country'=>$context['country'],'role'=>$huRole])) ?>">Új fiók létrehozása</a>
-      <details><summary>Elfelejtette a jelszavát?</summary><form id="guest-reset-form" class="form-grid"><label class="field field-wide">Regisztrált e-mail-cím<input name="email" type="email" autocomplete="email" required maxlength="200"></label><button class="button button-secondary" type="submit">Új jelszó kérése</button></form></details>
+      <p class="actions"><a id="show-reset" class="text-button" href="?<?= $huEsc(http_build_query(['country'=>$context['country'],'role'=>$huRole,'mode'=>'reset'])) ?>" aria-controls="guest-reset-panel" aria-expanded="false">Elfelejtette a jelszavát?</a></p>
+      <div id="guest-reset-panel" hidden>
+        <form id="guest-reset-form" class="form-grid" novalidate>
+          <p id="reset-form-error" class="notice notice-error" role="alert" hidden></p>
+          <label class="field field-wide">Regisztrált e-mail-cím<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <button class="button button-secondary" type="submit">Új jelszó kérése</button>
+        </form>
+      </div>
     </section>
 
     <section id="complete-panel" class="panel" hidden>
@@ -235,5 +244,7 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
     </section>
   </main>
   <footer class="site-footer"><a class="footer-brand" href="<?= $huEsc($huHome) ?>"><?= $huEsc($huBrand) ?></a><a href="/adatvedelem">Adatvédelem</a><a href="/aszf">ÁSZF</a><span>Az alapregisztráció mindhárom szerepkörben azonos.</span></footer>
+
+<script defer data-muse-context="registration" src="/js/muse-form-helper.js?v=20261208-1"></script>
 </body>
 </html>

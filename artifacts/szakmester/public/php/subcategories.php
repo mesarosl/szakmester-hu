@@ -50,7 +50,7 @@ if ($all) {
     }
     $public = [];
     foreach ($children as $child) {
-        if (!is_array($child) || !isset($activeParents[(string)($child['parentSlug'] ?? '')])) continue;
+        if (!is_array($child) || ($child['isActive'] ?? true) === false || !isset($activeParents[(string)($child['parentSlug'] ?? '')])) continue;
         $public[] = [
             'id' => $child['id'] ?? null, 'parentSlug' => (string)$child['parentSlug'],
             'slug' => (string)($child['slug'] ?? ''), 'name' => (string)($child['name'] ?? ''),
@@ -74,8 +74,16 @@ if ($parent === null) {
     exit;
 }
 
+if ($childSlug !== '') {
+    foreach ($children as $child) {
+        if (is_array($child) && ($child['parentSlug'] ?? '') === $parentSlug && ($child['slug'] ?? '') === $childSlug && ($child['isActive'] ?? true) === false && !empty($child['redirectTo'])) {
+            header('Location: /php/subcategories.php?parent=' . rawurlencode($parentSlug) . '&slug=' . rawurlencode((string)$child['redirectTo']), true, 301);
+            exit;
+        }
+    }
+}
 $visible = array_values(array_filter($children, static fn($child) =>
-    is_array($child) && ($child['parentSlug'] ?? '') === $parentSlug));
+    is_array($child) && ($child['isActive'] ?? true) !== false && ($child['parentSlug'] ?? '') === $parentSlug));
 usort($visible, static fn($a, $b) =>
     ((int)($a['sortOrder'] ?? 0) <=> (int)($b['sortOrder'] ?? 0))
     ?: ((int)($a['id'] ?? 0) <=> (int)($b['id'] ?? 0)));

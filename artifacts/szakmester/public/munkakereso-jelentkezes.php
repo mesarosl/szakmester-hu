@@ -30,7 +30,9 @@ header('X-Content-Type-Options: nosniff');
 <link rel="stylesheet" href="/css/public-launch-v1.css?v=public-code-gate-final-20261008">
 <script defer src="/js/public-launch-v1.js?v=hu-open-543b883b7f92"></script>
 <link rel="stylesheet" href="/css/advertiser-details-v1.css?v=2"><script defer src="/js/advertiser-details-v1.js?v=owner-private-schedule-20261102"></script>
-<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script></head>
+<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script>
+<link rel="stylesheet" href="/css/muse-form-helper.css?v=20261208-1">
+</head>
 <body>
   <header class="register-header">
     <a class="register-brand" href="/">SZAK<span>MESTER</span><small>.HU</small></a>
@@ -123,5 +125,7 @@ header('X-Content-Type-Options: nosniff');
 </main>
   <footer class="register-footer">SZAKMESTER.HU · <a href="/adatvedelem">Adatvédelem</a> · <a href="/kontakt">Kapcsolat</a></footer>
 <script defer data-hu-ad-controls src=/js/hu-ad-controls.js?owner-f28eff2c3dda></script>
+
+<script defer data-muse-context="worker-profile" src="/js/muse-form-helper.js?v=20261208-1"></script>
 </body>
 </html>

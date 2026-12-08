@@ -27,10 +27,14 @@ if(!$account){header('Location: /registration.php?country=hu&role=master',true,3
 <link rel="stylesheet" href="/css/master-onboarding-form-v1.css?v=company-private-public-20261109">
 <script defer src="/registration-assets/country-picker-loader.js?v=1" data-registration-version="optional-contact-20261117"></script>
 <style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:calc(100% - 32px);max-width:none;margin:24px auto}footer{text-align:center;padding:24px}</style>
-<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script></head><body><header><a href="/">Szakmester.hu</a><a href="/registration.php?country=hu&amp;role=<?= htmlspecialchars($account['role'],ENT_QUOTES,'UTF-8') ?>">Saját fiók</a></header>
+<script defer data-master-new-advertisers src="/js/master-new-advertisers.js?v=b7c24f540718"></script>
+<link rel="stylesheet" href="/css/muse-form-helper.css?v=20261208-1">
+</head><body><header><a href="/">Szakmester.hu</a><a href="/registration.php?country=hu&amp;role=<?= htmlspecialchars($account['role'],ENT_QUOTES,'UTF-8') ?>">Saját fiók</a></header>
 <main><h1>Mesteradatlap kitöltése és beküldése</h1>
 <p>Ez a teljes, meglévő mesteradatlap-űrlap. A privát mentés nem közzététel; a hirdetés csak külön ellenőrzés és jóváhagyás után jelenhet meg.</p>
 <szakmester-registration-form base="/"></szakmester-registration-form>
 <noscript>Az adatlap kitöltéséhez JavaScript szükséges.</noscript></main>
 <footer><a href="/kontakt">Kapcsolat</a> · <a href="/">Főoldal</a> · Szakmester.hu</footer><script defer data-hu-ad-controls src=/js/hu-ad-controls.js?owner-f28eff2c3dda></script>
+
+<script defer data-muse-context="master-profile" src="/js/muse-form-helper.js?v=20261208-1"></script>
 </body></html>

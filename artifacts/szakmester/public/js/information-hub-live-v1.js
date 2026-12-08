@@ -85,7 +85,7 @@
       title: "Mi történik, ha nincs megfelelő ajánlat?",
       image: "job-privacy.svg", alt: "Időzített, feltételekhez kötött szélesebb megjelenést jelképező illusztráció",
       takeaways: ["24 óra után a feladó kézzel kérheti a szélesebb megjelenést, ha nincs megfelelő ajánlat.", "48 óra után csak megfelelő ajánlat hiányában válhat automatikussá."],
-      details: ["Az elfogadott, megfelelő ajánlat kizárja az automatikus szélesebb megjelenést.", "Ez a 24/48 órás szabály tervezett működés, jelenleg nem aktív. Egyik megjelenési mód sem fedheti fel a pontos címet vagy a feladó által nem engedélyezett elérhetőséget."]
+      details: ["Az elfogadott, megfelelő ajánlat kizárja az automatikus szélesebb megjelenést.", "Ez a 24, 48 vagy 72 órás szabály tervezett működés, jelenleg nem aktív. Egyik megjelenési mód sem fedheti fel a pontos címet vagy a feladó által nem engedélyezett elérhetőséget."]
     },
     {
       title: "Te döntesz az adataidról",
@@ -300,7 +300,7 @@
     card.setAttribute("aria-label", kind === "worker" ? "Munkakeresői profil – lapozható tájékoztató" : "A Munkabörze működése – lapozható tájékoztató");
     const warning = node("p", "ih-live-guide__warning", kind === "worker"
       ? "Fontos: ez a tervezett munkakeresői profil bemutatója. Az adatlap nem hoz létre fiókot, a nyilvános munkafeladat-feladás pedig szünetel."
-      : "Fontos: a nyilvános munkafeladat-feladás jelenleg szünetel. A 24/48 órás szélesebb megjelenés csak tervezett működés, most nem aktív.");
+      : "Fontos: a nyilvános munkafeladat-feladás jelenleg szünetel. A 24, 48 vagy 72 órás szélesebb megjelenés csak tervezett működés, most nem aktív.");
     const pricing = node("div", "ih-live-guide__pricing");
     const pricingCopy = node("div", "ih-live-guide__pricing-text");
     pricingCopy.append(

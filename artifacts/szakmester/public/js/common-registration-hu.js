@@ -668,6 +668,23 @@
     window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
     showView(startPanel);
   });
+  const showResetLink = document.getElementById("show-reset");
+  const guestResetPanel = document.getElementById("guest-reset-panel");
+  if (showResetLink && guestResetPanel) {
+    showResetLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      clearMessage();
+      const willOpen = guestResetPanel.hidden;
+      guestResetPanel.hidden = !willOpen;
+      showResetLink.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("country", "hu");
+      nextUrl.searchParams.set("role", role);
+      nextUrl.searchParams.set("mode", willOpen ? "reset" : "login");
+      window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+      showView(loginPanel);
+    });
+  }
   submitAction(document.getElementById("start-form"), "start", (form) => ({ email: form.elements.email.value.trim(), consent: form.elements.consent.checked }), async () => {
     await loadStatus();
     showMessage("Ha a megadott cím fogadhat regisztrációs levelet, hamarosan megérkezik. Kérjük, ellenőrizze a beérkező leveleket és a levélszemét mappát.", "success");
@@ -779,7 +796,12 @@
   initDateAndCountries(); initAvatar(); initAccountTabs(); initActivityTabs(); initProfileEditor();
   const tokenAction = initToken();
   loadStatus().then(() => {
-    if (tokenAction) showView(tokenPanel);
+    if (tokenAction) { showView(tokenPanel); return; }
+    if (new URLSearchParams(window.location.search).get("mode") === "reset") {
+      showView(loginPanel);
+      if (guestResetPanel) guestResetPanel.hidden = false;
+      if (showResetLink) showResetLink.setAttribute("aria-expanded", "true");
+    }
   }).catch((error) => {
     showMessage(errorCopy[error.message] || errorCopy.STORAGE, "error");
     showView(startPanel);

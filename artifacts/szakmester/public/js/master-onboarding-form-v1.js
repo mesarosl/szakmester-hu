@@ -1398,7 +1398,9 @@
         if (target.checked) {
           if (row.categorySlugs.length >= PLANS[this.state.draft.plan].categories) {
             target.checked = false;
-            this.onError(`Ebben az országban legfeljebb ${PLANS[this.state.draft.plan].categories} kategória jelölhető. Ez az űrlap ideiglenesen országonként ellenőrzi a keretet; az összesített vagy országonkénti értelmezés még egyeztetés alatt áll.`);
+            this.state.categoryUpgradePrompt = { plan: this.state.draft.plan, cap: PLANS[this.state.draft.plan].categories };
+            this.onError(`Ez másik csomagot igényel. A jelenlegi ${PLANS[this.state.draft.plan].name} csomag legfeljebb ${PLANS[this.state.draft.plan].categories} kategóriát engedélyez.`);
+            this.render();
             return;
           }
           row.categorySlugs = unique([...row.categorySlugs, categorySlug]);
@@ -1617,6 +1619,10 @@
         await this.loadStatus();
       } else if (action === "retry-categories") {
         await this.loadCategories();
+      } else if (action === "open-plan-upgrade") {
+        this.state.categoryUpgradePrompt = null; this.state.step = 2; this.render();
+      } else if (action === "dismiss-plan-upgrade") {
+        this.state.categoryUpgradePrompt = null; this.state.error = ""; this.render();
       } else if (action === "select-plan") await this.choosePlan(button.dataset.plan);
       else if (action === "resolve-plan") await this.resolvePlanConflict(button.dataset.accept === "yes");
       else if (action === "submit-application") await this.submitApplication();
@@ -2380,7 +2386,8 @@
       if (this.state.categoriesState === "loading") return `<div class="sm-loading" role="status">Az élő szakmakategóriák betöltése…<div class="sm-skeleton"></div><div class="sm-skeleton"></div></div>`;
       if (this.state.categoriesState === "error") return `<div class="sm-notice sm-notice--error" role="alert">A kategóriák nem tölthetők be: ${escapeHtml(this.state.categoriesError || "szolgáltatási hiba")} <button class="sm-btn sm-btn--quiet" type="button" data-action="retry-categories">Újrapróbálom</button></div>`;
       const categories = [...this.state.categories].sort((a,b) => Number(listing.categorySlugs.includes(b.slug)) - Number(listing.categorySlugs.includes(a.slug)));
-      return `<p class="sm-notice sm-notice--blue" role="status">${listing.categorySlugs.length} / ${PLANS[this.state.draft.plan].categories} kategória kiválasztva · <span data-selected-subcategories-total>${listing.subcategories.length}</span> vállalt alkategória. A kijelölt szakmák és alkategóriáik a lista elején láthatók; további szakmákat az alattuk lévő jelölőnégyzetekkel adhat hozzá.</p>
+      const upgradeBanner = this.state.categoryUpgradePrompt ? `<div class="sm-notice sm-notice--error" role="alert" data-category-upgrade-prompt><strong>Ez másik csomagot igényel.</strong> A jelenlegi ${escapeHtml(PLANS[this.state.draft.plan].name)} csomag legfeljebb ${PLANS[this.state.draft.plan].categories} szakmakategóriát engedélyez (Minimalista: 3, Profi: 6, Maximalista: 12). <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sm-btn sm-btn--primary" data-action="open-plan-upgrade">Csomagváltás megnyitása</button><button type="button" class="sm-btn sm-btn--quiet" data-action="dismiss-plan-upgrade">Maradok ennél a csomagnál</button></div></div>` : "";
+      return `${upgradeBanner}<p class="sm-notice sm-notice--blue" role="status">${listing.categorySlugs.length} / ${PLANS[this.state.draft.plan].categories} kategória kiválasztva · <span data-selected-subcategories-total>${listing.subcategories.length}</span> vállalt alkategória. A kijelölt szakmák és alkategóriáik a lista elején láthatók; további szakmákat az alattuk lévő jelölőnégyzetekkel adhat hozzá.</p>
         <div class="sm-category-list">${categories.map((category) => {
         const checked = listing.categorySlugs.includes(category.slug);
         const sub = this.state.subcategories[category.slug];

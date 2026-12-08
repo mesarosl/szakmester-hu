@@ -693,7 +693,8 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       if(!instance.masterAggregate||instance.masterAggregateSnapshot!==snapshot){
         instance.masterAggregate=summarizeMasterRows(snapshot ? snapshot.rows : [],instance.config.map.regions,global.NetworkMapFinderCore.normalize);
         instance.masterAggregateSnapshot=snapshot;
-        instance.masterHasTests=!!snapshot&&snapshot.rows.some(function(row){return row.isTest||row.isFictional||row.countInRealStatistics===false;});
+        instance.masterHasTests=!!snapshot&&snapshot.rows.some(function(row){return row.kind==="platform"||row.isTest||row.isFictional||row.countInRealStatistics===false;});
+        instance.masterDemoOnly=!!snapshot&&snapshot.rows.length>0&&snapshot.rows.every(function(row){return row.kind==="platform"||row.isTest||row.isFictional||row.countInRealStatistics===false;});
       }
       var aggregate=instance.masterAggregate;
       var minute=Math.floor(Date.now()/60000);
@@ -704,7 +705,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       }
       var recent=instance.masterRecentAggregate;
       instance.latestCount.textContent=!snapshot ? "…" : Number(region ? recent.countyCounts.get(recent.countyKey(region.name))||0 : instance.masterRecentRows.length).toLocaleString("hu-HU");
-      instance.caption.textContent=region ? region.name+(region.name==="Budapest" ? "" : " · 5 legnépesebb település") : "Legtöbb hirdetés"+(instance.masterHasTests ? " · próbákkal" : "");
+      instance.caption.textContent=region ? region.name+(region.name==="Budapest" ? "" : " · 5 legnépesebb település") : (instance.masterDemoOnly ? "Bemutatóhirdetések · 0 regisztrált mesterprofil" : "Legtöbb hirdetés"+(instance.masterHasTests ? " · próbákkal" : ""));
       ensureCountyCounts(instance);
       function sameCounty(a,b) {
         return aggregate.countyKey(a)===aggregate.countyKey(b);

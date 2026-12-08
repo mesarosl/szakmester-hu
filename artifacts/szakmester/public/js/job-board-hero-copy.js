@@ -37,7 +37,7 @@
       steps: [
         ["Feladat", "Feladat", "01 / A feladat leírása", "Kezdje a részletekkel.", "Írja le a munkát, adja meg a szakmát, a települést és az időzítést. A hirdetés és az ajánlatkérés 0 Ft; a munka díjáról külön állapodjanak meg."],
         ["Részletek", "Részle-|tek", "02 / Hely és idő", "Csak ami a munkához kell.", "A feladat leírása, a település és az időzítés segít a megfelelő mestereknek megérteni a kérést. A pontos cím nem jelenik meg nyilvánosan."],
-        ["Helyi mesterek", "Helyi|mesterek", "03 / Elsőbbség a közelben", "Először a helyi mesterek.", "A feladó 24 vagy 48 órás szakmesteri elsőbbséget választhat. A későbbi nyilvánosságról és az engedélyezett kapcsolatokról is ő dönt."],
+        ["Helyi mesterek", "Helyi|mesterek", "03 / Elsőbbség a közelben", "Először a helyi mesterek.", "A feladó 24, 48 vagy 72 órás szakmesteri elsőbbséget választhat. A későbbi nyilvánosságról és az engedélyezett kapcsolatokról is ő dönt."],
         ["Ajánlatok", "Ajánla-|tok", "04 / Ön választ", "Ön dönt a megfelelő ajánlatról.", "Nézze át a beérkező jelentkezéseket, és válassza az Önnek megfelelő mestert. Az ajánlatkérés 0 Ft; a munka díját külön beszéljék meg."],
         ["Megállapodás", "Megálla-|podás", "05 / További elérés és adatvédelem", "A döntés és az adatok Önnél maradnak.", "A szakmesteri elsőbbség után a szélesebb megjelenés a feladó beállításait követi. Pontos cím és nem jóváhagyott elérhetőség nem kerül nyilvánosságra."],
       ],

@@ -27,11 +27,14 @@
   {
     "id": 898,
     "name": "Zárszerelő és lakatos",
-    "slug": "ajtoszereles-z-rszerel-lakatos",
+    "slug": "zarszerelo-es-lakatos",
     "icon": "icons/categories/898.svg",
     "group": "haz",
     "sortOrder": 71,
-    "isActive": true
+    "isActive": true,
+    "aliases": [
+      "ajtoszereles-z-rszerel-lakatos"
+    ]
   },
   {
     "id": 10,
@@ -161,12 +164,13 @@
   },
   {
     "id": 915,
-    "name": "Veszélyes fák kivágása",
+    "name": "Veszélyes fa kivágás",
     "slug": "fa-kivagasa",
     "icon": "icons/categories/915.svg",
     "group": "egyeb",
     "sortOrder": 21,
-    "isActive": true
+    "isActive": false,
+    "canonicalSlug": "veszelyes-fa-kivagas"
   },
   {
     "id": 3,
@@ -216,11 +220,14 @@
   {
     "id": 923,
     "name": "Fűnyírás",
-    "slug": "gepi-funyiras",
+    "slug": "funyiras",
     "icon": "icons/categories/923.svg",
     "group": "egyeb",
     "sortOrder": 29,
-    "isActive": true
+    "isActive": true,
+    "aliases": [
+      "gepi-funyiras"
+    ]
   },
   {
     "id": 20,
@@ -499,11 +506,14 @@
   {
     "id": 938,
     "name": "Kútfúró és kúttisztító",
-    "slug": "kutfuro-k-ttisztit-",
+    "slug": "kutfuro-es-kuttisztito",
     "icon": "icons/categories/938.svg",
     "group": "haz",
     "sortOrder": 44,
-    "isActive": true
+    "isActive": true,
+    "aliases": [
+      "kutfuro-k-ttisztit-"
+    ]
   },
   {
     "id": 7,
@@ -526,7 +536,7 @@
   {
     "id": 941,
     "name": "Lomtalanítás és szemétszállítás",
-    "slug": "lomtalanitas-szem-t-elsz-llit-sittsz-ll-t-s",
+    "slug": "lomtalanitas-es-szemetszallitas",
     "icon": "icons/categories/941.svg",
     "group": "haz",
     "sortOrder": 47,
@@ -686,7 +696,10 @@
     "name_pl": "Lomtalanítás",
     "name_de": "Lomtalanítás",
     "approvedSourceName": "Lomtalanítás",
-    "expansionKey": "category:lomtalanitas"
+    "expansionKey": "category:lomtalanitas",
+    "aliases": [
+      "lomtalanitas-szem-t-elsz-llit-sittsz-ll-t-s"
+    ]
   },
   {
     "id": 48,
@@ -1686,12 +1699,13 @@
   },
   {
     "id": 972,
-    "name": "Autómentő és vontatás",
+    "name": "Autómentés",
     "slug": "automento-es-vontatas",
     "icon": "icons/categories/972.svg",
     "group": "auto",
-    "isActive": true,
-    "sortOrder": 7
+    "isActive": false,
+    "sortOrder": 7,
+    "canonicalSlug": "automentes"
   },
   {
     "id": 973,
@@ -1713,12 +1727,13 @@
   },
   {
     "id": 975,
-    "name": "Autóüveg- és szélvédőjavító",
+    "name": "Autóüveg csere",
     "slug": "autouveg-es-szelvedojavito",
     "icon": "icons/categories/975.svg",
     "group": "auto",
-    "isActive": true,
-    "sortOrder": 10
+    "isActive": false,
+    "sortOrder": 10,
+    "canonicalSlug": "autouveg-csere"
   },
   {
     "id": 976,
@@ -2280,12 +2295,13 @@
   },
   {
     "id": 986,
-    "name": "Állathotel és állatpanzió",
+    "name": "Kisállat hotel",
     "slug": "allathotel-es-allatpanzio",
     "icon": "icons/categories/986.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 2
+    "isActive": false,
+    "sortOrder": 2,
+    "canonicalSlug": "kisallat-hotel"
   },
   {
     "id": 74,
@@ -2463,12 +2479,13 @@
   },
   {
     "id": 989,
-    "name": "Babysitter és gyermekfelügyelet",
+    "name": "Bébiszitter",
     "slug": "babysitter-es-gyermekfelugyelet",
     "icon": "icons/categories/989.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 5
+    "isActive": false,
+    "sortOrder": 5,
+    "canonicalSlug": "bebiszitter"
   },
   {
     "id": 71,
@@ -2481,12 +2498,13 @@
   },
   {
     "id": 991,
-    "name": "Ceremóniamester és vőfély",
+    "name": "Vőfély/ceremóniamester",
     "slug": "ceremoniamester-es-vofely",
     "icon": "icons/categories/991.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 7
+    "isActive": false,
+    "sortOrder": 7,
+    "canonicalSlug": "vofely-ceremoniamester"
   },
   {
     "id": 992,
@@ -3780,12 +3798,13 @@
   },
   {
     "id": 1015,
-    "name": "Körmös és manikűrös",
+    "name": "Manikűr/műköröm",
     "slug": "kormos-es-manikuros",
     "icon": "icons/categories/1015.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 31
+    "isActive": false,
+    "sortOrder": 31,
+    "canonicalSlug": "manikur-mukorom"
   },
   {
     "id": 1016,
@@ -4548,12 +4567,13 @@
   },
   {
     "id": 1031,
-    "name": "Sírgondozó",
+    "name": "Sírgondozás",
     "slug": "sirgondozo",
     "icon": "icons/categories/1031.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 47
+    "isActive": false,
+    "sortOrder": 47,
+    "canonicalSlug": "sirgondozas"
   },
   {
     "id": 1032,
@@ -4812,12 +4832,13 @@
   },
   {
     "id": 1043,
-    "name": "Ügyvéd és jogi tanácsadó",
+    "name": "Ügyvéd",
     "slug": "ugyved-es-jogi-tanacsado",
     "icon": "icons/categories/1043.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 59
+    "isActive": false,
+    "sortOrder": 59,
+    "canonicalSlug": "ugyved"
   },
   {
     "id": 1044,
@@ -4995,21 +5016,25 @@
   },
   {
     "id": 1046,
-    "name": "Zenész és DJ",
+    "name": "DJ",
     "slug": "zenesz-es-dj",
     "icon": "icons/categories/1046.svg",
     "group": "egyeb",
-    "isActive": true,
-    "sortOrder": 62
+    "isActive": false,
+    "sortOrder": 62,
+    "canonicalSlug": "dj"
   },
   {
     "id": 1047,
     "name": "Teherautó mosó",
-    "slug": "teheraut-mos-kamion-mos-",
+    "slug": "teherauto-moso",
     "icon": "icons/categories/1047.svg",
     "group": "auto",
     "sortOrder": 24,
-    "isActive": true
+    "isActive": true,
+    "aliases": [
+      "teheraut-mos-kamion-mos-"
+    ]
   },
   {
     "id": 1048,
@@ -5856,12 +5881,13 @@
     "approvedSourceName": "Duguláselhárítás és kamerás csatornavizsgálat",
     "expansionKey": "category:dugulaselharitas-es-kameras-csatornavizsgalat",
     "id": 1055,
-    "name": "Duguláselhárítás és kamerás csatornavizsgálat",
+    "name": "Duguláselhárítás",
     "slug": "dugulaselharitas-es-kameras-csatornavizsgalat",
     "group": "haz",
-    "icon": "/images/category-extension/catalogue.svg#dugulaselharitas-es-kameras-csatornavizsgalat",
-    "isActive": true,
-    "sortOrder": 76
+    "icon": "icons/categories/919.svg",
+    "isActive": false,
+    "sortOrder": 76,
+    "canonicalSlug": "dugulaselharitas"
   },
   {
     "shortDescription": "Utólagos falszigetelési megoldások a nedvesség elleni védelem javítására, falazatok állapotához igazítva.",
@@ -7011,12 +7037,13 @@
     "approvedSourceName": "Fűnyírás/fűkaszálás",
     "expansionKey": "category:funyiras-fukaszalas",
     "id": 1062,
-    "name": "Fűnyírás/fűkaszálás",
+    "name": "Fűnyírás",
     "slug": "funyiras-fukaszalas",
     "group": "haz",
-    "icon": "/images/category-extension/catalogue.svg#funyiras-fukaszalas",
-    "isActive": true,
-    "sortOrder": 83
+    "icon": "icons/categories/83.svg",
+    "isActive": false,
+    "sortOrder": 83,
+    "canonicalSlug": "funyiras"
   },
   {
     "shortDescription": "Sűrű, rendezett határvonalat adó sövény telepítése kertben, kerítés mellé vagy telekhatárra, előkészített ültetéssel.",
@@ -9981,12 +10008,15 @@
     "approvedSourceName": "Autómentés/laweta",
     "expansionKey": "category:automentes-laweta",
     "id": 1080,
-    "name": "Autómentés/laweta",
-    "slug": "automentes-laweta",
+    "name": "Autómentés",
+    "slug": "automentes",
     "group": "auto",
-    "icon": "/images/category-extension/catalogue.svg#automentes-laweta",
+    "icon": "icons/categories/929.svg",
     "isActive": true,
-    "sortOrder": 37
+    "sortOrder": 37,
+    "aliases": [
+      "automentes-laweta"
+    ]
   },
   {
     "shortDescription": "Sérült szélvédő vagy oldalüveg cseréje a biztonságos kilátás, a megfelelő illeszkedés és a jármű használhatósága érdekében.",
@@ -11301,12 +11331,13 @@
     "approvedSourceName": "Kárpittisztítás/vegytisztítás",
     "expansionKey": "category:karpittisztitas-vegytisztitas",
     "id": 1088,
-    "name": "Kárpittisztítás/vegytisztítás",
+    "name": "Kárpittisztítás",
     "slug": "karpittisztitas-vegytisztitas",
     "group": "egyeb",
-    "icon": "/images/category-extension/catalogue.svg#karpittisztitas-vegytisztitas",
-    "isActive": true,
-    "sortOrder": 71
+    "icon": "icons/categories/920.svg",
+    "isActive": false,
+    "sortOrder": 71,
+    "canonicalSlug": "karpittisztitas"
   },
   {
     "shortDescription": "Beltéri növények választéka otthonokba és irodákba, a dekoráció és a gondozhatóság szempontjai szerint.",
@@ -12456,12 +12487,13 @@
     "approvedSourceName": "Tetováló művész",
     "expansionKey": "category:tetovalo-muvesz",
     "id": 1095,
-    "name": "Tetováló művész",
+    "name": "Tetováló",
     "slug": "tetovalo-muvesz",
     "group": "egyeb",
-    "icon": "/images/category-extension/catalogue.svg#tetovalo-muvesz",
-    "isActive": true,
-    "sortOrder": 78
+    "icon": "icons/categories/932.svg",
+    "isActive": false,
+    "sortOrder": 78,
+    "canonicalSlug": "tetovalo"
   },
   {
     "shortDescription": "Egyedi torták, sütemények és alkalmi desszertek készítése ünnepekre, családi eseményekre és rendezvényekre.",
@@ -12621,12 +12653,13 @@
     "approvedSourceName": "Cukrászat/torta",
     "expansionKey": "category:cukraszat-torta",
     "id": 1096,
-    "name": "Cukrászat/torta",
+    "name": "Cukrász",
     "slug": "cukraszat-torta",
     "group": "egyeb",
-    "icon": "/images/category-extension/catalogue.svg#cukraszat-torta",
-    "isActive": true,
-    "sortOrder": 79
+    "icon": "icons/categories/943.svg",
+    "isActive": false,
+    "sortOrder": 79,
+    "canonicalSlug": "cukrasz"
   },
   {
     "shortDescription": "Arculati és logótervek vállalkozásoknak, egységes megjelenéssel, nyomdai és online felhasználásra előkészítve.",
@@ -13116,12 +13149,15 @@
     "approvedSourceName": "DJ/hangtechnika",
     "expansionKey": "category:dj-hangtechnika",
     "id": 1099,
-    "name": "DJ/hangtechnika",
-    "slug": "dj-hangtechnika",
+    "name": "DJ",
+    "slug": "dj",
     "group": "egyeb",
-    "icon": "/images/category-extension/catalogue.svg#dj-hangtechnika",
+    "icon": "icons/categories/948.svg",
     "isActive": true,
-    "sortOrder": 82
+    "sortOrder": 82,
+    "aliases": [
+      "dj-hangtechnika"
+    ]
   },
   {
     "shortDescription": "Jogi tanácsadás és képviselet különféle ügyekben, iratkezeléssel, szerződésekkel és egyeztetett eljárási lépésekkel.",
@@ -13941,12 +13977,13 @@
     "approvedSourceName": "Kutyatréning",
     "expansionKey": "category:kutyatrening",
     "id": 1104,
-    "name": "Kutyatréning",
+    "name": "Kutyakiképző",
     "slug": "kutyatrening",
     "group": "egyeb",
-    "icon": "/images/category-extension/catalogue.svg#kutyatrening",
-    "isActive": true,
-    "sortOrder": 87
+    "icon": "icons/categories/958.svg",
+    "isActive": false,
+    "sortOrder": 87,
+    "canonicalSlug": "kutyakikepzo"
   },
   {
     "shortDescription": "Sírhelyek rendszeres rendben tartása, tisztítása, gyomtalanítása és az emlékhely ápolása, alkalmi vagy visszatérő feladatként.",
@@ -14277,5 +14314,41 @@
     "icon": "/images/category-extension/catalogue.svg#bebiszitter",
     "isActive": true,
     "sortOrder": 89
+  },
+  {
+    "id": 1107,
+    "name": "Hegesztő",
+    "slug": "hegeszto",
+    "icon": "icons/categories/899.svg",
+    "group": "haz",
+    "sortOrder": 89,
+    "isActive": true
+  },
+  {
+    "id": 1108,
+    "name": "Gépkezelő",
+    "slug": "gepkezelo",
+    "icon": "icons/categories/907.svg",
+    "group": "haz",
+    "sortOrder": 90,
+    "isActive": true
+  },
+  {
+    "id": 1109,
+    "name": "CNC gépkezelő",
+    "slug": "cnc-gepkezelo",
+    "icon": "icons/categories/914.svg",
+    "group": "egyeb",
+    "sortOrder": 90,
+    "isActive": true
+  },
+  {
+    "id": 1110,
+    "name": "Épületgépész",
+    "slug": "epuletgepesz",
+    "icon": "icons/categories/915.svg",
+    "group": "haz",
+    "sortOrder": 91,
+    "isActive": true
   }
 ]

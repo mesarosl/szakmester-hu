@@ -1367,17 +1367,20 @@
       cardFailure="";
     }
     dispatchSearchSnapshot(filtered, filters);
+    const realMasterCount = filtered.filter(row => row && row.kind !== "platform" && row.isTest !== true).length;
+    const demoOnly = filtered.length > 0 && realMasterCount === 0;
+    const countSuffix = demoOnly ? "bemutatóhirdetés (0 regisztrált mesterprofil)" : "hirdetés";
     const legacyStatus = document.querySelector("[data-testid='status-profiles-paused']");
     if (legacyStatus) {
       legacyStatus.dataset.huPublicLoadedStatus = "true";
       const replacement = ensureContainer(legacyStatus, "search-status");
       replacement.className = "hu-public-search-status";
       replacement.replaceChildren(
-        text("strong", `${filtered.length} nyilvános találat`),
-        text("span", filtered.length ? "Az eredmények megfelelnek a megadott szűrőknek." : "A szűrőkkel nem található jóváhagyott hirdetés.")
+        text("strong", demoOnly ? `${filtered.length} Szakmester bemutatóhirdetés (0 regisztrált mesterprofil)` : `${filtered.length} nyilvános találat`),
+        text("span", demoOnly ? "Jelenleg a platform saját bemutatóhirdetései láthatók; valódi regisztrált mesterprofil még nincs." : filtered.length ? "Az eredmények megfelelnek a megadott szűrőknek." : "A szűrőkkel nem található jóváhagyott hirdetés.")
       );
     }
-    const count = text("p", `Megjelenítve: ${Math.min(filtered.length,Math.max(20,Number(target.dataset.huVisibleRows)||20))} / ${filtered.length} hirdetés`, "hu-public-results__count");
+    const count = text("p", `Megjelenítve: ${Math.min(filtered.length,Math.max(20,Number(target.dataset.huVisibleRows)||20))} / ${filtered.length} ${countSuffix}`, "hu-public-results__count");
     count.dataset.testid = "master-filtered-count";
     count.dataset.huFilteredCount = String(filtered.length);
     count.setAttribute("aria-live", "polite"); target.append(count);
@@ -1424,7 +1427,7 @@
           const nextVisible = start + nextRows.length;
           target.dataset.huVisibleRows = String(nextVisible);
           const counter=target.querySelector?.('[data-testid="master-filtered-count"]');
-          if(counter)counter.textContent=`Megjelenítve: ${nextVisible} / ${filtered.length} hirdetés`;
+          if(counter)counter.textContent=`Megjelenítve: ${nextVisible} / ${filtered.length} ${countSuffix}`;
           target.dataset.huPaintSignature=searchPaintSignature(filters);
           if (nextVisible >= filtered.length) more.remove();
           else more.setAttribute("aria-label", `További ${Math.min(20, filtered.length - nextVisible)} szakmester megjelenítése`);
