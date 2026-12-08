@@ -14,3 +14,13 @@ Jelszócsere esetén az újabb éles admin megőrzendő: helyi eltérésnél a h
 **Why:** Az éles országos munkatársi jogosultságkezelés előrébb járhat a helyi példánynál; a teljes fájlegyezés hiánya önmagában nem hitelesítési hiba.
 
 **How to apply:** Ellenőrizd külön a védett tárolót, a főadmin jelszóellenőrzését és a kanonikus hostot. A hozzáférésvédelmet a tényleges HTTP 403 is igazolja; ne csak egy régi Apache-direktíva szövegét keresd. A végső belépési próba a látható űrlap felhasználónévmezőjével együtt történjen.
+
+Belépési hiba kivizsgálásakor a felhasználónevet és a jelszót ne változtasd
+meg külön, kifejezett tulajdonosi jóváhagyás nélkül.
+
+**Why:** A tulajdonos külön kifogásolta a nem kért felhasználónév- vagy
+jelszóváltoztatást: „nem kertem ilyet”.
+
+**How to apply:** Először módosítás nélküli vizsgálattal különítsd el a hibás
+belépőoldalt, a szerepkört, a jelszó elutasítását és a munkamenet hibáját.
+A korábbi forgatási engedély nem újabb jelszócsere engedélye.
