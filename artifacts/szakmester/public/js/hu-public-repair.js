@@ -1868,3 +1868,50 @@
     set: renderer => { if (typeof renderer === "function" && renderer !== premiumMount) baseMount = renderer; },
   });
 })();
+
+;(function heroSliderVideoFix() {
+  "use strict";
+  if (window.__huHeroSliderVideoFix) return;
+  window.__huHeroSliderVideoFix = true;
+
+  function activateVideo(video) {
+    if (!video || video.tagName !== "VIDEO") return;
+    const src = video.getAttribute("src") || video.currentSrc || "";
+    if (!src) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.controls = true;
+    if (video.getAttribute("preload") === "none") {
+      video.setAttribute("preload", "metadata");
+      video.preload = "metadata";
+    }
+    if (video.dataset.huVideoAutoSrc !== src) {
+      video.dataset.huVideoAutoSrc = src;
+      const tryPlay = () => {
+        if (!video.isConnected || !video.paused) return;
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      };
+      if (video.readyState >= 2) tryPlay();
+      else {
+        video.addEventListener("canplay", tryPlay, { once: true });
+        try { video.load(); } catch (_) {}
+        tryPlay();
+      }
+    }
+  }
+
+  function scan() {
+    document.querySelectorAll("video.direction-hero__video").forEach(activateVideo);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scan, { once: true });
+  } else {
+    scan();
+  }
+  const obs = new MutationObserver(scan);
+  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+})();

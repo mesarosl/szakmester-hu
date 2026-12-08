@@ -2351,3 +2351,25 @@ dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .hu-ad-detail
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Hero slider video click-through & controls visibility fix (2026-12-08) */
+.direction-hero__video {
+  z-index: 1;
+  pointer-events: auto;
+}
+.direction-hero__shade {
+  z-index: 2;
+  pointer-events: none;
+}
+.direction-hero__topline,
+.direction-hero__story,
+.direction-hero__footer {
+  z-index: 3;
+  pointer-events: none;
+}
+.direction-hero__story {
+  bottom: clamp(54px, 5vw, 78px);
+}
+.direction-hero__cta {
+  pointer-events: auto;
+}
