@@ -2375,19 +2375,49 @@ dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .hu-ad-detail
 }
 
 /* "Kinek szól a Szakmester.hu?" 3 audience cards video replacement (2026-12-08) */
-.editorial-audience video.editorial-audience__video {
-  position: absolute;
-  inset: 0;
+.editorial-audience[data-hu-audience-video-mounted="true"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #0d1c36;
+}
+.editorial-audience[data-hu-audience-video-mounted="true"]::after {
+  display: none;
+  content: none;
+}
+.editorial-audience[data-hu-audience-video-mounted="true"] video.editorial-audience__video {
+  position: relative;
+  inset: auto;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .5s ease;
+  height: 260px;
+  object-fit: contain;
+  object-position: center;
+  background: #0b1830;
+  flex-shrink: 0;
   pointer-events: none;
-  z-index: 0;
+  transform: none;
+  z-index: 1;
 }
-.editorial-audience:hover video.editorial-audience__video {
-  transform: scale(1.04);
+.editorial-audience[data-hu-audience-video-mounted="true"]:hover video.editorial-audience__video {
+  transform: none;
 }
-.editorial-audience::after {
-  pointer-events: none;
+.editorial-audience[data-hu-audience-video-mounted="true"] .editorial-audience__body {
+  position: relative;
+  bottom: auto;
+  z-index: 1;
+  padding: 22px 24px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #13284a 0%, #0b1933 100%);
+}
+.editorial-audience[data-hu-audience-video-mounted="true"] .editorial-audience__status {
+  margin-top: auto;
+  padding-top: 14px;
+}
+@media (max-width: 700px) {
+  .editorial-audience[data-hu-audience-video-mounted="true"] video.editorial-audience__video {
+    height: 230px;
+  }
 }
