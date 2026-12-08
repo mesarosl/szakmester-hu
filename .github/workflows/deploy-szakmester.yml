@@ -1,0 +1,57 @@
+# Automatikus Loopia FTPS deploy a szakmester.hu oldalhoz.
+#
+# Forrás- és célútvonal meghatározása (nem kitalált értékek):
+# - Forrás: ./artifacts/szakmester/public/ (a szakmester.hu nyilvános webes fájljai a repóban).
+# - Cél (server-dir): /szakmester.hu/public_html/
+#   Indoklás: a közös Loopia tárhely (lásd .agents/memory/loopia-ftp-inventory.md) gyökere "/"
+#   nem a szakmester.hu webgyökere; az éles FTP_DIR és az igazolt éles Loopia-feltöltések
+#   szerint a szakmester.hu webgyökere a /szakmester.hu/public_html/ könyvtár.
+# - Biztonsági kizárások (.agents/memory/loopia-admin-rotation.md,
+#   .agents/memory/szakmester-static-deploy.md és .agents/memory/szakmester-approved-data.md alapján):
+#   az élő védett admin-adatok (admin-data/**, pl. 388 bemutatóhirdetés, site-config.json,
+#   banners.json, hitelesítési fájl), az élő admin PHP belépők (admin/**), az adminból
+#   feltöltött slider-videók (images/hero-admin/**), a generált média (media/**) és az éles
+#   .htaccess ki vannak zárva, hogy automatikus deploy ne írhasson felül és ne törölhessen
+#   élő védett adatokat.
+# - Titkos kulcsok (GitHub → Settings → Secrets and variables → Actions):
+#   LOOPIA_FTP_USER és LOOPIA_FTP_PASSWORD — jelszó és felhasználónév nincs a kódban.
+
+name: Deploy szakmester.hu to Loopia
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'artifacts/szakmester/public/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Loopia via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpcluster.loopia.se
+          username: ${{ secrets.LOOPIA_FTP_USER }}
+          password: ${{ secrets.LOOPIA_FTP_PASSWORD }}
+          local-dir: ./artifacts/szakmester/public/
+          server-dir: /szakmester.hu/public_html/
+          protocol: ftps
+          port: 21
+          dangerous-clean-slate: false
+          log-level: standard
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            admin-data/**
+            admin/**
+            images/hero-admin/**
+            media/**
+            .htaccess
+            index.html
+            index.php
