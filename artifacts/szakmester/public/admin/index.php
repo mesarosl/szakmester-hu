@@ -198,7 +198,9 @@ if (isset($_POST['login_pw'])) {
     $role  = $_POST['login_role'] ?? 'admin';
 
     $credentials = adminCredentials();
-    if ($role === 'admin' && $credentials && password_verify($pw, $credentials['passwordHash'])) {
+    $adminUserOk = !isset($credentials['usernameHash']) || $credentials['usernameHash'] === ''
+        || ($uname !== '' && hash_equals((string)$credentials['usernameHash'], hash('sha256', $uname)));
+    if ($role === 'admin' && $credentials && $adminUserOk && password_verify($pw, $credentials['passwordHash'])) {
         setCookieHeader(adminToken());
         $reviewReturn=(($_GET['tab']??'')==='ad-changes'&&is_string($_GET['request']??null)
             &&preg_match('/^[a-f0-9]{32}$/D',$_GET['request']))
@@ -6502,9 +6504,9 @@ function showLogin(?string $err): void { ?>
       <label><input type="radio" name="login_role" value="admin" checked id="roleAdmin"><span class="role-pill">🔑 Főadmin</span></label>
       <label><input type="radio" name="login_role" value="moderator" id="roleMod"><span class="role-pill">👤 Moderátor</span></label>
     </div>
-    <div id="usernameField" style="display:none">
+    <div id="usernameField">
       <label class="form-label fw-bold">Felhasználónév</label>
-      <input type="text" name="login_user" id="loginUser" class="form-control mb-3" placeholder="Felhasználónév" autocomplete="username">
+      <input type="text" name="login_user" id="loginUser" class="form-control mb-3" placeholder="Felhasználónév" required autocomplete="username">
     </div>
     <label class="form-label fw-bold">Jelszó</label>
     <input type="password" name="login_pw" class="form-control form-control-lg mb-3" placeholder="Jelszó" autofocus required autocomplete="current-password">
@@ -6515,9 +6517,8 @@ function showLogin(?string $err): void { ?>
 <script>
 document.querySelectorAll('input[name="login_role"]').forEach(r => {
   r.addEventListener('change', () => {
-    const isMod = document.getElementById('roleMod').checked;
-    document.getElementById('usernameField').style.display = isMod ? 'block' : 'none';
-    document.getElementById('loginUser').required = isMod;
+    document.getElementById('usernameField').style.display = 'block';
+    document.getElementById('loginUser').required = true;
   });
 });
 </script>

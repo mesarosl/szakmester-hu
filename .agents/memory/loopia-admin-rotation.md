@@ -24,3 +24,11 @@ jelszóváltoztatást: „nem kertem ilyet”.
 **How to apply:** Először módosítás nélküli vizsgálattal különítsd el a hibás
 belépőoldalt, a szerepkört, a jelszó elutasítását és a munkamenet hibáját.
 A korábbi forgatási engedély nem újabb jelszócsere engedélye.
+
+## Kötelező főadmin felhasználónév-ellenőrzés
+
+A főadmin belépés a tulajdonos kérésére felhasználónevet és jelszót is megkövetel (a védett hitelesítési fájlban tárolt SHA-256 felhasználónév-hash és bcrypt jelszó-hash alapján; a kulcsok a Replit Titkokban tároltak).
+
+**Why:** A tulajdonos saját felhasználónevet és saját jelszót kért az éles főadmin belépéshez, és elutasította a felhasználónév nélküli belépést.
+
+**How to apply:** Főadmin hitelesítés frissítésekor vagy ellenőrzésekor a felhasználónév- és jelszó-ellenőrzést együtt őrizd meg, és ne írj felül olyan hitelesítési fájlt vagy belépőt, amely kihagyja a főadmin felhasználónév vizsgálatát.
