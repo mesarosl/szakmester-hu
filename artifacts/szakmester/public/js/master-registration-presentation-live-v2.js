@@ -204,9 +204,10 @@
     announce.setAttribute("role", "status");
     announce.setAttribute("aria-live", "polite");
     announce.setAttribute("aria-atomic", "true");
-    let current = 0;
+    let current = typeof window.__huMasterGuideSlide === "number" ? window.__huMasterGuideSlide : 0;
     function choose(index) {
       current = Math.max(0, Math.min(slides.length - 1, index));
+      window.__huMasterGuideSlide = current;
       const slide = slides[current];
       card.dataset.slide = String(current);
       const top = node("div", "master-guide-live__top");
@@ -248,11 +249,11 @@
       const button = node("button", "", String(i + 1));
       button.type = "button";
       button.setAttribute("aria-label", `${i + 1}. dia: ${slide.title}`);
-      button.addEventListener("click", () => choose(i));
+      button.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); choose(i); });
       steps.append(button);
     });
-    previous.addEventListener("click", () => choose(current - 1));
-    next.addEventListener("click", () => choose(current + 1));
+    previous.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); choose(current - 1); });
+    next.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); choose(current + 1); });
     card.addEventListener("keydown", (event) => {
       if (event.target !== card || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
       event.preventDefault();
@@ -261,7 +262,7 @@
     controls.append(previous, steps, next);
     guide.append(card, instructions, controls, progress, announce);
     before.parentNode.insertBefore(guide, before);
-    choose(0);
+    choose(current);
   }
   function scan() {
     if (document.querySelector("[data-master-registration-presentation]")) {

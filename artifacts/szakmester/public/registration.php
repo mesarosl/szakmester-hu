@@ -14,9 +14,28 @@ ob_start(static function(string $html):string {
 require_once __DIR__.'/php/email-registration-context.php';
 try {$context=emailRegistrationContext();$copy=emailRegistrationCopy($context['locale']);}
 catch(Throwable $e){http_response_code(404);exit;}
+if(!empty($context['countryNotice'])) {
+    $redirectQuery=$_GET;
+    $redirectQuery['country']=$context['country'];
+    $redirectQuery['country_notice']=$context['countryNotice'];
+    header('Cache-Control: no-store, private');
+    header('Location: /registration.php?'.http_build_query($redirectQuery), true, 302);
+    exit;
+}
 if($context['country']==='hu') {
-    $role=$_GET['role']??'master';
-    if(!is_string($role)||!in_array($role,['master','worker','megrendelo'],true))$role='master';
+    $rawRole=isset($_GET['role']) && is_string($_GET['role']) ? trim($_GET['role']) : '';
+    $invalidRole='';
+    if($rawRole==='' || $rawRole==='master' || $rawRole==='mester') {
+        $role='master';
+    } elseif(in_array($rawRole,['worker','megrendelo'],true)) {
+        $role=$rawRole;
+    } else {
+        $role='master';
+        $invalidRole=substr(preg_replace('/[^a-zA-Z0-9_-]/', '', $rawRole), 0, 40);
+    }
+    $countryNotice=isset($_GET['country_notice']) && is_string($_GET['country_notice'])
+        ? substr(preg_replace('/[^a-zA-Z0-9_-]/', '', trim($_GET['country_notice'])), 0, 24)
+        : '';
     header('Cache-Control: no-store, private');
     header('Referrer-Policy: no-referrer');
     header('X-Frame-Options: DENY');

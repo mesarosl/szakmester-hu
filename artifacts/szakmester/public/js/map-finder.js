@@ -77,10 +77,12 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     function optionList(select, list, placeholder, selected) {
       var first = node("option", "", placeholder);
       first.value = "";
+      first.disabled = false;
       select.appendChild(first);
       (list || []).forEach(function (item) {
         var option = node("option", "", item.name);
         option.value = item.id;
+        option.disabled = false;
         select.appendChild(option);
       });
       select.value = selected;
@@ -308,7 +310,12 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
         var caption = loading ? copy.loading :
           error ? copy.subcategoryError : subcategories.length ? copy.allSubcategories : copy.noSubcategories;
         optionList(subcategorySelect, subcategories, caption, selectedSubcategory);
-        subcategorySelect.disabled = loading || error || !subcategories.length;
+        var isSubDisabled = !!(loading || error || !subcategories.length);
+        subcategorySelect.disabled = isSubDisabled;
+        if (!isSubDisabled) {
+          subcategorySelect.removeAttribute("disabled");
+          Array.from(subcategorySelect.options).forEach(function (opt) { opt.disabled = false; opt.removeAttribute("disabled"); });
+        }
         subcategoryError.hidden = !error;
         subcategoryRetry.hidden = !error;
         syncSelection();
@@ -518,6 +525,9 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     return el;
   }
   function params() {
+    if (location.hash.startsWith("#/")) {
+      return new URLSearchParams(location.hash.includes("?") ? location.hash.split("?")[1] : "");
+    }
     var result = new URLSearchParams(location.search);
     if (location.hash.includes("?")) new URLSearchParams(location.hash.split("?")[1]).forEach(function (v, k) { result.set(k, v); });
     return result;
@@ -831,30 +841,73 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     instance.region = id || "";
     instance.view.setRegion(instance.region);
     save(instance);
+    instance.lastHref = location.href;
     render(instance);
     var region = lookup(instance.config, instance.region);
     syncNative(instance, region ? region.name : "",true);
   }
+  var sharedHuSubcategoriesPromise = null;
+  function fetchHuSubcategoriesOnce(instance, attempt) {
+    var url = new URL("php/subcategories.php?all=1", instance.config.publicOrigin);
+    return instance.fetch(url, {cache:"no-store", headers:{Accept:"application/json"}})
+      .then(function (r) { if (!r.ok) throw Error("Subcategories unavailable"); return r.json(); })
+      .then(function (rows) {
+        if (!Array.isArray(rows) || !rows.every(function (r) { return r && typeof r.parentSlug === "string" && typeof r.slug === "string" && typeof r.name === "string"; })) throw Error("Invalid subcategories");
+        return rows;
+      })
+      .catch(function (err) {
+        if (attempt < 1) {
+          return new Promise(function (resolve) { setTimeout(resolve, 350); }).then(function () {
+            return fetchHuSubcategoriesOnce(instance, attempt + 1);
+          });
+        }
+        throw err;
+      });
+  }
+  function categoryTokensFor(instance, category) {
+    var set = new Set();
+    if (!category) return set;
+    set.add(String(category));
+    var matched = (instance.config.categories || []).find(function (c) {
+      return String(c.id) === String(category) || (c.aliases || []).map(String).includes(String(category));
+    });
+    if (matched) {
+      set.add(String(matched.id));
+      (matched.aliases || []).forEach(function (a) { set.add(String(a)); });
+    }
+    return set;
+  }
+  function huGroupForCategory(instance, categoryId) {
+    if (!categoryId || !huCategoryCatalog) return "";
+    var tokens = categoryTokensFor(instance, categoryId);
+    var row = huCategoryCatalog.find(function (item) {
+      return tokens.has(String(item.slug)) || tokens.has(String(item.id));
+    });
+    return row && ["haz","auto","egyeb"].includes(row.group) ? row.group : "";
+  }
   function children(instance, restore) {
     if (!instance.children) {
-      instance.children = instance.fetch(new URL("php/subcategories.php?all=1", instance.config.publicOrigin), {cache:"no-store"})
-        .then(function (r) { if (!r.ok) throw Error("Subcategories unavailable"); return r.json(); })
-        .then(function (rows) {
-          if (!Array.isArray(rows) || !rows.every(function (r) { return r && typeof r.parentSlug === "string" && typeof r.slug === "string" && typeof r.name === "string"; })) throw Error("Invalid subcategories");
-          return rows;
-        }).catch(function (e) { instance.children = null; throw e; });
+      if (!sharedHuSubcategoriesPromise) {
+        sharedHuSubcategoriesPromise = fetchHuSubcategoriesOnce(instance, 0).catch(function (e) {
+          sharedHuSubcategoriesPromise = null;
+          throw e;
+        });
+      }
+      instance.children = sharedHuSubcategoriesPromise.catch(function (e) { instance.children = null; throw e; });
     }
     instance.view.setSubcategories([], "", true, false);
     var category = instance.category,group=instance.categoryGroup||"";
     return instance.children.then(function (rows) {
       if (active !== instance || category !== instance.category || group !== (instance.categoryGroup||"")) return;
+      var catTokens = categoryTokensFor(instance, category);
       var allowedParents=new Set(group ? huMapCategoryIds(instance,group).map(String) : []);
-      var options = rows.filter(function (r) { return category ? r.parentSlug === category : !group || allowedParents.has(String(r.parentSlug)); })
+      var options = rows.filter(function (r) { return category ? catTokens.has(String(r.parentSlug)) : !group || allowedParents.has(String(r.parentSlug)); })
         .map(function (r) { return {id:category ? r.slug : r.parentSlug + ":" + r.slug,name:r.name,parentId:r.parentSlug}; });
       instance.childOptions = options;
       instance.subcategory = options.some(function (r) { return r.id === restore; }) ? restore : "";
       instance.view.setSubcategories(options, instance.subcategory, false, false);
       save(instance);
+      instance.lastHref = location.href;
       instance.subcategorySelect?.dispatchEvent(new Event("change",{bubbles:true}));
     }).catch(function () { if (active === instance) instance.view.setSubcategories([], "", false, true); });
   }
@@ -940,7 +993,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
     if (active && (active.path !== path || !active.root.isConnected)) cleanup();
     // Search state uses the approved catalogue's slug, not a historical map alias.
     // Do not add a catalogue request on the trade-description routes.
-    if([masterPath,"/szakmesterek"].includes(path)&&!config.__huCanonicalCategoriesReady){
+    if((home||[masterPath,"/szakmesterek",jobPath,"/munkaborze","/allasborze-allashirdetesek-allas-kereses"].includes(path))&&!config.__huCanonicalCategoriesReady){
       if(!config.__huCanonicalCategoriesPending)config.__huCanonicalCategoriesPending=
         loadHuCategoryCatalog({config:config,fetch:requestFetch}).then(function(rows){
           config.categories=canonicalHuCategories(config,rows);
@@ -954,15 +1007,27 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       if (active.region !== (selected && selected.id || "")) {
         active.region = selected && selected.id || ""; active.view.setRegion(active.region); render(active);
       }
-      if(!active.initialSync){
+      if(!active.initialSync && active.lastHref !== location.href){
+        active.lastHref = location.href;
         var q=params(),nextCategory=huCategoryId(config,q.get("category")||""),nextChild=q.get("subcategory")||"",nextGroup=q.get("categoryGroup")||"",nextPostcode=q.get("postcode")||"",nextCompany=q.get("company")||"";
-        if(active.category!==nextCategory||active.subcategory!==nextChild){
-          active.category=nextCategory;active.subcategory=nextChild;
-          active.view.setCategory(nextCategory);children(active,nextChild);
+        if (!nextGroup && nextCategory) { nextGroup = huGroupForCategory(active, nextCategory) || ""; }
+        var groupChanged = active.categoryGroup!==nextGroup;
+        if(groupChanged){
+          active.categoryGroup=nextGroup;
+          if(active.categoryGroupSelect){active.categoryGroupSelect.value=nextGroup;}
+          applyHuMapGroup(active,false);
         }
-        if(active.categoryGroup!==nextGroup){active.categoryGroup=nextGroup;if(active.categoryGroupSelect)active.categoryGroupSelect.value=nextGroup;applyHuMapGroup(active,false);}
-        if(active.postcode!==nextPostcode){active.postcode=nextPostcode;if(active.postcodeInput)active.postcodeInput.value=nextPostcode;}
-        if(active.company!==nextCompany){active.company=nextCompany;if(active.companyInput)active.companyInput.value=nextCompany;}
+        var catChanged = active.category!==nextCategory||active.subcategory!==nextChild;
+        if(catChanged){
+          active.category=nextCategory;active.subcategory=nextChild;
+          active.view.setCategory(nextCategory);
+          if(active.categorySelect){active.categorySelect.value=nextCategory;active.categorySelect.dispatchEvent(new Event("change",{bubbles:true}));}
+          children(active,nextChild);
+        } else if (groupChanged && active.categoryGroupSelect) {
+          active.categoryGroupSelect.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+        if(active.postcode!==nextPostcode){active.postcode=nextPostcode;if(active.postcodeInput){active.postcodeInput.value=nextPostcode;active.postcodeInput.dispatchEvent(new Event("input",{bubbles:true}));}}
+        if(active.company!==nextCompany){active.company=nextCompany;if(active.companyInput){active.companyInput.value=nextCompany;active.companyInput.dispatchEvent(new Event("input",{bubbles:true}));}}
       }
       if(!home&&active.initialSync&&syncNative(active,selected ? selected.name : ""))active.initialSync=false;
       return;
@@ -1017,6 +1082,7 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       instance.originalPriority = original.style.getPropertyPriority("display");
       original.hidden = true; original.style.setProperty("display", "none", "important");
     }
+    instance.lastHref = location.href;
     active = instance;
     instance.view = global.NetworkMapFinderView.create(root, {
       code:"hu",allowAll:true,map:config.map,regions:config.map.regions,categories:config.categories,
@@ -1028,10 +1094,21 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       onCategory:function (id) {
         var previous=(instance.childOptions||[]).find(function(row){return row.id===instance.subcategory;});
         var next=previous&&(!id||previous.parentId===id) ? (id ? previous.id.split(":").pop() : previous.parentId+":"+previous.id.split(":").pop()) : "";
-        instance.category=id;instance.subcategory=next;save(instance);children(instance,next);
+        instance.category=id;instance.subcategory=next;
+        if (id && instance.categoryGroupSelect) {
+          var matchedGroup = huGroupForCategory(instance, id);
+          if (matchedGroup && instance.categoryGroup !== matchedGroup) {
+            instance.categoryGroup = matchedGroup;
+            instance.categoryGroupSelect.value = matchedGroup;
+            applyHuMapGroup(instance, false);
+          }
+        }
+        save(instance);
+        instance.lastHref = location.href;
+        children(instance,next);
       },
-      onSubcategory:function (id) { instance.subcategory=id;save(instance); },
-      onSubcategoryRetry:function () { instance.children=null;children(instance,instance.subcategory); },
+      onSubcategory:function (id) { instance.subcategory=id;save(instance);instance.lastHref=location.href; },
+      onSubcategoryRetry:function () { sharedHuSubcategoriesPromise=null;instance.children=null;children(instance,instance.subcategory); },
       onSubmit:function () {
         var option=(instance.childOptions || []).find(function (r) { return r.id===instance.subcategory; });
         var category=instance.category || option && option.parentId || "";
@@ -1103,6 +1180,10 @@ window.NetworkMapFinderSubcategories={"de":[{"id":"1","parentId":"895","name":"A
       });
       loadHuCategoryCatalog(instance).then(function(){
         if(active!==instance)return;
+        if(instance.category && !instance.categoryGroup && instance.categoryGroupSelect){
+          var matchedGroup = huGroupForCategory(instance, instance.category);
+          if(matchedGroup){instance.categoryGroup=matchedGroup;instance.categoryGroupSelect.value=matchedGroup;}
+        }
         var cleared=applyHuMapGroup(instance,true);
         if(cleared){instance.category="";instance.subcategory="";}
         children(instance,instance.subcategory);

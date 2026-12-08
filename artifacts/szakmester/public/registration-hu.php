@@ -28,7 +28,7 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
   <link rel="stylesheet" href="/css/common-registration-hu.css?v=package-access-20261110-1">
   <link rel="stylesheet" href="/css/platform-shell-v1.css?v=public-frame-1360-1">
   <link rel="stylesheet" href="/css/registration-site-header.css?v=1">
-  <script defer src="/js/common-registration-hu.js?v=employer-account-20261110-1"></script>
+  <script defer src="/js/common-registration-hu.js?v=audit-fix-20261208-1"></script>
   <script defer src="/js/market-site-shell.js?v=sos-shared-20261102"></script>
 </head>
 <body data-role="<?= $huEsc($huRole) ?>">
@@ -51,7 +51,7 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
       <p class="intro-copy">Ugyanazokkal az alapadatokkal csatlakozhat szakemberként, munkakeresőként vagy munkát kínálóként. Az itt megadott személyes adatok privát fiókadatok.</p>
       <nav class="role-nav registration-role-nav" aria-label="Regisztráció típusa">
         <?php foreach($huRoleNames as $choice=>$title):
-          $choiceQuery=['role'=>$choice];
+          $choiceQuery=['country'=>$context['country'],'role'=>$choice];
           if(($_GET['view']??'')==='form')$choiceQuery['view']='form';
         ?>
         <a href="?<?= $huEsc(http_build_query($choiceQuery)) ?>" data-role-choice="<?= $huEsc($choice) ?>" <?= $huRole === $choice ? 'aria-current="page"' : '' ?>>
@@ -63,26 +63,34 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
       <p class="role-caption">Most ezt választotta: <strong><?= $huEsc($huRoleName) ?></strong></p>
     </section>
 
-    <div id="registration-status" class="notice" role="status" aria-live="polite"></div>
+    <?php if(isset($invalidRole) && $invalidRole!==''): ?>
+    <div id="registration-role-error" class="notice" data-kind="error" role="alert">Ismeretlen regisztrációs szerepkör („<?= $huEsc($invalidRole) ?>”). Kérjük, válasszon az alábbi érvényes lehetőségek közül: Szakember / Cég regisztráció, Megbízás / Feladat hirdetése vagy Álláskeresői profil / Hirdetés.</div>
+    <?php endif; ?>
+    <?php if(isset($countryNotice) && $countryNotice!==''): ?>
+    <div id="registration-country-notice" class="notice" data-kind="info" role="status">A kiválasztott ország („<?= $huEsc($countryNotice) ?>”) nem érhető el a szakmester.hu regisztrációján, ezért a magyarországi (hu) regisztrációt nyitottuk meg.</div>
+    <?php endif; ?>
+    <div id="registration-status" class="notice" role="alert" aria-live="polite"></div>
     <section id="registration-start" class="panel" hidden>
       <div class="section-heading"><span class="step-number">01</span><div><p class="eyebrow">Első lépés</p><h2>Hol érjük el?</h2></div></div>
-      <form id="start-form" class="form-grid">
+      <form id="start-form" class="form-grid" novalidate>
         <label class="field field-wide">E-mail-cím<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
         <label class="consent-row field-wide"><input type="checkbox" name="consent" required><span>Elfogadom az <a href="/adatvedelem" target="_blank" rel="noopener noreferrer">adatvédelmi tájékoztatót</a>, és kérem a regisztrációs levél elküldését.</span></label>
+        <p id="start-form-error" class="field-error field-wide" role="alert" aria-live="polite"></p>
         <button class="button button-primary field-wide" type="submit">Regisztrációs levél kérése</button>
       </form>
       <div class="divider"><span>már van fiókja?</span></div>
-      <button id="show-login" class="text-button" type="button">Belépés</button>
+      <a id="show-login" class="text-button" href="?<?= $huEsc(http_build_query(['country'=>$context['country'],'role'=>$huRole,'mode'=>'login'])) ?>">Belépés</a>
     </section>
 
     <section id="login-panel" class="panel" hidden>
       <div class="section-heading"><span class="step-number">↗</span><div><p class="eyebrow">Visszatérés</p><h2>Belépés</h2></div></div>
-      <form id="login-form" class="form-grid">
+      <form id="login-form" class="form-grid" novalidate>
         <label class="field field-wide">E-mail-cím vagy telefonszám<input name="identifier" type="text" autocomplete="username" required maxlength="200"></label>
         <label class="field field-wide">Jelszó<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <p id="login-form-error" class="field-error field-wide" role="alert" aria-live="polite"></p>
         <button class="button button-primary field-wide" type="submit">Belépés</button>
       </form>
-      <button id="show-start" class="text-button" type="button">Új fiók létrehozása</button>
+      <a id="show-start" class="text-button" href="?<?= $huEsc(http_build_query(['country'=>$context['country'],'role'=>$huRole])) ?>">Új fiók létrehozása</a>
       <details><summary>Elfelejtette a jelszavát?</summary><form id="guest-reset-form" class="form-grid"><label class="field field-wide">Regisztrált e-mail-cím<input name="email" type="email" autocomplete="email" required maxlength="200"></label><button class="button button-secondary" type="submit">Új jelszó kérése</button></form></details>
     </section>
 
@@ -226,6 +234,6 @@ if($huRole==='megrendelo'&&!array_intersect_key($_GET,array_flip(['email_start',
       <form id="token-form" class="form-grid"><label class="field field-wide">Új jelszó<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required><small>Legalább 12 karakter.</small></label><label class="field field-wide">Jelszó megerősítése<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label><button class="button button-primary field-wide" type="submit">Mentés</button></form>
     </section>
   </main>
-  <footer class="site-footer"><a class="footer-brand" href="<?= $huEsc($huHome) ?>"><?= $huEsc($huBrand) ?></a><a href="/adatvedelem">Adatvédelem</a><span>Az alapregisztráció mindhárom szerepkörben azonos.</span></footer>
+  <footer class="site-footer"><a class="footer-brand" href="<?= $huEsc($huHome) ?>"><?= $huEsc($huBrand) ?></a><a href="/adatvedelem">Adatvédelem</a><a href="/aszf">ÁSZF</a><span>Az alapregisztráció mindhárom szerepkörben azonos.</span></footer>
 </body>
 </html>

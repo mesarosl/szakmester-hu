@@ -24,14 +24,21 @@ function emailRegistrationContext(): array
     ];
     if (!isset($families[$host])) throw new DomainException('HOST');
     $markets=$families[$host];
-    $country=$_GET['country'] ?? array_key_first($markets);
-    if (!is_string($country) || !isset($markets[$country])) throw new DomainException('COUNTRY');
+    $rawCountry=$_GET['country'] ?? array_key_first($markets);
+    $country=is_string($rawCountry) ? strtolower(trim($rawCountry)) : '';
+    $countryNotice='';
+    if ($country==='' || !isset($markets[$country])) {
+        if (is_string($rawCountry) && trim($rawCountry)!=='') {
+            $countryNotice=substr(preg_replace('/[^a-zA-Z0-9_-]/', '', trim($rawCountry)), 0, 24);
+        }
+        $country=(string)array_key_first($markets);
+    }
     [$locale,$brand,$name,$prefix]=$markets[$country];
     if($country==='rs' && ($_GET['script'] ?? '')==='cyr') {
         $locale='sr-Cyrl';$name='Србија';
         foreach(['hr'=>'Хрватска','si'=>'Словенија','rs'=>'Србија','ba'=>'Босна и Херцеговина','me'=>'Црна Гора','mk'=>'Северна Македонија'] as $key=>$label)$markets[$key][2]=$label;
     }
-    return compact('host','country','locale','brand','name','prefix','markets');
+    return compact('host','country','locale','brand','name','prefix','markets','countryNotice');
 }
 
 function emailRegistrationCopy(string $locale): array

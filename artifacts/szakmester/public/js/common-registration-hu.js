@@ -94,13 +94,45 @@
     return data;
   };
   const formObject = (form) => Object.fromEntries(new FormData(form).entries());
+  const validateInlineForm = (form, action) => {
+    const inlineError = document.getElementById(form.id + "-error");
+    if (inlineError) inlineError.textContent = "";
+    const fail = (msg, focusEl) => {
+      if (inlineError) inlineError.textContent = msg;
+      showMessage(msg, "error");
+      if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
+      return false;
+    };
+    if (action === "start") {
+      const emailEl = form.elements.email;
+      const emailVal = (emailEl?.value || "").trim();
+      if (!emailVal) return fail("Kérjük, adja meg az e-mail-címét.", emailEl);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) return fail("Kérjük, adjon meg egy érvényes e-mail-címet (pl. nev@pelda.hu).", emailEl);
+      const consentEl = form.elements.consent;
+      if (consentEl && !consentEl.checked) return fail("A továbblépéshez el kell fogadnia az adatvédelmi tájékoztatót.", consentEl);
+      return true;
+    }
+    if (action === "login") {
+      const idEl = form.elements.identifier;
+      const pwEl = form.elements.password;
+      if (!(idEl?.value || "").trim()) return fail("Kérjük, adja meg az e-mail-címét vagy telefonszámát.", idEl);
+      if (!(pwEl?.value || "")) return fail("Kérjük, adja meg a jelszavát.", pwEl);
+      return true;
+    }
+    return form.reportValidity();
+  };
   const submitAction = async (form, action, payloadFn, onSuccess) => {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (busy || !form.reportValidity()) return;
+      if (busy || !validateInlineForm(form, action)) return;
       clearMessage(); setBusy(true);
       try { const result = await jsonRequest(action, payloadFn(form)); if (result.csrfToken) csrfToken = result.csrfToken; if (onSuccess) await onSuccess(result); }
-      catch (error) { showMessage(errorCopy[error.message] || errorCopy.STORAGE, "error"); }
+      catch (error) {
+        const msg = errorCopy[error.message] || errorCopy.STORAGE;
+        const inlineError = document.getElementById(form.id + "-error");
+        if (inlineError) inlineError.textContent = msg;
+        showMessage(msg, "error");
+      }
       finally { setBusy(false); }
     });
   };
@@ -570,7 +602,7 @@
     registrationEnabled = data.registrationEnabled !== false;
     const nextAccount = data.account || null;
     if (nextAccount?.role === "megrendelo" && !demo && !Object.values(privateTokens).some(Boolean)) {
-      window.location.replace(new URL("registration.php?role=megrendelo", window.location.href));
+      window.location.replace(new URL("registration.php?country=hu&role=megrendelo", window.location.href));
       return;
     }
     if (account?.id !== nextAccount?.id) clearPrivateAccountUi();
@@ -614,8 +646,28 @@
     }
     return "";
   };
-  document.getElementById("show-login").addEventListener("click", () => { clearMessage(); showView(loginPanel); });
-  document.getElementById("show-start").addEventListener("click", () => { clearMessage(); showView(startPanel); });
+  document.getElementById("show-login").addEventListener("click", (event) => {
+    event.preventDefault();
+    clearMessage();
+    const err = document.getElementById("start-form-error"); if (err) err.textContent = "";
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("country", "hu");
+    nextUrl.searchParams.set("role", role);
+    nextUrl.searchParams.set("mode", "login");
+    window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+    showView(loginPanel);
+  });
+  document.getElementById("show-start").addEventListener("click", (event) => {
+    event.preventDefault();
+    clearMessage();
+    const err = document.getElementById("login-form-error"); if (err) err.textContent = "";
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("country", "hu");
+    nextUrl.searchParams.set("role", role);
+    nextUrl.searchParams.delete("mode");
+    window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+    showView(startPanel);
+  });
   submitAction(document.getElementById("start-form"), "start", (form) => ({ email: form.elements.email.value.trim(), consent: form.elements.consent.checked }), async () => {
     await loadStatus();
     showMessage("Ha a megadott cím fogadhat regisztrációs levelet, hamarosan megérkezik. Kérjük, ellenőrizze a beérkező leveleket és a levélszemét mappát.", "success");
