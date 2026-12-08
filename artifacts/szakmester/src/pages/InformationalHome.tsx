@@ -110,9 +110,9 @@ export function InformationalHome() {
             </div>
             <div className="editorial-audiences__grid">
               {[
-                { number: "01", title: "Szakember vagyok", text: "Szakmáját és szolgáltatását mutathatja majd be a megrendelőknek.", src: "hero-carpenter.jpg", video: "szakember-vagyok.mp4", alt: "Asztalos munka közben a műhelyében – illusztráció" },
-                { number: "02", title: "Munkát keresek", text: "Munkakeresőként a megfelelő szakmához kapcsolódó lehetőségeket találhatja majd meg.", src: "hero-jobseeker.jpg", video: "munkat-keresek.mp4", alt: "Munkalehetőségek iránt érdeklődő ember – illusztráció" },
-                { number: "03", title: "Munkát adok fel", text: "Megrendelőként szakembert kereshet majd a feladathoz.", src: "hero-garden.jpg", video: "munkat-adok-fel.mp4", alt: "Kerti munkával foglalkozó ember – illusztráció" },
+                { number: "01", title: "Szakember vagyok", text: "Szakmáját és szolgáltatását mutathatja majd be a megrendelőknek.", src: "hero-carpenter.jpg", video: "szakember-hirdetesek-szakmester-hu.mp4", alt: "Szakember hirdetések – Szakmester.hu bemutató videó" },
+                { number: "02", title: "Munkát keresek", text: "Munkakeresőként a megfelelő szakmához kapcsolódó lehetőségeket találhatja majd meg.", src: "hero-jobseeker.jpg", video: "munkat-keresek-allas-szakma-szakmester-hu.mp4", alt: "Munkát keresek – Állás és szakma a Szakmester.hu-n" },
+                { number: "03", title: "Munkát adok fel", text: "Megrendelőként szakembert kereshet majd a feladathoz.", src: "hero-garden.jpg", video: "munkat-adok-fel-szakember-kereses-szakmester-hu.mp4", alt: "Munkát adok fel – Szakember keresés a Szakmester.hu-n" },
               ].map((item) => (
                 <article className="editorial-audience" key={item.number}>
                   <video
@@ -124,6 +124,7 @@ export function InformationalHome() {
                     preload="metadata"
                     poster={image(item.src)}
                     src={`${import.meta.env.BASE_URL}videos/${item.video}`}
+                    title={item.alt}
                     aria-label={item.alt}
                   />
                   <div className="editorial-audience__body">

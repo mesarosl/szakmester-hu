@@ -1922,10 +1922,70 @@
   window.__huAudienceCardsVideoFix = true;
 
   const CARDS = [
-    { key: "hero-carpenter.jpg", poster: "/images/hero-carpenter.jpg", src: "/videos/szakember-vagyok.mp4" },
-    { key: "hero-jobseeker.jpg", poster: "/images/hero-jobseeker.jpg", src: "/videos/munkat-keresek.mp4" },
-    { key: "hero-garden.jpg", poster: "/images/hero-garden.jpg", src: "/videos/munkat-adok-fel.mp4" },
+    {
+      id: "01",
+      key: "hero-carpenter.jpg",
+      poster: "/images/hero-carpenter.jpg",
+      src: "/videos/szakember-hirdetesek-szakmester-hu.mp4",
+      title: "Szakember hirdetések – Szakmester.hu",
+      description: "Szakember vagyok: mutassa be szakmáját és szolgáltatásait a megrendelőknek a Szakmester.hu oldalán.",
+    },
+    {
+      id: "02",
+      key: "hero-jobseeker.jpg",
+      poster: "/images/hero-jobseeker.jpg",
+      src: "/videos/munkat-keresek-allas-szakma-szakmester-hu.mp4",
+      title: "Munkát keresek – Állás és szakma a Szakmester.hu-n",
+      description: "Munkát keresek: találja meg a szakmájához kapcsolódó munkalehetőségeket a Szakmester.hu portálon.",
+    },
+    {
+      id: "03",
+      key: "hero-garden.jpg",
+      poster: "/images/hero-garden.jpg",
+      src: "/videos/munkat-adok-fel-szakember-kereses-szakmester-hu.mp4",
+      title: "Munkát adok fel – Szakember keresés a Szakmester.hu-n",
+      description: "Munkát adok fel: adja fel feladatát és találjon megbízható helyi szakembert a Szakmester.hu segítségével.",
+    },
   ];
+
+  let adminOverrides = {};
+
+  function resolveVideoSrc(spec) {
+    const custom = adminOverrides && typeof adminOverrides[spec.id] === "string" ? adminOverrides[spec.id].trim() : "";
+    if (custom && /^\/?(?:videos|images\/hero-admin)\/[a-zA-Z0-9._-]+\.(?:mp4|webm)$/i.test(custom)) {
+      return custom.startsWith("/") ? custom : "/" + custom;
+    }
+    return spec.src;
+  }
+
+  function injectVideoSchema() {
+    if (!document.head) return;
+    const origin = "https://www.szakmester.hu";
+    const items = CARDS.map((spec) => ({
+      "@type": "VideoObject",
+      "name": spec.title,
+      "description": spec.description,
+      "thumbnailUrl": [origin + spec.poster],
+      "contentUrl": origin + resolveVideoSrc(spec),
+      "embedUrl": origin + "/",
+      "uploadDate": "2026-12-08T12:00:00+01:00",
+      "inLanguage": "hu",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Szakmester.hu",
+        "url": origin + "/"
+      }
+    }));
+    const payload = JSON.stringify({ "@context": "https://schema.org", "@graph": items });
+    let tag = document.head.querySelector('script[data-hu-audience-video-schema="true"]');
+    if (!tag) {
+      tag = document.createElement("script");
+      tag.type = "application/ld+json";
+      tag.setAttribute("data-hu-audience-video-schema", "true");
+      document.head.appendChild(tag);
+    }
+    if (tag.textContent !== payload) tag.textContent = payload;
+  }
 
   function ensurePlaying(video) {
     if (!video || !video.isConnected) return;
@@ -1939,15 +1999,23 @@
   }
 
   function enhanceCard(article, index) {
-    if (!article || article.dataset.huAudienceVideoMounted === "true") {
-      const existing = article && article.querySelector("video.editorial-audience__video");
-      if (existing) ensurePlaying(existing);
-      return;
-    }
+    if (!article) return;
     const img = article.querySelector("img");
     const imgSrc = (img && (img.getAttribute("src") || img.src)) || "";
     const spec = CARDS.find((c) => imgSrc.includes(c.key)) || CARDS[index];
     if (!spec) return;
+    const targetSrc = resolveVideoSrc(spec);
+
+    const existing = article.querySelector("video.editorial-audience__video");
+    if (existing) {
+      if (existing.getAttribute("src") !== targetSrc) {
+        existing.src = targetSrc;
+        existing.setAttribute("src", targetSrc);
+        try { existing.load(); } catch (_) {}
+      }
+      ensurePlaying(existing);
+      return;
+    }
 
     if (img) {
       img.style.display = "none";
@@ -1970,8 +2038,9 @@
     video.preload = "metadata";
     video.setAttribute("preload", "metadata");
     video.poster = spec.poster;
-    video.src = spec.src;
-    if (img && img.alt) video.setAttribute("aria-label", img.alt);
+    video.src = targetSrc;
+    video.title = spec.title;
+    video.setAttribute("aria-label", spec.title);
 
     video.addEventListener("canplay", () => ensurePlaying(video), { once: true });
     article.insertBefore(video, article.firstChild);
@@ -1983,7 +2052,18 @@
     const cards = document.querySelectorAll(".editorial-audiences .editorial-audience");
     if (!cards.length) return;
     cards.forEach((article, idx) => enhanceCard(article, idx));
+    injectVideoSchema();
   }
+
+  fetch("/data/site-settings.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cfg) => {
+      if (cfg && cfg.audienceVideos && typeof cfg.audienceVideos === "object") {
+        adminOverrides = cfg.audienceVideos;
+        scan();
+      }
+    })
+    .catch(() => {});
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", scan, { once: true });
