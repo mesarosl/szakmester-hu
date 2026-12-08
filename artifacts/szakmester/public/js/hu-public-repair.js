@@ -1915,3 +1915,81 @@
   const obs = new MutationObserver(scan);
   obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
 })();
+
+;(function audienceCardsVideoFix() {
+  "use strict";
+  if (window.__huAudienceCardsVideoFix) return;
+  window.__huAudienceCardsVideoFix = true;
+
+  const CARDS = [
+    { key: "hero-carpenter.jpg", poster: "/images/hero-carpenter.jpg", src: "/videos/szakember-vagyok.mp4" },
+    { key: "hero-jobseeker.jpg", poster: "/images/hero-jobseeker.jpg", src: "/videos/munkat-keresek.mp4" },
+    { key: "hero-garden.jpg", poster: "/images/hero-garden.jpg", src: "/videos/munkat-adok-fel.mp4" },
+  ];
+
+  function ensurePlaying(video) {
+    if (!video || !video.isConnected) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    if (!video.paused) return;
+    const p = video.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  }
+
+  function enhanceCard(article, index) {
+    if (!article || article.dataset.huAudienceVideoMounted === "true") {
+      const existing = article && article.querySelector("video.editorial-audience__video");
+      if (existing) ensurePlaying(existing);
+      return;
+    }
+    const img = article.querySelector("img");
+    const imgSrc = (img && (img.getAttribute("src") || img.src)) || "";
+    const spec = CARDS.find((c) => imgSrc.includes(c.key)) || CARDS[index];
+    if (!spec) return;
+
+    if (img) {
+      img.style.display = "none";
+      img.setAttribute("aria-hidden", "true");
+    }
+
+    const video = document.createElement("video");
+    video.className = "editorial-audience__video";
+    video.setAttribute("data-hu-audience-video", "true");
+    video.autoplay = true;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("autoplay", "");
+    video.setAttribute("muted", "");
+    video.setAttribute("loop", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "metadata";
+    video.setAttribute("preload", "metadata");
+    video.poster = spec.poster;
+    video.src = spec.src;
+    if (img && img.alt) video.setAttribute("aria-label", img.alt);
+
+    video.addEventListener("canplay", () => ensurePlaying(video), { once: true });
+    article.insertBefore(video, article.firstChild);
+    article.dataset.huAudienceVideoMounted = "true";
+    ensurePlaying(video);
+  }
+
+  function scan() {
+    const cards = document.querySelectorAll(".editorial-audiences .editorial-audience");
+    if (!cards.length) return;
+    cards.forEach((article, idx) => enhanceCard(article, idx));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scan, { once: true });
+  } else {
+    scan();
+  }
+  const obs = new MutationObserver(scan);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+})();

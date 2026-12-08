@@ -2373,3 +2373,21 @@ dialog.hu-master-dialog.hu-master-dialog--premium.sm-premium-modal .hu-ad-detail
 .direction-hero__cta {
   pointer-events: auto;
 }
+
+/* "Kinek szól a Szakmester.hu?" 3 audience cards video replacement (2026-12-08) */
+.editorial-audience video.editorial-audience__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.editorial-audience:hover video.editorial-audience__video {
+  transform: scale(1.04);
+}
+.editorial-audience::after {
+  pointer-events: none;
+}

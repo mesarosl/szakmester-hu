@@ -110,12 +110,22 @@ export function InformationalHome() {
             </div>
             <div className="editorial-audiences__grid">
               {[
-                { number: "01", title: "Szakember vagyok", text: "Szakmáját és szolgáltatását mutathatja majd be a megrendelőknek.", src: "hero-carpenter.jpg", alt: "Asztalos munka közben a műhelyében – illusztráció" },
-                { number: "02", title: "Munkát keresek", text: "Munkakeresőként a megfelelő szakmához kapcsolódó lehetőségeket találhatja majd meg.", src: "hero-jobseeker.jpg", alt: "Munkalehetőségek iránt érdeklődő ember – illusztráció" },
-                { number: "03", title: "Munkát adok fel", text: "Megrendelőként szakembert kereshet majd a feladathoz.", src: "hero-garden.jpg", alt: "Kerti munkával foglalkozó ember – illusztráció" },
+                { number: "01", title: "Szakember vagyok", text: "Szakmáját és szolgáltatását mutathatja majd be a megrendelőknek.", src: "hero-carpenter.jpg", video: "szakember-vagyok.mp4", alt: "Asztalos munka közben a műhelyében – illusztráció" },
+                { number: "02", title: "Munkát keresek", text: "Munkakeresőként a megfelelő szakmához kapcsolódó lehetőségeket találhatja majd meg.", src: "hero-jobseeker.jpg", video: "munkat-keresek.mp4", alt: "Munkalehetőségek iránt érdeklődő ember – illusztráció" },
+                { number: "03", title: "Munkát adok fel", text: "Megrendelőként szakembert kereshet majd a feladathoz.", src: "hero-garden.jpg", video: "munkat-adok-fel.mp4", alt: "Kerti munkával foglalkozó ember – illusztráció" },
               ].map((item) => (
                 <article className="editorial-audience" key={item.number}>
-                  <img src={image(item.src)} alt={item.alt} loading="lazy" />
+                  <video
+                    className="editorial-audience__video"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster={image(item.src)}
+                    src={`${import.meta.env.BASE_URL}videos/${item.video}`}
+                    aria-label={item.alt}
+                  />
                   <div className="editorial-audience__body">
                     <span className="editorial-audience__number">{item.number} / SZAKMESTER</span>
                     <h3>{item.title}</h3>
